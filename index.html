@@ -95,7 +95,7 @@ label{display:block;font-size:var(--t-xs);font-weight:500;letter-spacing:var(--l
 @media(pointer:coarse){.inp{min-height:46px}}
 .inp input[type=number]{flex:none;width:2ch;min-width:1ch;max-width:100%}
 .inp input{flex:1;min-width:0;border:0;background:transparent;font-family:var(--ui);font-size:var(--t-xl);padding:var(--s-2) 0;color:var(--ink);outline:none}
-.inp span{font:inherit;color:var(--muted);white-space:nowrap;margin-left:var(--s-2)}
+.inp span:not(.st){font:inherit;color:var(--muted);white-space:nowrap;margin-left:var(--s-2)}
 .inp:focus-within{border-color:var(--accent)}
 .hint{letter-spacing:var(--ls-small);font-size:var(--t-sm);color:var(--muted);margin-top:var(--s-2);line-height:1.35}
 .side{position:sticky;top:116px}
