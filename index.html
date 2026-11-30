@@ -354,6 +354,7 @@ button[aria-busy="true"]{cursor:progress;animation:blink 1s ease-in-out infinite
 .seg{display:flex;flex-wrap:wrap;gap:var(--s-2);margin:0 0 var(--s-6)}
 .tgs{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-2)}
 .tgs .tg{margin:0}
+.cv.tonly>.tgs{margin-top:0}
 .tg{display:inline-block;font-size:var(--t-micro);letter-spacing:var(--ls-caps-s);padding:var(--s-1) var(--s-3);margin:0 var(--s-1);border-radius:var(--r-pill);border:1px solid currentColor;white-space:nowrap;line-height:1.3;font-weight:500;vertical-align:middle}
 .tg.s{color:var(--c3)}.tg.c{color:var(--c4)}.tg.a{color:var(--muted)}
 @media(max-width:760px){
@@ -367,6 +368,7 @@ button[aria-busy="true"]{cursor:progress;animation:blink 1s ease-in-out infinite
   .gt td::before{content:attr(data-label);font-size:var(--t-micro);letter-spacing:var(--ls-caps);text-transform:none;color:var(--muted);font-weight:500;padding-top:2px}
   .gt td:first-child{display:block;background:var(--ink);color:var(--card);font-size:var(--t-lg);white-space:normal;border-bottom:0;padding:var(--s-3) var(--s-4)}
   .gt td:first-child::before{content:none}
+  .gt td:has(>.cv.tonly)::before{padding-top:calc(var(--s-1) + 1px)}
   .gt tbody tr:last-child td{border-bottom:1px solid var(--gl)}
   .gt tr td:last-child{border-bottom:0}
   .seg{flex-wrap:nowrap;overflow-x:auto;margin:0 calc(-1 * var(--s-4)) var(--s-5);padding:0 var(--s-4) var(--s-2);scrollbar-width:none}
@@ -609,9 +611,17 @@ html[data-grad] img[src*="icons/"]{filter:url(#icGrad)}
 .themebtn.on svg{stroke:currentColor}
 @media(max-width:600px){.hact{width:100%}.hact .newbtn{flex:1 1 auto;min-width:0}}
 
+/* Полоса прокрутки колонок: тонкая и видна только при наведении */
+@media(min-width:901px){
+.grid:not(.solo)>.side,.grid:not(.solo)>.colmain{scrollbar-width:thin;scrollbar-color:transparent transparent}
+.grid:not(.solo)>.side:hover,.grid:not(.solo)>.colmain:hover{scrollbar-color:var(--bd2) transparent}
+.grid:not(.solo)>.side::-webkit-scrollbar,.grid:not(.solo)>.colmain::-webkit-scrollbar{width:6px}
+.grid:not(.solo)>.side::-webkit-scrollbar-thumb,.grid:not(.solo)>.colmain::-webkit-scrollbar-thumb{background:transparent;border-radius:3px}
+.grid:not(.solo)>.side:hover::-webkit-scrollbar-thumb,.grid:not(.solo)>.colmain:hover::-webkit-scrollbar-thumb{background:var(--bd2)}
+}
 /* Две независимые колонки с родной прокруткой (sticky, как у правой колонки в первой версии): крутится та, над которой курсор; страница едет, только когда колонка упёрлась в край */
 @media(min-width:901px){
-.grid:not(.solo)>.side,.grid:not(.solo)>.colmain{position:sticky;top:116px;align-self:start;max-height:calc(100dvh - 116px - 104px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--bd2) transparent;padding:4px 10px 12px 4px;margin:-4px -10px -12px -4px}
+.grid:not(.solo)>.side,.grid:not(.solo)>.colmain{position:sticky;top:112px;align-self:start;max-height:calc(100dvh - 112px - 8px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--bd2) transparent;padding:4px 10px 96px 4px;margin:-4px -10px -96px -4px}
 .grid:not(.solo)>.side::-webkit-scrollbar,.grid:not(.solo)>.colmain::-webkit-scrollbar{width:6px}
 .grid:not(.solo)>.side::-webkit-scrollbar-thumb,.grid:not(.solo)>.colmain::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:3px}
 }
@@ -1517,7 +1527,7 @@ function renderList(key){
 }
 const listSum=key=>state[key].reduce((a,x)=>a+(x.q||0)*(x.p||0),0);
 const ICO={"-1":'<svg viewBox="0 0 10 10"><path d="M1.5 5h7"/></svg>',"1":'<svg viewBox="0 0 10 10"><path d="M1.5 5h7M5 1.5v7"/></svg>'};
-function labelTables(){document.querySelectorAll(".gt").forEach(t=>{const h=[...t.querySelectorAll("thead th")].map(x=>x.textContent.trim());t.querySelectorAll("tbody tr").forEach(r=>[...r.children].forEach((c,i)=>{c.setAttribute("data-label",h[i]||"");if(i>0&&!c.querySelector(":scope>.cv")){const w=document.createElement("div");w.className="cv";while(c.firstChild)w.appendChild(c.firstChild);c.appendChild(w);}const cv=c.querySelector(":scope>.cv")||c;const tg=[...cv.querySelectorAll(":scope>.tg")];if(tg.length){const bx=document.createElement("div");bx.className="tgs";tg.forEach(x=>bx.appendChild(x));cv.appendChild(bx);}}));});}
+function labelTables(){document.querySelectorAll(".gt").forEach(t=>{const h=[...t.querySelectorAll("thead th")].map(x=>x.textContent.trim());t.querySelectorAll("tbody tr").forEach(r=>[...r.children].forEach((c,i)=>{c.setAttribute("data-label",h[i]||"");if(i>0&&!c.querySelector(":scope>.cv")){const w=document.createElement("div");w.className="cv";while(c.firstChild)w.appendChild(c.firstChild);c.appendChild(w);}const cv=c.querySelector(":scope>.cv")||c;const tg=[...cv.querySelectorAll(":scope>.tg")];if(tg.length){const bx=document.createElement("div");bx.className="tgs";tg.forEach(x=>bx.appendChild(x));cv.appendChild(bx);if(!cv.textContent.replace(bx.textContent,"").trim())cv.classList.add("tonly");}}));});}
 function setGuideSeg(id,remember){
   document.querySelectorAll("#pane-guide .gseg").forEach(p=>p.hidden=p.dataset.seg!==id);
   document.querySelectorAll("#guideSeg .chip").forEach(b=>{const on=b.dataset.seg===id;b.classList.toggle("on",on);b.setAttribute("aria-selected",on);});
@@ -2669,6 +2679,21 @@ function intro(){
 intro();
 initTax();
 initSync();
+
+/* Колонки: на краю своей прокрутки колесо уходит странице (не зависит от цепочки скролла браузера и инерции трекпада) */
+(function(){
+  const wide=matchMedia("(min-width:901px)");
+  const px=e=>e.deltaMode===1?e.deltaY*16:e.deltaMode===2?e.deltaY*innerHeight:e.deltaY;
+  const bind=el=>{ if(!el||el._edge)return; el._edge=1;
+    el.addEventListener("wheel",e=>{
+      if(!wide.matches||e.ctrlKey||!e.deltaY||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+      const d=px(e), top=el.scrollTop<=0, end=el.scrollTop+el.clientHeight>=el.scrollHeight-1;
+      if((d>0&&end)||(d<0&&top)){ window.scrollBy(0,d); e.preventDefault(); }
+    },{passive:false});
+  };
+  const init=()=>{document.querySelectorAll(".grid:not(.solo)>.colmain,.grid:not(.solo)>.side").forEach(bind);};
+  init(); addEventListener("load",init);
+})();
 </script>
 </body>
 </html>
