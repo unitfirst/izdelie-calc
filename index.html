@@ -1279,8 +1279,8 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
   <section class="panel">
     <h2><span class="n"><img src="icons/bulb.png?v=9" alt="" width="44" height="44"></span><span id="ideaTitle">Чего вам не хватает?</span></h2>
     <p class="gnote" id="ideaIntro" style="margin:0 0 var(--s-5)">Этот калькулятор делают лично для вас, поэтому ваше мнение здесь главное. Что неудобно, что раздражает, что хочется поменять или добавить? Пишите как есть и не стесняйтесь в выражениях: «мне это не нравится», «это странно», «хочу вот так». Самые прямые слова помогают больше всего, а глупых идей здесь не бывает. Всё приходит сразу автору, и он читает каждое сообщение.</p>
-    <div class="inp ta"><textarea id="ideaText" maxlength="2000" placeholder="Пишите всё, что думаете. Например: «мне неудобно, что…», «хочу, чтобы…», «а можно сделать так…»" aria-label="Ваша идея или замечание"></textarea></div>
-    <div class="ofoot"><button class="chip on ic" id="ideaSend" type="button"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M227.32,28.68a16,16,0,0,0-15.66-4.08l-.15,0L19.57,82.84a16,16,0,0,0-2.49,29.8L102,154l41.3,84.87A15.86,15.86,0,0,0,157.74,248q.69,0,1.38-.06a15.88,15.88,0,0,0,14-11.51l58.2-191.94c0-.05,0-.1,0-.15A16,16,0,0,0,227.32,28.68ZM157.83,231.85l-.05.14,0-.07-40.06-82.3,48-48a8,8,0,0,0-11.31-11.31l-48,48L24.08,98.25l-.07,0,.14,0L216,40Z"/></svg>Отправить идею</button><span class="gnote" id="ideaCount" style="margin:0">0 из 2000</span></div>
+    <div class="inp ta"><textarea id="ideaText" placeholder="Пишите всё, что думаете. Например: «мне неудобно, что…», «хочу, чтобы…», «а можно сделать так…»" aria-label="Ваша идея или замечание"></textarea></div>
+    <div class="ofoot"><button class="chip on ic" id="ideaSend" type="button"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M227.32,28.68a16,16,0,0,0-15.66-4.08l-.15,0L19.57,82.84a16,16,0,0,0-2.49,29.8L102,154l41.3,84.87A15.86,15.86,0,0,0,157.74,248q.69,0,1.38-.06a15.88,15.88,0,0,0,14-11.51l58.2-191.94c0-.05,0-.1,0-.15A16,16,0,0,0,227.32,28.68ZM157.83,231.85l-.05.14,0-.07-40.06-82.3,48-48a8,8,0,0,0-11.31-11.31l-48,48L24.08,98.25l-.07,0,.14,0L216,40Z"/></svg>Отправить идею</button></div>
     <p class="gnote" id="ideaMsg" hidden></p>
     <h3 class="gh">Что вы уже написали</h3>
     <div id="ideaList"></div>
@@ -2151,7 +2151,6 @@ function renderIdeas(){
   ideaTexts();
   const el=$("ideaList"); if(!el)return;
   el.innerHTML=ideas.length?ideas.slice(0,6).map(i=>`<div class="idea"><div class="m"><span>${dfmt(i.ts)} · ${i.sent?"отправлено":"ждёт отправки"}</span><button type="button" class="idel" data-iid="${esc(i.id)}" aria-label="Убрать идею из списка на этом устройстве" title="${i.sent?"Убрать из этого списка. В таблице идея останется.":"Не отправлять и убрать"}">Убрать</button></div><div class="t">${esc(i.text)}</div></div>`).join(""):`<div class="oempty">Пока пусто. Первая же ваша мысль может изменить калькулятор, не держите её в себе.</div>`;
-  $("ideaCount").textContent=`${$("ideaText").value.length} из 2000`;
 }
 async function sendIdeas(){
   if(!syncUrl)return;
@@ -2166,11 +2165,11 @@ async function sendIdeas(){
 }
 function initIdeas(){
   $("ideaList").addEventListener("click",e=>{const b=e.target.closest(".idel");if(!b)return;ideas=ideas.filter(i=>i.id!==b.dataset.iid);saveIdeas();renderIdeas();toast("Идея убрана из списка на этом устройстве");});
-  $("ideaText").addEventListener("input",e=>{clearErr(e.target);$("ideaCount").textContent=`${e.target.value.length} из 2000`;});
+  $("ideaText").addEventListener("input",e=>{clearErr(e.target);});
   $("ideaSend").onclick=()=>{
     const el=$("ideaText"), t=el.value.trim();
     if(t.length<3){fieldErr(el,"Напишите хотя бы пару слов, даже самых простых");return;}
-    ideas.unshift({id:"i"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),ts:new Date().toISOString(),text:t.slice(0,2000),sent:false});
+    ideas.unshift({id:"i"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),ts:new Date().toISOString(),text:t.slice(0,40000),sent:false});
     ideas=ideas.slice(0,50); saveIdeas(); el.value="";
     const m=$("ideaMsg"); m.hidden=false;
     m.textContent=syncUrl?(navigator.onLine?"Спасибо! Отправляю вашу идею автору.":"Спасибо! Сети сейчас нет: идея сохранена и отправится сама, как только она появится."):"Спасибо. Таблица не подключена: идея сохранена на этом устройстве и уйдёт после подключения.";if(!syncUrl)toast("Идея сохранена на этом устройстве");
