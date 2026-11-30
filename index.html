@@ -251,7 +251,8 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 #taxPanel .ostats{margin-bottom:18px}
 #taxProg.warn div{background:var(--c2)}
 #taxProg.over div{background:var(--accent)}
-.syncset .inp input{font-size:14px;-webkit-text-security:disc}
+.syncset .inp input{font-size:14px}
+#syncUrl,#syncKey{-webkit-text-security:disc}
 .syncset .ofoot{margin-top:14px}
 .syncset p{color:var(--muted);line-height:1.5;margin:10px 0 0}
 .ico{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
@@ -542,6 +543,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
     <details class="syncset" id="syncSet">
       <summary>Связь с таблицей</summary>
       <p>Ссылка на скрипт Google Таблицы. Её настраивает тот, кто передал вам калькулятор. Если он дал ссылку на сайт целиком, ничего вписывать не нужно.</p>
+      <div class="inp"><input id="syncKey" type="text" placeholder="Ключ доступа (если есть)" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
       <div class="inp"><input id="syncUrl" type="text" placeholder="https://script.google.com/macros/s/…/exec" autocomplete="off" autocapitalize="off" spellcheck="false"></div>
       <div class="ofoot">
         <button class="chip on" id="syncSaveBtn" type="button">Сохранить и синхронизировать</button>
@@ -1018,10 +1020,12 @@ const stampOf=o=>(o&&(o.updated||o.date))||"";
 const touch=o=>{o.updated=new Date().toISOString();if(o.status==="Оплачен")o.paidAt=o.paidAt||o.updated;else delete o.paidAt;queue.add(String(o.id));};
 const tombstone=o=>{const t={id:o.id,date:o.date,name:o.name,deleted:true,updated:new Date().toISOString()};tomb[o.id]=t;queue.add(String(o.id));};
 const SYNC_RE=/^https:\/\/script\.google\.com\/macros\/s\/[^\s?#]+\/exec$/;
+const DEFAULT_SCRIPT=""; // адрес скрипта по умолчанию (задать после настройки ключей)
 const ID_RE=/^[A-Za-z0-9_-]{20,}$/;
 const toScriptUrl=v=>{v=(v||"").trim();return SYNC_RE.test(v)?v:ID_RE.test(v)?`https://script.google.com/macros/s/${v}/exec`:"";};
-let syncUrl=(()=>{try{return localStorage.getItem("p3dsync")||"";}catch(e){return "";}})();
-(function(){const m=location.hash.match(/[#&]s=([^&]+)/);if(!m)return;try{const u=toScriptUrl(decodeURIComponent(m[1]));if(u){syncUrl=u;try{localStorage.setItem("p3dsync",u);}catch(e){}}}catch(e){}})();
+let syncUrl=(()=>{try{return localStorage.getItem("p3dsync")||DEFAULT_SCRIPT;}catch(e){return DEFAULT_SCRIPT;}})();
+let syncKey=(()=>{try{return localStorage.getItem("p3dkey")||"";}catch(e){return "";}})();
+(function(){const km=location.hash.match(/[#&]k=([^&]+)/);if(km){try{syncKey=decodeURIComponent(km[1]);localStorage.setItem("p3dkey",syncKey);}catch(e){}}const m=location.hash.match(/[#&]s=([^&]+)/);if(!m)return;try{const u=toScriptUrl(decodeURIComponent(m[1]));if(u){syncUrl=u;try{localStorage.setItem("p3dsync",u);}catch(e){}}}catch(e){}})();
 let syncing=false,syncErr="",lastSync=ls.get("p3dlast",""),syncTimer=null;
 function syncUI(){
   const el=$("syncLine"); if(!el)return;
@@ -1037,7 +1041,7 @@ function syncUI(){
 async function api(body){
   const ctl=new AbortController(), to=setTimeout(()=>ctl.abort(),25000);
   try{
-    const res=await fetch(body?syncUrl:syncUrl+"?t="+Date.now(),body?{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(body),signal:ctl.signal,redirect:"follow"}:{signal:ctl.signal,redirect:"follow"});
+    const res=await fetch(body?syncUrl:syncUrl+"?t="+Date.now()+(syncKey?"&k="+encodeURIComponent(syncKey):""),body?{method:"POST",headers:{"Content-Type":"text/plain;charset=utf-8"},body:JSON.stringify(Object.assign({k:syncKey},body)),signal:ctl.signal,redirect:"follow"}:{signal:ctl.signal,redirect:"follow"});
     const j=await res.json(); if(!j||!j.ok)throw new Error((j&&j.error)||"bad response"); return j;
   }finally{clearTimeout(to);}
 }
@@ -1071,21 +1075,22 @@ async function sync(){
     lastSync=new Date().toISOString(); ls.set("p3dlast",lastSync); syncErr="";
     localStorage.setItem("p3dorders",JSON.stringify(orders)); saveQueue(); badge();
     if(changed){calc(); if(state.tab==="orders")renderOrders();}
-  }catch(e){ syncErr=navigator.onLine?"Таблица не отвечает":"Нет сети"; saveQueue(); }
+  }catch(e){ syncErr=e&&e.message==="forbidden"?"Нет доступа: откройте ссылку, которую вам прислали":navigator.onLine?"Таблица не отвечает":"Нет сети"; saveQueue(); }
   finally{syncing=false; syncUI();}
 }
 const syncSoon=()=>{syncUI();clearTimeout(syncTimer);syncTimer=setTimeout(sync,400);};
 function initSync(){
-  $("syncUrl").value=syncUrl;
+  $("syncUrl").value=syncUrl; $("syncKey").value=syncKey;
   $("syncLine").onclick=()=>{if(!syncUrl){setTab("orders");calc();$("syncSet").open=true;}else sync();};
   $("syncSaveBtn").onclick=()=>{const raw=$("syncUrl").value.trim(), u=toScriptUrl(raw);
     if(raw&&!u){alert("Это не похоже на ссылку скрипта. Она начинается с https://script.google.com/macros/s/ и заканчивается на /exec");return;}
     $("syncUrl").value=u;
-    syncUrl=u; try{localStorage.setItem("p3dsync",u);}catch(e){} syncErr=""; syncUI(); if(u)sync();};
+    syncUrl=u; syncKey=$("syncKey").value.trim(); try{localStorage.setItem("p3dsync",u);localStorage.setItem("p3dkey",syncKey);}catch(e){} syncErr=""; syncUI(); if(u)sync();};
   $("syncNowBtn").onclick=()=>sync();
   $("syncCopyBtn").onclick=async()=>{
     if(!syncUrl){alert("Сначала вставьте ссылку скрипта и сохраните.");return;}
-    const link=location.origin+location.pathname+"#s="+syncUrl.match(/\/s\/([^/]+)\/exec/)[1];
+    const idm=syncUrl.match(/\/s\/([^/]+)\/exec/)[1], kk=syncKey?encodeURIComponent(syncKey):"";
+    const link=location.origin+location.pathname+"#"+(kk&&syncUrl===DEFAULT_SCRIPT?"k="+kk:"s="+idm+(kk?"&k="+kk:""));
     try{await navigator.clipboard.writeText(link);alert("Ссылка скопирована. Откройте её на другом устройстве, и заказы подтянутся.");}catch(e){prompt("Скопируйте ссылку:",link);}
   };
   window.addEventListener("online",sync);

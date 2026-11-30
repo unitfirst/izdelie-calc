@@ -5,9 +5,14 @@
  *
  * Лист "orders": id | updated | deleted | date | name | customer | status | cost | sale | profit | note | json
  * Источник истины — колонка json (весь заказ). Остальные колонки только чтобы таблицу было читать глазами.
+ * Колонка by — кто последним менял заказ (имя из листа users).
+ *
+ * Доступ по ключам. Лист "users": name | key | active. Пока в листе нет ни одной строки, скрипт работает без ключа
+ * (как раньше). Как только добавлена первая строка, без верного ключа скрипт отвечает "forbidden".
+ * Отключить человека: в колонке active написать "нет". Один раз запустите функцию setup, чтобы создать лист users.
  */
 var SHEET = 'orders';
-var HEAD = ['id', 'updated', 'deleted', 'date', 'name', 'customer', 'status', 'cost', 'sale', 'profit', 'note', 'json'];
+var HEAD = ['id', 'updated', 'deleted', 'date', 'name', 'customer', 'status', 'cost', 'sale', 'profit', 'note', 'json', 'by'];
 
 function sheet_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -16,8 +21,34 @@ function sheet_() {
     sh = ss.insertSheet(SHEET);
     sh.appendRow(HEAD);
     sh.setFrozenRows(1);
+  } else if (sh.getRange(1, 13).getValue() !== 'by') {
+    sh.getRange(1, 13).setValue('by');
   }
   return sh;
+}
+
+// Запустить один раз вручную: создаёт лист users с примером.
+function setup() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss.getSheetByName('users')) {
+    var u = ss.insertSheet('users');
+    u.appendRow(['name', 'key', 'active']);
+    u.setFrozenRows(1);
+  }
+}
+
+// Возвращает {name} для верного ключа, null для неверного. Без строк в users ключ не нужен.
+function auth_(k) {
+  var u = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('users');
+  if (!u || u.getLastRow() < 2) return { name: '' };
+  var rows = u.getRange(2, 1, u.getLastRow() - 1, 3).getValues();
+  for (var i = 0; i < rows.length; i++) {
+    var off = String(rows[i][2]).toLowerCase();
+    if (String(rows[i][1]) === String(k || '') && String(rows[i][1]) !== '' && off !== 'нет' && off !== 'no') {
+      return { name: String(rows[i][0]) };
+    }
+  }
+  return null;
 }
 
 function out_(obj) {
@@ -25,7 +56,8 @@ function out_(obj) {
 }
 
 // Все заказы, включая помеченные удалёнными (клиенту нужно знать об удалении).
-function doGet() {
+function doGet(e) {
+  if (!auth_(e && e.parameter && e.parameter.k)) return out_({ ok: false, error: 'forbidden' });
   var sh = sheet_();
   var n = sh.getLastRow();
   var list = [];
@@ -44,6 +76,8 @@ function doPost(e) {
   lock.waitLock(20000);
   try {
     var body = JSON.parse(e.postData.contents);
+    var user = auth_(body.k);
+    if (!user) return out_({ ok: false, error: 'forbidden' });
     var incoming = body.orders || [];
     var sh = sheet_();
     var n = sh.getLastRow();
@@ -58,7 +92,7 @@ function doPost(e) {
       var line = [
         id, upd, o.deleted ? 'yes' : '', o.date || '', o.name || '', o.customer || '', o.status || '',
         o.cost || 0, o.sale || 0, Math.round(((o.sale || 0) - (o.cost || 0)) * 100) / 100, o.note || '',
-        JSON.stringify(o)
+        JSON.stringify(o), user.name
       ];
       var ex = rowOf[id];
       if (ex) {
