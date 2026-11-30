@@ -75,8 +75,9 @@ label{display:block;font-size:13px;color:var(--muted);margin-bottom:2px;line-hei
 .bar{display:flex;height:14px;border:1.5px solid var(--ink);margin:14px 0 16px;overflow:hidden}
 .bar div{transition:flex-grow .35s}
 .rows{font-family:var(--mono);font-size:13px}
-.row{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px dashed var(--line)}
-.row .dot{width:10px;height:10px;border-radius:2px;flex:none}
+.row{display:flex;align-items:center;gap:12px;padding:9px 0;border-bottom:1px dashed var(--line)}
+.row .dot{width:24px;height:24px;border-radius:6px;flex:none;display:grid;place-items:center}
+.row .dot .ico{width:14px;height:14px;stroke-width:1.9}
 .row .name{flex:1}
 .row .pct{color:var(--muted);width:44px;text-align:right}
 .row .val{width:90px;text-align:right}
@@ -257,7 +258,6 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .syncset p{color:var(--muted);line-height:1.5;margin:10px 0 0}
 .ico{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .chip.ic,.savebtn.ic{display:inline-flex;align-items:center;gap:7px}
-.row .name .ico{width:13px;height:13px;margin-right:8px;vertical-align:-2px;opacity:.65}
 .pchip .ico{width:14px;height:14px;opacity:.8}
 .savebtn.ic{justify-content:center;gap:10px}
 .ostat .v{font-variant-numeric:tabular-nums}
@@ -862,7 +862,7 @@ function calc(){
   $("total2").textContent=fmt(total)+" ₽";
   $("perPiece").textContent=qty>1?`${qty} шт за печать · вся печать ${fmt(total)} ₽ · ${fmt(s.weight)} г · ${Math.floor(t)} ч ${s.mins|0} мин`:`${fmt(s.weight)} г · ${Math.floor(t)} ч ${s.mins|0} мин`;
   $("bar").innerHTML=parts.map(p=>`<div style="flex-grow:${Math.max(p[1],0)};background:${p[2]}"></div>`).join("");
-  $("rows").innerHTML=parts.map(p=>`<div class="row"><span class="dot" style="background:${p[2]}"></span><span class="name">${rowIc(p[0])}${p[0]}</span><span class="pct">${total?Math.round(p[1]/total*100):0}%</span><span class="val">${fmt(p[1])} ₽</span></div>`).join("");
+  $("rows").innerHTML=parts.map(p=>`<div class="row"><span class="dot" style="background:${p[2]};color:${p[2]==="var(--c2)"?"var(--ink)":"#fff"}">${rowIc(p[0])}</span><span class="name">${p[0]}</span><span class="pct">${total?Math.round(p[1]/total*100):0}%</span><span class="val">${fmt(p[1])} ₽</span></div>`).join("");
   const sale=total*(1+s.markup/100)+(s.incLabor?0:lab);
   const salePer=sale/qty;
   if(s.licOn){
@@ -897,7 +897,7 @@ function item(s,printCost,printSale,qty){
   $("itSale").innerHTML=fmt(sale)+" <small>₽</small>";
   $("itMeta").textContent=`наценка ${s.itemMarkup}% · прибыль ${fmt(sale-cost)} ₽`;
   $("itBar").innerHTML=parts.map(p=>`<div style="flex-grow:${Math.max(p[1],0)};background:${p[2]}"></div>`).join("");
-  $("itRows").innerHTML=parts.map(p=>`<div class="row"><span class="dot" style="background:${p[2]}"></span><span class="name">${rowIc(p[0])}${p[0]}</span><span class="pct">${cost?Math.round(p[1]/cost*100):0}%</span><span class="val">${fmt(p[1])} ₽</span></div>`).join("");
+  $("itRows").innerHTML=parts.map(p=>`<div class="row"><span class="dot" style="background:${p[2]};color:${p[2]==="var(--c2)"?"var(--ink)":"#fff"}">${rowIc(p[0])}</span><span class="name">${p[0]}</span><span class="pct">${cost?Math.round(p[1]/cost*100):0}%</span><span class="val">${fmt(p[1])} ₽</span></div>`).join("");
   const hh=Math.floor(knitH), mm=Math.round((knitH-hh)*60);
   $("itNote").textContent=`Ручной работы ${hh} ч ${mm} мин. Пряжа ${s.fullSkeins?`целыми мотками: ${skeins} шт`:`по факту: ${fmt(s.yarnUse)} г`}. Цена округлена вверх до 10 ₽.`;
   const P=s.parts;
@@ -946,7 +946,7 @@ function ship(s,itemG,declared){
   $("shSale").innerHTML=fmt(sale)+" <small>₽</small>";
   $("shMeta").textContent=s.buyerPays?`покупатель платит за доставку ${fmt(Math.ceil(delivery/10)*10)} ₽`:`${s.carrier||"своя служба"}${s.zoneOn?` · ${s.zone} ×${zk}`:""} · ${fmt(kg)} кг к оплате`;
   $("shBar").innerHTML=parts.map(p=>`<div style="flex-grow:${Math.max(p[1],0)};background:${p[2]};opacity:${s.buyerPays&&p[0]!=="Упаковка"&&p[0]!=="Время на упаковку"?.35:1}"></div>`).join("");
-  $("shRows").innerHTML=parts.map(p=>`<div class="row"><span class="dot" style="background:${p[2]}"></span><span class="name">${rowIc(p[0])}${p[0]}</span><span class="pct">${full?Math.round(p[1]/full*100):0}%</span><span class="val">${fmt(p[1])} ₽</span></div>`).join("");
+  $("shRows").innerHTML=parts.map(p=>`<div class="row"><span class="dot" style="background:${p[2]};color:${p[2]==="var(--c2)"?"var(--ink)":"#fff"}">${rowIc(p[0])}</span><span class="name">${p[0]}</span><span class="pct">${full?Math.round(p[1]/full*100):0}%</span><span class="val">${fmt(p[1])} ₽</span></div>`).join("");
   $("shNote").textContent=`Вес к оплате ${fmt(kg)} кг (${s.volOn&&volKg>realKg?"объёмный":"реальный"}). Тарифы примерные, сверьте с калькулятором службы. Цена округлена вверх до 10 ₽.`;
   return {cost,sale,delivery:Math.ceil(delivery/10)*10};
 }
