@@ -9,8 +9,5 @@ await p.goto("http://localhost:8173/index.html"); await p.waitForTimeout(1500);
 await p.click('[data-tab="ship"]'); await p.waitForTimeout(900);
 await p.evaluate(()=>window.scrollTo(0,420)); await p.waitForTimeout(500);
 await p.screenshot({path:OUT+"/legend-1.png"});
-console.log("подсказка видна:",await p.evaluate(()=>{const b=document.querySelector(".sidemore");return !!b&&!b.hidden}));
-await p.click(".sidemore"); await p.waitForTimeout(1200);
-console.log("после клика подсказка скрыта:",await p.evaluate(()=>{const b=document.querySelector(".sidemore");return !b||b.hidden}));
 await p.screenshot({path:OUT+"/legend-2.png"});
 await b.close(); srv.close();

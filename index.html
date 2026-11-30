@@ -872,6 +872,33 @@ html[data-mode="calm"] .fbody{padding:var(--s-4) var(--s-6) var(--s-5)}
 html[data-mode="calm"] .gt th,html[data-mode="calm"] .gt td{border-color:var(--bd)}
 html[data-mode="calm"] .obhead{margin-bottom:var(--s-3)}
 html[data-mode="calm"] .obfields{gap:var(--s-4)}
+
+/* «Изделие целиком»: тот же низ из округлых выступов, что у чека; заголовки блоков в правой колонке крупнее */
+@media(min-width:0px){
+.final{-webkit-mask:radial-gradient(circle 9px at 50% 9px,#000 98%,transparent 100%) bottom/22px 18px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 9px) no-repeat;mask:radial-gradient(circle 9px at 50% 9px,#000 98%,transparent 100%) bottom/22px 18px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 9px) no-repeat;border-bottom:0;padding-bottom:calc(var(--s-3) + 9px);box-shadow:none}
+}
+html[data-mode="calm"] .final{-webkit-mask:none;mask:none;padding-bottom:0;box-shadow:var(--lift)}
+.fband{font-size:var(--t-md);font-weight:600;letter-spacing:0;padding:var(--s-4) var(--s-6)}
+.receipt>.lbl:first-child,.receipt .lblrow .lbl{font-size:var(--t-sm);font-weight:500}
+
+/* Облако тегов в разбивке */
+.bdsw{display:flex;gap:2px;margin:var(--s-2) 0 var(--s-3)}
+.bdsw button{border:0;background:transparent;color:inherit;opacity:.6;font:500 var(--t-xs) var(--ui);padding:var(--s-1) var(--s-3);border-radius:var(--r-pill);cursor:pointer}
+.bdsw button.on{opacity:1;background:rgb(255 255 255 / .12)}
+.cloud{display:none;flex-wrap:wrap;justify-content:center;align-items:center;gap:var(--s-3) var(--s-3);padding:var(--s-3) 0 var(--s-4)}
+html[data-bd="cloud"] .receipt .cloud{display:flex}
+html[data-bd="cloud"] .receipt .bar,html[data-bd="cloud"] .receipt .rows{display:none}
+.ct{display:inline-flex;align-items:center;gap:var(--s-2);padding:var(--s-2) var(--s-3) var(--s-2) var(--s-2);border-radius:var(--r-pill);background:color-mix(in srgb,var(--c) 22%,transparent);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--c) 70%,transparent);font-size:var(--fs,14px);line-height:1.25;animation:cfloat var(--t,6s) ease-in-out var(--d,0s) infinite alternate}
+.ct .ci{width:calc(var(--fs) * 1.6);height:calc(var(--fs) * 1.6);border-radius:50%;background:var(--c);display:grid;place-items:center;flex:none}
+.ct .ci svg{width:60%;height:60%}
+.ct .cn{font-weight:600;color:#fff}
+.ct .cv{font-size:.72em;opacity:.8;color:#fff;white-space:nowrap}
+.ct .cn+.cv{margin-left:var(--s-1)}
+@keyframes cfloat{0%{transform:translate(0,0) rotate(-.6deg)}100%{transform:translate(2px,-5px) rotate(.6deg)}}
+html[data-mode="calm"] .ct{animation:none;background:var(--tint);box-shadow:none}
+html[data-mode="calm"] .ct .cn,html[data-mode="calm"] .ct .cv{color:var(--ink)}
+html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
+@media(prefers-reduced-motion:reduce){.ct{animation:none}}
 </style>
 </head>
 <body>
@@ -954,7 +981,7 @@ html[data-mode="calm"] .obfields{gap:var(--s-4)}
   </section>
 
   <section class="panel">
-    <h2><span class="n"><img src="icons/shield.png?v=9" alt="" width="44" height="44"></span>Риски и работа<button class="q" aria-expanded="false" aria-controls="tip3" title="Подсказка">?</button></h2>
+    <h2><span class="n"><img src="icons/shield.png?v=10" alt="" width="44" height="44"></span>Работа и риски<button class="q" aria-expanded="false" aria-controls="tip3" title="Подсказка">?</button></h2>
     <div class="tips" id="tip3"><div><ul>
       <li><b>Брак:</b> если из 10 печатей одна уходит в мусор, ставьте 10%. Стоимость неудачных печатей раскладывается на удачные.</li>
       <li><b>Подготовка и постобработка</b> — только ваше активное время: слайсинг, снятие с платформы, поддержки, шлифовка, упаковка. Время, пока принтер печатает сам, сюда не входит.</li>
@@ -1209,7 +1236,7 @@ html[data-mode="calm"] .obfields{gap:var(--s-4)}
     <ul class="gtips"><li>Сначала проверьте самое простое: чистая пластина, сухой пластик, правильный профиль.</li><li>Не меняйте несколько настроек сразу: пропадёт понимание, что помогло.</li></ul>
   </section>
   <section class="panel gseg" data-seg="serv">
-    <h2><span class="n"><img src="icons/shield.png?v=9" alt="" width="44" height="44"></span>Обслуживание P1S</h2>
+    <h2><span class="n"><img src="icons/shield.png?v=10" alt="" width="44" height="44"></span>Обслуживание P1S</h2>
     <div class="tscroll"><table class="gt "><thead><tr><th>Что</th><th>Как часто</th><th>Как</th></tr></thead><tbody><tr><td>Ходовой винт оси Z</td><td>раз в 3 месяца</td><td>Убрать пыль и частицы пластика, нанести тонкий слой специальной смазки, опустить и поднять стол несколько раз, чтобы смазка распределилась, лишнее у гайки стереть</td></tr><tr><td>Линейные направляющие Y и Z</td><td>осмотр раз в месяц, защита от коррозии раз в 3 месяца</td><td>Протирать изопропиловым спиртом безворсовой тканью, затем тонкий слой смазки</td></tr><tr><td>Карбоновые стержни оси X</td><td>раз в месяц осмотр</td><td>Только протирать от пыли и обрывков пластика. Не смазывайте их без указания в официальной инструкции</td></tr><tr><td>Печатная пластина</td><td>регулярно</td><td>Мыть средством для посуды и горячей водой, пальцами не трогать</td></tr><tr><td>Сопло</td><td>при засоре или износе</td><td>Менять только через меню принтера (Accessories → Nozzle), при смене диаметра обновить данные сопла на экране</td></tr></tbody></table></div>
     <p class="gnote">По данным вики Bambu Lab (страницы про обслуживание P1 и смазку ходовых винтов). Сроки подходят для регулярной печати; если печатаете редко, ориентируйтесь на пыль и шум.</p>
     <ul class="gtips"><li>Раз в месяц протрите стол и направляющие от пыли, это дольше всего сохраняет точность.</li><li>Печатаете абразивным пластиком (CF, GF): проверяйте сопло чаще.</li></ul>
@@ -1593,6 +1620,7 @@ function calc(){
   $("perPiece").textContent=qty>1?`${qty} шт за печать · вся печать ${fmt(total)} ₽ · ${fmt(s.weight)} г · ${Math.floor(t)} ч ${s.mins|0} мин`:`${fmt(s.weight)} г · ${Math.floor(t)} ч ${s.mins|0} мин`;
   $("bar").innerHTML=parts.map(p=>`<div style="flex-grow:${Math.max(p[1],0)};background:${p[2]}"></div>`).join("");
   $("rows").innerHTML=parts.map(p=>`<div class="row"><span class="dot" style="background:${p[2]};color:${p[2]==="var(--b2)"?"var(--ink)":"#fff"}">${rowIc(p[0])}</span><span class="name">${p[0]}</span><span class="pct">${total?Math.round(p[1]/total*100):0}%</span><span class="val">${fmt(p[1])} ₽</span></div>`).join("");
+  setCloud("rows","bar",parts);
   const sale=total*(1+s.markup/100)+(s.incLabor?0:lab);
   const salePer=sale/qty;
   if(s.licOn){
@@ -1628,6 +1656,7 @@ function item(s,printCost,printSale,qty){
   $("itMeta").textContent=`наценка ${s.itemMarkup}% · прибыль ${fmt(sale-cost)} ₽`;
   $("itBar").innerHTML=parts.map(p=>`<div style="flex-grow:${Math.max(p[1],0)};background:${p[2]}"></div>`).join("");
   $("itRows").innerHTML=parts.map(p=>`<div class="row"><span class="dot" style="background:${p[2]};color:${p[2]==="var(--b2)"?"var(--ink)":"#fff"}">${rowIc(p[0])}</span><span class="name">${p[0]}</span><span class="pct">${cost?Math.round(p[1]/cost*100):0}%</span><span class="val">${fmt(p[1])} ₽</span></div>`).join("");
+  setCloud("itRows","itBar",parts);
   const hh=Math.floor(knitH), mm=Math.round((knitH-hh)*60);
   $("itNote").textContent=`Ручной работы ${hh} ч ${mm} мин. Пряжа ${s.fullSkeins?`целыми мотками: ${skeins} шт`:`по факту: ${fmt(s.yarnUse)} г`}. Цена округлена вверх до 10 ₽.`;
   const P=s.parts;
@@ -1678,6 +1707,7 @@ function ship(s,itemG,declared){
   $("shMeta").textContent=s.buyerPays?`покупатель платит за доставку ${fmt(Math.ceil(delivery/10)*10)} ₽`:`${s.carrier||"своя служба"}${s.zoneOn?` · ${s.zone} ×${zk}`:""} · ${fmt(kg)} кг к оплате`;
   $("shBar").innerHTML=parts.map(p=>`<div style="flex-grow:${Math.max(p[1],0)};background:${p[2]};opacity:${s.buyerPays&&p[0]!=="Упаковка"&&p[0]!=="Время на упаковку"?.35:1}"></div>`).join("");
   $("shRows").innerHTML=parts.map(p=>`<div class="row"><span class="dot" style="background:${p[2]};color:${p[2]==="var(--b2)"?"var(--ink)":"#fff"}">${rowIc(p[0])}</span><span class="name">${p[0]}</span><span class="pct">${full?Math.round(p[1]/full*100):0}%</span><span class="val">${fmt(p[1])} ₽</span></div>`).join("");
+  setCloud("shRows","shBar",parts);
   $("shNote").textContent=`Вес к оплате ${fmt(kg)} кг (${s.volOn&&volKg>realKg?"объёмный":"реальный"}). Тарифы примерные, сверьте с калькулятором службы. Цена округлена вверх до 10 ₽.`;
   return {cost,sale,delivery:Math.ceil(delivery/10)*10};
 }
@@ -2581,6 +2611,21 @@ document.addEventListener("input",e=>{const i=e.target;if(!i||!i.matches||!i.mat
 
 $("ideasBtn").onclick=()=>{setTab("ideas");window.scrollTo({top:0,behavior:"smooth"});};
 
+
+/* Парящее облако тегов: размер по доле, названия целиком; переключатель «Облако / Список» */
+function setCloud(rowsId,barId,parts){
+  const rows=$(rowsId);if(!rows)return;let c=rows.previousElementSibling;
+  if(!c||!c.classList.contains("cloud")){const sw=document.createElement("div");sw.className="bdsw";sw.innerHTML='<button type="button" data-bd="cloud">Облако</button><button type="button" data-bd="list">Список</button>';
+    const bar=$(barId);bar.parentNode.insertBefore(sw,bar);c=document.createElement("div");c.className="cloud";rows.parentNode.insertBefore(c,rows);}
+  const tot=parts.reduce((a,p)=>a+Math.max(p[1],0),0)||1;
+  c.innerHTML=parts.filter(p=>p[1]>0).sort((a,b)=>b[1]-a[1]).map((p,i)=>{const sh=Math.max(p[1],0)/tot,fs=13+Math.round(sh*14);
+    return `<div class="ct" style="--c:${p[2]};--fs:${fs}px;--d:${(i*0.9).toFixed(1)}s;--t:${(5+i*0.7).toFixed(1)}s"><span class="ci" style="color:${p[2]==="var(--b2)"?"var(--ink)":"#fff"}">${rowIc(p[0])}</span><span class="cn">${esc(p[0])}</span><span class="cv">${fmt(p[1])} ₽ · ${Math.round(sh*100)}%</span></div>`;}).join("");
+}
+(function(){const set=v=>{document.documentElement.setAttribute("data-bd",v);document.querySelectorAll(".bdsw button").forEach(b=>b.classList.toggle("on",b.dataset.bd===v));};
+  document.addEventListener("click",e=>{const b=e.target.closest(".bdsw button");if(!b)return;ls.set("p3dbd",b.dataset.bd);set(b.dataset.bd);});
+  document.documentElement.setAttribute("data-bd",ls.get("p3dbd","cloud"));
+  new MutationObserver(()=>document.querySelectorAll(".bdsw button").forEach(b=>b.classList.toggle("on",b.dataset.bd===document.documentElement.getAttribute("data-bd")))).observe(document.body,{childList:true,subtree:true});
+})();
 function swapGuard(fn){const h=document.documentElement;h.classList.add("swap");
   const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
   if(document.startViewTransition&&!reduce){try{document.startViewTransition(()=>{fn();});}catch(e){fn();}}else fn();

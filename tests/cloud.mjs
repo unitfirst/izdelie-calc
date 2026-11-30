@@ -1,0 +1,15 @@
+import { chromium } from "playwright-core";
+import http from "http"; import fs from "fs"; import path from "path";
+const ROOT=process.argv[2],OUT=process.argv[3];
+const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split("?")[0]);if(p==="/")p="/index.html";const f=path.join(ROOT,p);if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{"Content-Type":f.endsWith(".html")?"text/html; charset=utf-8":f.endsWith(".woff2")?"font/woff2":f.endsWith(".png")?"image/png":"application/octet-stream"});r.end(fs.readFileSync(f));}).listen(8178);
+const b=await chromium.launch({channel:"chrome",headless:true});
+const p=await (await b.newContext({viewport:{width:1440,height:900},deviceScaleFactor:2})).newPage(); const errs=[]; p.on("pageerror",e=>errs.push(String(e)));
+await p.addInitScript(()=>{try{localStorage.setItem("p3dintro","true")}catch(e){}});
+await p.goto("http://localhost:8178/index.html"); await p.waitForTimeout(1500);
+console.log("тегов в облаке:",await p.locator(".receipt:visible .ct").count());
+const e=p.locator(".side"); const bb=await p.locator(".receipt:visible").first().boundingBox();
+await p.evaluate(()=>{const s=document.querySelector(".side");s.scrollTop=250}); await p.waitForTimeout(500);
+await p.screenshot({path:OUT+"/cloud.png",clip:{x:880,y:100,width:420,height:640}});
+await p.click(".bdsw:visible button[data-bd=\"cloud\"]"); await p.waitForTimeout(700); await p.locator(".receipt:visible .cloud").first().scrollIntoViewIfNeeded(); await p.waitForTimeout(600); await p.locator(".receipt:visible").first().screenshot({path:OUT+"/cloud-on.png"}); await p.click(".bdsw:visible button[data-bd=\"list\"]"); await p.waitForTimeout(300);
+console.log("список виден после переключения:",await p.evaluate(()=>getComputedStyle(document.querySelector(".receipt:not([hidden]) .rows")).display!=="none"),errs);
+await b.close(); srv.close();
