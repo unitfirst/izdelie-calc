@@ -639,6 +639,7 @@ html[data-mode="calm"],html[data-mode="calm"][data-scheme]{
   --display:"Inter",system-ui,sans-serif;--r-sm:10px;--r-md:8px;--r-lg:12px;
   --ls-display:-.02em;--ls-figure:0;--ls-small:0;--ls-caps-s:0;--ls-caps:0;--ls-over:0;
   --b1:#151514;--b2:#3d3d3a;--b3:#6d6d6a;--b4:#8f8f8b;--b5:#aeaeaa;--b6:#c9c9c5;--b7:#dcdcd8;
+  --s-5:16px;--s-6:20px;--s-7:24px;--s-8:28px;--s-9:36px;
   --c1:#151514;--c2:#6d6d6a;--c3:#6d6d6a;--c4:#6d6d6a;--c5:#6d6d6a;--c6:#8f8f8b;--c7:#aeaeaa;
 }
 @media(prefers-color-scheme:dark){html[data-mode="calm"]:not([data-theme="light"]){--paper:#0f0f10;--card:#18181a;--ink:#ececea;--muted:#8f8f8b;--bd:#27272a;--bd2:#34343a;--line:#27272a;--acc:#8199ff;--accent:#8199ff;--g1:#8199ff;--g2:#8199ff;--g3:#8199ff;--grad:#8199ff;--surf:#18181a;--on-surf:#ececea;--surf-b:#27272a;--tint:#222225;--tint2:#202023;--tint3:#222225;--lift:0 0 0 1px rgb(255 255 255 / .06);--b1:#ececea;--b2:#c9c9c5;--b3:#aeaeaa;--b4:#8f8f8b;--b5:#6d6d6a;--b6:#4a4a48;--b7:#34343a}}
@@ -846,6 +847,34 @@ input[type="checkbox"]:focus-visible{outline:2px solid var(--ink);outline-offset
 input[type="checkbox"]:disabled{opacity:.5;cursor:not-allowed}
 label.toggle,.cinc{display:flex;align-items:center;gap:var(--s-3)}
 html[data-mode="calm"] input[type="checkbox"]:checked{background:var(--acc)}
+
+/* Простой режим: отступы по шкале Taste, без резерва под иконки */
+html[data-mode="calm"] .panel h2{min-height:0;margin:0 0 var(--s-4);gap:var(--s-2)}
+html[data-mode="calm"] .panel{padding:var(--s-6) var(--s-7)}
+html[data-mode="calm"] .orderbar .incl{padding:0;margin:0;border:0}
+html[data-mode="calm"] .orderbar{padding-block:var(--s-5)}
+html[data-mode="calm"] .orderbar h2{margin-bottom:var(--s-3)}
+html[data-mode="calm"] .chips{margin-bottom:var(--s-5)}
+html[data-mode="calm"] .fields{gap:var(--s-6) var(--s-7)}
+html[data-mode="calm"] .pchip{padding:var(--s-2) var(--s-4) var(--s-2) var(--s-3);border-radius:var(--r-md);font-size:var(--t-sm)}
+html[data-mode="calm"] .chip{padding:var(--s-2) var(--s-3)}
+html[data-mode="calm"] .hint{margin-top:var(--s-2)}
+html[data-mode="calm"] .receipt{padding:var(--s-6)}
+html[data-mode="calm"] .tabsbar{margin-bottom:var(--s-5)}
+html[data-mode="calm"] .grid{gap:var(--s-6)}
+html[data-mode="calm"] .xrow{padding:var(--s-3) 0}
+html[data-mode="calm"] .receipt .row{padding-block:var(--s-2)}
+
+html[data-mode="calm"] .fband{background:transparent;color:var(--ink);font-weight:600;font-size:var(--t-md);padding:var(--s-5) var(--s-6) var(--s-2)}
+html[data-mode="calm"] .fbig{border-bottom:1px solid var(--bd);gap:0}
+html[data-mode="calm"] .fbig>div{padding:var(--s-3) var(--s-6) var(--s-5)}
+html[data-mode="calm"] .fbig .fsale{background:none}
+html[data-mode="calm"] .fbig .fv{font-weight:600}
+html[data-mode="calm"] .fsave{border-top:1px solid var(--bd);padding:var(--s-5) var(--s-6)}
+html[data-mode="calm"] .fbody{padding:var(--s-4) var(--s-6) var(--s-5)}
+html[data-mode="calm"] .gt th,html[data-mode="calm"] .gt td{border-color:var(--bd)}
+html[data-mode="calm"] .obhead{margin-bottom:var(--s-3)}
+html[data-mode="calm"] .obfields{gap:var(--s-4)}
 </style>
 </head>
 <body>
