@@ -7,6 +7,7 @@ argv = sys.argv[sys.argv.index("--") + 1:]
 OUT = argv[0]
 ONLY = argv[1].split(",") if len(argv) > 1 else None
 SIZE = 192
+FILL = 0.80  # доля кадра, которую занимает иконка по большей стороне
 os.makedirs(OUT, exist_ok=True)
 
 def lin(h):
@@ -110,7 +111,7 @@ def m_pencil():
     cyl(0.5, 0.32, (-1.36, 0, 0), CREAM, rot=X, bevel=0.06)
     cyl(0.5, 0.9, (1.35, 0, 0), CREAM, rot=X, r2=0.08, bevel=0.02)
     cyl(0.12, 0.3, (1.95, 0, 0), INK, rot=X, r2=0.02, bevel=0.0)
-    return dict(tilt=(0, math.radians(-58), math.radians(-20)), fit=1.05)
+    return dict(tilt=(0, math.radians(-58), math.radians(-20)), fit=0.95)
 
 def m_spool():
     cyl(1.15, 0.2, (0, 0, 0.1), INK)
@@ -122,11 +123,13 @@ def m_spool():
 def m_bolt():
     pts = [(0.4 * 1.5, 2.0), (-0.8 * 1.5, -0.1), (-0.05 * 1.5, -0.1), (-0.4 * 1.5, -2.0), (0.8 * 1.5, 0.3), (0.05 * 1.5, 0.3)]
     prism(pts, 0.75, ORANGE, loc=(0, 0, 2.0), bevel=0.12)
+    return dict(tilt=(0, 0, math.radians(30)))
 
 def m_shield():
     pts = [(-1.0, 1.4), (-0.4, 1.7), (0, 1.8), (0.4, 1.7), (1.0, 1.4), (1.0, 0.2), (0.8, -0.5), (0.4, -1.1), (0, -1.7), (-0.4, -1.1), (-0.8, -0.5), (-1.0, 0.2)]
     prism(pts, 0.75, ORANGE, loc=(0, 0, 1.8), bevel=0.12)
     prism(pts, 0.14, CREAM, loc=(0, -0.42, 1.8), scale=0.66, bevel=0.04)
+    return dict(tilt=(0, 0, math.radians(30)))
 
 def m_piggy():
     sph(1.0, (0, 0, 1.15), ORANGE, scale=(1.3, 1.0, 1.0))
@@ -170,13 +173,34 @@ def m_truck():
             cyl(0.36, 0.24, (x, y, 0.36), INK, rot=(math.pi / 2, 0, 0), bevel=0.04)
             cyl(0.15, 0.27, (x, y, 0.36), CREAM, rot=(math.pi / 2, 0, 0), bevel=0.0)
 
-def m_percent():
-    rbox((0.62, 0.5, 2.7), (0, 0, 1.5), ORANGE, rot=(0, math.radians(-32), 0), bevel=0.14)
-    torus(0.58, 0.27, (-0.95, 0, 2.3), INK, rot=(math.pi / 2, 0, 0))
-    torus(0.58, 0.27, (0.95, 0, 0.7), INK, rot=(math.pi / 2, 0, 0))
+def arc_torus(R, r, loc, color, rot=(0, 0, 0)):
+    bpy.ops.mesh.primitive_torus_add(major_radius=R, minor_radius=r, location=(0, 0, 0), major_segments=64, minor_segments=24)
+    o = bpy.context.object
+    bm = bmesh.new(); bm.from_mesh(o.data)
+    bmesh.ops.delete(bm, geom=[v for v in bm.verts if v.co.y < 0.0], context="VERTS")  # оставить одну половину кольца
+    bm.to_mesh(o.data); bm.free()
+    o.location = loc; o.rotation_euler = rot
+    return finish(o, color)
+
+def m_angry():
+    # лицо смотрит в -Y; брови ставим вниз к переносице, рот дугой вверх (насупленный)
+    sph(1.0, (0, 0, 1.0), ORANGE)
+    for sx in (-1, 1):
+        x = 0.36 * sx
+        sph(0.12, (x, -0.905, 1.28), INK, scale=(1.0, 0.55, 1.45))
+        bx, bz = 0.42 * sx, 1.62
+        by = -(1 - bx * bx - (bz - 1.0) ** 2) ** 0.5 + 0.02
+        rbox((0.56, 0.13, 0.15), (bx, by, bz), INK, rot=(0, math.radians(-26 * sx), 0), bevel=0.05)
+    # рот: верхняя половина кольца в плоскости XZ (дуга вверх = хмурый рот)
+    # рот: сжатая ухмылка из трёх сегментов, лежащих на поверхности сферы
+    for x, dz, ang in ((-0.27, 0.07, -24), (0.0, 0.0, 0), (0.27, 0.07, 24)):
+        z = 0.50 + dz
+        y = -(1 - x * x - (z - 1.0) ** 2) ** 0.5 + 0.015
+        rbox((0.3, 0.11, 0.12), (x, y, z), INK, rot=(0, math.radians(ang), 0), bevel=0.05)
+    return dict(tilt=(0, 0, math.radians(38)))
 
 MODELS = dict(print=m_print, yarn=m_yarn, box=m_box, clip=m_clip, pencil=m_pencil, spool=m_spool, bolt=m_bolt,
-              shield=m_shield, piggy=m_piggy, clock=m_clock, stack=m_stack, weight=m_weight, truck=m_truck, percent=m_percent)
+              shield=m_shield, piggy=m_piggy, clock=m_clock, stack=m_stack, weight=m_weight, truck=m_truck, angry=m_angry)
 
 def world_bbox(objs):
     pts = []
@@ -201,27 +225,38 @@ def render(name):
     if "tilt" in info:
         e.rotation_euler = info["tilt"]
     bpy.context.view_layer.update()
-    mn, mx = world_bbox(objs)
-    d = max(mx.x - mn.x, mx.y - mn.y, mx.z - mn.z)
-    k = 3.1 * info.get('fit', 1.0) / d
-    e.scale = (k, k, k)
-    bpy.context.view_layer.update()
-    mn, mx = world_bbox(objs)
-    e.location = (-(mn.x + mx.x) / 2, -(mn.y + mx.y) / 2, -mn.z)
-    bpy.context.view_layer.update()
-    # земля с тенью
-    # тень рисует CSS (drop-shadow), в рендере её нет: чистые края без обрезки
     # камера и свет
-    cam = bpy.data.cameras.new("c"); cam.type = "ORTHO"; cam.ortho_scale = 3.7
+    cam = bpy.data.cameras.new("c"); cam.type = "ORTHO"; cam.ortho_scale = 4.4
     co = bpy.data.objects.new("c", cam); sc.collection.objects.link(co)
     co.location = (6.0, -6.0, 5.2)
-    t = bpy.data.objects.new("t", None); sc.collection.objects.link(t); t.location = (0, 0, 1.15)
+    t = bpy.data.objects.new("t", None); sc.collection.objects.link(t); t.location = (0, 0, 1.0)
     tc = co.constraints.new("TRACK_TO"); tc.target = t; tc.track_axis = "TRACK_NEGATIVE_Z"; tc.up_axis = "UP_Y"
     sc.camera = co
     for nm, loc, en, sz in (("key", (-1.2, -1.6, 8.5), 1000, 7), ("fill", (5, -1.5, 3.5), 240, 5), ("rim", (-1, 5, 4), 200, 4)):
         L = bpy.data.lights.new(nm, "AREA"); L.energy = en; L.size = sz; L.use_shadow = (nm == "key")
         lo = bpy.data.objects.new(nm, L); sc.collection.objects.link(lo); lo.location = loc
         c = lo.constraints.new("TRACK_TO"); c.target = t; c.track_axis = "TRACK_NEGATIVE_Z"; c.up_axis = "UP_Y"
+    # нормировка по проекции на камеру: одинаковое поле и центр у всех иконок
+    from bpy_extras.object_utils import world_to_camera_view
+    sc.render.resolution_x = SIZE; sc.render.resolution_y = SIZE; sc.render.resolution_percentage = 100
+    def proj():
+        bpy.context.view_layer.update()
+        deps = bpy.context.evaluated_depsgraph_get()
+        xs, ys = [], []
+        for o in objs:
+            eo = o.evaluated_get(deps); me = eo.to_mesh(); mw = o.matrix_world
+            for v in me.vertices:
+                n = world_to_camera_view(sc, co, mw @ v.co); xs.append(n.x); ys.append(n.y)
+            eo.to_mesh_clear()
+        return min(xs), max(xs), min(ys), max(ys)
+    e.location = (0, 0, 0); e.scale = (1, 1, 1)
+    x0, x1, y0, y1 = proj()
+    k = FILL * info.get("fit", 1.0) / max(x1 - x0, y1 - y0)
+    e.scale = (k, k, k)
+    x0, x1, y0, y1 = proj()
+    R = co.matrix_world.to_3x3()
+    d = ((0.5 - (x0 + x1) / 2) * cam.ortho_scale, (0.5 - (y0 + y1) / 2) * cam.ortho_scale)
+    e.location = R @ Vector((d[0], d[1], 0))
     sc.world = bpy.data.worlds.new("w"); sc.world.use_nodes = True
     bg = sc.world.node_tree.nodes["Background"]
     bg.inputs["Color"].default_value = (1.0, 0.95, 0.88, 1); bg.inputs["Strength"].default_value = 0.55
