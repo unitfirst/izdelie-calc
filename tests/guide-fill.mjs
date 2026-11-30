@@ -1,0 +1,17 @@
+import { chromium } from "playwright-core";
+import http from "http"; import fs from "fs"; import path from "path";
+const ROOT=process.argv[2],OUT=process.argv[3];
+const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split("?")[0]);if(p==="/")p="/index.html";const f=path.join(ROOT,p);if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{"Content-Type":f.endsWith(".html")?"text/html; charset=utf-8":"application/octet-stream"});r.end(fs.readFileSync(f));}).listen(8200);
+const b=await chromium.launch({channel:"chrome",headless:true});
+const p=await (await b.newContext({viewport:{width:1282,height:1011}})).newPage();const errs=[];p.on("pageerror",e=>errs.push(String(e)));
+await p.addInitScript(()=>{try{localStorage.setItem("p3dintro","true")}catch(e){}});
+await p.goto("http://localhost:8200/index.html");await p.waitForTimeout(1500);
+await p.screenshot({path:OUT+"/group.png",clip:{x:0,y:0,width:1282,height:460}});
+await p.evaluate(()=>document.querySelector('[data-tab="guide"]').click());await p.waitForTimeout(500);
+await p.evaluate(()=>document.querySelector('#guideSeg [data-seg="wt"]').click());await p.waitForTimeout(500);
+console.log("результат:",(await p.textContent("#fillRes")).replace(/\s+/g," "));
+await p.fill("#fillP2","100");await p.waitForTimeout(200);console.log("100%:",(await p.textContent("#fillRes")).replace(/\s+/g," "));
+await p.fill("#fillP2","15");await p.waitForTimeout(200);console.log("то же 15%:",(await p.textContent("#fillRes")).replace(/\s+/g," "));
+await p.fill("#fillP2","30");await p.click("#fillUse");await p.waitForTimeout(300);console.log("вес в калькуляторе:",await p.inputValue("#weight"));
+await p.locator("#fillCalc").scrollIntoViewIfNeeded();await p.waitForTimeout(300);await p.screenshot({path:OUT+"/fill.png"});
+console.log("errs",errs);await b.close();srv.close();

@@ -93,7 +93,11 @@ function doPost(e) {
       var last = g.getLastRow();
       var have = last > 1 ? g.getRange(2, 1, last - 1, 1).getValues() : [];
       for (var j = 0; j < have.length; j++) if (String(have[j][0]) === sid) return out_({ ok: true, suggest: true, saved: 0 });
-      g.appendRow([sid, String(body.suggest.ts || ''), user.name, String(body.suggest.text || '').slice(0, 2000)]);
+      // простой лимит частоты: не больше 5 идей за 10 минут с одного пользователя
+      var cache = CacheService.getScriptCache(), rk = 'sg_' + user.name, used = parseInt(cache.get(rk) || '0', 10);
+      if (used >= 5) return out_({ ok: false, error: 'too_many', suggest: true });
+      cache.put(rk, String(used + 1), 600);
+      g.appendRow([sid, String(body.suggest.ts || ''), user.name, String(body.suggest.text || '').slice(0, 5000)]);
       return out_({ ok: true, suggest: true, saved: 1 });
     }
     var incoming = body.orders || [];

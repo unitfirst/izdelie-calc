@@ -345,6 +345,11 @@ button[aria-busy="true"]{cursor:progress;animation:blink 1s ease-in-out infinite
 .gt td:first-child,.gt th:first-child{padding-left:0}
 .gt td:first-child{font-weight:700;white-space:nowrap}
 .gt tbody tr:last-child td{border-bottom:0}
+.fillres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-4);margin:var(--s-5) 0 var(--s-3)}
+.fillres>div{padding:var(--s-4);background:var(--tint);border-radius:var(--r-lg)}
+.fillres small{display:block;color:var(--muted);font-size:var(--t-xs);margin-bottom:var(--s-1)}
+.fillres b{font-family:var(--ui);font-size:var(--t-xl);font-weight:500;font-variant-numeric:tabular-nums}
+@media(max-width:600px){.fillres{grid-template-columns:1fr}}
 .gnote{letter-spacing:var(--ls-small);font-size:var(--t-sm);color:var(--muted);line-height:1.55;margin-top:var(--s-4);max-width:78ch}
 .gh{font-family:var(--text);font-size:var(--t-sm);letter-spacing:var(--ls-over);text-transform:none;font-weight:700;margin:var(--s-7) 0 var(--s-3)}
 .gl{margin:0;padding-left:var(--s-5);font-size:var(--t-md);line-height:1.6;max-width:78ch}
@@ -591,6 +596,9 @@ img[src*="icons/"]{filter:var(--icon-f)}
 .orderbar{padding-block:var(--s-6)}
 .orderbar h2{margin-bottom:var(--s-5)}
 .orderbar .incl{margin:0}
+/* «Что входит в заказ» и вкладки — одна группа: близко друг к другу, дальше от остального */
+#orderBar.panel{margin-bottom:var(--s-1)}
+.tabsbar{padding-top:var(--s-2);margin-bottom:var(--s-9)}
 
 .ordcard{margin-top:var(--s-3)}
 .ordcard .chip{width:100%;justify-content:center}
@@ -1209,7 +1217,7 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
   </section>
 </div>
 <div id="pane-guide" hidden>
-  <div class="seg" id="guideSeg" role="tablist"><button type="button" class="chip on" data-seg="mat" role="tab">Материалы</button><button type="button" class="chip" data-seg="set" role="tab">Настройки</button><button type="button" class="chip" data-seg="add" role="tab">Добавки</button><button type="button" class="chip" data-seg="dry" role="tab">Сушка</button><button type="button" class="chip" data-seg="first" role="tab">Первая печать</button><button type="button" class="chip" data-seg="prob" role="tab">Проблемы</button><button type="button" class="chip" data-seg="serv" role="tab">Обслуживание</button><button type="button" class="chip" data-seg="prn" role="tab">Принтеры</button></div>
+  <div class="seg" id="guideSeg" role="tablist"><button type="button" class="chip on" data-seg="mat" role="tab">Материалы</button><button type="button" class="chip" data-seg="set" role="tab">Настройки</button><button type="button" class="chip" data-seg="add" role="tab">Добавки</button><button type="button" class="chip" data-seg="wt" role="tab">Вес и заполнение</button><button type="button" class="chip" data-seg="dry" role="tab">Сушка</button><button type="button" class="chip" data-seg="first" role="tab">Первая печать</button><button type="button" class="chip" data-seg="prob" role="tab">Проблемы</button><button type="button" class="chip" data-seg="serv" role="tab">Обслуживание</button><button type="button" class="chip" data-seg="prn" role="tab">Принтеры</button></div>
   <section class="panel gseg" data-seg="mat">
     <h2><span class="n"><img src="icons/spool.png?v=9" alt="" width="44" height="44"></span>Материалы: что, зачем, плюсы и минусы</h2>
     <div class="tscroll"><table class="gt wide"><thead><tr><th>Пластик</th><th>Для чего (примеры)</th><th>Плюсы</th><th>Минусы</th><th>Свойства</th></tr></thead><tbody><tr><td>PLA</td><td>фигурки, подставки, органайзеры, макеты, декор, учебные модели</td><td>самый простой, почти не коробится, не пахнет, дёшев, огромный выбор цветов</td><td>хрупкий, боится жары (размягчается около 50–60 °C), на солнце стареет</td><td>прочность на разрыв ≈ 57 МПа, эксплуатация −20…+40 °C, усадка 0,4–0,7 % <span class="tg a">среднее</span></td></tr><tr><td>PLA Tough (PLA-S)</td><td>защёлки, крепления, детали с лёгкой нагрузкой</td><td>прочнее обычного PLA на 20–30 %, так же прост</td><td>дороже, температура печати выше</td><td>данные сообщества Bambu <span class="tg c">сообщество</span></td></tr><tr><td>PETG</td><td>ёмкости, защёлки, крепёж, уличные мелочи, чехлы, корпуса</td><td>прочный и вязкий, держит удар, влагостойкий, химически стойкий</td><td>нити при влаге, липнет к гладкой пластине, царапается</td><td>≈ 55 МПа, удлинение до 40 %, размягчение ≈ 80 °C, эксплуатация −40…+70 °C, усадка 0,2 % <span class="tg a">среднее</span></td></tr><tr><td>ABS</td><td>корпуса электроники, детали в тепле, то, что склеивают и шлифуют ацетоном</td><td>ударопрочный, термостойкий, обрабатывается ацетоном</td><td>усадка и коробление, запах, нужен закрытый корпус</td><td>≈ 22 МПа, размягчение ≈ 100 °C, эксплуатация −40…+80 °C, усадка 0,8 % <span class="tg a">среднее</span></td></tr><tr><td>ASA</td><td>улица: кронштейны, садовые и автомобильные детали, вывески</td><td>как ABS, но стоек к ультрафиолету и погоде</td><td>усадка и запах, закрытая камера, вентиляция</td><td>эксплуатация до ≈ 90–100 °C <span class="tg a">среднее</span></td></tr><tr><td>TPU (Flex)</td><td>чехлы, ножки, уплотнители, амортизаторы, браслеты, шины для моделей</td><td>резиноподобный, упругий, износостойкий</td><td>медленная печать, сложен в AMS, мало ретракта</td><td>плавление 220–240 °C, твёрдость 95A у стандартной марки <span class="tg c">сообщество</span></td></tr><tr><td>PA (нейлон)</td><td>шестерни, втулки, петли, нагруженные узлы</td><td>самый износостойкий и прочный среди массовых, скользит</td><td>очень гигроскопичен (сушить), усадка, закрытая камера</td><td>прочность на разрыв 70–85 МПа, до ≈ 120 °C <span class="tg a">среднее</span></td></tr><tr><td>PC</td><td>прочные термостойкие детали, прозрачные крышки</td><td>максимальная прочность и теплостойкость из перечисленных</td><td>очень горячий стол и камера, на P1S только с ограничениями</td><td>до ≈ 110 °C <span class="tg a">среднее</span></td></tr><tr><td>PP</td><td>контейнеры, упаковка, живые петли</td><td>лёгкий, химически стойкий, влагостойкий, нетоксичный</td><td>плохо липнет к столу и между слоями, усадка</td><td>плавление 220–250 °C <span class="tg a">среднее</span></td></tr><tr><td>HIPS</td><td>растворимые в лимонене поддержки для ABS, макеты</td><td>лёгкий, электроизоляционный, хорошо шлифуется</td><td>нужна закрытая камера, запах</td><td>сопло ≈ 230–250 °C <span class="tg a">среднее</span></td></tr><tr><td>PVA, BVOH</td><td>растворимые поддержки к PLA и PETG</td><td>растворяются в воде, сложные внутренние полости</td><td>боятся влаги, дорогие, не со всем сочетаются</td><td>сопло 190–210 °C <span class="tg c">сообщество</span></td></tr><tr><td>PLA с наполнителем (Wood, Ceramo)</td><td>декор: фактура дерева или керамики</td><td>красивая фактура, лёгкая постобработка</td><td>часто нужно сопло крупнее, хрупче обычного PLA</td><td>условия зависят от марки <span class="tg a">среднее</span></td></tr></tbody></table></div>
@@ -1229,6 +1237,40 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
     <div class="tscroll"><table class="gt "><thead><tr><th>Добавка</th><th>Что делает</th><th>Что требует</th></tr></thead><tbody><tr><td>CF (углеволокно)</td><td>жёсткость и точность размеров, матовая фактура, меньше усадка</td><td>закалённое сопло (латунь и нержавейка стачиваются), цена выше</td></tr><tr><td>GF (стекловолокно)</td><td>прочность и жёсткость, дешевле CF</td><td>тоже закалённое сопло</td></tr><tr><td>HF (высокий поток)</td><td>печать быстрее и крупнее</td><td>только профиль под такой пластик; не вся серия</td></tr><tr><td>Silk</td><td>глянец и металлический блеск</td><td>медленнее печатать, чувствителен к влаге</td></tr><tr><td>Matte</td><td>матовая поверхность скрывает слои</td><td>обычный режим PLA</td></tr><tr><td>Tough (PLA-S)</td><td>на 20–30 % прочнее обычного PLA</td><td>температура чуть выше</td></tr><tr><td>Sparkle, Marble, Galaxy</td><td>декор: блёстки, мрамор, градиент</td><td>режим как у PLA</td></tr><tr><td>Wood, Ceramo</td><td>фактура дерева или керамики</td><td>часто сопло крупнее, хрупче PLA</td></tr><tr><td>Glow, флуоресцент</td><td>светятся в темноте</td><td>абразивны: быстро стачивают латунь и нержавеющую сталь</td></tr></tbody></table></div>
     <p class="gnote">Строки про Wood, Ceramo и Glow из общих справочников: условия зависят от марки, смотрите этикетку катушки.</p>
     <ul class="gtips"><li>Любой «абразивный» пластик (CF, GF, glow) печатайте закалённым соплом.</li><li>На катушке всегда указаны диапазон сопла и стола: он важнее общих таблиц.</li><li>Один и тот же PETG или PLA разных марок ведёт себя по-разному: после смены марки печатайте пробный образец.</li></ul>
+  </section>
+  <section class="panel gseg" data-seg="wt">
+    <h2><span class="n"><img src="icons/weight.png?v=9" alt="" width="44" height="44"></span>Вес изделия и заполнение</h2>
+    <p class="gnote" style="margin-top:0">Вес модели вы берёте из слайсера, но заранее прикинуть его полезно: по нему считаются пластик, время и доставка. Ниже ориентиры для PLA, сопла 0,4 мм, 2 стенок и заполнения 15%. Это порядок величин, а не обещание: у каждой модели свой объём, поэтому всегда сверяйтесь со слайсером.</p>
+    <div class="tscroll"><table class="gt"><thead><tr><th>Изделие</th><th>Размер</th><th>Вес</th><th>Как предмет в руке</th></tr></thead><tbody>
+      <tr><td>Брелок</td><td>4 × 3 см, толщина 4 мм</td><td>4–6 г</td><td>как лист бумаги А4 (5 г)</td></tr>
+      <tr><td>Магнит на холодильник</td><td>5 см, толщина 6 мм</td><td>8–12 г</td><td>как две монеты по 5 ₽ (по 6,5 г)</td></tr>
+      <tr><td>Шахматная пешка</td><td>высота 5 см</td><td>12–20 г</td><td>как батарейка AA (23 г), чуть легче</td></tr>
+      <tr><td>Фигурка</td><td>высота 6 см</td><td>15–30 г</td><td>как пять кубиков сахара (по 5 г)</td></tr>
+      <tr><td>Подставка под телефон</td><td>10 × 8 × 8 см</td><td>40–70 г</td><td>как куриное яйцо (60 г)</td></tr>
+      <tr><td>Ваза в одну стенку</td><td>высота 15 см</td><td>60–120 г</td><td>как шоколадка (100 г)</td></tr>
+      <tr><td>Стакан для карандашей</td><td>высота 9 см</td><td>90–130 г</td><td>как банан без кожуры (120 г)</td></tr>
+      <tr><td>Органайзер</td><td>20 × 12 × 6 см</td><td>150–250 г</td><td>как яблоко (180 г) или смартфон (190 г)</td></tr>
+      <tr><td>Крупная фигура</td><td>высота 25 см</td><td>300–500 г</td><td>как пачка сахара 500 г</td></tr>
+    </tbody></table></div>
+    <p class="gnote">Если печатаете «в вазу» (одна стенка), вес в два–три раза меньше, чем у такой же формы с заполнением. Широкая плоская деталь тяжелее высокой тонкой того же объёма: больше слоёв дна и крыши.</p>
+
+    <h3 class="gh">Калькулятор заполнения</h3>
+    <p class="gnote" style="margin-top:0">Слайсер показывает вес при одном заполнении. Здесь можно прикинуть, сколько будет весить деталь при другом, и сколько пластика сэкономите. Стенки, дно и крыша от заполнения не зависят, поэтому вес падает не пропорционально.</p>
+    <div class="fields" id="fillCalc">
+      <div><label>Вес в слайсере</label><div class="inp"><input id="fillW" type="number" min="0" step="1" value="45"><span>г</span></div></div>
+      <div><label>Заполнение в слайсере</label><div class="inp"><input id="fillP1" type="number" min="0" max="100" step="5" value="15"><span>%</span></div></div>
+      <div><label>Какое заполнение хотите</label><div class="inp"><input id="fillP2" type="number" min="0" max="100" step="5" value="30"><span>%</span></div></div>
+      <div><label>Доля стенок в весе</label><div class="inp"><input id="fillS" type="number" min="0" max="100" step="5" value="55"><span>%</span></div><div class="hint">Для небольших деталей 50–70%, для крупных и пустотелых 30–40%. Точнее видно в слайсере: вес стенок и вес заполнения показаны отдельно.</div></div>
+    </div>
+    <div class="fillres" id="fillRes" aria-live="polite"></div>
+    <div class="xfoot"><button class="chip xadd" id="fillUse" type="button">Подставить в вес модели</button></div>
+    <h3 class="gh">Какое заполнение выбрать</h3>
+    <div class="tscroll"><table class="gt"><thead><tr><th>Заполнение</th><th>Для чего</th><th>Заметки</th></tr></thead><tbody>
+      <tr><td>5–10%</td><td>декор, вазы, фигурки, что стоит на полке</td><td>быстро и дёшево, держит форму, нагрузку почти не выдерживает</td></tr>
+      <tr><td>15–20%</td><td>подставки, органайзеры, обычные детали</td><td>рабочая середина, настройка по умолчанию в Bambu Studio</td></tr>
+      <tr><td>30–50%</td><td>крепления, шестерни, ручки, что нагружается</td><td>вес растёт заметно, прочность растёт слабее; чаще помогают лишние стенки</td></tr>
+      <tr><td>100%</td><td>мелкие детали, оси, тонкие стенки до 2 мм</td><td>на тонкой детали заполнения всё равно нет; на крупной это лишние сотни грамм</td></tr>
+    </tbody></table></div>
   </section>
   <section class="panel gseg" data-seg="dry">
     <h2><span class="n"><img src="icons/clock.png?v=9" alt="" width="44" height="44"></span>Сушка и хранение</h2>
@@ -2723,6 +2765,21 @@ intro();
 initTax();
 initSync();
 
+
+/* Калькулятор заполнения: вес = стенки + заполнение × доля */
+(function(){
+  const g=id=>parseFloat($(id).value)||0;
+  const run=()=>{
+    const W=g("fillW"),p1=Math.min(100,g("fillP1")),p2=Math.min(100,g("fillP2")),sh=Math.min(100,g("fillS"))/100;
+    const shell=W*sh, per=p1>0?(W-shell)/p1:0, W2=shell+per*p2, d=W2-W;
+    const price=state.spoolPrice/Math.max(1,state.spoolWeight), pay=Math.abs(d)*price;
+    $("fillRes").innerHTML=`<div><small>Новый вес</small><b>${fmt(W2)} г</b></div><div><small>${d<=0?"Меньше на":"Больше на"}</small><b>${fmt(Math.abs(d))} г</b></div><div><small>${d<=0?"Экономия пластика":"Пластик дороже на"}</small><b>${fmt(pay)} ₽</b></div>`;
+    $("fillRes").dataset.w=W2;
+  };
+  ["fillW","fillP1","fillP2","fillS"].forEach(id=>$(id).addEventListener("input",run));
+  $("fillUse").onclick=()=>{const w=Math.round(parseFloat($("fillRes").dataset.w)||0);if(!w)return;$("weight").value=w;calc();const b=$("fillUse");const t=b.textContent;b.textContent="Подставлено: "+w+" г";setTimeout(()=>b.textContent=t,1800);};
+  run();
+})();
 </script>
 </body>
 </html>
