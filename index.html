@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#f4efe4">
 <meta name="color-scheme" content="light dark">
-<script>try{var t=localStorage.getItem("p3dtheme");if(t)document.documentElement.setAttribute("data-theme",JSON.parse(t));if(localStorage.getItem("p3dcalm")==="true")document.documentElement.setAttribute("data-mode","calm");var sc=localStorage.getItem("p3dscheme");if(sc)document.documentElement.setAttribute("data-scheme",JSON.parse(sc))}catch(e){}</script>
+<script>try{var t=localStorage.getItem("p3dtheme");if(t)document.documentElement.setAttribute("data-theme",JSON.parse(t));if(localStorage.getItem("p3dcalm")==="true")document.documentElement.setAttribute("data-mode","calm");var sc=localStorage.getItem("p3dscheme");if(sc){sc=JSON.parse(sc);document.documentElement.setAttribute("data-scheme",sc);if(/^(sunset|aurora|peach|rainbow|iridescent)$/.test(sc))document.documentElement.setAttribute("data-grad","1")}}catch(e){}</script>
 <meta name="robots" content="noindex,nofollow">
 <link rel="preload" href="fonts/Midflite-C.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
@@ -29,7 +29,7 @@
   --ink:#1f1c17;
   --muted:#8d8478;
   --line:#d9cfbd;
-  --acc:#e8552d; --accent:var(--acc); --icon-hue:0; --icon-f:hue-rotate(calc(var(--icon-hue) * 1deg)) saturate(.88);
+  --acc:#e8552d; --g1:var(--acc); --g2:var(--acc); --g3:var(--acc); --grad:var(--acc); --accent:var(--acc); --icon-hue:0; --icon-f:hue-rotate(calc(var(--icon-hue) * 1deg)) saturate(.88);
   --c1:var(--accent); --c2:#f2a83b; --c3:#3a7d6b; --c4:#3d5a99; --c5:#9b6bb3; --c6:#8a8172; --c7:#a14f6b;
   --serif:var(--text);
   --display:"Midflite","Inter",Arial,sans-serif;
@@ -56,7 +56,7 @@ body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);f
 .wrap{max-width:1180px;margin:0 auto;padding:var(--s-9) var(--s-7) 110px}
 header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--s-6);margin-bottom:var(--s-8)}
 h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,4.6vw,56px);line-height:1.2;margin:0;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1.2em;padding-bottom:var(--s-1)}
-h1 em{color:var(--accent);font-style:normal;font-weight:400}
+h1 em{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:normal;font-weight:400}
 .sub{color:var(--muted);max-width:380px;font-size:var(--t-md);line-height:1.5}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:var(--s-8);align-items:start}
 .panel{background:var(--card);border:1.5px solid var(--ink);border-radius:var(--r-sm);padding:var(--s-8) var(--s-8) var(--s-8);box-shadow:6px 6px 0 var(--shade);margin-bottom:var(--s-8)}
@@ -124,7 +124,7 @@ label{display:block;font-size:var(--t-xs);font-weight:500;letter-spacing:var(--l
 .duo{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-4);margin-top:var(--s-6)}
 .duo>div{display:flex;flex-direction:column;min-width:0;padding:var(--s-5) var(--s-5) var(--s-5);border-radius:var(--r-sm)}
 .costbox{border:1.5px solid #6b6358}
-.sale{background:var(--accent);color:#fff;border:1.5px solid var(--accent)}
+.sale{background:var(--grad);color:#fff;border:1.5px solid var(--accent)}
 .receipt .sale .lbl{color:color-mix(in srgb,var(--accent) 16%,#fff)}
 .duo .cost,.duo .price{font-family:var(--serif);font-size:var(--t-4xl);line-height:1.05;margin-top:var(--s-2);letter-spacing:var(--ls-figure)}
 .duo .price{color:#fff}
@@ -174,7 +174,7 @@ footer{font-size:var(--t-sm);color:var(--muted);margin-top:var(--s-3);max-width:
 @media(max-width:820px){.tabs{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.tabs::-webkit-scrollbar{display:none}.tab{flex:0 0 auto;min-width:84px;scroll-snap-align:center}.tabs{top:8px;gap:var(--s-1);padding:var(--s-1);margin-bottom:var(--s-7);box-shadow:4px 4px 0 var(--shade)}.tab{flex-direction:column;gap:var(--s-2);padding:var(--s-3) var(--s-2) var(--s-3);font-size:var(--t-micro);letter-spacing:var(--ls-caps-s)}.tab .tl{display:none}.tab .ts{display:inline}.tab svg{width:24px;height:24px}.tab .t3d{width:30px;height:30px;margin:-2px 0}.panel h2 .n,.panel h2 .n img{width:38px;height:38px}}
 .itemsum{margin-left:auto;align-self:center;font-family:var(--ui);font-size:var(--t-xs);color:var(--muted);background:none;border:0;cursor:pointer;padding:0 0 var(--s-3);text-align:right}
 .itemsum b{color:var(--accent);font-family:var(--serif);font-size:var(--t-2xl);font-weight:600;margin-left:var(--s-2)}
-.newbtn{display:inline-flex;align-items:center;gap:var(--s-3);padding:var(--s-4) var(--s-6);border:1.5px solid var(--ink);border-radius:var(--r-pill);background:var(--accent);color:#fff;font-family:var(--ui);font-size:var(--t-sm);letter-spacing:var(--ls-caps);text-transform:none;cursor:pointer;box-shadow:4px 4px 0 var(--shade);transition:transform .1s,box-shadow .1s;-webkit-tap-highlight-color:transparent}
+.newbtn{display:inline-flex;align-items:center;gap:var(--s-3);padding:var(--s-4) var(--s-6);border:1.5px solid var(--ink);border-radius:var(--r-pill);background:var(--grad);color:#fff;font-family:var(--ui);font-size:var(--t-sm);letter-spacing:var(--ls-caps);text-transform:none;cursor:pointer;box-shadow:4px 4px 0 var(--shade);transition:transform .1s,box-shadow .1s;-webkit-tap-highlight-color:transparent}
 .newbtn svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round}
 .newbtn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 var(--shade)}
 .orderbar{border-width:2px}
@@ -401,7 +401,7 @@ html{scrollbar-gutter:stable}
 .cfield .top .inp{flex:1}
 .cprev{position:sticky;top:var(--s-4)}
 #cardCanvas{width:100%;height:auto;border:1.5px solid var(--ink);display:block;background:var(--paper);aspect-ratio:1240/1754}
-.logos{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+.logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:var(--s-2);max-height:252px;overflow:auto;padding:2px}
 .logos button{width:56px;height:56px;border:1.5px solid var(--ink);border-radius:var(--r-md);background:transparent;padding:var(--s-1);cursor:pointer}
 .logos button.on{background:var(--ink)}
 .logos img{width:100%;height:100%;object-fit:contain;display:block}
@@ -437,7 +437,8 @@ html{scrollbar-gutter:stable}
 @keyframes iconpop{0%{opacity:0;transform:translateY(6px) scale(.72) rotate(-8deg)}55%{opacity:1;transform:translateY(-3px) scale(1.08) rotate(3deg)}100%{transform:none}}
 @keyframes iconidle{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(-3deg)}}
 /* Появление: одна система для всего. Блоки выезжают сверху вниз ступенью 50 мс, иконки «выпрыгивают» следом. Смена вкладки повторяет это. */
-header,.syncline,#orderBar,.tabs,.grid .panel,.grid .receipt,.grid .combo,.ostat,.orow{animation:rise .42s cubic-bezier(.2,.7,.2,1) backwards}
+header,.syncline,#orderBar,.tabs,.grid .panel,.grid .receipt,.grid .combo{animation:rise .42s cubic-bezier(.2,.7,.2,1) backwards}
+html.enter .ostat,html.enter .orow{animation:rise .42s cubic-bezier(.2,.7,.2,1) backwards}
 header{animation-delay:0s}.syncline{animation-delay:.05s}#orderBar{animation-delay:.1s}.tabs{animation-delay:.16s}
 .grid .panel{--d:.22s;animation-delay:var(--d)}
 .grid .panel:nth-of-type(2){--d:.27s}.grid .panel:nth-of-type(3){--d:.32s}.grid .panel:nth-of-type(4){--d:.37s}.grid .panel:nth-of-type(5){--d:.42s}.grid .panel:nth-of-type(6){--d:.47s}.grid .panel:nth-of-type(n+7){--d:.5s}
@@ -450,7 +451,7 @@ header{animation-delay:0s}.syncline{animation-delay:.05s}#orderBar{animation-del
 .tab .t3d{animation:iconpop .5s cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:var(--td,.24s)}
 .tab.on .t3d{animation:iconpop .5s cubic-bezier(.3,1.4,.5,1) both,iconidle 2.8s ease-in-out infinite;animation-delay:var(--td,.24s),calc(var(--td,.24s) + .8s)}
 /* Всё внутри панелей появляется той же ступенью: порядок задаёт --i (JS), старт берёт у панели (--d) */
-.seg .chip,.gt tbody tr,.fields>div,.chips .chip,.pchips .pchip,.rows .row,.fbody .crow,.fbig>div,.payback .pb,.tips,.ofoot .chip,.xrow,.fsave{animation:rise .4s ease backwards;animation-delay:calc(var(--d,.2s) + .12s + var(--i,0) * .035s)}
+html.enter .seg .chip,html.enter .gt tbody tr,html.enter .fields>div,html.enter .chips .chip,html.enter .pchips .pchip,html.enter .rows .row,html.enter .fbody .crow,html.enter .fbig>div,html.enter .payback .pb,html.enter .tips,html.enter .ofoot .chip,html.enter .xrow,html.enter .fsave{animation:rise .4s ease backwards;animation-delay:calc(var(--d,.2s) + .12s + var(--i,0) * .035s)}
 .seg{--d:.12s}
 @keyframes rise{from{opacity:0}to{opacity:1}}
 @keyframes pulse{0%{opacity:.35;transform:translateY(3px)}100%{opacity:1;transform:none}}
@@ -484,7 +485,7 @@ header{animation-delay:0s}.syncline{animation-delay:.05s}#orderBar{animation-del
 .themebtn{width:48px;height:48px;border-radius:50%;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer;transition:transform .15s,background .15s}
 .themebtn:hover{background:var(--tint2);transform:translate(-1px,-1px)}.themebtn:active{transform:scale(.96)}
 .themebtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
-.themebtn.sun svg{transform:rotate(180deg)}
+.themebtn .sunI{display:none}.themebtn.sun .moon{display:none}.themebtn.sun .sunI{display:block}
 .intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;text-align:center;background:var(--paper);background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:18px 18px;clip-path:circle(150% at 50% 50%);transition:clip-path .95s cubic-bezier(.7,0,.2,1);cursor:pointer}
 .intro.out{clip-path:circle(0% at 50% 50%)}
 .intro .ib{display:flex;flex-direction:column;align-items:center;gap:var(--s-4);padding:var(--s-6)}
@@ -577,6 +578,11 @@ html[data-scheme="lavender"]{--acc:#7c64b8;--icon-hue:244}
 html[data-scheme="rose"]{--acc:#c7506f;--icon-hue:326}
 html[data-scheme="ochre"]{--acc:#b9791a;--icon-hue:24}
 html[data-scheme="mint"]{--acc:#2a8f83;--icon-hue:159}
+html[data-scheme="sunset"]{--g1:#e9834a;--g2:#d4487f;--g3:#7c5ac7;--acc:#d4487f;--grad:linear-gradient(100deg,var(--g1),var(--g2),var(--g3));--icon-hue:317}
+html[data-scheme="aurora"]{--g1:#2a8f83;--g2:#3f7fc0;--g3:#7c64b8;--acc:#3f7fc0;--grad:linear-gradient(100deg,var(--g1),var(--g2),var(--g3));--icon-hue:196}
+html[data-scheme="peach"]{--g1:#e9954f;--g2:#e1625f;--g3:#c7506f;--acc:#e1625f;--grad:linear-gradient(100deg,var(--g1),var(--g2),var(--g3));--icon-hue:350}
+html[data-scheme="rainbow"]{--g1:#d9577a;--g2:#d28a3a;--g3:#3f7fc0;--acc:#c46f55;--grad:linear-gradient(100deg,#d9577a,#d28a3a,#4f9a78,#3f7fc0,#7c64b8);--icon-hue:352;--b1:#d9577a;--b2:#d28a3a;--b3:#c9a93a;--b4:#4f9a78;--b5:#3f7fc0;--b6:#7c64b8;--b7:#b05a9a}
+html[data-scheme="iridescent"]{--g1:#2a8f83;--g2:#7c64b8;--g3:#c7506f;--acc:#7c64b8;--grad:linear-gradient(100deg,var(--g1),var(--g2),var(--g3));--icon-hue:244;--b1:#2a8f83;--b2:#3f9aa8;--b3:#5f86c9;--b4:#7c64b8;--b5:#a05aa8;--b6:#c7506f;--b7:#d9849a}
 img[src*="icons/"]{filter:var(--icon-f)}
 .schemes{display:flex;align-items:center;gap:var(--s-3);flex-wrap:wrap;font-size:var(--t-xs);color:var(--muted)}
 .schemes .sw{width:24px;height:24px;border-radius:50%;border:2px solid var(--card);background:var(--c);box-shadow:0 0 0 1px var(--bd2);padding:0;cursor:pointer;transition:transform .15s,box-shadow .15s}
@@ -588,6 +594,40 @@ img[src*="icons/"]{filter:var(--icon-f)}
 .row .dot{width:9px;height:9px;min-width:9px;border-radius:50%;padding:0}
 .row .dot svg,.row .dot .ico{display:none}
 .lbl,.dock .lbl,.receipt .lbl,.fbig .lbl{font-size:var(--t-xs)}
+
+
+/* Поля заказа рядом с кнопкой сохранения */
+.obhead{display:flex;align-items:center;gap:var(--s-3);margin-bottom:var(--s-4)}
+.obt{font-size:var(--t-md);font-weight:600}
+.obfields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-5) var(--s-4);margin-bottom:var(--s-5)}
+.obfields .of-name,.obfields .of-note{grid-column:1/-1}
+.fsave .oname-line{display:none}
+.orderbar{padding-block:var(--s-6)}
+.orderbar h2{margin-bottom:var(--s-5)}
+.orderbar .incl{margin:0}
+
+.ordcard{margin-top:var(--s-3)}
+.ordcard .chip{width:100%;justify-content:center}
+
+::view-transition-old(root),::view-transition-new(root){animation-duration:.55s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
+html.swap *{animation-duration:0s!important}
+/* Простой режим без цвета: акцент чернильный, всё серое */
+html[data-mode="calm"],html[data-mode="calm"][data-scheme]{--acc:#1c1c1c;--g1:#1c1c1c;--g2:#1c1c1c;--g3:#1c1c1c;--grad:#1c1c1c;--accent:#1c1c1c;--b1:#1c1c1c;--b2:#4a4a4a;--b3:#6e6e6e;--b4:#8e8e8e;--b5:#aaa;--b6:#c4c4c4;--b7:#dadada;filter:grayscale(1)}
+html[data-mode="calm"] h1 em{background:none;color:var(--ink);-webkit-text-fill-color:currentColor}
+html[data-mode="calm"] .schemes{display:none}
+html[data-grad] img[src*="icons/"]{filter:url(#icGrad)}
+html[data-mode="calm"][data-grad] img[src*="icons/"]{filter:none}
+
+/* Микроанимация смены значений: поля и итоги */
+@keyframes bump{0%{transform:translateY(-3px);color:var(--accent)}100%{transform:none}}
+.inp.bump input[type=number]{animation:bump .3s cubic-bezier(.2,.7,.2,1)}
+@keyframes tick{0%{opacity:.35;transform:translateY(4px)}100%{opacity:1;transform:none}}
+.tick{animation:tick .32s cubic-bezier(.2,.7,.2,1) both}
+
+.themebtn{flex:none;min-width:48px;min-height:48px}
+.themebtn.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.themebtn.on svg{stroke:currentColor}
+@media(max-width:600px){.hact{width:100%}.hact .newbtn{flex:1 1 auto;min-width:0}}
 </style>
 </head>
 <body>
@@ -595,39 +635,32 @@ img[src*="icons/"]{filter:var(--icon-f)}
 <noscript><div style="margin:0 0 var(--s-6);padding:var(--s-4) var(--s-5);background:var(--accent);color:#fff;border:1.5px solid #1a1814;font:15px/1.5 -apple-system,system-ui,sans-serif"><b>Калькулятор не может посчитать в этом окне.</b> Похоже, файл открыт во встроенном просмотре (например, в Telegram), а там не работают скрипты. Нажмите «Поделиться» → «Открыть в Safari» (или в Chrome), либо сохраните файл в «Файлы» и откройте оттуда.</div></noscript>
 <header>
   <h1 id="pageTitle">Калькулятор <em>изделия</em></h1>
-  <div class="hact"><button class="themebtn" id="themeBtn" type="button" aria-label="Переключить тему" title="Тема: светлая или тёмная"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button><button class="newbtn" id="newOrder" type="button"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 5h7M5 1.5v7"/></svg>Новый заказ</button></div>
+  <div class="hact"><button class="themebtn ideasbtn" id="ideasBtn" type="button" aria-label="Ваши идеи: что улучшить" title="Ваши идеи: что улучшить"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21.5h4M12 2.5a6.5 6.5 0 0 0-3.9 11.7c.6.5.9 1.2.9 1.9v.4h6v-.4c0-.7.3-1.4.9-1.9A6.5 6.5 0 0 0 12 2.5z"/></svg></button><button class="themebtn" id="themeBtn" type="button" aria-label="Переключить тему" title="Тема: светлая или тёмная"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="moon" d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/><g class="sunI"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></g></svg></button><button class="newbtn" id="newOrder" type="button"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 5h7M5 1.5v7"/></svg>Новый заказ</button></div>
 </header>
 
 <section class="panel orderbar" id="orderBar">
-  <h2><span class="n"><img src="icons/pencil.png?v=7" alt="" width="44" height="44"></span>Текущий заказ<span class="otag" id="ordTag"></span><button class="q" aria-expanded="false" aria-controls="tipOB" title="Подсказка">?</button></h2>
+  <h2><span class="n"><img src="icons/pencil.png?v=8" alt="" width="44" height="44"></span>Что входит в заказ<button class="q" aria-expanded="false" aria-controls="tipOB" title="Подсказка">?</button></h2>
   <div class="tips" id="tipOB"><div><ul>
     <li>Сейчас здесь пример заказа, чтобы было видно, как всё считается. <b>«Новый заказ»</b> справа от заголовка очистит данные конкретного заказа: вес и время печати, пряжу, время вязания, материалы и поля этого блока. Настройки останутся: принтер, пластик, тарифы, ставки, наценки, упаковка и доставка.</li>
-    <li><b>Что входит в заказ:</b> отметьте нужные части. Неотмеченные вкладки скрываются и не входят в итог.</li>
+    <li><b>Что входит в заказ:</b> отметьте нужные части. Неотмеченные вкладки скрываются и не входят в итог. Название изделия, покупателя, статус и заметку впишите внизу, рядом с кнопкой «Добавить в заказы».</li>
     <li>Когда всё посчитано, нажмите «Добавить в заказы» в итоговом блоке. Если заказ открыт из истории, кнопка обновит его, а не создаст копию.</li>
   </ul></div></div>
-  <div class="fields">
-    <div><label>Что за изделие</label><div class="inp"><input id="ordName" type="text" placeholder="Например, зайка с подставкой"></div></div>
-    <div><label>Покупатель</label><div class="inp"><input id="ordCustomer" type="text" placeholder="Имя или ник"></div></div>
-    <div><label>Статус</label><div class="inp"><select id="ordStatus"></select></div></div>
-    <div style="grid-column:1/-1"><label>Заметка</label><div class="inp"><input id="ordNote" type="text" placeholder="Цвет, срок, адрес…"></div></div>
-  </div>
-  <div class="incl"><div class="incl-lbl">Что входит в заказ</div><div class="pchips" id="partChips"></div></div>
+  <div class="incl"><div class="pchips" id="partChips"></div><div class="hint">Неотмеченные вкладки скрываются и не входят в итог.</div></div>
 </section>
 
 <div class="tabsbar"><div class="tabswrap"><nav class="tabs"><span class="tabind" id="tabInd" aria-hidden="true"></span>
-  <button class="tab" data-tab="print"><img class="t3d" src="icons/print.png?v=7" alt="" width="32" height="32"><span class="tl">Печать</span><span class="ts">Печать</span></button>
-  <button class="tab" data-tab="knit"><img class="t3d" src="icons/yarn.png?v=7" alt="" width="32" height="32"><span class="tl">Вязание</span><span class="ts">Вязание</span></button>
-  <button class="tab" data-tab="ship"><img class="t3d" src="icons/box.png?v=7" alt="" width="32" height="32"><span class="tl">Доставка</span><span class="ts">Доставка</span></button>
-  <button class="tab" data-tab="orders"><img class="t3d" src="icons/clip.png?v=7" alt="" width="32" height="32"><span class="tl">Заказы</span><span class="ts">Заказы</span><span class="tbadge" id="oBadge" hidden></span></button>
-  <button class="tab" data-tab="guide"><img class="t3d" src="icons/book.png?v=7" alt="" width="32" height="32"><span class="tl">Гид</span><span class="ts">Гид</span></button>
-  <button class="tab" data-tab="ideas"><img class="t3d" src="icons/bulb.png?v=7" alt="" width="32" height="32"><span class="tl">Что улучшить</span><span class="ts">Идеи</span></button>
+  <button class="tab" data-tab="print"><img class="t3d" src="icons/print.png?v=8" alt="" width="32" height="32"><span class="tl">Печать</span><span class="ts">Печать</span></button>
+  <button class="tab" data-tab="knit"><img class="t3d" src="icons/yarn.png?v=8" alt="" width="32" height="32"><span class="tl">Вязание</span><span class="ts">Вязание</span></button>
+  <button class="tab" data-tab="ship"><img class="t3d" src="icons/box.png?v=8" alt="" width="32" height="32"><span class="tl">Доставка</span><span class="ts">Доставка</span></button>
+  <button class="tab" data-tab="orders"><img class="t3d" src="icons/clip.png?v=8" alt="" width="32" height="32"><span class="tl">Заказы</span><span class="ts">Заказы</span><span class="tbadge" id="oBadge" hidden></span></button>
+  <button class="tab" data-tab="guide"><img class="t3d" src="icons/book.png?v=8" alt="" width="32" height="32"><span class="tl">Гид</span><span class="ts">Гид</span></button>
 </nav></div></div>
 
 <div class="grid">
 <div>
 <div id="pane-print">
   <section class="panel">
-    <h2><span class="n"><img src="icons/spool.png?v=7" alt="" width="44" height="44"></span>Материал<button class="q" aria-expanded="false" aria-controls="tip1" title="Подсказка">?</button></h2>
+    <h2><span class="n"><img src="icons/spool.png?v=8" alt="" width="44" height="44"></span>Материал<button class="q" aria-expanded="false" aria-controls="tip1" title="Подсказка">?</button></h2>
     <div class="tips" id="tip1"><div><ul>
       <li><b>Вес модели</b> берите из слайсера после нарезки: там уже учтены поддержки, юбка и башня очистки. Расчёт на глаз почти всегда занижает расход.</li>
       <li><b>Цену катушки</b> указывайте с доставкой. Если покупаете оптом или по акции, делите итоговую сумму на количество катушек.</li>
@@ -652,7 +685,7 @@ img[src*="icons/"]{filter:var(--icon-f)}
   </section>
 
   <section class="panel">
-    <h2><span class="n"><img src="icons/bolt.png?v=7" alt="" width="44" height="44"></span>Принтер и электричество<button class="q" aria-expanded="false" aria-controls="tip2" title="Подсказка">?</button></h2>
+    <h2><span class="n"><img src="icons/bolt.png?v=8" alt="" width="44" height="44"></span>Принтер и электричество<button class="q" aria-expanded="false" aria-controls="tip2" title="Подсказка">?</button></h2>
     <div class="tips" id="tip2"><div><ul>
       <li><b>Время печати</b> берите из слайсера. Реальное обычно на 5–15% дольше из‑за прогрева и калибровки.</li>
       <li><b>Мощность</b> лучше замерить ваттметром в розетке за всю печать: среднее заметно ниже паспортного максимума. Корпусные принтеры и ABS едят больше из‑за горячего стола.</li>
@@ -677,7 +710,7 @@ img[src*="icons/"]{filter:var(--icon-f)}
   </section>
 
   <section class="panel">
-    <h2><span class="n"><img src="icons/shield.png?v=7" alt="" width="44" height="44"></span>Риски и работа<button class="q" aria-expanded="false" aria-controls="tip3" title="Подсказка">?</button></h2>
+    <h2><span class="n"><img src="icons/shield.png?v=8" alt="" width="44" height="44"></span>Риски и работа<button class="q" aria-expanded="false" aria-controls="tip3" title="Подсказка">?</button></h2>
     <div class="tips" id="tip3"><div><ul>
       <li><b>Брак:</b> если из 10 печатей одна уходит в мусор, ставьте 10%. Стоимость неудачных печатей раскладывается на удачные.</li>
       <li><b>Подготовка и постобработка</b> — только ваше активное время: слайсинг, снятие с платформы, поддержки, шлифовка, упаковка. Время, пока принтер печатает сам, сюда не входит.</li>
@@ -694,7 +727,7 @@ img[src*="icons/"]{filter:var(--icon-f)}
   </section>
 
   <section class="panel" id="pbPanel">
-    <h2><span class="n"><img src="icons/piggy.png?v=7" alt="" width="44" height="44"></span>Окупаемость и копилка<button class="q" aria-expanded="false" aria-controls="tip5" title="Подсказка">?</button></h2>
+    <h2><span class="n"><img src="icons/piggy.png?v=8" alt="" width="44" height="44"></span>Окупаемость и копилка<button class="q" aria-expanded="false" aria-controls="tip5" title="Подсказка">?</button></h2>
     <div class="tips" id="tip5"><div><ul>
       <li><b>Полная загрузка</b> значит, что принтер печатает эту деталь без остановок, а всё напечатанное продаётся по цене из блока «Одна печать». Это верхняя граница: в реальности часть времени уходит на простой, смену катушек и поиск покупателей.</li>
       <li><b>В копилку</b> идёт то, что остаётся от цены продажи после пластика, электричества, расходников, брака и оплаты вашего времени. Износ принтера сюда не вычитается: это и есть деньги на его окупаемость или замену.</li>
@@ -713,7 +746,7 @@ img[src*="icons/"]{filter:var(--icon-f)}
 
 <div id="pane-knit" hidden>
   <section class="panel">
-    <h2><span class="n"><img src="icons/yarn.png?v=7" alt="" width="44" height="44"></span>Пряжа<button class="q" aria-expanded="false" aria-controls="tipK1" title="Подсказка">?</button></h2>
+    <h2><span class="n"><img src="icons/yarn.png?v=8" alt="" width="44" height="44"></span>Пряжа<button class="q" aria-expanded="false" aria-controls="tipK1" title="Подсказка">?</button></h2>
     <div class="tips" id="tipK1"><div><ul>
       <li><b>Цена, вес и длина мотка</b> есть на этикетке. По длине на 100 г видна толщина: 300+ м тонкая, 150–200 м средняя, меньше 120 м толстая или плюшевая.</li>
       <li><b>Расход</b> проще всего узнать, взвесив готовое изделие или образец. Для первой вещи берите с запасом 10–15%.</li>
@@ -732,7 +765,7 @@ img[src*="icons/"]{filter:var(--icon-f)}
   </section>
 
   <section class="panel">
-    <h2><span class="n"><img src="icons/clock.png?v=7" alt="" width="44" height="44"></span>Работа и наценка<button class="q" aria-expanded="false" aria-controls="tipK2" title="Подсказка">?</button></h2>
+    <h2><span class="n"><img src="icons/clock.png?v=8" alt="" width="44" height="44"></span>Работа и наценка<button class="q" aria-expanded="false" aria-controls="tipK2" title="Подсказка">?</button></h2>
     <div class="tips" id="tipK2"><div><ul>
       <li><b>Время вязания</b> засеките на первом изделии. Для повторов обычно уходит на 20–30% меньше.</li>
       <li><b>Сборка и оформление:</b> пришивание деталей, набивка, вклеивание печатных частей, упаковка.</li>
@@ -749,7 +782,7 @@ img[src*="icons/"]{filter:var(--icon-f)}
   </section>
 
   <section class="panel">
-    <h2><span class="n"><img src="icons/stack.png?v=7" alt="" width="44" height="44"></span>Прочие материалы<button class="q" aria-expanded="false" aria-controls="tipK3" title="Подсказка">?</button></h2>
+    <h2><span class="n"><img src="icons/stack.png?v=8" alt="" width="44" height="44"></span>Прочие материалы<button class="q" aria-expanded="false" aria-controls="tipK3" title="Подсказка">?</button></h2>
     <div class="tips" id="tipK3"><div><ul>
       <li>Всё, что не пластик и не пряжа: электрика (светодиоды, батарейки, провода, выключатели), наполнитель, глазки, фурнитура, магниты, клей, бирки, упаковка.</li>
       <li><b>Цена за штуку:</b> если покупаете упаковкой, делите цену упаковки на количество. Для наполнителя удобно считать долю пачки: 0,2 шт пачки за 300 ₽.</li>
@@ -763,7 +796,7 @@ img[src*="icons/"]{filter:var(--icon-f)}
 
 <div id="pane-ship" hidden>
   <section class="panel">
-    <h2><span class="n"><img src="icons/box.png?v=7" alt="" width="44" height="44"></span>Упаковка<button class="q" aria-expanded="false" aria-controls="tipS1" title="Подсказка">?</button></h2>
+    <h2><span class="n"><img src="icons/box.png?v=8" alt="" width="44" height="44"></span>Упаковка<button class="q" aria-expanded="false" aria-controls="tipS1" title="Подсказка">?</button></h2>
     <div class="tips" id="tipS1"><div><ul>
       <li>Всё, во что заворачиваете и кладёте изделие: коробка или пакет, пупырчатая плёнка, бумага, скотч, наклейка, открытка, визитка.</li>
       <li><b>Цена за штуку:</b> если коробки покупаете пачкой, делите цену пачки на количество.</li>
@@ -779,7 +812,7 @@ img[src*="icons/"]{filter:var(--icon-f)}
   </section>
 
   <section class="panel">
-    <h2><span class="n"><img src="icons/weight.png?v=7" alt="" width="44" height="44"></span>Посылка<button class="q" aria-expanded="false" aria-controls="tipS2" title="Подсказка">?</button></h2>
+    <h2><span class="n"><img src="icons/weight.png?v=8" alt="" width="44" height="44"></span>Посылка<button class="q" aria-expanded="false" aria-controls="tipS2" title="Подсказка">?</button></h2>
     <div class="tips" id="tipS2"><div><ul>
       <li><b>Вес изделия</b> подставляется сам: вес печати плюс расход пряжи. Сверху добавляется вес упаковки.</li>
       <li><b>Габариты</b> — размеры коробки снаружи. По ним считается объёмный вес: длина × ширина × высота в см, делённые на 5000. Многие службы берут деньги за больший из двух весов, реальный или объёмный.</li>
@@ -795,7 +828,7 @@ img[src*="icons/"]{filter:var(--icon-f)}
   </section>
 
   <section class="panel">
-    <h2><span class="n"><img src="icons/truck.png?v=7" alt="" width="44" height="44"></span>Доставка по стране<button class="q" aria-expanded="false" aria-controls="tipS3" title="Подсказка">?</button></h2>
+    <h2><span class="n"><img src="icons/truck.png?v=8" alt="" width="44" height="44"></span>Доставка по стране<button class="q" aria-expanded="false" aria-controls="tipS3" title="Подсказка">?</button></h2>
     <div class="tips" id="tipS3"><div><ul>
       <li><b>Служба</b> подставляет примерные тарифы, страховку и правило объёмного веса. Точную цену лучше один раз посчитать на сайте службы для типичной посылки и вписать сюда.</li>
       <li><b>Направление</b> по умолчанию выключено: тариф берётся как есть. Если отправляете в разные места, включите галочку и задайте множитель для каждого направления по своим реальным отправкам. Например, если посылка через всю страну стоила 900 ₽, а по региону 450 ₽, множитель «через всю страну» 2. Изначально у всех направлений стоит 1, готовых цифр я не подставлял.</li>
@@ -821,7 +854,7 @@ img[src*="icons/"]{filter:var(--icon-f)}
 
 <div id="pane-orders" hidden>
   <section class="panel">
-    <h2><span class="n"><img src="icons/clip.png?v=7" alt="" width="44" height="44"></span>История заказов<button class="q" aria-expanded="false" aria-controls="tipO1" title="Подсказка">?</button></h2>
+    <h2><span class="n"><img src="icons/clip.png?v=8" alt="" width="44" height="44"></span>История заказов<button class="q" aria-expanded="false" aria-controls="tipO1" title="Подсказка">?</button></h2>
     <div class="tips" id="tipO1"><div><ul>
       <li><b>Как добавить заказ:</b> посчитайте изделие на вкладках «Печать», «Вязание» и «Доставка», заполните «Текущий заказ» сверху и нажмите «Добавить в заказы» в блоке «Заказ» под итогом. Если заказ открыт из истории, кнопка обновит его.</li>
       <li>В заказ сохраняются итоговые цифры и все значения полей. Кнопка «Открыть» вернёт их в калькулятор, чтобы пересчитать или повторить заказ.</li>
@@ -860,7 +893,7 @@ img[src*="icons/"]{filter:var(--icon-f)}
     </details>
   </section>
   <section class="panel" id="taxPanel">
-    <h2><span class="n"><img src="icons/angry.png?v=7" alt="" width="44" height="44"></span>Налоги и отчётность<button class="q" aria-expanded="false" aria-controls="tipTax" title="Подсказка">?</button></h2>
+    <h2><span class="n"><img src="icons/angry.png?v=8" alt="" width="44" height="44"></span>Налоги и отчётность<button class="q" aria-expanded="false" aria-controls="tipTax" title="Подсказка">?</button></h2>
     <div class="tips" id="tipTax"><div><ul>
       <li><b>Доход</b> считается по заказам со статусом «Оплачен», по дате, когда статус стал «Оплачен». Отменённые и неоплаченные в доход не входят.</li>
       <li><b>Учитывать налог:</b> из прибыли заказа вычитается налог по вашей ставке. <b>Закладывать в цену</b> добавляет налог сверху: цена = цена без налога ÷ (1 − ставка), округление вверх до 10 ₽. Тогда после уплаты налога у вас остаётся прежняя сумма.</li>
@@ -889,7 +922,7 @@ img[src*="icons/"]{filter:var(--icon-f)}
 <div id="pane-guide" hidden>
   <div class="seg" id="guideSeg" role="tablist"><button type="button" class="chip on" data-seg="mat" role="tab">Материалы</button><button type="button" class="chip" data-seg="set" role="tab">Настройки</button><button type="button" class="chip" data-seg="add" role="tab">Добавки</button><button type="button" class="chip" data-seg="dry" role="tab">Сушка</button><button type="button" class="chip" data-seg="first" role="tab">Первая печать</button><button type="button" class="chip" data-seg="prob" role="tab">Проблемы</button><button type="button" class="chip" data-seg="serv" role="tab">Обслуживание</button><button type="button" class="chip" data-seg="prn" role="tab">Принтеры</button></div>
   <section class="panel gseg" data-seg="mat">
-    <h2><span class="n"><img src="icons/spool.png?v=7" alt="" width="44" height="44"></span>Материалы: что, зачем, плюсы и минусы</h2>
+    <h2><span class="n"><img src="icons/spool.png?v=8" alt="" width="44" height="44"></span>Материалы: что, зачем, плюсы и минусы</h2>
     <div class="tscroll"><table class="gt wide"><thead><tr><th>Пластик</th><th>Для чего (примеры)</th><th>Плюсы</th><th>Минусы</th><th>Свойства</th></tr></thead><tbody><tr><td>PLA</td><td>фигурки, подставки, органайзеры, макеты, декор, учебные модели</td><td>самый простой, почти не коробится, не пахнет, дёшев, огромный выбор цветов</td><td>хрупкий, боится жары (размягчается около 50–60 °C), на солнце стареет</td><td>прочность на разрыв ≈ 57 МПа, эксплуатация −20…+40 °C, усадка 0,4–0,7 % <span class="tg a">среднее</span></td></tr><tr><td>PLA Tough (PLA-S)</td><td>защёлки, крепления, детали с лёгкой нагрузкой</td><td>прочнее обычного PLA на 20–30 %, так же прост</td><td>дороже, температура печати выше</td><td>данные сообщества Bambu <span class="tg c">сообщество</span></td></tr><tr><td>PETG</td><td>ёмкости, защёлки, крепёж, уличные мелочи, чехлы, корпуса</td><td>прочный и вязкий, держит удар, влагостойкий, химически стойкий</td><td>нити при влаге, липнет к гладкой пластине, царапается</td><td>≈ 55 МПа, удлинение до 40 %, размягчение ≈ 80 °C, эксплуатация −40…+70 °C, усадка 0,2 % <span class="tg a">среднее</span></td></tr><tr><td>ABS</td><td>корпуса электроники, детали в тепле, то, что склеивают и шлифуют ацетоном</td><td>ударопрочный, термостойкий, обрабатывается ацетоном</td><td>усадка и коробление, запах, нужен закрытый корпус</td><td>≈ 22 МПа, размягчение ≈ 100 °C, эксплуатация −40…+80 °C, усадка 0,8 % <span class="tg a">среднее</span></td></tr><tr><td>ASA</td><td>улица: кронштейны, садовые и автомобильные детали, вывески</td><td>как ABS, но стоек к ультрафиолету и погоде</td><td>усадка и запах, закрытая камера, вентиляция</td><td>эксплуатация до ≈ 90–100 °C <span class="tg a">среднее</span></td></tr><tr><td>TPU (Flex)</td><td>чехлы, ножки, уплотнители, амортизаторы, браслеты, шины для моделей</td><td>резиноподобный, упругий, износостойкий</td><td>медленная печать, сложен в AMS, мало ретракта</td><td>плавление 220–240 °C, твёрдость 95A у стандартной марки <span class="tg c">сообщество</span></td></tr><tr><td>PA (нейлон)</td><td>шестерни, втулки, петли, нагруженные узлы</td><td>самый износостойкий и прочный среди массовых, скользит</td><td>очень гигроскопичен (сушить), усадка, закрытая камера</td><td>прочность на разрыв 70–85 МПа, до ≈ 120 °C <span class="tg a">среднее</span></td></tr><tr><td>PC</td><td>прочные термостойкие детали, прозрачные крышки</td><td>максимальная прочность и теплостойкость из перечисленных</td><td>очень горячий стол и камера, на P1S только с ограничениями</td><td>до ≈ 110 °C <span class="tg a">среднее</span></td></tr><tr><td>PP</td><td>контейнеры, упаковка, живые петли</td><td>лёгкий, химически стойкий, влагостойкий, нетоксичный</td><td>плохо липнет к столу и между слоями, усадка</td><td>плавление 220–250 °C <span class="tg a">среднее</span></td></tr><tr><td>HIPS</td><td>растворимые в лимонене поддержки для ABS, макеты</td><td>лёгкий, электроизоляционный, хорошо шлифуется</td><td>нужна закрытая камера, запах</td><td>сопло ≈ 230–250 °C <span class="tg a">среднее</span></td></tr><tr><td>PVA, BVOH</td><td>растворимые поддержки к PLA и PETG</td><td>растворяются в воде, сложные внутренние полости</td><td>боятся влаги, дорогие, не со всем сочетаются</td><td>сопло 190–210 °C <span class="tg c">сообщество</span></td></tr><tr><td>PLA с наполнителем (Wood, Ceramo)</td><td>декор: фактура дерева или керамики</td><td>красивая фактура, лёгкая постобработка</td><td>часто нужно сопло крупнее, хрупче обычного PLA</td><td>условия зависят от марки <span class="tg a">среднее</span></td></tr></tbody></table></div>
     <p class="gnote"><span class="tg s">строго</span> опубликовано производителем, <span class="tg c">сообщество</span> из открытых справочников сообщества Bambu, <span class="tg a">среднее</span> типовое значение из общих справочников (3D Скилл, 3DTool, inner.su), зависит от марки. Числа свойств даны для ориентира: у разных производителей они отличаются.</p>
     <h3 class="gh">Быстрый выбор по задаче</h3>
@@ -897,24 +930,24 @@ img[src*="icons/"]{filter:var(--icon-f)}
     <ul class="gtips"><li>Если сомневаетесь, начните с PLA: он прощает ошибки настройки.</li><li>Деталь будет греться (машина, лампа, окно на юг): берите ASA, ABS, PETG или PC, а не PLA.</li><li>Если важна точность посадки, берите PLA или PETG: у ABS и ASA усадка до 0,8 %.</li><li>Для первой гибкой детали возьмите TPU 95A и печатайте медленно.</li></ul>
   </section>
   <section class="panel gseg" data-seg="set">
-    <h2><span class="n"><img src="icons/bolt.png?v=7" alt="" width="44" height="44"></span>Настройки печати (Bambu Lab P1S)</h2>
+    <h2><span class="n"><img src="icons/bolt.png?v=8" alt="" width="44" height="44"></span>Настройки печати (Bambu Lab P1S)</h2>
     <div class="tscroll"><table class="gt wide"><thead><tr><th>Пластик</th><th>Сопло, °C</th><th>Стол, °C</th><th>Пластина</th><th>Обдув</th><th>Условия на P1S</th><th>Данные</th></tr></thead><tbody><tr><td>PLA Basic</td><td>190–230 (Bambu: тест 220)</td><td>45–60 (сообщество 35–45)</td><td>Cool: отлично. Textured PEI и Engineering: хорошо. High Temp: не стоит. Клей не нужен</td><td>100 %</td><td>Верхнюю стеклянную крышку лучше снять или держать дверцу открытой в тёплой комнате: перегрев головки даёт засор</td><td><span class="tg s">строго</span></td></tr><tr><td>PLA Matte</td><td>≈ 220</td><td>≈ 35–45</td><td>как PLA</td><td>100 %</td><td>матовая поверхность скрывает слои</td><td><span class="tg c">сообщество</span></td></tr><tr><td>PLA Silk</td><td>210–240 (Bambu: 235; сообщество: 230)</td><td>45–55</td><td>Cool: отлично, остальные хорошо</td><td>80 %</td><td>медленнее обычного PLA: блеск и натяжение нитей</td><td><span class="tg s">строго</span> <span class="tg c">сообщество</span></td></tr><tr><td>PLA Tough (PLA-S)</td><td>220–230</td><td>35–55</td><td>как PLA</td><td>100 %</td><td>прочнее обычного PLA на 20–30 % по данным сообщества</td><td><span class="tg c">сообщество</span></td></tr><tr><td>PETG, PETG HF</td><td>230–260 (обычный 240–250, HF 240–260)</td><td>60–80 (сообщество 70–80)</td><td>Engineering: отлично. Textured PEI: хорошо. Cool: плохо без клея, клей служит разделителем, иначе PETG может оторвать покрытие</td><td>50–70 %</td><td>Если стол выше 60 °C, снимите верхнюю стеклянную крышку: PETG размягчается при 60–80 °C. HF печатается до ≈ 300 мм/с</td><td><span class="tg s">строго</span> <span class="tg c">сообщество</span></td></tr><tr><td>ABS</td><td>240–270</td><td>90–110 (Bambu: 90–100)</td><td>Engineering: отлично. High Temp: хорошо. Cool не стоит. Нужен клей</td><td>20–40 %</td><td>Закрытый корпус, дверцу и крышку закрыть. Первые слои не обдувать, на крупных деталях кайма (brim). Проветривать помещение</td><td><span class="tg c">сообщество</span></td></tr><tr><td>ASA</td><td>240–260</td><td>90–110 (Bambu: 90–100)</td><td>как ABS, клей нужен</td><td>30–50 %</td><td>как ABS</td><td><span class="tg c">сообщество</span></td></tr><tr><td>TPU 95A</td><td>210–240</td><td>30–50</td><td>Textured PEI: отлично. Остальные хорошо. Клей не нужен</td><td>50–80 %</td><td>Скорость 50–70 % от обычной, ретракт минимальный. Верхнюю крышку снять. Лучше с внешней катушки, чем из AMS</td><td><span class="tg c">сообщество</span></td></tr><tr><td>PA6, PA12</td><td>≈ 270–290 для PA-CF; для чистого PA в источниках нет</td><td>≈ 90–100</td><td>Engineering: отлично. Textured PEI: плохо. Клей обязателен</td><td>0–20 %</td><td>Закрытая камера обязательна, сушить до и во время печати. На P1S PA-CF в таблице совместимости сообщества отмечен как «нет», чистый PA «с ограничениями»</td><td><span class="tg c">сообщество</span> <span class="tg a">среднее</span></td></tr><tr><td>PC</td><td>260–280</td><td>100–120</td><td>High Temp: отлично. Нужен клей</td><td>0–20 %</td><td>Камера 50–60 °C обязательна. P1S греет её пассивно примерно до 50 °C, поэтому «с ограничениями»</td><td><span class="tg c">сообщество</span></td></tr><tr><td>PVA</td><td>190–210</td><td>45–60</td><td>Cool, Engineering, Textured PEI: хорошо. Клей не нужен</td><td>—</td><td>Печатать вместе с PLA или PETG, хранить сухим, растворять в воде</td><td><span class="tg c">сообщество</span></td></tr></tbody></table></div>
     <p class="gnote">Профиль пластика в Bambu Studio подставит точные цифры для марок Bambu; у чужих пластиков берите диапазон с катушки и стартуйте с середины.</p>
     <ul class="gtips"><li>Температура сопла: ниже диапазона слои хуже склеиваются, выше появляются нити и подтёки.</li><li>Температура стола: выше уже липнет лучше, но PLA и PETG при перегреве забивают головку.</li><li>Обдув: PLA любит максимум, ABS и ASA почти без обдува, иначе трескаются и расслаиваются.</li><li>Скорость: на P1S заявлено до 500 мм/с, но качественные детали получаются на умеренных скоростях, гибкий пластик печатайте в разы медленнее.</li><li>Меняйте один параметр за раз и печатайте маленький тестовый образец.</li></ul>
   </section>
   <section class="panel gseg" data-seg="add">
-    <h2><span class="n"><img src="icons/stack.png?v=7" alt="" width="44" height="44"></span>Добавки и варианты</h2>
+    <h2><span class="n"><img src="icons/stack.png?v=8" alt="" width="44" height="44"></span>Добавки и варианты</h2>
     <div class="tscroll"><table class="gt "><thead><tr><th>Добавка</th><th>Что делает</th><th>Что требует</th></tr></thead><tbody><tr><td>CF (углеволокно)</td><td>жёсткость и точность размеров, матовая фактура, меньше усадка</td><td>закалённое сопло (латунь и нержавейка стачиваются), цена выше</td></tr><tr><td>GF (стекловолокно)</td><td>прочность и жёсткость, дешевле CF</td><td>тоже закалённое сопло</td></tr><tr><td>HF (высокий поток)</td><td>печать быстрее и крупнее</td><td>только профиль под такой пластик; не вся серия</td></tr><tr><td>Silk</td><td>глянец и металлический блеск</td><td>медленнее печатать, чувствителен к влаге</td></tr><tr><td>Matte</td><td>матовая поверхность скрывает слои</td><td>обычный режим PLA</td></tr><tr><td>Tough (PLA-S)</td><td>на 20–30 % прочнее обычного PLA</td><td>температура чуть выше</td></tr><tr><td>Sparkle, Marble, Galaxy</td><td>декор: блёстки, мрамор, градиент</td><td>режим как у PLA</td></tr><tr><td>Wood, Ceramo</td><td>фактура дерева или керамики</td><td>часто сопло крупнее, хрупче PLA</td></tr><tr><td>Glow, флуоресцент</td><td>светятся в темноте</td><td>абразивны: быстро стачивают латунь и нержавеющую сталь</td></tr></tbody></table></div>
     <p class="gnote">Строки про Wood, Ceramo и Glow из общих справочников: условия зависят от марки, смотрите этикетку катушки.</p>
     <ul class="gtips"><li>Любой «абразивный» пластик (CF, GF, glow) печатайте закалённым соплом.</li><li>На катушке всегда указаны диапазон сопла и стола: он важнее общих таблиц.</li><li>Один и тот же PETG или PLA разных марок ведёт себя по-разному: после смены марки печатайте пробный образец.</li></ul>
   </section>
   <section class="panel gseg" data-seg="dry">
-    <h2><span class="n"><img src="icons/clock.png?v=7" alt="" width="44" height="44"></span>Сушка и хранение</h2>
+    <h2><span class="n"><img src="icons/clock.png?v=8" alt="" width="44" height="44"></span>Сушка и хранение</h2>
     <div class="tscroll"><table class="gt "><thead><tr><th>Пластик</th><th>Температура, °C</th><th>Время</th><th>Данные</th></tr></thead><tbody><tr><td>PLA, PLA-CF</td><td>65–75 по таблице Bambu (для катушек с пластиковым ободом ниже, чтобы не повело)</td><td>12 ч, катушку переворачивать каждые 6 ч</td><td><span class="tg s">строго</span></td></tr><tr><td>PETG</td><td>≈ 60–70</td><td>≈ 8 ч</td><td><span class="tg c">сообщество</span></td></tr><tr><td>ABS, ASA</td><td>≈ 75–85</td><td>≈ 8 ч</td><td><span class="tg c">сообщество</span></td></tr><tr><td>TPU</td><td>≈ 65–75</td><td>≈ 8 ч</td><td><span class="tg c">сообщество</span></td></tr><tr><td>PC, PA, PAHT</td><td>≈ 75–85</td><td>8–12 ч</td><td><span class="tg c">сообщество</span></td></tr></tbody></table></div>
     <ul class="gtips"><li>Признаки влажного пластика: шипение и пузырьки, тонкие нити, шершавая поверхность, хрупкость.</li><li>Храните катушки в герметичных пакетах или коробках с силикагелем.</li><li>Сушить можно в сушилке для филамента; на P1S допускается сушка на столе под крышкой, но только с контролем температуры.</li><li>Нейлон и PVA сушите до печати и по возможности печатайте из сухого бокса.</li></ul>
   </section>
   <section class="panel gseg" data-seg="first">
-    <h2><span class="n"><img src="icons/clip.png?v=7" alt="" width="44" height="44"></span>Первая печать: чек-лист</h2>
+    <h2><span class="n"><img src="icons/clip.png?v=8" alt="" width="44" height="44"></span>Первая печать: чек-лист</h2>
     <ol class="gl">
       <li><b>Вымойте пластину.</b> Жир с рук главная причина плохого первого слоя. Bambu советует мыть пластину средством для посуды и горячей водой, пальцами рабочую поверхность не трогать.</li>
       <li><b>Возьмите пластину под пластик.</b> У Bambu четыре: Cool Plate (гладкий PEI), Engineering Plate, High Temp Plate и Textured PEI. Какая к чему, смотрите в сегменте «Настройки» и в профиле Bambu Studio.</li>
@@ -926,19 +959,19 @@ img[src*="icons/"]{filter:var(--icon-f)}
     <ul class="gtips"><li>Для первой пробы возьмите небольшую плоскую деталь на 15–20 минут.</li><li>Если сомневаетесь в первом слое, остановите печать сразу: потерянные пять минут дешевле испорченных десяти часов.</li></ul>
   </section>
   <section class="panel gseg" data-seg="prob">
-    <h2><span class="n"><img src="icons/angry.png?v=7" alt="" width="44" height="44"></span>Если пошло не так</h2>
+    <h2><span class="n"><img src="icons/angry.png?v=8" alt="" width="44" height="44"></span>Если пошло не так</h2>
     <div class="tscroll"><table class="gt "><thead><tr><th>Проблема</th><th>Частые причины</th><th>Что сделать</th></tr></thead><tbody><tr><td>Первый слой не липнет</td><td>жир на пластине, не та пластина, быстрый первый слой</td><td>Вымыть пластину, подобрать пластину под пластик, снизить скорость первого слоя, при необходимости клей</td></tr><tr><td>Нити между деталями (stringing)</td><td>влажный пластик, слишком горячее сопло</td><td>Высушить пластик, снизить температуру сопла на 5–10 °C</td></tr><tr><td>Углы отрываются от стола (warping)</td><td>сквозняк, большая площадь, ABS или ASA, холодная камера на старте</td><td>Закрыть дверцу и крышку, добавить «юбку» или кайму (brim), убрать сквозняк. Для ASA и ABS прогреть закрытую камеру перед печатью и не обдувать первые слои <span class="tg c">сообщество</span></td></tr><tr><td>Щёлкает или не подаёт пластик</td><td>засор из-за перегрева головки (горячий стол и закрытая крышка), влажный пластик, изношенное сопло</td><td>Для PLA и TPU снять верхнюю стеклянную крышку, высушить пластик, проверить и при необходимости заменить сопло</td></tr><tr><td>Слои плохо склеены</td><td>низкая температура, сквозняк, влажность</td><td>Поднять температуру на 5–10 °C, закрыть камеру, высушить пластик</td></tr><tr><td>Шипение, пузырьки, шероховатость</td><td>влага в пластике</td><td>Сушить по таблице в сегменте «Сушка»</td></tr><tr><td>«Слоновья нога» (низ расплющен)</td><td>слишком горячий стол или низкая высота первого слоя</td><td>Снизить температуру стола на 5–10 °C, включить компенсацию слоновьей ноги в слайсере <span class="tg a">среднее</span></td></tr><tr><td>Дырки в стенках, пустоты (недоэкструзия)</td><td>влага, засор, слишком низкая температура или слишком высокая скорость</td><td>Высушить пластик, поднять температуру на 5 °C, снизить скорость <span class="tg a">среднее</span></td></tr><tr><td>Сдвиг слоёв</td><td>удар или столкновение головки, слабый ремень, слишком быстрые перемещения</td><td>Проверить ремни и направляющие, снизить скорость и ускорения <span class="tg a">среднее</span></td></tr></tbody></table></div>
     <p class="gnote">Это общие рекомендации по FDM-печати. Подробные разборы и фото ищите в разделе проблем качества печати на вики Bambu Lab.</p>
     <ul class="gtips"><li>Сначала проверьте самое простое: чистая пластина, сухой пластик, правильный профиль.</li><li>Не меняйте несколько настроек сразу: пропадёт понимание, что помогло.</li></ul>
   </section>
   <section class="panel gseg" data-seg="serv">
-    <h2><span class="n"><img src="icons/shield.png?v=7" alt="" width="44" height="44"></span>Обслуживание P1S</h2>
+    <h2><span class="n"><img src="icons/shield.png?v=8" alt="" width="44" height="44"></span>Обслуживание P1S</h2>
     <div class="tscroll"><table class="gt "><thead><tr><th>Что</th><th>Как часто</th><th>Как</th></tr></thead><tbody><tr><td>Ходовой винт оси Z</td><td>раз в 3 месяца</td><td>Убрать пыль и частицы пластика, нанести тонкий слой специальной смазки, опустить и поднять стол несколько раз, чтобы смазка распределилась, лишнее у гайки стереть</td></tr><tr><td>Линейные направляющие Y и Z</td><td>осмотр раз в месяц, защита от коррозии раз в 3 месяца</td><td>Протирать изопропиловым спиртом безворсовой тканью, затем тонкий слой смазки</td></tr><tr><td>Карбоновые стержни оси X</td><td>раз в месяц осмотр</td><td>Только протирать от пыли и обрывков пластика. Не смазывайте их без указания в официальной инструкции</td></tr><tr><td>Печатная пластина</td><td>регулярно</td><td>Мыть средством для посуды и горячей водой, пальцами не трогать</td></tr><tr><td>Сопло</td><td>при засоре или износе</td><td>Менять только через меню принтера (Accessories → Nozzle), при смене диаметра обновить данные сопла на экране</td></tr></tbody></table></div>
     <p class="gnote">По данным вики Bambu Lab (страницы про обслуживание P1 и смазку ходовых винтов). Сроки подходят для регулярной печати; если печатаете редко, ориентируйтесь на пыль и шум.</p>
     <ul class="gtips"><li>Раз в месяц протрите стол и направляющие от пыли, это дольше всего сохраняет точность.</li><li>Печатаете абразивным пластиком (CF, GF): проверяйте сопло чаще.</li></ul>
   </section>
   <section class="panel gseg" data-seg="prn">
-    <h2><span class="n"><img src="icons/print.png?v=7" alt="" width="44" height="44"></span>Принтеры</h2>
+    <h2><span class="n"><img src="icons/print.png?v=8" alt="" width="44" height="44"></span>Принтеры</h2>
     <h3 class="gh">Bambu Lab P1S</h3>
     <div class="tscroll"><table class="gt "><thead><tr><th>Параметр</th><th>Значение</th></tr></thead><tbody><tr><td>Область печати</td><td>256 × 256 × 256 мм</td></tr><tr><td>Корпус</td><td>закрытый, пластик и стекло. Камера активно не подогревается: тепло дают стол и сопло</td></tr><tr><td>Сопло из коробки</td><td>0,4 мм, до 300 °C</td></tr><tr><td>Стол</td><td>до 100 °C</td></tr><tr><td>Скорость и ускорение</td><td>до 500 мм/с и 20 000 мм/с² на инструментальной головке</td></tr><tr><td>Камера</td><td>встроенная: смотреть печать и снимать таймлапс в Bambu Studio или Handy</td></tr><tr><td>Несколько цветов</td><td>через AMS</td></tr></tbody></table></div>
     <p class="gnote">Данные с официальной страницы P1S и из вики Bambu Lab, 30.11.2026. Углепластики и стеклопластики (CF, GF) сильно стачивают сопло: для них нужно закалённое.</p>
@@ -955,12 +988,12 @@ img[src*="icons/"]{filter:var(--icon-f)}
 </div>
 <div id="pane-ideas" hidden>
   <section class="panel">
-    <h2><span class="n"><img src="icons/bulb.png?v=7" alt="" width="44" height="44"></span>Что улучшить</h2>
-    <p class="gnote" style="margin:0 0 var(--s-5)">Чего не хватает, что неудобно, что хочется добавить? Напишите своими словами. Идея попадёт к тому, кто делает калькулятор, и он будет периодически разбирать их.</p>
-    <div class="inp ta"><textarea id="ideaText" maxlength="2000" placeholder="Например: хочу, чтобы в заказе была фотография изделия" aria-label="Что улучшить"></textarea></div>
+    <h2><span class="n"><img src="icons/bulb.png?v=8" alt="" width="44" height="44"></span><span id="ideaTitle">Чего вам не хватает?</span></h2>
+    <p class="gnote" id="ideaIntro" style="margin:0 0 var(--s-5)">Этот калькулятор делают лично для вас, поэтому ваше мнение здесь главное. Что неудобно, что раздражает, что хочется поменять или добавить? Пишите как есть и не стесняйтесь в выражениях: «мне это не нравится», «это странно», «хочу вот так». Самые прямые слова помогают больше всего, а глупых идей здесь не бывает. Всё приходит сразу автору, и он читает каждое сообщение.</p>
+    <div class="inp ta"><textarea id="ideaText" maxlength="2000" placeholder="Пишите всё, что думаете. Например: «мне неудобно, что…», «хочу, чтобы…», «а можно сделать так…»" aria-label="Ваша идея или замечание"></textarea></div>
     <div class="ofoot"><button class="chip on ic" id="ideaSend" type="button"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M227.32,28.68a16,16,0,0,0-15.66-4.08l-.15,0L19.57,82.84a16,16,0,0,0-2.49,29.8L102,154l41.3,84.87A15.86,15.86,0,0,0,157.74,248q.69,0,1.38-.06a15.88,15.88,0,0,0,14-11.51l58.2-191.94c0-.05,0-.1,0-.15A16,16,0,0,0,227.32,28.68ZM157.83,231.85l-.05.14,0-.07-40.06-82.3,48-48a8,8,0,0,0-11.31-11.31l-48,48L24.08,98.25l-.07,0,.14,0L216,40Z"/></svg>Отправить идею</button><span class="gnote" id="ideaCount" style="margin:0">0 из 2000</span></div>
     <p class="gnote" id="ideaMsg" hidden></p>
-    <h3 class="gh">Ваши последние идеи</h3>
+    <h3 class="gh">Что вы уже написали</h3>
     <div id="ideaList"></div>
   </section>
 </div>
@@ -1038,9 +1071,17 @@ img[src*="icons/"]{filter:var(--icon-f)}
     <div class="chint" id="cbBuyer" hidden></div>
     </div>
     <div class="fsave" id="saveBox">
+    <div class="obhead"><span class="obt">Заказ</span><span class="otag" id="ordTag"></span></div>
+    <div class="obfields">
+      <div class="of-name"><label for="ordName">Что за изделие</label><div class="inp"><input id="ordName" type="text" placeholder="Например, зайка с подставкой"></div></div>
+      <div><label for="ordCustomer">Покупатель</label><div class="inp"><input id="ordCustomer" type="text" placeholder="Имя или ник"></div></div>
+      <div><label for="ordStatus">Статус</label><div class="inp"><select id="ordStatus"></select></div></div>
+      <div class="of-note"><label for="ordNote">Заметка</label><div class="inp"><input id="ordNote" type="text" placeholder="Цвет, срок, адрес…"></div></div>
+    </div>
     <div class="oname-line" id="ordLine"></div>
     <div class="osum-line" id="ordSum"></div>
     <button class="savebtn ic" id="ordSave" type="button"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M219.31,72,184,36.69A15.86,15.86,0,0,0,172.69,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V83.31A15.86,15.86,0,0,0,219.31,72ZM168,208H88V152h80Zm40,0H184V152a16,16,0,0,0-16-16H88a16,16,0,0,0-16,16v56H48V48H172.69L208,83.31ZM160,72a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h56A8,8,0,0,1,160,72Z"/></svg>Добавить в заказы</button>
+    <div class="ordcard" id="ordCardBox"></div>
     <div class="chint" id="ordMsg" hidden></div>
     </div>
   </div>
@@ -1240,16 +1281,19 @@ function tabFade(){const tb=document.querySelector(".tabs"),bar=document.querySe
 (function(){const tb=document.querySelector(".tabs");if(tb){tb.addEventListener("scroll",tabFade,{passive:true});window.addEventListener("resize",tabFade);setTimeout(tabFade,60);if(document.fonts&&document.fonts.ready)document.fonts.ready.then(tabFade);}})();
 function moveInd(anim){
   const tb=document.querySelector(".tabs"),ind=$("tabInd"),a=document.querySelector(".tab.on");
+  if(ind)ind.style.opacity=(a&&!a.hidden)?"1":"0";
   if(!tb||!ind||!a||a.hidden)return;
   ind.style.setProperty("--x",a.offsetLeft+"px");ind.style.setProperty("--w",a.offsetWidth+"px");
   if(anim)ind.classList.add("go");
 }
 window.addEventListener("resize",()=>moveInd(false));
 function setTab(t){
+  if(window.enterPulse)enterPulse();
   const ok=k=>k==="orders"||k==="guide"||k==="ideas"||state.parts[k];
   document.querySelectorAll(".tab").forEach(b=>b.hidden=!ok(b.dataset.tab));
   if(!["print","knit","ship","orders","guide","ideas"].includes(t)||!ok(t))t=PARTS.map(p=>p[0]).find(ok)||"orders";
   state.tab=t;
+  if($("ideasBtn"))$("ideasBtn").classList.toggle("on",t==="ideas");
   document.querySelectorAll(".tab").forEach(b=>b.classList.toggle("on",b.dataset.tab===state.tab));
   [["print","pane-print","rcPrint"],["knit","pane-knit","rcItem"],["ship","pane-ship","rcShip"],["orders","pane-orders",null],["guide","pane-guide",null],["ideas","pane-ideas",null]].forEach(([k,p,r])=>{$(p).hidden=state.tab!==k;if(r)$(r).hidden=state.tab!==k;});
   document.querySelector(".grid").classList.toggle("solo",["orders","guide","ideas"].includes(state.tab));
@@ -1536,7 +1580,7 @@ async function sync(){
   if(!syncUrl||syncing)return;
   syncing=true; syncUI();
   try{
-    const j=await api(); userName=j.user||""; ls.set("p3duser",userName); const changed=mergeRemote(j.orders||[]);
+    const j=await api(); userName=j.user||""; ls.set("p3duser",userName); ideaTexts(); const changed=mergeRemote(j.orders||[]);
     await pushQueue(); sendIdeas();
     lastSync=new Date().toISOString(); ls.set("p3dlast",lastSync); syncErr="";
     localStorage.setItem("p3dorders",JSON.stringify(orders)); saveQueue(); badge();
@@ -1622,13 +1666,13 @@ $("newOrder").onclick=()=>{
 $("ordSave").onclick=()=>{
   calc();
   const name=state.ordName.trim();
-  if(!name){window.scrollTo({top:0,behavior:"smooth"});fieldErr($("ordName"),"Впишите, что за изделие");return;}
+  if(!name){$("saveBox").scrollIntoView({behavior:"smooth",block:"center"});fieldErr($("ordName"),"Впишите, что за изделие");setTimeout(()=>$("ordName").focus({preventScroll:true}),350);return;}
   const snap=JSON.parse(JSON.stringify(state)); delete snap.tab; delete snap.myPrinters; TAXK.forEach(k=>delete snap[k]);
   const data={name,customer:state.ordCustomer.trim(),status:state.ordStatus,note:state.ordNote.trim(),
     cost:Math.round(lastTot.cost*100)/100,sale:lastTot.sale,tax:lastTot.tax,parts:{print:lastTot.print,knit:lastTot.knit,ship:lastTot.ship},buyerDelivery:lastTot.buyerDelivery,snap};
   const o=curOrder();
   if(o){Object.assign(o,data);touch(o);}
-  else{const id=String(Date.now());const n=Object.assign({id,date:new Date().toISOString()},data);orders.push(n);state.curOrderId=id;touch(n);}
+  else{const id=String(Date.now());const n=Object.assign({id,date:new Date().toISOString()},data);if(cardDraft){n.card=cardDraft;cardDraft=null;}orders.push(n);state.curOrderId=id;touch(n);}
   saveOrders(); calc(); syncSoon(); lastAdded=(curOrder()||{}).id||lastAdded;
   const where=!syncUrl?" Таблица не подключена: заказ только на этом устройстве.":navigator.onLine?" Отправляю в таблицу.":" Нет сети: уйдёт в таблицу, когда она появится.";
   $("ordMsg").hidden=false; $("ordMsg").textContent=`${o?"Обновлено":"Добавлено в заказы"}: «${name}» за ${fmt(lastTot.sale)} ₽. Смотрите во вкладке «Заказы».${where}`;
@@ -1736,7 +1780,7 @@ function initTax(){
   renderTax();
 }
 
-const PULSE=["total","sale","cbBigC","cbBigS","itTotal","itSale","shTotal","shSale","dkSale"];
+const PULSE=["total","sale","cbBigC","cbBigS","itTotal","itSale","shTotal","shSale","dkSale","dkCost","perPiece"];
 function initPulse(){
   const mo=new MutationObserver(ms=>ms.forEach(m=>{const el=m.target.nodeType===1?m.target:m.target.parentElement;const host=PULSE.map($).find(h=>h&&h.contains(el));
     if(!host)return; const t=host.textContent; if(host._last===t)return; const first=host._last===undefined; host._last=t; if(first)return;
@@ -1793,9 +1837,12 @@ function toast(msg){const t=$("toast");if(!t)return;t.textContent=msg;t.hidden=f
 /* ---------- Что улучшить: идеи уходят в лист suggest ---------- */
 let ideas=ls.get("p3dideas",[]);
 const saveIdeas=()=>ls.set("p3dideas",ideas);
+function firstName(){return (userName||"").trim().split(/\s+/)[0].replace(/[^\p{L}\p{N}-]/gu,"");}
+function ideaTexts(){const n=firstName(),t=$("ideaTitle");if(t)t.textContent=n?`${n}, чего вам не хватает?`:"Чего вам не хватает?";}
 function renderIdeas(){
+  ideaTexts();
   const el=$("ideaList"); if(!el)return;
-  el.innerHTML=ideas.length?ideas.slice(0,6).map(i=>`<div class="idea"><div class="m"><span>${dfmt(i.ts)} · ${i.sent?"отправлено":"ждёт отправки"}</span><button type="button" class="idel" data-iid="${esc(i.id)}" aria-label="Убрать идею из списка на этом устройстве" title="${i.sent?"Убрать из этого списка. В таблице идея останется.":"Не отправлять и убрать"}">Убрать</button></div><div class="t">${esc(i.text)}</div></div>`).join(""):`<div class="oempty">Пока ничего. Первая идея может изменить калькулятор.</div>`;
+  el.innerHTML=ideas.length?ideas.slice(0,6).map(i=>`<div class="idea"><div class="m"><span>${dfmt(i.ts)} · ${i.sent?"отправлено":"ждёт отправки"}</span><button type="button" class="idel" data-iid="${esc(i.id)}" aria-label="Убрать идею из списка на этом устройстве" title="${i.sent?"Убрать из этого списка. В таблице идея останется.":"Не отправлять и убрать"}">Убрать</button></div><div class="t">${esc(i.text)}</div></div>`).join(""):`<div class="oempty">Пока пусто. Первая же ваша мысль может изменить калькулятор, не держите её в себе.</div>`;
   $("ideaCount").textContent=`${$("ideaText").value.length} из 2000`;
 }
 async function sendIdeas(){
@@ -1806,19 +1853,19 @@ async function sendIdeas(){
   for(const i of pend){try{const j=await api({suggest:{id:i.id,ts:i.ts,text:i.text}});if(!j.suggest){oldScript=true;break;}i.sent=true;done++;}catch(e){break;}}
   saveIdeas(); renderIdeas();
   const m=$("ideaMsg");
-  if(done){if(m){m.hidden=false;m.textContent="Идея отправлена в таблицу. Спасибо!";}toast(done>1?`Отправлено идей: ${done}. Спасибо!`:"Идея отправлена. Спасибо!");}
-  else if(oldScript&&m){m.hidden=false;m.textContent="Таблица пока не принимает идеи: её скрипт нужно обновить. Идея сохранена на этом устройстве и уйдёт сама после обновления.";}
+  if(done){if(m){m.hidden=false;m.textContent="Спасибо, это очень помогает. Ваша идея уже у автора.";}toast(done>1?`Отправлено идей: ${done}. Спасибо, это очень помогает!`:"Ваша идея у автора. Спасибо!");}
+  else if(oldScript&&m){m.hidden=false;m.textContent="Таблица пока не принимает идеи: её скрипт нужно обновить. Ваша идея сохранена на этом устройстве и отправится сама, повторять ничего не нужно.";}
 }
 function initIdeas(){
   $("ideaList").addEventListener("click",e=>{const b=e.target.closest(".idel");if(!b)return;ideas=ideas.filter(i=>i.id!==b.dataset.iid);saveIdeas();renderIdeas();toast("Идея убрана из списка на этом устройстве");});
   $("ideaText").addEventListener("input",e=>{clearErr(e.target);$("ideaCount").textContent=`${e.target.value.length} из 2000`;});
   $("ideaSend").onclick=()=>{
     const el=$("ideaText"), t=el.value.trim();
-    if(t.length<3){fieldErr(el,"Напишите хотя бы пару слов");return;}
+    if(t.length<3){fieldErr(el,"Напишите хотя бы пару слов, даже самых простых");return;}
     ideas.unshift({id:"i"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),ts:new Date().toISOString(),text:t.slice(0,2000),sent:false});
     ideas=ideas.slice(0,50); saveIdeas(); el.value="";
     const m=$("ideaMsg"); m.hidden=false;
-    m.textContent=syncUrl?(navigator.onLine?"Спасибо. Отправляю идею в таблицу.":"Спасибо. Нет сети: идея сохранена и уйдёт, когда она появится."):"Спасибо. Таблица не подключена: идея сохранена на этом устройстве и уйдёт после подключения.";if(!syncUrl)toast("Идея сохранена на этом устройстве");
+    m.textContent=syncUrl?(navigator.onLine?"Спасибо! Отправляю вашу идею автору.":"Спасибо! Сети сейчас нет: идея сохранена и отправится сама, как только она появится."):"Спасибо. Таблица не подключена: идея сохранена на этом устройстве и уйдёт после подключения.";if(!syncUrl)toast("Идея сохранена на этом устройстве");
     renderIdeas(); sendIdeas();
   };
   renderIdeas();
@@ -1891,10 +1938,11 @@ function initModals(){
 
 /* ---------- Открытка A5 ---------- */
 const CARD_W=1240, CARD_H=1754;           // A5 при ≈ 212 точках на дюйм
-const LOGOS=["yarn","print","box","book","piggy","shield","clock","truck"];
+const LOGO_RU={"yarn": "Клубок", "print": "Принтер", "box": "Коробка", "book": "Книга", "piggy": "Копилка", "shield": "Щит", "clock": "Часы", "truck": "Грузовик", "toys/ball": "Мяч", "toys/balloon_air": "Воздушный шар с корзиной", "toys/balloon": "Шарик", "toys/blocks": "Кубики", "toys/boat": "Кораблик", "toys/bunny": "Зайка", "toys/cactus": "Кактус", "toys/car": "Машинка", "toys/castle": "Замок", "toys/cat": "Котик", "toys/cloud": "Облачко", "toys/crab": "Краб", "toys/crown": "Корона", "toys/cupcake": "Кекс", "toys/dino": "Динозавр", "toys/dog": "Собачка", "toys/duck": "Уточка", "toys/flower": "Цветок", "toys/frog": "Лягушка", "toys/gear": "Шестерёнка", "toys/gift": "Подарок", "toys/heart": "Сердце", "toys/house": "Домик", "toys/key": "Ключ", "toys/kite": "Воздушный змей", "toys/lighthouse": "Маяк", "toys/owl": "Сова", "toys/pawn": "Пешка", "toys/penguin": "Пингвин", "toys/pine": "Ёлочка", "toys/plane": "Самолёт", "toys/robot": "Робот", "toys/rocket": "Ракета", "toys/snowman": "Снеговик", "toys/star": "Звезда", "toys/tank": "Танк", "toys/teddy": "Мишка", "toys/train": "Паровозик", "toys/truck2": "Грузовик", "toys/turtle": "Черепаха", "toys/ufo": "Тарелка", "toys/vase": "Ваза"};
+const LOGOS=["yarn","print","box","book","piggy","shield","clock","truck","toys/ball","toys/balloon","toys/balloon_air","toys/blocks","toys/boat","toys/bunny","toys/cactus","toys/car","toys/castle","toys/cat","toys/cloud","toys/crab","toys/crown","toys/cupcake","toys/dino","toys/dog","toys/duck","toys/flower","toys/frog","toys/gear","toys/gift","toys/heart","toys/house","toys/key","toys/kite","toys/lighthouse","toys/owl","toys/pawn","toys/penguin","toys/pine","toys/plane","toys/robot","toys/rocket","toys/snowman","toys/star","toys/tank","toys/teddy","toys/train","toys/truck2","toys/turtle","toys/ufo","toys/vase"];
 const iconCache={};
-const iconImg=n=>iconCache[n]||(iconCache[n]=new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=`icons/${n}.png?v=6`;}));
-let cardOrder=null, cardData=null, cardPrevT=null, cardSaveT=null;
+const iconImg=n=>iconCache[n]||(iconCache[n]=new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=`icons/${n}.png?v=8`;}));
+let cardOrder=null, cardData=null, cardPrevT=null, cardSaveT=null, cardDraft=null;
 function defaultCard(o){
   const tpl=ls.get("p3dcardtpl",null);
   const base={title:"Спасибо за заказ!",greeting:"{customer}, спасибо, что выбрали ручную работу. Изделие «{item}» сделано специально для вас. Надеюсь, оно будет радовать вас каждый день.",signature:"С теплом",logo:(o.parts&&o.parts.knit&&(o.parts.knit[0]||o.parts.knit[1]))?"yarn":"print",showDate:true,showParts:true,showPrice:false,
@@ -1902,6 +1950,10 @@ function defaultCard(o){
   return Object.assign(base,tpl||{});
 }
 function tintIcon(img,deg){
+  const gid=document.documentElement.getAttribute("data-scheme"),gst=GRADS[gid];
+  if(img&&gst){const c=document.createElement("canvas");c.width=img.naturalWidth;c.height=img.naturalHeight;const g=c.getContext("2d");g.drawImage(img,0,0);
+    const gr=g.createLinearGradient(0,0,c.width,c.height);gst.forEach((col,i)=>gr.addColorStop(i/(gst.length-1),col));
+    g.globalCompositeOperation="color";g.fillStyle=gr;g.fillRect(0,0,c.width,c.height);g.globalCompositeOperation="destination-in";g.drawImage(img,0,0);return c;}
   if(!img||!deg)return img;
   const c=document.createElement("canvas");c.width=img.naturalWidth;c.height=img.naturalHeight;const g=c.getContext("2d");g.drawImage(img,0,0);
   const d=g.getImageData(0,0,c.width,c.height),px=d.data,a=deg*Math.PI/180,cs=Math.cos(a),sn=Math.sin(a);
@@ -1960,7 +2012,7 @@ async function drawCard(cv,o,d){
   x.fillStyle=cream; x.fillRect(0,0,W,H);
   x.strokeStyle=ink; x.lineWidth=4; x.strokeRect(pg,pg,W-2*pg,H-2*pg);
   x.strokeStyle=soft; x.lineWidth=2; x.strokeRect(pg+22,pg+22,W-2*pg-44,H-2*pg-44);
-  x.fillStyle=acc; x.fillRect(cxm-60,pg-3,120,10);
+  {const cs=getComputedStyle(document.documentElement),g=[1,2,3].map(i=>cs.getPropertyValue('--g'+i).trim()).filter(Boolean);let fs=acc;if(g.length===3&&!(g[0]===g[1]&&g[1]===g[2])){const gr=x.createLinearGradient(cxm-60,0,cxm+60,0);gr.addColorStop(0,g[0]);gr.addColorStop(.5,g[1]);gr.addColorStop(1,g[2]);fs=gr;}x.fillStyle=fs;x.fillRect(cxm-60,pg-3,120,10);}
   layout(f,true);
   // подпись
   const fy=H-pg-footH/2+10;
@@ -1973,7 +2025,7 @@ function renderCardForm(){
   $("cdForm").innerHTML=`
     <div><label>Заголовок</label><div class="inp"><input id="cdT" data-ck="title" type="text" value="${esc(d.title)}"></div></div>
     <div><label>Текст благодарности</label><div class="inp ta"><textarea data-ck="greeting" rows="4">${esc(d.greeting)}</textarea></div><div class="hint">Можно использовать {customer}, {item} и {date}: имя покупателя, название изделия и дату заказа.</div></div>
-    <div><label>Логотип</label><div class="logos" id="cdLogos">${LOGOS.map(n=>`<button type="button" data-logo="${n}" class="${d.logo===n?"on":""}" aria-label="Логотип ${n}"><img src="icons/${n}.png?v=6" alt=""></button>`).join("")}</div></div>
+    <div><label>Логотип</label><div class="logos" id="cdLogos">${LOGOS.map(n=>`<button type="button" data-logo="${n}" class="${d.logo===n?"on":""}" aria-label="${LOGO_RU[n]||n}" title="${LOGO_RU[n]||n}"><img src="icons/${n}.png?v=8" alt=""></button>`).join("")}</div></div>
     <div><div class="lbl" style="margin-bottom:var(--s-3)">Дополнительная информация для покупателя</div>
       ${d.fields.map((fl,i)=>`<div class="cfield"><div class="top"><div class="inp"><input data-fi="${i}" data-fk="l" type="text" value="${esc(fl.l)}" placeholder="Название поля" aria-label="Название поля"></div><button class="chip ic" type="button" data-rm="${i}" aria-label="Убрать поле">${phSvg("x")}</button></div><div class="inp ta"><textarea data-fi="${i}" data-fk="t" rows="3" placeholder="Текст поля" aria-label="Текст поля">${esc(fl.t)}</textarea></div></div>`).join("")}
       <div class="ofoot"><button class="chip ic" id="cdAdd" type="button">${phSvg("plus")}Добавить поле</button></div></div>
@@ -1987,13 +2039,23 @@ function scheduleCard(){
     const r=await drawCard($("cardCanvas"),cardOrder,cardData);
     const w=$("cdWarn"); w.hidden=r.fits; if(!r.fits)w.textContent="Текст не помещается на A5 даже в мелком шрифте. Сократите поля или текст благодарности.";
   },120);
-  clearTimeout(cardSaveT); cardSaveT=setTimeout(()=>{cardOrder.card=JSON.parse(JSON.stringify(cardData));touch(cardOrder);saveOrders();syncSoon();},800);
+  clearTimeout(cardSaveT); cardSaveT=setTimeout(()=>{const real=orders.find(x=>x.id===cardOrder.id);if(real){real.card=JSON.parse(JSON.stringify(cardData));touch(real);saveOrders();syncSoon();}else cardDraft=JSON.parse(JSON.stringify(cardData));},800);
 }
 function openCardModal(o,opener){
   cardOrder=o; cardData=JSON.parse(JSON.stringify(o.card||defaultCard(o)));
   $("cdTitle").textContent=o.name||"Открытка";
   renderCardForm(); scheduleCard(); openModal("cardModal",opener);
 }
+
+/* Открытка прямо из расчёта, без захода в историю */
+(function(){const box=$("ordCardBox");if(!box)return;
+  box.innerHTML=`<button class="chip ic" id="ordCard" type="button">${phSvg("envelope-simple")}Открытка для покупателя</button>`;
+  $("ordCard").onclick=()=>{calc();
+    const cur=curOrder(), n=(state.ordName||"").trim();
+    const draft=Object.assign({},cur||{},{id:cur?cur.id:"draft",name:n||(cur&&cur.name)||"Новый заказ",customer:(state.ordCustomer||"").trim(),date:cur?cur.date:new Date().toISOString(),sale:lastTot.sale,cost:lastTot.cost,parts:{print:lastTot.print,knit:lastTot.knit,ship:lastTot.ship}});
+    if(!cur&&cardDraft)draft.card=cardDraft;
+    openCardModal(draft,$("ordCard"));};
+})();
 function pdfFromJpeg(jpg,w,h){
   const enc=new TextEncoder(), parts=[], offs=[]; let off=0;
   const push=u=>{parts.push(u);off+=u.length;}, str=t=>push(enc.encode(t));
@@ -2074,18 +2136,38 @@ initPulse();
 pickTitle();
 
 /* ---------- Тема и первый вход ---------- */
-function swapGuard(fn){const h=document.documentElement;h.classList.add("swap");fn();clearTimeout(swapGuard.t);swapGuard.t=setTimeout(()=>h.classList.remove("swap"),1800);}
+
+/* html.enter: порядок появления только при загрузке и смене вкладки */
+(function(){const h=document.documentElement;h.classList.add("enter");let t;window.enterPulse=()=>{h.classList.add("enter");clearTimeout(t);t=setTimeout(()=>h.classList.remove("enter"),1400);};enterPulse();})();
+document.addEventListener("input",e=>{const i=e.target;if(!i||!i.matches||!i.matches(".inp input[type=number]"))return;const w=i.closest(".inp");w.classList.remove("bump");void w.offsetWidth;w.classList.add("bump");clearTimeout(w._b);w._b=setTimeout(()=>w.classList.remove("bump"),420);});
+
+$("ideasBtn").onclick=()=>{setTab("ideas");window.scrollTo({top:0,behavior:"smooth"});};
+function swapGuard(fn){const h=document.documentElement;h.classList.add("swap");
+  const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
+  if(document.startViewTransition&&!reduce){try{document.startViewTransition(()=>{fn();});}catch(e){fn();}}else fn();
+  clearTimeout(swapGuard.t);swapGuard.t=setTimeout(()=>h.classList.remove("swap"),2200);}
 function themeNow(){const t=document.documentElement.getAttribute("data-theme");return t||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");}
 function themeUI(){const d=themeNow()==="dark";$("themeBtn").classList.toggle("sun",d);$("themeBtn").setAttribute("aria-pressed",d);const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=d?"#16130f":"#f4efe4";}
 $("themeBtn").onclick=()=>{const n=themeNow()==="dark"?"light":"dark";swapGuard(()=>{document.documentElement.setAttribute("data-theme",n);ls.set("p3dtheme",n);themeUI();});};
 themeUI();
 
 
-const SCHEMES=[["terracotta","Терракот","#e8552d",0],["sage","Шалфей","#4f8561",126],["sky","Небо","#3f7fc0",196],["lavender","Лаванда","#7c64b8",244],["rose","Роза","#c7506f",326],["ochre","Охра","#b9791a",24],["mint","Мята","#2a8f83",159]];
+const SCHEMES=[["terracotta","Терракот","#e8552d",0],["sage","Шалфей","#4f8561",126],["sky","Небо","#3f7fc0",196],["lavender","Лаванда","#7c64b8",244],["rose","Роза","#c7506f",326],["ochre","Охра","#b9791a",24],["mint","Мята","#2a8f83",159],["sunset","Закат","linear-gradient(135deg,#e9834a,#d4487f,#7c5ac7)",317],["aurora","Аврора","linear-gradient(135deg,#2a8f83,#3f7fc0,#7c64b8)",196],["peach","Персик","linear-gradient(135deg,#e9954f,#e1625f,#c7506f)",350],["rainbow","Радуга","linear-gradient(135deg,#d9577a,#d28a3a,#4f9a78,#3f7fc0,#7c64b8)",352],["iridescent","Перелив","linear-gradient(135deg,#2a8f83,#7c64b8,#c7506f)",244]];
+const GRADS={sunset:["#e9834a","#d4487f","#7c5ac7"],aurora:["#2a8f83","#3f7fc0","#7c64b8"],peach:["#e9954f","#e1625f","#c7506f"],rainbow:["#d9577a","#d28a3a","#4f9a78","#3f7fc0","#7c64b8"],iridescent:["#2a8f83","#7c64b8","#c7506f"]};
+function gradFilter(){
+  const id=document.documentElement.getAttribute("data-scheme"),st=GRADS[id];let svg=document.getElementById("icGradSvg");
+  if(!st){document.documentElement.removeAttribute("data-grad");if(svg)svg.remove();return;}
+  document.documentElement.setAttribute("data-grad","1");
+  const stops=st.map((c,i)=>`<stop offset='${Math.round(i/(st.length-1)*100)}%' stop-color='${c}'/>`).join("");
+  const uri="data:image/svg+xml,"+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' preserveAspectRatio='none'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>${stops}</linearGradient></defs><rect width='100' height='100' fill='url(#g)'/></svg>`);
+  const html=`<svg id="icGradSvg" width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="icGrad" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feImage href="${uri}" preserveAspectRatio="none" result="g"/><feBlend in="g" in2="SourceGraphic" mode="color" result="b"/><feComposite in="b" in2="SourceGraphic" operator="in"/></filter></svg>`;
+  if(svg)svg.remove();document.body.insertAdjacentHTML("beforeend",html);
+}
 function schemeNow(){return document.documentElement.getAttribute("data-scheme")||"terracotta";}
 function schemeUI(){const cur=schemeNow();$("schemes").innerHTML='<span>Цветовая схема</span>'+SCHEMES.map(([id,name,col])=>`<button type="button" class="sw" data-sc="${id}" style="--c:${col}" aria-label="${name}" title="${name}" aria-pressed="${id===cur}"></button>`).join("");}
-$("schemes").addEventListener("click",e=>{const b=e.target.closest(".sw");if(!b)return;const id=b.dataset.sc;swapGuard(()=>{if(id==="terracotta")document.documentElement.removeAttribute("data-scheme");else document.documentElement.setAttribute("data-scheme",id);ls.set("p3dscheme",id==="terracotta"?"":id);schemeUI();});});
+$("schemes").addEventListener("click",e=>{const b=e.target.closest(".sw");if(!b)return;const id=b.dataset.sc;swapGuard(()=>{if(id==="terracotta")document.documentElement.removeAttribute("data-scheme");else document.documentElement.setAttribute("data-scheme",id);ls.set("p3dscheme",id==="terracotta"?"":id);gradFilter();schemeUI();});});
 schemeUI();
+
 function calmUI(){const on=document.documentElement.getAttribute("data-mode")==="calm";const b=$("calmBtn");if(b){b.textContent=on?"Включить дофамин":"Выключить дофамин";b.setAttribute("aria-pressed",on);}requestAnimationFrame(()=>moveInd(false));}
 $("calmBtn").onclick=()=>{const on=document.documentElement.getAttribute("data-mode")==="calm";swapGuard(()=>{if(on)document.documentElement.removeAttribute("data-mode");else document.documentElement.setAttribute("data-mode","calm");ls.set("p3dcalm",!on);calmUI();});};
 calmUI();
@@ -2095,7 +2177,7 @@ function intro(){
   ls.set("p3dintro",true);
   const el=document.createElement("div"); el.className="intro"; el.setAttribute("role","presentation");
   const word="Калькулятор изделия";
-  el.innerHTML='<div class="ib"><img src="icons/print.png?v=7" alt="" width="128" height="128"><h2>'+[...word].map((c,k)=>'<i style="--k:'+k+'">'+(c===" "?"&nbsp;":c)+'</i>').join("")+'</h2><div class="il"></div><p>Печать, вязание, доставка. Всё посчитаем честно.</p></div><div class="skip">Нажмите в любом месте, чтобы продолжить</div>';
+  el.innerHTML='<div class="ib"><img src="icons/print.png?v=8" alt="" width="128" height="128"><h2>'+[...word].map((c,k)=>'<i style="--k:'+k+'">'+(c===" "?"&nbsp;":c)+'</i>').join("")+'</h2><div class="il"></div><p>Печать, вязание, доставка. Всё посчитаем честно.</p></div><div class="skip">Нажмите в любом месте, чтобы продолжить</div>';
   document.body.appendChild(el);
   let done=false; const end=()=>{if(done)return;done=true;el.classList.add("out");setTimeout(()=>el.remove(),1100);};
   el.addEventListener("click",end); document.addEventListener("keydown",e=>{if(!["Shift","Meta","Control","Alt","CapsLock","Tab"].includes(e.key))end();});

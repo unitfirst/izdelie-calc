@@ -1,0 +1,18 @@
+import { chromium } from "playwright-core";
+import http from "http"; import fs from "fs"; import path from "path";
+const ROOT=process.argv[2],OUT=process.argv[3];
+const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split("?")[0]);if(p==="/")p="/index.html";const f=path.join(ROOT,p);if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{"Content-Type":f.endsWith(".html")?"text/html; charset=utf-8":f.endsWith(".woff2")?"font/woff2":f.endsWith(".png")?"image/png":"application/octet-stream"});r.end(fs.readFileSync(f));}).listen(8156);
+const b=await chromium.launch({channel:"chrome",headless:true});
+const p=await (await b.newContext({viewport:{width:1280,height:900}})).newPage(); const errs=[]; p.on("pageerror",e=>errs.push(String(e)));
+await p.addInitScript(()=>{try{localStorage.setItem("p3dintro","true")}catch(e){}});
+await p.goto("http://localhost:8156/index.html"); await p.waitForTimeout(1200);
+await p.click("#newOrder").catch(()=>{}); 
+p.on("dialog",d=>d.accept()); await p.click("#newOrder"); await p.waitForTimeout(500);
+await p.fill("#ordName","Лисичка"); await p.fill("#ordCustomer","Маша"); await p.fill("#weight","50"); await p.waitForTimeout(300);
+await p.locator("#ordCard").scrollIntoViewIfNeeded(); await p.click("#ordCard"); await p.waitForTimeout(1500);
+console.log("окно открытки открыто:",await p.locator("#cardModal:not([hidden])").count()===1,"заголовок:",await p.textContent("#cdTitle"));
+await p.locator('#cdLogos button[data-logo="toys/dino"]').click(); await p.waitForTimeout(1200);
+await p.keyboard.press("Escape"); await p.waitForTimeout(500);
+await p.click("#ordSave"); await p.waitForTimeout(500);
+console.log("карточка у сохранённого заказа:",await p.evaluate(()=>{const o=JSON.parse(localStorage.getItem("p3dorders")).find(x=>x.name==="Лисичка");return o&&o.card&&o.card.logo}),errs);
+await b.close(); srv.close();

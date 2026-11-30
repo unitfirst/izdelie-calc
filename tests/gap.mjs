@@ -1,0 +1,14 @@
+import { chromium } from "playwright-core";
+import http from "http"; import fs from "fs"; import path from "path";
+const ROOT=process.argv[2],OUT=process.argv[3];
+const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split("?")[0]);if(p==="/")p="/index.html";const f=path.join(ROOT,p);if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{"Content-Type":f.endsWith(".html")?"text/html; charset=utf-8":f.endsWith(".woff2")?"font/woff2":f.endsWith(".png")?"image/png":"application/octet-stream"});r.end(fs.readFileSync(f));}).listen(8151);
+const b=await chromium.launch({channel:"chrome",headless:true});
+const p=await (await b.newContext({viewport:{width:1280,height:900},deviceScaleFactor:2})).newPage();
+await p.goto("http://localhost:8151/index.html"); await p.waitForTimeout(1500);
+const g=await p.evaluate(()=>{const o=[];document.querySelectorAll(".inp").forEach(e=>{const i=e.querySelector("input[type=number]"),sp=e.querySelector("span:not(.st)");if(!i||!sp||!e.offsetParent)return;
+ const c=document.createElement("canvas").getContext("2d");const cs=getComputedStyle(i);c.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;const tw=c.measureText(i.value).width;
+ o.push(Math.round(sp.getBoundingClientRect().left-(i.getBoundingClientRect().left+tw)))});return o});
+console.log("зазор между числом и единицей, px:",[...new Set(g)].sort((a,b)=>a-b));
+await p.locator("#weight").scrollIntoViewIfNeeded(); const bb=await p.locator("#weight").locator("xpath=..").boundingBox();
+await p.screenshot({path:OUT+"/gap.png",clip:{x:bb.x-10,y:bb.y-10,width:bb.width+20,height:bb.height+20}});
+await b.close(); srv.close();
