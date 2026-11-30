@@ -123,7 +123,7 @@ label{display:block;font-size:var(--t-xs);font-weight:500;letter-spacing:var(--l
 .receipt .q{border-color:var(--card);color:var(--card)}
 .receipt .q:hover{background:#3a352d}
 .duo{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-4);margin-top:var(--s-6)}
-.duo>div{min-width:0;padding:var(--s-5) var(--s-5) var(--s-5);border-radius:var(--r-sm)}
+.duo>div{display:flex;flex-direction:column;min-width:0;padding:var(--s-5) var(--s-5) var(--s-5);border-radius:var(--r-sm)}
 .costbox{border:1.5px solid #6b6358}
 .sale{background:var(--accent);color:#fff;border:1.5px solid var(--accent)}
 .receipt .sale .lbl{color:#ffe1d6}
@@ -242,8 +242,9 @@ footer{font-size:var(--t-sm);color:var(--muted);margin-top:var(--s-3);max-width:
 .fband{display:flex;justify-content:space-between;align-items:center;gap:var(--s-3);background:var(--accent);color:#fff;padding:var(--s-4) var(--s-6);font-size:var(--t-micro);letter-spacing:var(--ls-over);text-transform:uppercase;border-bottom:2px solid var(--ink)}
 .fband span:last-child{opacity:.8}
 .fbig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:1.5px solid var(--ink)}
-.fbig>div{padding:var(--s-5) var(--s-6) var(--s-6);min-width:0}
+.fbig>div{display:flex;flex-direction:column;padding:var(--s-5) var(--s-6) var(--s-6);min-width:0}
 .fbig .lbl{margin:0}
+.fbig .fv,.duo .cost,.duo .price{margin-top:auto!important;padding-top:var(--s-2)}
 .fbig .fv{font-family:var(--serif);font-size:var(--t-4xl);line-height:1.05;margin-top:var(--s-2);letter-spacing:var(--ls-figure);white-space:nowrap}
 .fbig .fv small{font-size:.55em;color:var(--muted)}
 .fbig .fsale{background:var(--surf);color:var(--on-surf)}
