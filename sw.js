@@ -1,7 +1,7 @@
 // Нужен только чтобы калькулятор открывался без сети. Сначала сеть, при неудаче — копия.
 // Запросы к скрипту таблицы не кэшируются.
-const CACHE = "calc-v1";
-const FILES = ["./", "index.html", "apple-touch-icon.png", "favicon.png"];
+const CACHE = "calc-v2";
+const FILES = ["./", "index.html", "apple-touch-icon.png", "favicon.png"].concat(["print","yarn","box","clip","pencil","spool","bolt","shield","piggy","clock","stack","weight","truck","percent"].map(n => "icons/" + n + ".png"));
 self.addEventListener("install", e => { e.waitUntil(caches.open(CACHE).then(c => c.addAll(FILES)).then(() => self.skipWaiting())); });
 self.addEventListener("activate", e => { e.waitUntil(caches.keys().then(ks => Promise.all(ks.filter(k => k !== CACHE).map(k => caches.delete(k)))).then(() => self.clients.claim())); });
 self.addEventListener("fetch", e => {

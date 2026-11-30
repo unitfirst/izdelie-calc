@@ -36,7 +36,11 @@ h1 em{color:var(--accent);font-style:italic}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:40px;align-items:start}
 .panel{background:var(--card);border:1.5px solid var(--ink);border-radius:4px;padding:36px 36px 40px;box-shadow:6px 6px 0 var(--ink);margin-bottom:36px}
 .panel h2{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 30px;display:flex;align-items:center;gap:12px}
-.panel h2 .n{background:var(--ink);color:var(--card);border-radius:50%;width:30px;height:30px;flex:none;display:inline-grid;place-items:center}
+.panel h2 .n{width:44px;height:44px;flex:none;display:block;margin:-6px 0 -6px -4px}
+.panel h2 .n img{width:44px;height:44px;display:block;filter:drop-shadow(1px 3px 2px rgba(31,28,23,.28))}
+.tab .t3d{width:32px;height:32px;flex:none;margin:-4px 0;filter:drop-shadow(1px 3px 2px rgba(31,28,23,.25))}
+.tab:not(.on) .t3d{opacity:.9}
+.tab.on .t3d{filter:drop-shadow(1px 3px 2px rgba(0,0,0,.5))}
 .panel h2 .n svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:34px}
 .chip{font-family:var(--mono);font-size:13px;border:1.5px solid var(--ink);background:transparent;padding:8px 13px;border-radius:99px;cursor:pointer;color:var(--ink)}
@@ -136,7 +140,7 @@ footer{font-size:12px;color:var(--muted);margin-top:10px;max-width:640px;line-he
 .tab.on svg{stroke:var(--accent)}
 .tab .ts{display:none}
 .tab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:700px){.tabs{top:8px;gap:4px;padding:5px;margin-bottom:30px;box-shadow:4px 4px 0 var(--ink)}.tab{flex-direction:column;gap:6px;padding:12px 6px 10px;font-size:11px;letter-spacing:.06em}.tab .tl{display:none}.tab .ts{display:inline}.tab svg{width:24px;height:24px}}
+@media(max-width:700px){.tabs{top:8px;gap:4px;padding:5px;margin-bottom:30px;box-shadow:4px 4px 0 var(--ink)}.tab{flex-direction:column;gap:6px;padding:12px 6px 10px;font-size:11px;letter-spacing:.06em}.tab .tl{display:none}.tab .ts{display:inline}.tab svg{width:24px;height:24px}.tab .t3d{width:30px;height:30px;margin:-2px 0}.panel h2 .n,.panel h2 .n img{width:38px;height:38px}}
 .itemsum{margin-left:auto;align-self:center;font-family:var(--mono);font-size:12px;color:var(--muted);background:none;border:0;cursor:pointer;padding:0 0 10px;text-align:right}
 .itemsum b{color:var(--accent);font-family:var(--serif);font-size:22px;font-weight:600;margin-left:6px}
 .newbtn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border:1.5px solid var(--ink);border-radius:99px;background:var(--accent);color:#fff;font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .1s,box-shadow .1s;-webkit-tap-highlight-color:transparent}
@@ -258,7 +262,6 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .syncset p{color:var(--muted);line-height:1.5;margin:10px 0 0}
 .ico{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .chip.ic,.savebtn.ic{display:inline-flex;align-items:center;gap:7px}
-.pchip .ico{width:14px;height:14px;opacity:.8}
 .savebtn.ic{justify-content:center;gap:10px}
 .ostat .v{font-variant-numeric:tabular-nums}
 .osearch{margin:0 0 22px}
@@ -305,7 +308,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 <div class="syncline" id="syncLine" role="button" tabindex="0" title="Нажмите, чтобы синхронизировать сейчас"><i></i><span id="syncTxt"></span></div>
 
 <section class="panel orderbar" id="orderBar">
-  <h2><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20l1-4L16.5 4.5a2 2 0 013 3L8 19zM14.5 6.5l3 3"/></svg></span>Текущий заказ<span class="otag" id="ordTag"></span><button class="q" aria-expanded="false" aria-controls="tipOB" title="Подсказка">?</button></h2>
+  <h2><span class="n"><img src="icons/pencil.png" alt="" width="44" height="44"></span>Текущий заказ<span class="otag" id="ordTag"></span><button class="q" aria-expanded="false" aria-controls="tipOB" title="Подсказка">?</button></h2>
   <div class="tips" id="tipOB"><div><ul>
     <li>Сейчас здесь пример заказа, чтобы было видно, как всё считается. <b>«Новый заказ»</b> справа от заголовка очистит данные конкретного заказа: вес и время печати, пряжу, время вязания, материалы и поля этого блока. Настройки останутся: принтер, пластик, тарифы, ставки, наценки, упаковка и доставка.</li>
     <li><b>Что входит в заказ:</b> отметьте нужные части. Неотмеченные вкладки скрываются и не входят в итог.</li>
@@ -321,17 +324,17 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 </section>
 
 <nav class="tabs">
-  <button class="tab" data-tab="print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3.5h18M5 3.5v17M19 3.5v17M3 20.5h18"/><path d="M9.5 7h5v2.5L12 12l-2.5-2.5z"/><path d="M8 20.5v-4h8v4"/></svg><span class="tl">Печать</span><span class="ts">Печать</span></button>
-  <button class="tab" data-tab="knit"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="13.5" r="7"/><path d="M5 9.5c3.5.5 7.5 4 8.5 10.5M7.5 7c3.5 1.5 6.5 6 7 12.5M4 14c2.5 0 5.5 2 7 6"/><path d="M14.5 2.5l7 7M18 2l3.5 3.5"/></svg><span class="tl">Вязание и материалы</span><span class="ts">Вязание</span></button>
-  <button class="tab" data-tab="ship"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5L12 3l9 4.5-9 4.5z"/><path d="M3 7.5v9L12 21l9-4.5v-9"/><path d="M12 12v9M7.5 5.25l9 4.5"/></svg><span class="tl">Упаковка и доставка</span><span class="ts">Доставка</span></button>
-  <button class="tab" data-tab="orders"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H6a1.5 1.5 0 0 0-1.5 1.5v14A1.5 1.5 0 0 0 6 21h12a1.5 1.5 0 0 0 1.5-1.5v-14A1.5 1.5 0 0 0 18 4h-2"/><path d="M9 2.75h6v3H9z"/><path d="M8 11h8M8 15h8M8 18.5h5"/></svg><span class="tl">Заказы</span><span class="ts">Заказы</span><span class="tbadge" id="oBadge" hidden></span></button>
+  <button class="tab" data-tab="print"><img class="t3d" src="icons/print.png" alt="" width="32" height="32"><span class="tl">Печать</span><span class="ts">Печать</span></button>
+  <button class="tab" data-tab="knit"><img class="t3d" src="icons/yarn.png" alt="" width="32" height="32"><span class="tl">Вязание и материалы</span><span class="ts">Вязание</span></button>
+  <button class="tab" data-tab="ship"><img class="t3d" src="icons/box.png" alt="" width="32" height="32"><span class="tl">Упаковка и доставка</span><span class="ts">Доставка</span></button>
+  <button class="tab" data-tab="orders"><img class="t3d" src="icons/clip.png" alt="" width="32" height="32"><span class="tl">Заказы</span><span class="ts">Заказы</span><span class="tbadge" id="oBadge" hidden></span></button>
 </nav>
 
 <div class="grid">
 <div>
 <div id="pane-print">
   <section class="panel">
-    <h2><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.5 3.1 2.6 7 2.6s7-1.1 7-2.6V6M5 12c0 1.5 3.1 2.6 7 2.6s7-1.1 7-2.6"/></svg></span>Материал<button class="q" aria-expanded="false" aria-controls="tip1" title="Подсказка">?</button></h2>
+    <h2><span class="n"><img src="icons/spool.png" alt="" width="44" height="44"></span>Материал<button class="q" aria-expanded="false" aria-controls="tip1" title="Подсказка">?</button></h2>
     <div class="tips" id="tip1"><div><ul>
       <li><b>Вес модели</b> берите из слайсера после нарезки: там уже учтены поддержки, юбка и башня очистки. Расчёт на глаз почти всегда занижает расход.</li>
       <li><b>Цену катушки</b> указывайте с доставкой. Если покупаете оптом или по акции, делите итоговую сумму на количество катушек.</li>
@@ -356,7 +359,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   </section>
 
   <section class="panel">
-    <h2><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 3L5 13.5h6L10 21l9-11h-6.5z"/></svg></span>Принтер и электричество<button class="q" aria-expanded="false" aria-controls="tip2" title="Подсказка">?</button></h2>
+    <h2><span class="n"><img src="icons/bolt.png" alt="" width="44" height="44"></span>Принтер и электричество<button class="q" aria-expanded="false" aria-controls="tip2" title="Подсказка">?</button></h2>
     <div class="tips" id="tip2"><div><ul>
       <li><b>Время печати</b> берите из слайсера. Реальное обычно на 5–15% дольше из‑за прогрева и калибровки.</li>
       <li><b>Мощность</b> лучше замерить ваттметром в розетке за всю печать: среднее заметно ниже паспортного максимума. Корпусные принтеры и ABS едят больше из‑за горячего стола.</li>
@@ -381,7 +384,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   </section>
 
   <section class="panel">
-    <h2><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3l7 3v5c0 4.5-3 8-7 10-4-2-7-5.5-7-10V6z"/></svg></span>Риски и работа<button class="q" aria-expanded="false" aria-controls="tip3" title="Подсказка">?</button></h2>
+    <h2><span class="n"><img src="icons/shield.png" alt="" width="44" height="44"></span>Риски и работа<button class="q" aria-expanded="false" aria-controls="tip3" title="Подсказка">?</button></h2>
     <div class="tips" id="tip3"><div><ul>
       <li><b>Брак:</b> если из 10 печатей одна уходит в мусор, ставьте 10%. Стоимость неудачных печатей раскладывается на удачные.</li>
       <li><b>Подготовка и постобработка</b> — только ваше активное время: слайсинг, снятие с платформы, поддержки, шлифовка, упаковка. Время, пока принтер печатает сам, сюда не входит.</li>
@@ -398,7 +401,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   </section>
 
   <section class="panel" id="pbPanel">
-    <h2><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><g transform="translate(-1 .3)"><path d="M4.5 12.8c0-3.1 3.1-5.6 7.6-5.6 1.2 0 2.3.2 3.3.5L18 6.5v3.2c1 .8 1.5 1.8 1.5 3.1 0 1.9-1.1 3.4-2.7 4.3V19.5h-2.6V18h-4.1v1.5H7.5v-2.3c-1.7-.9-3-2.5-3-4.4zM10 9.9h3M19.5 12.5H21"/><circle cx="15.5" cy="12" r=".7" fill="currentColor"/></g></svg></span>Окупаемость и копилка<button class="q" aria-expanded="false" aria-controls="tip5" title="Подсказка">?</button></h2>
+    <h2><span class="n"><img src="icons/piggy.png" alt="" width="44" height="44"></span>Окупаемость и копилка<button class="q" aria-expanded="false" aria-controls="tip5" title="Подсказка">?</button></h2>
     <div class="tips" id="tip5"><div><ul>
       <li><b>Полная загрузка</b> значит, что принтер печатает эту деталь без остановок, а всё напечатанное продаётся по цене из блока «Одна печать». Это верхняя граница: в реальности часть времени уходит на простой, смену катушек и поиск покупателей.</li>
       <li><b>В копилку</b> идёт то, что остаётся от цены продажи после пластика, электричества, расходников, брака и оплаты вашего времени. Износ принтера сюда не вычитается: это и есть деньги на его окупаемость или замену.</li>
@@ -417,7 +420,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 
 <div id="pane-knit" hidden>
   <section class="panel">
-    <h2><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M5 9c4 .5 9 4 10 11M8 5.5c4 1.5 8 6 8.5 13M4 14c3 0 6.5 2.5 8 6"/></svg></span>Пряжа<button class="q" aria-expanded="false" aria-controls="tipK1" title="Подсказка">?</button></h2>
+    <h2><span class="n"><img src="icons/yarn.png" alt="" width="44" height="44"></span>Пряжа<button class="q" aria-expanded="false" aria-controls="tipK1" title="Подсказка">?</button></h2>
     <div class="tips" id="tipK1"><div><ul>
       <li><b>Цена, вес и длина мотка</b> есть на этикетке. По длине на 100 г видна толщина: 300+ м тонкая, 150–200 м средняя, меньше 120 м толстая или плюшевая.</li>
       <li><b>Расход</b> проще всего узнать, взвесив готовое изделие или образец. Для первой вещи берите с запасом 10–15%.</li>
@@ -436,7 +439,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   </section>
 
   <section class="panel">
-    <h2><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></svg></span>Работа и наценка<button class="q" aria-expanded="false" aria-controls="tipK2" title="Подсказка">?</button></h2>
+    <h2><span class="n"><img src="icons/clock.png" alt="" width="44" height="44"></span>Работа и наценка<button class="q" aria-expanded="false" aria-controls="tipK2" title="Подсказка">?</button></h2>
     <div class="tips" id="tipK2"><div><ul>
       <li><b>Время вязания</b> засеките на первом изделии. Для повторов обычно уходит на 20–30% меньше.</li>
       <li><b>Сборка и оформление:</b> пришивание деталей, набивка, вклеивание печатных частей, упаковка.</li>
@@ -453,7 +456,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   </section>
 
   <section class="panel">
-    <h2><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8l8-4 8 4-8 4zM4 12l8 4 8-4M4 16l8 4 8-4"/></svg></span>Прочие материалы<button class="q" aria-expanded="false" aria-controls="tipK3" title="Подсказка">?</button></h2>
+    <h2><span class="n"><img src="icons/stack.png" alt="" width="44" height="44"></span>Прочие материалы<button class="q" aria-expanded="false" aria-controls="tipK3" title="Подсказка">?</button></h2>
     <div class="tips" id="tipK3"><div><ul>
       <li>Всё, что не пластик и не пряжа: электрика (светодиоды, батарейки, провода, выключатели), наполнитель, глазки, фурнитура, магниты, клей, бирки, упаковка.</li>
       <li><b>Цена за штуку:</b> если покупаете упаковкой, делите цену упаковки на количество. Для наполнителя удобно считать долю пачки: 0,2 шт пачки за 300 ₽.</li>
@@ -467,7 +470,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 
 <div id="pane-ship" hidden>
   <section class="panel">
-    <h2><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7.5L12 3l9 4.5-9 4.5zM3 7.5v9L12 21l9-4.5v-9M12 12v9"/></svg></span>Упаковка<button class="q" aria-expanded="false" aria-controls="tipS1" title="Подсказка">?</button></h2>
+    <h2><span class="n"><img src="icons/box.png" alt="" width="44" height="44"></span>Упаковка<button class="q" aria-expanded="false" aria-controls="tipS1" title="Подсказка">?</button></h2>
     <div class="tips" id="tipS1"><div><ul>
       <li>Всё, во что заворачиваете и кладёте изделие: коробка или пакет, пупырчатая плёнка, бумага, скотч, наклейка, открытка, визитка.</li>
       <li><b>Цена за штуку:</b> если коробки покупаете пачкой, делите цену пачки на количество.</li>
@@ -483,7 +486,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   </section>
 
   <section class="panel">
-    <h2><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 8h14l1.5 12h-17zM9 8a3 3 0 016 0M12 12v4"/></svg></span>Посылка<button class="q" aria-expanded="false" aria-controls="tipS2" title="Подсказка">?</button></h2>
+    <h2><span class="n"><img src="icons/weight.png" alt="" width="44" height="44"></span>Посылка<button class="q" aria-expanded="false" aria-controls="tipS2" title="Подсказка">?</button></h2>
     <div class="tips" id="tipS2"><div><ul>
       <li><b>Вес изделия</b> подставляется сам: вес печати плюс расход пряжи. Сверху добавляется вес упаковки.</li>
       <li><b>Габариты</b> — размеры коробки снаружи. По ним считается объёмный вес: длина × ширина × высота в см, делённые на 5000. Многие службы берут деньги за больший из двух весов, реальный или объёмный.</li>
@@ -499,7 +502,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   </section>
 
   <section class="panel">
-    <h2><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2.5 6.5h11v9h-11zM13.5 9.5h4l3 3v3h-7"/><circle cx="7" cy="17.5" r="1.9"/><circle cx="17" cy="17.5" r="1.9"/></svg></span>Доставка по стране<button class="q" aria-expanded="false" aria-controls="tipS3" title="Подсказка">?</button></h2>
+    <h2><span class="n"><img src="icons/truck.png" alt="" width="44" height="44"></span>Доставка по стране<button class="q" aria-expanded="false" aria-controls="tipS3" title="Подсказка">?</button></h2>
     <div class="tips" id="tipS3"><div><ul>
       <li><b>Служба</b> подставляет примерные тарифы, страховку и правило объёмного веса. Точную цену лучше один раз посчитать на сайте службы для типичной посылки и вписать сюда.</li>
       <li><b>Направление</b> по умолчанию выключено: тариф берётся как есть. Если отправляете в разные места, включите галочку и задайте множитель для каждого направления по своим реальным отправкам. Например, если посылка через всю страну стоила 900 ₽, а по региону 450 ₽, множитель «через всю страну» 2. Изначально у всех направлений стоит 1, готовых цифр я не подставлял.</li>
@@ -525,7 +528,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 
 <div id="pane-orders" hidden>
   <section class="panel">
-    <h2><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H6a1.5 1.5 0 00-1.5 1.5v14A1.5 1.5 0 006 21h12a1.5 1.5 0 001.5-1.5v-14A1.5 1.5 0 0018 4h-2M9 2.75h6v3H9zM8 11h8M8 15h8"/></svg></span>История заказов<button class="q" aria-expanded="false" aria-controls="tipO1" title="Подсказка">?</button></h2>
+    <h2><span class="n"><img src="icons/clip.png" alt="" width="44" height="44"></span>История заказов<button class="q" aria-expanded="false" aria-controls="tipO1" title="Подсказка">?</button></h2>
     <div class="tips" id="tipO1"><div><ul>
       <li><b>Как добавить заказ:</b> посчитайте изделие на вкладках «Печать», «Вязание» и «Доставка», заполните «Текущий заказ» сверху и нажмите «Добавить в заказы» в блоке «Заказ» под итогом. Если заказ открыт из истории, кнопка обновит его.</li>
       <li>В заказ сохраняются итоговые цифры и все значения полей. Кнопка «Открыть» вернёт их в калькулятор, чтобы пересчитать или повторить заказ.</li>
@@ -562,7 +565,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
     </details>
   </section>
   <section class="panel" id="taxPanel">
-    <h2><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19 5L5 19"/><circle cx="7.5" cy="7.5" r="2.5"/><circle cx="16.5" cy="16.5" r="2.5"/></svg></span>Налоги и отчётность<button class="q" aria-expanded="false" aria-controls="tipTax" title="Подсказка">?</button></h2>
+    <h2><span class="n"><img src="icons/percent.png" alt="" width="44" height="44"></span>Налоги и отчётность<button class="q" aria-expanded="false" aria-controls="tipTax" title="Подсказка">?</button></h2>
     <div class="tips" id="tipTax"><div><ul>
       <li><b>Доход</b> считается по заказам со статусом «Оплачен», по дате, когда статус стал «Оплачен». Отменённые и неоплаченные в доход не входят.</li>
       <li><b>Учитывать налог:</b> из прибыли заказа вычитается налог по вашей ставке. <b>Закладывать в цену</b> добавляет налог сверху: цена = цена без налога ÷ (1 − ставка), округление вверх до 10 ₽. Тогда после уплаты налога у вас остаётся прежняя сумма.</li>
@@ -782,7 +785,7 @@ const ROWMAP=[[/пластик/i,"spool"],[/электричеств/i,"bolt"],[
 function rowIc(name){const m=ROWMAP.find(([re])=>re.test(name));return m?riSvg(m[1]):"";}
 const PIC={print:riSvg("print"),knit:riSvg("yarn"),ship:riSvg("box")};
 function renderParts(){
-  $("partChips").innerHTML=PARTS.map(([k,l])=>`<button type="button" class="pchip${state.parts[k]?" on":""}" data-p="${k}"><span class="bx">${CHECK}</span>${PIC[k]||""}${l}</button>`).join("");
+  $("partChips").innerHTML=PARTS.map(([k,l])=>`<button type="button" class="pchip${state.parts[k]?" on":""}" data-p="${k}"><span class="bx">${CHECK}</span>${l}</button>`).join("");
 }
 function renderList(key){
   $(key).innerHTML=state[key].map((x,i)=>`<div class="xrow">
