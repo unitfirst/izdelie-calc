@@ -62,7 +62,7 @@ label{display:block;font-size:13px;color:var(--muted);margin-bottom:2px;line-hei
 .inp span{font-family:var(--mono);font-size:13px;color:var(--muted);white-space:nowrap}
 .inp:focus-within{border-color:var(--accent)}
 .hint{font-size:12px;color:var(--muted);margin-top:7px;line-height:1.35}
-.side{position:sticky;top:20px}
+.side{position:sticky;top:100px}
 .grid.solo{grid-template-columns:minmax(0,1fr)}
 .grid.solo>.side{display:none}
 .receipt{margin-bottom:36px;background:var(--card);border:1.5px solid var(--ink);padding:32px 30px 38px;box-shadow:6px 6px 0 var(--accent);
@@ -126,7 +126,7 @@ footer{font-size:12px;color:var(--muted);margin-top:10px;max-width:640px;line-he
 .pb.bad .v{color:var(--accent);font-size:22px}
 .reset{font-family:var(--mono);font-size:12px;background:none;border:0;color:var(--accent);cursor:pointer;text-decoration:underline;padding:0}
 [hidden]{display:none!important}
-.tabs{display:flex;gap:6px;padding:6px;margin-bottom:40px;background:var(--card);border:1.5px solid var(--ink);border-radius:10px;box-shadow:6px 6px 0 var(--ink)}
+.tabs{position:sticky;top:12px;z-index:20;display:flex;gap:6px;padding:6px;margin-bottom:40px;background:var(--card);border:1.5px solid var(--ink);border-radius:10px;box-shadow:6px 6px 0 var(--ink)}
 .tab{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:10px;min-width:0;padding:14px 16px;border:0;border-radius:6px;background:transparent;color:var(--muted);font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s}
 .tab svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .tab:hover{color:var(--ink);background:#f1e7d4}
@@ -134,7 +134,7 @@ footer{font-size:12px;color:var(--muted);margin-top:10px;max-width:640px;line-he
 .tab.on svg{stroke:var(--accent)}
 .tab .ts{display:none}
 .tab span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-@media(max-width:700px){.tabs{gap:4px;padding:5px;margin-bottom:30px;box-shadow:4px 4px 0 var(--ink)}.tab{flex-direction:column;gap:6px;padding:12px 6px 10px;font-size:11px;letter-spacing:.06em}.tab .tl{display:none}.tab .ts{display:inline}.tab svg{width:24px;height:24px}}
+@media(max-width:700px){.tabs{top:8px;gap:4px;padding:5px;margin-bottom:30px;box-shadow:4px 4px 0 var(--ink)}.tab{flex-direction:column;gap:6px;padding:12px 6px 10px;font-size:11px;letter-spacing:.06em}.tab .tl{display:none}.tab .ts{display:inline}.tab svg{width:24px;height:24px}}
 .itemsum{margin-left:auto;align-self:center;font-family:var(--mono);font-size:12px;color:var(--muted);background:none;border:0;cursor:pointer;padding:0 0 10px;text-align:right}
 .itemsum b{color:var(--accent);font-family:var(--serif);font-size:22px;font-weight:600;margin-left:6px}
 .newbtn{display:inline-flex;align-items:center;gap:10px;padding:14px 22px;border:1.5px solid var(--ink);border-radius:99px;background:var(--accent);color:#fff;font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;box-shadow:4px 4px 0 var(--ink);transition:transform .1s,box-shadow .1s;-webkit-tap-highlight-color:transparent}
@@ -172,14 +172,16 @@ header{align-items:center}
 .ostat.acc .lbl{color:#bfb5a3}
 .ostat .v{font-family:var(--serif);font-size:28px;line-height:1.1;margin-top:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .ostat.acc .v{color:#ffb48f}
-.orow{border-top:1px dashed var(--line);padding:18px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 18px;align-items:center}
+.orow{border-top:1px dashed var(--line);padding:22px 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px 18px;align-items:start}
 .orow:last-child{border-bottom:1px dashed var(--line)}
 .oname{font-weight:600;font-size:16px;min-width:0;overflow-wrap:anywhere}
 .odate{font-family:var(--mono);font-size:12px;color:var(--muted);text-align:right;white-space:nowrap}
-.ometa{font-size:13px;color:var(--muted);min-width:0;overflow-wrap:anywhere}
-.omoney{font-family:var(--mono);font-size:13px;text-align:right;white-space:nowrap}
+.ometa{font-size:13px;color:var(--muted);min-width:0;overflow-wrap:anywhere;margin-top:6px;line-height:1.45}
+.omoney{font-family:var(--mono);font-size:13px;text-align:right;white-space:nowrap;line-height:1.4}
+.omoney span{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.omoney .pf{color:var(--c3)}
 .omoney b{font-family:var(--serif);font-size:20px;font-weight:600}
-.oact{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:4px}
+.oact{grid-column:1/-1;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
 .oact select{font-family:var(--mono);font-size:12px;padding:7px 28px 7px 12px;border:1.5px solid var(--ink);border-radius:99px;background-color:transparent;color:var(--ink);cursor:pointer;-webkit-appearance:none;appearance:none;background-image:linear-gradient(45deg,transparent 50%,var(--ink) 50%),linear-gradient(135deg,var(--ink) 50%,transparent 50%);background-position:calc(100% - 15px) 50%,calc(100% - 10px) 50%;background-size:5px 5px;background-repeat:no-repeat}
 .oact .chip{padding:7px 12px;font-size:12px}
 .oact .odel{margin-left:auto;border-color:transparent;color:var(--muted)}
@@ -241,10 +243,30 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .syncset{margin-top:34px;border-top:1px dashed var(--line);padding-top:22px;font-size:13px}
 .syncset summary{cursor:pointer;font-family:var(--mono);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .syncset .inp{margin:14px 0 6px}
-.syncset .inp input{font-size:14px}
+.syncset .inp input{font-size:14px;-webkit-text-security:disc}
 .syncset .ofoot{margin-top:14px}
 .syncset p{color:var(--muted);line-height:1.5;margin:10px 0 0}
+.ico{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.chip.ic,.savebtn.ic{display:inline-flex;align-items:center;gap:7px}
+.savebtn.ic{justify-content:center;gap:10px}
+.ostat .v{font-variant-numeric:tabular-nums}
+.osearch{margin:0 0 22px}
+.osearch .inp input{font-size:16px}
+.oempty .chip{margin-top:16px}
+.dock{position:fixed;left:50%;bottom:14px;width:min(1116px,calc(100% - 24px));transform:translate(-50%,18px);opacity:0;pointer-events:none;transition:transform .22s ease,opacity .22s ease;z-index:30;display:flex;align-items:center;gap:20px;padding:12px 14px 12px 22px;background:var(--ink);color:var(--card);border:1.5px solid var(--ink);border-radius:6px;box-shadow:4px 4px 0 var(--accent)}
+.dock.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
+.dock .lbl{font-family:var(--mono);font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:#bfb5a3}
+.dock .lbl{white-space:nowrap}
+.dk-v{font-family:var(--serif);font-size:28px;line-height:1.05;color:#ffb48f;margin-top:3px;white-space:nowrap}
+.dk-v small{font-size:.55em;color:#bfb5a3}
+.dk-cost{flex:1;font-family:var(--mono);font-size:12px;color:#bfb5a3;min-width:0}
+.dk-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 18px;border:1.5px solid var(--card);border-radius:6px;background:var(--card);color:var(--ink);font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.dk-btn:active{transform:translate(2px,2px)}
+@media(max-width:600px){.dock .lbl{letter-spacing:.06em;font-size:10px}.dock{gap:12px;padding:10px 10px 10px 16px}.dk-cost{display:none}.dk-sum{flex:1}.dk-v{font-size:24px}.dk-btn{padding:13px 14px;font-size:12px;letter-spacing:.06em}.wrap{padding-bottom:130px}}
+@media(prefers-reduced-motion:reduce){.dock{transition:none}}
 @media print{
+  .dock{display:none}
+  .tabs{position:static}
   .syncline,.syncset{display:none}
   body{background-image:none}
   .panel,.receipt{box-shadow:none;break-inside:avoid}
@@ -487,12 +509,13 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
       <li>Заказы хранятся в Google Таблице, а в этом браузере лежит копия для скорости. Если связь с таблицей подключена, заказы сами появляются на всех устройствах; без сети заказ сохраняется здесь и уходит в таблицу, когда сеть вернётся. «Сбросить всё» заказы не удаляет. «Скачать JSON» — резервная копия, «Загрузить JSON» — вернуть её. CSV открывается в Excel и Google Таблицах.</li>
     </ul></div></div>
     <div class="ostats" id="oStats"></div>
+    <div class="osearch" id="oSearchBox" hidden><div class="inp"><input id="oSearch" type="search" placeholder="Найти по изделию, покупателю или заметке" autocomplete="off"></div></div>
     <div class="chips" id="oFilter"></div>
     <div id="orderList"></div>
     <div class="ofoot">
-      <button class="chip" id="oExpJson" type="button">Скачать JSON</button>
-      <button class="chip" id="oExpCsv" type="button">Скачать CSV</button>
-      <button class="chip" id="oImp" type="button">Загрузить JSON</button>
+      <button class="chip ic" id="oExpJson" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Скачать JSON</button>
+      <button class="chip ic" id="oExpCsv" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Скачать CSV</button>
+      <button class="chip ic" id="oImp" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></svg>Загрузить JSON</button>
       <input type="file" id="oFile" accept=".json,application/json" hidden>
     </div>
     <details class="syncset" id="syncSet">
@@ -586,12 +609,18 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
     <div class="lbl">Заказ</div>
     <div class="oname-line" id="ordLine"></div>
     <div class="osum-line" id="ordSum"></div>
-    <button class="savebtn" id="ordSave" type="button">Сохранить в историю</button>
+    <button class="savebtn ic" id="ordSave" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/></svg>Сохранить в историю</button>
     <div class="chint" id="ordMsg" hidden></div>
   </div>
   <footer>Цены в пресетах пластика, принтеров, пряжи и служб доставки примерные, поправьте под себя. Средняя мощность у бытовых принтеров обычно 70–150 Вт; точнее всего замерить ваттметром из розетки. <button class="reset" id="reset">Сбросить всё</button></footer>
 </div>
 </div>
+</div>
+
+<div class="dock" id="dock" inert>
+  <div class="dk-sum"><div class="lbl">Цена для продажи</div><div class="dk-v" id="dkSale"></div></div>
+  <div class="dk-cost" id="dkCost"></div>
+  <button class="dk-btn" id="dkSave" type="button"></button>
 </div>
 
 <script>
@@ -712,6 +741,7 @@ function setTab(t){
   [["print","pane-print","rcPrint"],["knit","pane-knit","rcItem"],["ship","pane-ship","rcShip"],["orders","pane-orders",null]].forEach(([k,p,r])=>{$(p).hidden=state.tab!==k;if(r)$(r).hidden=state.tab!==k;});
   document.querySelector(".grid").classList.toggle("solo",state.tab==="orders");
   if(state.tab==="orders")renderOrders();
+  dockUI();
 }
 const fmt=v=>v.toLocaleString("ru-RU",{maximumFractionDigits:v<100?2:0,minimumFractionDigits:v<100?2:0});
 function calc(){
@@ -792,7 +822,7 @@ function item(s,printCost,printSale,qty){
   $("cbBuyer").textContent=`Доставку ${fmt(sh.delivery)} ₽ оплачивает покупатель, она не входит в итог.`;
   lastTot={cost:pc+kc+sh.cost,sale:ps+ks+sh.sale,print:[pc,ps],knit:[kc,ks],ship:[sh.cost,sh.sale],buyerDelivery:P.ship&&s.buyerPays?sh.delivery:0};
   $("ordSum").innerHTML=`<span>себест. ${fmt(lastTot.cost)} ₽</span><span>продажа <b>${fmt(lastTot.sale)} ₽</b></span>`;
-  orderUI();
+  orderUI(); dockUI();
 }
 function ship(s,itemG,declared){
   const pack=listSum("packList"), packLab=s.packMins/60*s.packRate;
@@ -889,7 +919,11 @@ $("newPrnSave").onclick=()=>{
 $("newPrnCancel").onclick=()=>{$("newPrnName").value="";$("newPrn").hidden=true;};
 $("newPrnName").addEventListener("keydown",e=>{if(e.key==="Enter")$("newPrnSave").click();if(e.key==="Escape")$("newPrnCancel").click();});
 $("packAdd").onclick=()=>addRow("packList");
-document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{setTab(b.dataset.tab);calc();});
+document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
+  const top=document.querySelector(".grid").offsetTop-96;
+  setTab(b.dataset.tab);calc();
+  if(window.scrollY>top)window.scrollTo({top,behavior:"smooth"});
+});
 $("reset").onclick=()=>{const t=state.tab;state=fresh();state.tab=t;localStorage.removeItem("p3dcalc");load();calc();};
 document.querySelectorAll(".q").forEach(b=>b.onclick=()=>{
   const open=b.getAttribute("aria-expanded")!=="true";
@@ -900,7 +934,9 @@ document.querySelectorAll(".q").forEach(b=>b.onclick=()=>{
 const STATUSES=["Новый","В работе","Отправлен","Оплачен","Отменён"];
 let lastTot={cost:0,sale:0,print:[0,0],knit:[0,0],ship:[0,0],buyerDelivery:0};
 let orders=[]; try{orders=JSON.parse(localStorage.getItem("p3dorders")||"[]");}catch(e){orders=[];}
-let oFilter="Все";
+let oFilter="Все", oQuery="";
+const IC={open:'<path d="M5 12h14M13 6l6 6-6 6"/>',del:'<path d="M4 7h16M9 7V4h6v3M6 7l1 13h10l1-13"/>',save:'<path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/>',ok:'<path d="M5 12.5l4.5 4.5L19 7.5"/>'};
+const ic=k=>`<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">${IC[k]}</svg>`;
 const saveOrders=()=>{localStorage.setItem("p3dorders",JSON.stringify(orders));saveQueue();badge();};
 /* ---------- Синхронизация с Google Таблицей ----------
    Источник данных — таблица; localStorage — кэш. Слияние по id, побеждает больший updated.
@@ -996,20 +1032,22 @@ function renderOrders(){
   const rev=live.reduce((a,o)=>a+o.sale,0), prof=live.reduce((a,o)=>a+o.sale-o.cost,0);
   const now=new Date(), mon=live.filter(o=>{const d=new Date(o.date);return d.getMonth()===now.getMonth()&&d.getFullYear()===now.getFullYear();});
   const monRev=mon.reduce((a,o)=>a+o.sale,0);
-  $("oStats").innerHTML=[["Заказов",orders.length],["Выручка",fmt(rev)+" ₽"],["Прибыль",fmt(prof)+" ₽"],[now.toLocaleDateString("ru-RU",{month:"long"}),fmt(monRev)+" ₽",1]]
+  $("oStats").innerHTML=[["Заказов",orders.length],["Выручка",fmt(rev)+" ₽"],["Прибыль",fmt(prof)+" ₽"],["Выручка · "+now.toLocaleDateString("ru-RU",{month:"long"}),fmt(monRev)+" ₽",1]]
     .map(([l,v,a])=>`<div class="ostat${a?" acc":""}"><div class="lbl">${l}</div><div class="v">${v}</div></div>`).join("");
   $("oFilter").innerHTML=["Все",...STATUSES].map(s=>{const n=s==="Все"?orders.length:orders.filter(o=>o.status===s).length;return `<button class="chip${oFilter===s?" on":""}" data-f="${s}" type="button">${s}${n?` · ${n}`:""}</button>`;}).join("");
-  const list=orders.filter(o=>oFilter==="Все"||o.status===oFilter).sort((a,b)=>b.date.localeCompare(a.date));
-  $("orderList").innerHTML=list.length?list.map(o=>`<div class="orow">
-      <div class="oname">${esc(o.name||"Без названия")}</div><div class="odate">${dfmt(o.date)}</div>
-      <div class="ometa">${[o.customer,o.note].filter(Boolean).map(esc).join(" · ")||"&nbsp;"}</div>
-      <div class="omoney"><b>${fmt(o.sale)} ₽</b><br>себест. ${fmt(o.cost)} ₽</div>
+  $("oSearchBox").hidden=orders.length<4;
+  const q=oQuery.trim().toLowerCase();
+  const list=orders.filter(o=>(oFilter==="Все"||o.status===oFilter)&&(!q||[o.name,o.customer,o.note].join(" ").toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date));
+  $("orderList").innerHTML=list.length?list.map(o=>{const pf=Math.round((o.sale-o.cost)*100)/100;return `<div class="orow">
+      <div><div class="oname">${esc(o.name||"Без названия")}</div>
+      <div class="ometa">${[dfmt(o.date),o.customer,o.note].filter(Boolean).map(esc).join(" · ")}</div></div>
+      <div class="omoney"><b>${fmt(o.sale)} ₽</b><span class="pf">прибыль ${fmt(pf)} ₽</span><span>себест. ${fmt(o.cost)} ₽</span></div>
       <div class="oact">
-        <select data-id="${o.id}" class="${stCls(o.status)}">${STATUSES.map(s=>`<option${s===o.status?" selected":""}>${s}</option>`).join("")}</select>
-        <button class="chip" data-open="${o.id}" type="button">Открыть расчёт</button>
-        <button class="chip odel" data-del="${o.id}" type="button" title="Удалить заказ">Удалить</button>
-      </div></div>`).join("")
-    :`<div class="oempty">${orders.length?"Нет заказов с этим статусом.":"Пока нет сохранённых заказов.<br>Посчитайте изделие и нажмите «Сохранить в историю»."}</div>`;
+        <select data-id="${o.id}" class="${stCls(o.status)}" aria-label="Статус заказа">${STATUSES.map(s=>`<option${s===o.status?" selected":""}>${s}</option>`).join("")}</select>
+        <button class="chip ic" data-open="${o.id}" type="button">${ic("open")}Открыть расчёт</button>
+        <button class="chip ic odel" data-del="${o.id}" type="button" title="Удалить заказ">${ic("del")}Удалить</button>
+      </div></div>`;}).join("")
+    :`<div class="oempty">${orders.length?"Ничего не найдено. Смените статус или поисковый запрос.":"Пока нет сохранённых заказов.<br>Посчитайте изделие и нажмите «Сохранить в историю».<br><button class=\"chip on\" data-go=\"calc\" type=\"button\">К расчёту</button>"}</div>`;
 }
 $("ordStatus").innerHTML=STATUSES.map(s=>`<option>${s}</option>`).join("");
 const curOrder=()=>state.curOrderId&&orders.find(o=>o.id===state.curOrderId);
@@ -1017,7 +1055,7 @@ function orderUI(){
   const o=curOrder();
   $("ordTag").textContent=o?`в истории · ${dfmt(o.date)}`:"не сохранён";
   $("ordTag").classList.toggle("saved",!!o);
-  $("ordSave").textContent=o?"Обновить заказ":"Сохранить в историю";
+  $("ordSave").innerHTML=ic("save")+(o?"Обновить заказ":"Сохранить в историю");
   const nm=(state.ordName||"").trim();
   $("ordLine").innerHTML=`${nm?esc(nm):"Без названия"}<small>${[state.ordCustomer,PARTS.filter(([k])=>state.parts[k]).map(p=>p[1].toLowerCase()).join(", ")].filter(Boolean).map(esc).join(" · ")}</small>`;
 }
@@ -1051,6 +1089,7 @@ $("oFilter").addEventListener("click",e=>{const b=e.target.closest("[data-f]");i
 $("orderList").addEventListener("change",e=>{const sel=e.target.closest("select[data-id]");if(!sel)return;const o=orders.find(x=>x.id===sel.dataset.id);if(o){o.status=sel.value;touch(o);saveOrders();renderOrders();syncSoon();}});
 $("orderList").addEventListener("click",e=>{
   const op=e.target.closest("[data-open]"), dl=e.target.closest("[data-del]");
+  if(e.target.closest("[data-go]")){setTab("print");calc();window.scrollTo({top:0,behavior:"smooth"});return;}
   if(op){const o=orders.find(x=>x.id===op.dataset.open);if(!o||!confirm(`Открыть расчёт «${o.name}»? Текущие значения полей заменятся.`))return;
     const keep=state.myPrinters; state=Object.assign(fresh(),o.snap,{myPrinters:keep,tab:"print",curOrderId:o.id,ordName:o.name,ordCustomer:o.customer||"",ordStatus:o.status,ordNote:o.note||""}); $("ordMsg").hidden=true; load(); calc(); window.scrollTo({top:0,behavior:"smooth"});}
   if(dl){const o=orders.find(x=>x.id===dl.dataset.del);if(!o||!confirm(`Удалить заказ «${o.name}»?`))return;orders=orders.filter(x=>x!==o);tombstone(o);if(state.curOrderId===o.id)state.curOrderId=null;saveOrders();calc();renderOrders();syncSoon();}
@@ -1073,9 +1112,30 @@ $("oFile").onchange=e=>{
     e.target.value="";};
   r.readAsText(f);
 };
+let saveVisible=false;
+function dockUI(){
+  const show=state.tab!=="orders"&&!saveVisible, d=$("dock");
+  d.classList.toggle("show",show); d.inert=!show;
+  $("dkSale").innerHTML=fmt(lastTot.sale)+" <small>₽</small>";
+  $("dkCost").textContent=`себест. ${fmt(lastTot.cost)} ₽ · прибыль ${fmt(Math.round((lastTot.sale-lastTot.cost)*100)/100)} ₽`;
+  if(!dockFlash)$("dkSave").innerHTML=$("ordSave").innerHTML;
+}
+let dockFlash=false;
+function initDock(){
+  new IntersectionObserver(es=>{saveVisible=es[0].isIntersecting;dockUI();},{threshold:.15}).observe($("saveBox"));
+  $("dkSave").onclick=()=>{
+    const was=!!curOrder(); $("ordSave").click();
+    if(!state.ordName.trim())return;
+    dockFlash=true; $("dkSave").innerHTML=ic("ok")+(was?"Обновлено":"Сохранено");
+    setTimeout(()=>{dockFlash=false;dockUI();},1800);
+  };
+  $("oSearch").addEventListener("input",e=>{oQuery=e.target.value;renderOrders();});
+  dockUI();
+}
 badge();
 addSteppers(document);
 load();calc();
+initDock();
 initSync();
 </script>
 </body>
