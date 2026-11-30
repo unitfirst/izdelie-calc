@@ -1020,7 +1020,7 @@ const stampOf=o=>(o&&(o.updated||o.date))||"";
 const touch=o=>{o.updated=new Date().toISOString();if(o.status==="Оплачен")o.paidAt=o.paidAt||o.updated;else delete o.paidAt;queue.add(String(o.id));};
 const tombstone=o=>{const t={id:o.id,date:o.date,name:o.name,deleted:true,updated:new Date().toISOString()};tomb[o.id]=t;queue.add(String(o.id));};
 const SYNC_RE=/^https:\/\/script\.google\.com\/macros\/s\/[^\s?#]+\/exec$/;
-const DEFAULT_SCRIPT=""; // адрес скрипта по умолчанию (задать после настройки ключей)
+const DEFAULT_SCRIPT="https://script.google.com/macros/s/AKfycbxLK4UB63KhOZ3Ny7iaLzrUSGKZModJGmS9S2PB3Iz5gfW34J8kFB6KK0owqyieA0haig/exec"; // без ключа скрипт ничего не отдаёт (лист users)
 const ID_RE=/^[A-Za-z0-9_-]{20,}$/;
 const toScriptUrl=v=>{v=(v||"").trim();return SYNC_RE.test(v)?v:ID_RE.test(v)?`https://script.google.com/macros/s/${v}/exec`:"";};
 let syncUrl=(()=>{try{return localStorage.getItem("p3dsync")||DEFAULT_SCRIPT;}catch(e){return DEFAULT_SCRIPT;}})();
