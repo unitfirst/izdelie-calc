@@ -1806,7 +1806,7 @@ function ship(s,itemG,declared){
   $("volHint").textContent=`Объёмный вес ${fmt(volKg)} кг${s.volOn&&volKg>realKg?" — считается он":""}`;
   $("insHint").textContent=`${fmt(ins)} ₽ от ценности ${fmt(declared)} ₽`;
   const delivery=deliv+ins+cod;
-  const parts=[["Упаковка",pack-sticker,"var(--b2)"],...(sticker>0?[["Наклейка на упаковку",sticker,"var(--b1)"]]:[]),["Время на упаковку",packLab,"var(--b5)"],["Доставка"+(s.buyerPays?" · платит покупатель":""),deliv,"var(--b4)"],["Страховка",ins,"var(--b3)"],["Наложенный платёж",cod,"var(--b6)"]];
+  const parts=[["Упаковка",pack,"var(--b2)"],["Время на упаковку",packLab,"var(--b5)"],["Доставка"+(s.buyerPays?" · платит покупатель":""),deliv,"var(--b4)"],["Страховка",ins,"var(--b3)"],["Наложенный платёж",cod,"var(--b6)"]];
   const cost=pack+packLab+(s.buyerPays?0:delivery);
   const sale=Math.ceil(cost/10)*10;
   const full=pack+packLab+delivery;
@@ -1814,7 +1814,7 @@ function ship(s,itemG,declared){
   $("shTotal2").textContent=fmt(cost)+" ₽";
   $("shSale").innerHTML=fmt(sale)+" <small>₽</small>";
   $("shMeta").textContent=s.buyerPays?`покупатель платит за доставку ${fmt(Math.ceil(delivery/10)*10)} ₽`:`${s.carrier||"своя служба"}${s.zoneOn?` · ${s.zone} ×${zk}`:""} · ${fmt(kg)} кг к оплате`;
-  $("shBar").innerHTML=parts.map(p=>`<div style="flex-grow:${Math.max(p[1],0)};background:${p[2]};opacity:${s.buyerPays&&p[0]!=="Упаковка"&&p[0]!=="Наклейка на упаковку"&&p[0]!=="Время на упаковку"?.35:1}"></div>`).join("");
+  $("shBar").innerHTML=parts.map(p=>`<div style="flex-grow:${Math.max(p[1],0)};background:${p[2]};opacity:${s.buyerPays&&p[0]!=="Упаковка"&&p[0]!=="Время на упаковку"?.35:1}"></div>`).join("");
   $("shRows").innerHTML=parts.map(p=>`<div class="row"><span class="dot" style="background:${p[2]};color:${p[2]==="var(--b2)"?"var(--ink)":"#fff"}">${rowIc(p[0])}</span><span class="name">${p[0]}</span><span class="pct">${full?Math.round(p[1]/full*100):0}%</span><span class="val">${fmt(p[1])} ₽</span></div>`).join("");
   setCloud("shRows","shBar",parts);
   $("shNote").textContent=`Вес к оплате ${fmt(kg)} кг (${s.volOn&&volKg>realKg?"объёмный":"реальный"}). Тарифы примерные, сверьте с калькулятором службы. Цена округлена вверх до 10 ₽.`;
