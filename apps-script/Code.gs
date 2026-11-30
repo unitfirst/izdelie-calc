@@ -57,7 +57,8 @@ function out_(obj) {
 
 // Все заказы, включая помеченные удалёнными (клиенту нужно знать об удалении).
 function doGet(e) {
-  if (!auth_(e && e.parameter && e.parameter.k)) return out_({ ok: false, error: 'forbidden' });
+  var user = auth_(e && e.parameter && e.parameter.k);
+  if (!user) return out_({ ok: false, error: 'forbidden' });
   var sh = sheet_();
   var n = sh.getLastRow();
   var list = [];
@@ -67,7 +68,7 @@ function doGet(e) {
       try { if (vals[i][0]) list.push(JSON.parse(vals[i][0])); } catch (e) {}
     }
   }
-  return out_({ ok: true, orders: list });
+  return out_({ ok: true, user: user.name, orders: list });
 }
 
 // Тело: {orders:[{id, updated, deleted?, ...}]}. Побеждает запись с более поздним updated.

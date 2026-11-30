@@ -1026,6 +1026,7 @@ const toScriptUrl=v=>{v=(v||"").trim();return SYNC_RE.test(v)?v:ID_RE.test(v)?`h
 let syncUrl=(()=>{try{return localStorage.getItem("p3dsync")||DEFAULT_SCRIPT;}catch(e){return DEFAULT_SCRIPT;}})();
 let syncKey=(()=>{try{return localStorage.getItem("p3dkey")||"";}catch(e){return "";}})();
 (function(){const km=location.hash.match(/[#&]k=([^&]+)/);if(km){try{syncKey=decodeURIComponent(km[1]);localStorage.setItem("p3dkey",syncKey);}catch(e){}}const m=location.hash.match(/[#&]s=([^&]+)/);if(!m)return;try{const u=toScriptUrl(decodeURIComponent(m[1]));if(u){syncUrl=u;try{localStorage.setItem("p3dsync",u);}catch(e){}}}catch(e){}})();
+let userName=ls.get("p3duser","");
 let syncing=false,syncErr="",lastSync=ls.get("p3dlast",""),syncTimer=null;
 function syncUI(){
   const el=$("syncLine"); if(!el)return;
@@ -1035,7 +1036,7 @@ function syncUI(){
   else if(syncErr){cls="bad";txt=`${syncErr}${n?` · ждут отправки: ${n}`:""}`;}
   else if(n){cls="busy";txt=`Ждут отправки: ${n}`;}
   else{cls="ok";txt=lastSync?`Синхронизировано в ${new Date(lastSync).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})}`:"Подключено";}
-  el.className="syncline "+cls; $("syncTxt").textContent=txt;
+  el.className="syncline "+cls; $("syncTxt").textContent=(userName&&syncUrl?userName+" · ":"")+txt;
   if($("syncInfo"))$("syncInfo").textContent=syncUrl?"Связь настроена.":"Связь не настроена.";
 }
 async function api(body){
@@ -1070,7 +1071,7 @@ async function sync(){
   if(!syncUrl||syncing)return;
   syncing=true; syncUI();
   try{
-    const j=await api(); const changed=mergeRemote(j.orders||[]);
+    const j=await api(); userName=j.user||""; ls.set("p3duser",userName); const changed=mergeRemote(j.orders||[]);
     await pushQueue();
     lastSync=new Date().toISOString(); ls.set("p3dlast",lastSync); syncErr="";
     localStorage.setItem("p3dorders",JSON.stringify(orders)); saveQueue(); badge();
