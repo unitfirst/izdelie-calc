@@ -628,6 +628,12 @@ html[data-mode="calm"][data-grad] img[src*="icons/"]{filter:none}
 .themebtn.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .themebtn.on svg{stroke:currentColor}
 @media(max-width:600px){.hact{width:100%}.hact .newbtn{flex:1 1 auto;min-width:0}}
+
+/* Правая колонка: липкая, с собственной прокруткой, не выходит за кадр */
+@media(min-width:901px){
+.side{max-height:calc(100dvh - 116px - 104px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--bd2) transparent;padding-bottom:var(--s-2);margin-right:calc(-1 * var(--s-2));padding-right:var(--s-2)}
+.side::-webkit-scrollbar{width:6px}.side::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:3px}
+}
 </style>
 </head>
 <body>
