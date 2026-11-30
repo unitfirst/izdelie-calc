@@ -294,7 +294,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   <div class="tips" id="tipOB"><div><ul>
     <li>Сейчас здесь пример заказа, чтобы было видно, как всё считается. <b>«Новый заказ»</b> справа от заголовка очистит данные конкретного заказа: вес и время печати, пряжу, время вязания, материалы и поля этого блока. Настройки останутся: принтер, пластик, тарифы, ставки, наценки, упаковка и доставка.</li>
     <li><b>Что входит в заказ:</b> отметьте нужные части. Неотмеченные вкладки скрываются и не входят в итог.</li>
-    <li>Когда всё посчитано, нажмите «Сохранить в историю» в итоговом блоке. Если заказ открыт из истории, кнопка обновит его, а не создаст копию.</li>
+    <li>Когда всё посчитано, нажмите «Добавить в заказы» в итоговом блоке. Если заказ открыт из истории, кнопка обновит его, а не создаст копию.</li>
   </ul></div></div>
   <div class="fields">
     <div><label>Что за изделие</label><div class="inp"><input id="ordName" type="text" placeholder="Например, зайка с подставкой"></div></div>
@@ -512,7 +512,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
   <section class="panel">
     <h2><span class="n"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4H6a1.5 1.5 0 00-1.5 1.5v14A1.5 1.5 0 006 21h12a1.5 1.5 0 001.5-1.5v-14A1.5 1.5 0 0018 4h-2M9 2.75h6v3H9zM8 11h8M8 15h8"/></svg></span>История заказов<button class="q" aria-expanded="false" aria-controls="tipO1" title="Подсказка">?</button></h2>
     <div class="tips" id="tipO1"><div><ul>
-      <li><b>Как добавить заказ:</b> посчитайте изделие на вкладках «Печать», «Вязание» и «Доставка», заполните «Текущий заказ» сверху и нажмите «Сохранить в историю» в блоке «Заказ» под итогом. Если заказ открыт из истории, кнопка обновит его.</li>
+      <li><b>Как добавить заказ:</b> посчитайте изделие на вкладках «Печать», «Вязание» и «Доставка», заполните «Текущий заказ» сверху и нажмите «Добавить в заказы» в блоке «Заказ» под итогом. Если заказ открыт из истории, кнопка обновит его.</li>
       <li>В заказ сохраняются итоговые цифры и все значения полей. Кнопка «Открыть» вернёт их в калькулятор, чтобы пересчитать или повторить заказ.</li>
       <li><b>Статус</b> меняется прямо в списке. Отменённые заказы не входят в выручку и прибыль.</li>
       <li>Заказы хранятся в Google Таблице, а в этом браузере лежит копия для скорости. Если связь с таблицей подключена, заказы сами появляются на всех устройствах; без сети заказ сохраняется здесь и уходит в таблицу, когда сеть вернётся. «Сбросить всё» заказы не удаляет. «Скачать JSON» — резервная копия, «Загрузить JSON» — вернуть её. CSV открывается в Excel и Google Таблицах.</li>
@@ -624,7 +624,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
     <div class="lbl">Заказ</div>
     <div class="oname-line" id="ordLine"></div>
     <div class="osum-line" id="ordSum"></div>
-    <button class="savebtn ic" id="ordSave" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/></svg>Сохранить в историю</button>
+    <button class="savebtn ic" id="ordSave" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h11l3 3v13H5zM8 4v5h7V4M8 20v-6h8v6"/></svg>Добавить в заказы</button>
     <div class="chint" id="ordMsg" hidden></div>
   </div>
   <footer>Цены в пресетах пластика, принтеров, пряжи и служб доставки примерные, поправьте под себя. Средняя мощность у бытовых принтеров обычно 70–150 Вт; точнее всего замерить ваттметром из розетки. <button class="reset" id="reset">Сбросить всё</button></footer>
@@ -1077,15 +1077,15 @@ function renderOrders(){
         <button class="chip ic" data-open="${o.id}" type="button">${ic("open")}Открыть расчёт</button>
         <button class="chip ic odel" data-del="${o.id}" type="button" title="Удалить заказ">${ic("del")}Удалить</button>
       </div></div>`;}).join("")
-    :`<div class="oempty">${orders.length?"Ничего не найдено. Смените статус или поисковый запрос.":"Пока нет сохранённых заказов.<br>Посчитайте изделие и нажмите «Сохранить в историю».<br><button class=\"chip on\" data-go=\"calc\" type=\"button\">К расчёту</button>"}</div>`;
+    :`<div class="oempty">${orders.length?"Ничего не найдено. Смените статус или поисковый запрос.":"Пока нет сохранённых заказов.<br>Посчитайте изделие и нажмите «Добавить в заказы».<br><button class=\"chip on\" data-go=\"calc\" type=\"button\">К расчёту</button>"}</div>`;
 }
 $("ordStatus").innerHTML=STATUSES.map(s=>`<option>${s}</option>`).join("");
 const curOrder=()=>state.curOrderId&&orders.find(o=>o.id===state.curOrderId);
 function orderUI(){
   const o=curOrder();
-  $("ordTag").textContent=o?`в истории · ${dfmt(o.date)}`:"не сохранён";
+  $("ordTag").textContent=o?`в заказах · ${dfmt(o.date)}`:"не добавлен";
   $("ordTag").classList.toggle("saved",!!o);
-  $("ordSave").innerHTML=ic("save")+(o?"Обновить заказ":"Сохранить в историю");
+  $("ordSave").innerHTML=ic("save")+(o?"Обновить заказ":"Добавить в заказы");
   const nm=(state.ordName||"").trim();
   $("ordLine").innerHTML=`${nm?esc(nm):"Без названия"}<small>${[state.ordCustomer,PARTS.filter(([k])=>state.parts[k]).map(p=>p[1].toLowerCase()).join(", ")].filter(Boolean).map(esc).join(" · ")}</small>`;
 }
@@ -1112,7 +1112,7 @@ $("ordSave").onclick=()=>{
   else{const id=String(Date.now());const n=Object.assign({id,date:new Date().toISOString()},data);orders.push(n);state.curOrderId=id;touch(n);}
   saveOrders(); calc(); syncSoon();
   const where=!syncUrl?" Таблица не подключена: заказ только на этом устройстве.":navigator.onLine?" Отправляю в таблицу.":" Нет сети: уйдёт в таблицу, когда она появится.";
-  $("ordMsg").hidden=false; $("ordMsg").textContent=`${o?"Обновлено":"Сохранено"}: «${name}» за ${fmt(lastTot.sale)} ₽. Смотрите во вкладке «Заказы».${where}`;
+  $("ordMsg").hidden=false; $("ordMsg").textContent=`${o?"Обновлено":"Добавлено в заказы"}: «${name}» за ${fmt(lastTot.sale)} ₽. Смотрите во вкладке «Заказы».${where}`;
   if(state.tab==="orders")renderOrders();
 };
 $("oFilter").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;oFilter=b.dataset.f;renderOrders();});
@@ -1156,7 +1156,7 @@ function initDock(){
   $("dkSave").onclick=()=>{
     const was=!!curOrder(); $("ordSave").click();
     if(!state.ordName.trim())return;
-    dockFlash=true; $("dkSave").innerHTML=ic("ok")+(was?"Обновлено":"Сохранено");
+    dockFlash=true; $("dkSave").innerHTML=ic("ok")+(was?"Обновлено":"Добавлено");
     setTimeout(()=>{dockFlash=false;dockUI();},1800);
   };
   $("oSearch").addEventListener("input",e=>{oQuery=e.target.value;renderOrders();});
