@@ -410,7 +410,8 @@ html{scrollbar-gutter:stable}
 .inp.ta{align-items:stretch;min-height:0}
 .inp textarea{flex:1;min-width:0;border:0;background:transparent;font-family:var(--text);font-size:var(--t-lg);line-height:1.5;padding:var(--s-2) 0;color:var(--ink);outline:none;resize:vertical;min-height:120px}
 .idea{border-top:1px dashed var(--line);padding:var(--s-4) 0}
-.idea .m{font-size:var(--t-xs);color:var(--muted);margin-bottom:var(--s-1)}
+.idea .m{display:flex;justify-content:space-between;align-items:center;gap:var(--s-3);font-size:var(--t-xs);color:var(--muted);margin-bottom:var(--s-1)}
+.idel{font-family:var(--ui);font-size:var(--t-xs);color:var(--muted);background:transparent;border:0;border-bottom:1px solid var(--line);padding:var(--s-1) 0;cursor:pointer;transition:color .15s,border-color .15s}.idel:hover{color:var(--accent);border-color:var(--accent)}
 .idea .t{font-size:var(--t-md);line-height:1.5;white-space:pre-wrap;overflow-wrap:anywhere}
 .orow{cursor:pointer}
 .orow .oact{cursor:default}
@@ -1704,7 +1705,7 @@ let ideas=ls.get("p3dideas",[]);
 const saveIdeas=()=>ls.set("p3dideas",ideas);
 function renderIdeas(){
   const el=$("ideaList"); if(!el)return;
-  el.innerHTML=ideas.length?ideas.slice(0,6).map(i=>`<div class="idea"><div class="m">${dfmt(i.ts)} · ${i.sent?"отправлено":"ждёт отправки"}</div><div class="t">${esc(i.text)}</div></div>`).join(""):`<div class="oempty">Пока ничего. Первая идея может изменить калькулятор.</div>`;
+  el.innerHTML=ideas.length?ideas.slice(0,6).map(i=>`<div class="idea"><div class="m"><span>${dfmt(i.ts)} · ${i.sent?"отправлено":"ждёт отправки"}</span><button type="button" class="idel" data-iid="${esc(i.id)}" aria-label="Убрать идею из списка на этом устройстве" title="${i.sent?"Убрать из этого списка. В таблице идея останется.":"Не отправлять и убрать"}">Убрать</button></div><div class="t">${esc(i.text)}</div></div>`).join(""):`<div class="oempty">Пока ничего. Первая идея может изменить калькулятор.</div>`;
   $("ideaCount").textContent=`${$("ideaText").value.length} из 2000`;
 }
 async function sendIdeas(){
@@ -1719,6 +1720,7 @@ async function sendIdeas(){
   else if(oldScript&&m){m.hidden=false;m.textContent="Таблица пока не принимает идеи: её скрипт нужно обновить. Идея сохранена на этом устройстве и уйдёт сама после обновления.";}
 }
 function initIdeas(){
+  $("ideaList").addEventListener("click",e=>{const b=e.target.closest(".idel");if(!b)return;ideas=ideas.filter(i=>i.id!==b.dataset.iid);saveIdeas();renderIdeas();toast("Идея убрана из списка на этом устройстве");});
   $("ideaText").addEventListener("input",e=>{clearErr(e.target);$("ideaCount").textContent=`${e.target.value.length} из 2000`;});
   $("ideaSend").onclick=()=>{
     const el=$("ideaText"), t=el.value.trim();
