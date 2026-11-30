@@ -556,20 +556,6 @@ footer{max-width:none}
 footer.pagefoot{max-width:none;margin-top:var(--s-9)}
 footer .footrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-4) var(--s-6);margin-top:var(--s-6);padding-top:var(--s-5);border-top:1px dashed var(--bd)}
 /* Простой режим («выключить дофамин»): без эффектов, без 3D-иконок, обычный шрифт, плоские поверхности */
-html[data-mode="calm"]{--paper:#fafafa;--card:#fff;--ink:#1c1c1c;--muted:#6e6e6e;--bd:#e4e4e4;--bd2:#cdcdcd;--lift:none;--dot:transparent;--surf:#2b2b2b;--surf-b:#2b2b2b;--accent:#c4512a;--display:"Inter",Arial,sans-serif;--r-sm:8px;--r-md:8px;--r-lg:10px}
-html[data-mode="calm"] body{background-image:none}
-html[data-mode="calm"] *,html[data-mode="calm"] *::before,html[data-mode="calm"] *::after{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}
-html[data-mode="calm"] h1{font-weight:600;font-size:clamp(26px,3.4vw,34px);letter-spacing:-.01em;min-height:1.3em}
-html[data-mode="calm"] .panel h2{font-weight:600;font-size:19px;letter-spacing:0}
-html[data-mode="calm"] .intro{display:none}
-html[data-mode="calm"] .panel h2 .n,html[data-mode="calm"] .tab .t3d,html[data-mode="calm"] .tab svg{display:none}
-html[data-mode="calm"] .receipt{-webkit-mask:none;mask:none;box-shadow:none}
-html[data-mode="calm"] .panel,html[data-mode="calm"] .tabs,html[data-mode="calm"] .combo,html[data-mode="calm"] .mbox,html[data-mode="calm"] .final,html[data-mode="calm"] .dock{box-shadow:none}
-html[data-mode="calm"] .newbtn,html[data-mode="calm"] .savebtn{box-shadow:none}
-html[data-mode="calm"] .tabind{border-radius:var(--r-md)}
-html[data-mode="calm"] .tab{padding-block:var(--s-3)}
-html[data-mode="calm"] .tabsbar{background:var(--paper)}
-html[data-mode="calm"] .themebtn{display:none}
 
 /* Цветовые схемы: 7 лёгких акцентов; 3D-иконки перекрашиваются фильтром (--icon-hue), открытка тоже */
 html[data-scheme="sage"]{--acc:#4f8561;--icon-hue:126}
@@ -612,11 +598,7 @@ img[src*="icons/"]{filter:var(--icon-f)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.55s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
 html.swap *{animation-duration:0s!important}
 /* Простой режим без цвета: акцент чернильный, всё серое */
-html[data-mode="calm"],html[data-mode="calm"][data-scheme]{--acc:#1c1c1c;--g1:#1c1c1c;--g2:#1c1c1c;--g3:#1c1c1c;--grad:#1c1c1c;--accent:#1c1c1c;--b1:#1c1c1c;--b2:#4a4a4a;--b3:#6e6e6e;--b4:#8e8e8e;--b5:#aaa;--b6:#c4c4c4;--b7:#dadada;filter:grayscale(1)}
-html[data-mode="calm"] h1 em{background:none;color:var(--ink);-webkit-text-fill-color:currentColor}
-html[data-mode="calm"] .schemes{display:none}
 html[data-grad] img[src*="icons/"]{filter:url(#icGrad)}
-html[data-mode="calm"][data-grad] img[src*="icons/"]{filter:none}
 
 /* Микроанимация смены значений: поля и итоги */
 @keyframes bump{0%{transform:translateY(-3px);color:var(--accent)}100%{transform:none}}
@@ -651,6 +633,96 @@ html[data-mode="calm"][data-grad] img[src*="icons/"]{filter:none}
 .cr-ctl label{display:grid;gap:var(--s-1);font-size:var(--t-xs);color:var(--muted)}
 .cr-ctl input[type=range]{width:100%;accent-color:var(--accent)}
 .cr-out{font-size:var(--t-sm);font-variant-numeric:tabular-nums}
+
+/* ===== Простой режим («Выключить дофамин»): тема Taste v3, без цвета и эффектов =====
+   Фон тёплый светлый, белые поверхности, глубина поверхностями, один синий акцент только у главного действия и фокуса. Шрифт Inter. */
+html[data-mode="calm"],html[data-mode="calm"][data-scheme]{
+  --paper:#f6f6f3;--card:#fff;--ink:#151514;--muted:#6d6d6a;--bd:#e3e3de;--bd2:#d4d4ce;--line:#e3e3de;
+  --acc:#2747f5;--accent:#2747f5;--g1:#2747f5;--g2:#2747f5;--g3:#2747f5;--grad:#2747f5;
+  --surf:#fff;--on-surf:#151514;--surf-b:#e3e3de;--tint:#efefeb;--tint2:#efefeb;--tint3:#efefeb;--dot:transparent;
+  --lift:0 1px 2px rgb(20 20 18 / .05),0 0 0 1px rgb(20 20 18 / .04);--shade:transparent;
+  --display:"Inter",system-ui,sans-serif;--r-sm:10px;--r-md:8px;--r-lg:12px;
+  --ls-display:-.02em;--ls-figure:0;--ls-small:0;--ls-caps-s:0;--ls-caps:0;--ls-over:0;
+  --b1:#151514;--b2:#3d3d3a;--b3:#6d6d6a;--b4:#8f8f8b;--b5:#aeaeaa;--b6:#c9c9c5;--b7:#dcdcd8;
+  --c1:#151514;--c2:#6d6d6a;--c3:#6d6d6a;--c4:#6d6d6a;--c5:#6d6d6a;--c6:#8f8f8b;--c7:#aeaeaa;
+}
+@media(prefers-color-scheme:dark){html[data-mode="calm"]:not([data-theme="light"]){--paper:#0f0f10;--card:#18181a;--ink:#ececea;--muted:#8f8f8b;--bd:#27272a;--bd2:#34343a;--line:#27272a;--acc:#8199ff;--accent:#8199ff;--g1:#8199ff;--g2:#8199ff;--g3:#8199ff;--grad:#8199ff;--surf:#18181a;--on-surf:#ececea;--surf-b:#27272a;--tint:#222225;--tint2:#202023;--tint3:#222225;--lift:0 0 0 1px rgb(255 255 255 / .06);--b1:#ececea;--b2:#c9c9c5;--b3:#aeaeaa;--b4:#8f8f8b;--b5:#6d6d6a;--b6:#4a4a48;--b7:#34343a}}
+html[data-mode="calm"][data-theme="dark"]{--paper:#0f0f10;--card:#18181a;--ink:#ececea;--muted:#8f8f8b;--bd:#27272a;--bd2:#34343a;--line:#27272a;--acc:#8199ff;--accent:#8199ff;--g1:#8199ff;--g2:#8199ff;--g3:#8199ff;--grad:#8199ff;--surf:#18181a;--on-surf:#ececea;--surf-b:#27272a;--tint:#222225;--tint2:#202023;--tint3:#222225;--lift:0 0 0 1px rgb(255 255 255 / .06);--b1:#ececea;--b2:#c9c9c5;--b3:#aeaeaa;--b4:#8f8f8b;--b5:#6d6d6a;--b6:#4a4a48;--b7:#34343a}
+html[data-mode="calm"] *,html[data-mode="calm"] *::before,html[data-mode="calm"] *::after{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}
+html[data-mode="calm"] body{background-image:none;font-weight:400}
+html[data-mode="calm"] .intro,html[data-mode="calm"] .schemes{display:none}
+html[data-mode="calm"] .panel h2 .n,html[data-mode="calm"] .tab .t3d,html[data-mode="calm"] .tab svg,html[data-mode="calm"] .row .dot svg{display:none}
+html[data-mode="calm"] h1{font-family:var(--text);font-weight:500;font-size:clamp(26px,3.2vw,34px);letter-spacing:-.025em;min-height:1.3em}
+html[data-mode="calm"] h1 em{background:none;color:var(--ink);-webkit-text-fill-color:currentColor;font-weight:500}
+html[data-mode="calm"] .panel h2{font-weight:600;font-size:16px;letter-spacing:-.01em}
+html[data-mode="calm"] .panel,html[data-mode="calm"] .combo,html[data-mode="calm"] .final,html[data-mode="calm"] .mbox{border:0;border-radius:14px;box-shadow:var(--lift);background:var(--card)}
+html[data-mode="calm"] .panel{padding:var(--s-7);margin-bottom:var(--s-6)}
+html[data-mode="calm"] .tabs{border:0;border-radius:0;background:transparent;box-shadow:none;padding:0;gap:2px;border-bottom:1px solid var(--bd)}
+html[data-mode="calm"] .tabsbar{background:var(--paper);padding-bottom:0}
+html[data-mode="calm"] .tabind{display:none}
+html[data-mode="calm"] .tab{flex:0 0 auto;min-width:0;height:34px;padding:0 11px;border-radius:8px;background:none;color:var(--muted);font-weight:450;font-size:var(--t-md);margin-bottom:6px}
+html[data-mode="calm"] .tab:hover{background:var(--tint2);color:var(--ink)}
+html[data-mode="calm"] .tab.on{background:var(--card);color:var(--ink);box-shadow:var(--lift);font-weight:550}
+html[data-mode="calm"] .tab span{white-space:nowrap}
+html[data-mode="calm"] .chip,html[data-mode="calm"] .pchip{border:1px solid var(--bd2);border-radius:10px;background:var(--card);color:var(--ink);font-weight:450}
+html[data-mode="calm"] .chip.on,html[data-mode="calm"] .pchip.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
+html[data-mode="calm"] .pchip.on .ph,html[data-mode="calm"] .pchip.on svg{color:var(--card)}
+html[data-mode="calm"] .inp{border:1px solid var(--bd);border-radius:10px;background:var(--card);padding:0 12px;min-height:40px}
+html[data-mode="calm"] .inp:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}
+html[data-mode="calm"] .inp{font-size:var(--t-lg)}
+html[data-mode="calm"] .inp input,html[data-mode="calm"] .inp select{font-size:var(--t-lg)}
+html[data-mode="calm"] label{font-weight:450;color:var(--muted)}
+html[data-mode="calm"] .newbtn{background:var(--card);color:var(--ink);border:1px solid var(--bd2);box-shadow:none;border-radius:10px;font-weight:500;padding:var(--s-3) var(--s-5)}
+html[data-mode="calm"] .newbtn:hover{background:var(--tint2)}
+html[data-mode="calm"] .savebtn,html[data-mode="calm"] .dk-btn{background:var(--acc);color:#fff;border:0;border-radius:8px;box-shadow:none;font-weight:500}
+html[data-mode="calm"] .themebtn{background:transparent;border-color:var(--bd2);color:var(--muted);box-shadow:none}
+html[data-mode="calm"] .themebtn:hover{background:var(--tint2);color:var(--ink)}
+html[data-mode="calm"] .themebtn.on{background:var(--card);color:var(--ink);border-color:var(--bd2);box-shadow:var(--lift)}
+html[data-mode="calm"] .receipt{-webkit-mask:none;mask:none;background:var(--card);color:var(--ink);border:0;box-shadow:var(--lift);border-radius:14px}
+html[data-mode="calm"] .receipt .lbl,html[data-mode="calm"] .receipt .per,html[data-mode="calm"] .receipt .row .pct,html[data-mode="calm"] .receipt>.meta,html[data-mode="calm"] .receipt .note,html[data-mode="calm"] .dock .lbl,html[data-mode="calm"] .dk-v small,html[data-mode="calm"] .fbig .fsale .lbl,html[data-mode="calm"] .fbig .fsale .fv small{color:var(--muted)}
+html[data-mode="calm"] .receipt .row{border-bottom-color:var(--bd)}
+html[data-mode="calm"] .receipt .row .dot{width:8px;height:8px;min-width:8px}
+html[data-mode="calm"] .duo>div,html[data-mode="calm"] .costbox{border-color:var(--bd)}
+html[data-mode="calm"] .sale,html[data-mode="calm"] .ostat.acc,html[data-mode="calm"] .fbig .fsale,html[data-mode="calm"] .omtot .acc{background:var(--tint);color:var(--ink);border-color:transparent}
+html[data-mode="calm"] .sale .lbl,html[data-mode="calm"] .sale small{color:var(--muted)}
+html[data-mode="calm"] .fbig .fsale .fv,html[data-mode="calm"] .omtot .acc .v,html[data-mode="calm"] .dk-v,html[data-mode="calm"] .sale .price{color:var(--ink)}
+html[data-mode="calm"] .dock{background:var(--card);color:var(--ink);border:0;box-shadow:0 8px 28px rgb(20 20 18 / .12),0 0 0 1px rgb(20 20 18 / .05);border-radius:12px}
+html[data-mode="calm"] .dk-cost{border-left-color:var(--bd)}
+html[data-mode="calm"] .dk-cost b,html[data-mode="calm"] .dk-cost .c-profit b,html[data-mode="calm"] .dk-cost .c-tax b{color:var(--ink)}
+html[data-mode="calm"] .tips ul{background:var(--tint)}
+html[data-mode="calm"] .toast{background:var(--ink);color:var(--card)}
+
+/* Правки по разбору core: простой режим */
+html[data-mode="calm"] .pchip.on .bx{background:transparent;border-color:rgb(255 255 255 / .55);color:var(--card)}
+html[data-mode="calm"] .pchip.on .bx svg{opacity:1}
+html[data-mode="calm"] .duo>div,html[data-mode="calm"] .costbox,html[data-mode="calm"] .sale,html[data-mode="calm"] .receipt .duo>div{border:0;background:none;padding-left:0;padding-right:0;box-shadow:none}
+html[data-mode="calm"] .receipt .duo{gap:var(--s-3)}
+html[data-mode="calm"] .duo .price,html[data-mode="calm"] .sale .price{font-weight:600;font-size:var(--t-4xl)}
+html[data-mode="calm"] .duo .cost{font-weight:450}
+html[data-mode="calm"] .themebtn{width:36px;height:36px;min-width:36px;min-height:36px}
+html[data-mode="calm"] .themebtn svg{width:18px;height:18px}
+html[data-mode="calm"] .newbtn{height:36px;padding:0 var(--s-4);font-size:var(--t-sm)}
+html[data-mode="calm"] .hact{gap:var(--s-2)}
+html[data-mode="calm"] .incl,html[data-mode="calm"] footer .footrow,html[data-mode="calm"] .mfoot{border-top:0}
+html[data-mode="calm"] .pchips{gap:var(--s-2)}
+
+/* пунктир → тонкая сплошная линия (Taste без пунктира) */
+html[data-mode="calm"] .chip.mine{border-style:solid}
+html[data-mode="calm"] .row{border-bottom:1px solid var(--bd)}
+html[data-mode="calm"] .pb{border:1.5px solid var(--bd)}
+html[data-mode="calm"] .incl{border-top:1px solid var(--bd)}
+html[data-mode="calm"] .osum-line{border-top:1px solid var(--bd)}
+html[data-mode="calm"] .orow{border-top:1px solid var(--bd)}
+html[data-mode="calm"] .orow:last-child{border-bottom:1px solid var(--bd)}
+html[data-mode="calm"] .oempty{border-top:1px solid var(--bd)}
+html[data-mode="calm"] .crow{border-bottom:1px solid var(--bd)}
+html[data-mode="calm"] .xrow{border-bottom:1px solid var(--bd)}
+html[data-mode="calm"] .syncset{border-top:1px solid var(--bd)}
+html[data-mode="calm"] .mfoot{border-top:1px solid var(--bd)}
+html[data-mode="calm"] .cfield{border:1px solid var(--bd)}
+html[data-mode="calm"] .idea{border-top:1px solid var(--bd)}
+html[data-mode="calm"] footer .footrow{border-top:1px solid var(--bd)}
+html[data-mode="calm"] .incl,html[data-mode="calm"] footer .footrow,html[data-mode="calm"] .mfoot,html[data-mode="calm"] .receipt .row:last-child{border:0}
 </style>
 </head>
 <body>
@@ -1069,7 +1141,7 @@ html[data-mode="calm"][data-grad] img[src*="icons/"]{filter:none}
   </ul></div></div>
   <div class="duo">
     <div class="costbox"><div class="lbl">Себестоимость</div><div class="cost" id="total">0 <small>₽</small></div></div>
-    <div class="sale"><div class="lbl">Цена для продажи</div><div class="price" id="sale"></div></div>
+    <div class="sale"><div class="lbl">Цена одной печати</div><div class="price" id="sale"></div></div>
   </div>
   <div class="meta" id="saleMeta"></div>
   <div class="per" id="perPiece"></div>
