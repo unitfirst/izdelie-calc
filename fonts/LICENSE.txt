@@ -1,0 +1,4 @@
+Literata: Copyright 2017 The Literata Project Authors (https://github.com/googlefonts/literata). SIL Open Font License 1.1.
+IBM Plex Mono: Copyright 2017 IBM Corp. (https://github.com/IBM/plex). SIL Open Font License 1.1.
+Файлы получены из Google Fonts и урезаны до подмножеств latin и cyrillic.
+SIL OFL 1.1: https://openfontlicense.org
