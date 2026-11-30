@@ -1524,7 +1524,9 @@ const ROWMAP=[[/^печать/i,"print"],[/^дополнительн/i,"stack"],
 function rowIc(name){const m=ROWMAP.find(([re])=>re.test(name));return m?riSvg(m[1]):"";}
 const PIC={print:riSvg("print"),knit:riSvg("yarn"),ship:riSvg("box")};
 function renderParts(){
-  $("partChips").innerHTML=PARTS.map(([k,l])=>`<button type="button" class="pchip${state.parts[k]?" on":""}" data-p="${k}"><span class="bx">${CHECK}</span>${l}</button>`).join("");
+  const box=$("partChips"), cur=box.querySelectorAll(".pchip");
+  if(cur.length===PARTS.length){cur.forEach(b=>b.classList.toggle("on",!!state.parts[b.dataset.p]));return;}
+  box.innerHTML=PARTS.map(([k,l])=>`<button type="button" class="pchip${state.parts[k]?" on":""}" data-p="${k}"><span class="bx">${CHECK}</span>${l}</button>`).join("");
 }
 function renderList(key){
   $(key).innerHTML=state[key].map((x,i)=>`<div class="xrow">
@@ -1584,8 +1586,8 @@ function moveInd(anim){
   if(anim)ind.classList.add("go");
 }
 window.addEventListener("resize",()=>moveInd(false));
-function setTab(t){
-  if(window.enterPulse)enterPulse();
+function setTab(t,quiet){
+  if(!quiet&&window.enterPulse)enterPulse();
   const ok=k=>k==="orders"||k==="guide"||k==="ideas"||state.parts[k];
   document.querySelectorAll(".tab").forEach(b=>b.hidden=!ok(b.dataset.tab));
   if(!["print","knit","ship","orders","guide","ideas"].includes(t)||!ok(t))t=PARTS.map(p=>p[0]).find(ok)||"orders";
@@ -1960,7 +1962,7 @@ function orderUI(){
 $("partChips").addEventListener("click",e=>{
   const b=e.target.closest("[data-p]"); if(!b)return; const k=b.dataset.p;
   if(state.parts[k]&&PARTS.filter(([p])=>state.parts[p]).length===1){$("ordMsg").hidden=false;$("ordMsg").textContent="В заказе должна остаться хотя бы одна часть.";return;}
-  state.parts[k]=!state.parts[k]; renderParts(); setTab(state.tab); calc();
+  state.parts[k]=!state.parts[k]; renderParts(); setTab(state.tab,true); calc();
 });
 $("newOrder").onclick=()=>{
   if(!confirm("Начать новый заказ?\n\nОчистятся вес и время печати, пряжа, время вязания, материалы и данные заказа. Настройки принтера, тарифы, ставки, наценки, упаковка и доставка останутся."))return;
