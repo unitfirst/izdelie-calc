@@ -634,6 +634,23 @@ html[data-mode="calm"][data-grad] img[src*="icons/"]{filter:none}
 .side{max-height:calc(100dvh - 116px - 104px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--bd2) transparent;padding-bottom:var(--s-2);margin-right:calc(-1 * var(--s-2));padding-right:var(--s-2)}
 .side::-webkit-scrollbar{width:6px}.side::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:3px}
 }
+
+/* Открытка: фото и кольцо цвета */
+.cdphoto{display:flex;align-items:center;gap:var(--s-4);flex-wrap:wrap}
+.cdph-prev{width:84px;height:84px;border-radius:50%;border:2px solid var(--accent);padding:3px;display:grid;place-items:center;background:var(--tint);flex:none;overflow:hidden}
+.cdph-prev img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.cdph-btns{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+.cdfile{cursor:pointer}
+.cring{display:flex;gap:var(--s-6);align-items:center;flex-wrap:wrap}
+.cr-wrap{position:relative;width:148px;height:148px;flex:none}
+.cr-wheel{position:absolute;inset:0;width:148px;height:148px;border-radius:50%;background:conic-gradient(from 0deg,hsl(0 62% 52%),hsl(40 62% 52%),hsl(80 62% 52%),hsl(120 62% 52%),hsl(160 62% 52%),hsl(200 62% 52%),hsl(240 62% 52%),hsl(280 62% 52%),hsl(320 62% 52%),hsl(360 62% 52%));-webkit-mask:radial-gradient(circle,transparent 50px,#000 51px);mask:radial-gradient(circle,transparent 50px,#000 51px);cursor:pointer;touch-action:none;flex:none}
+.cr-wheel:focus-visible{outline:2px solid var(--ink);outline-offset:3px}
+.cr-thumb{position:absolute;left:50%;top:50%;width:18px;height:18px;margin:-9px;border-radius:50%;border:3px solid #fff;box-shadow:0 0 0 1px rgba(0,0,0,.35);transform-origin:center;pointer-events:none}
+.cr-sw{position:absolute;left:50%;top:50%;width:84px;height:84px;margin:-42px;border-radius:50%;border:1px solid var(--bd2);pointer-events:none}
+.cr-ctl{display:grid;gap:var(--s-3);min-width:220px;flex:1}
+.cr-ctl label{display:grid;gap:var(--s-1);font-size:var(--t-xs);color:var(--muted)}
+.cr-ctl input[type=range]{width:100%;accent-color:var(--accent)}
+.cr-out{font-size:var(--t-sm);font-variant-numeric:tabular-nums}
 </style>
 </head>
 <body>
@@ -1207,7 +1224,7 @@ function load(){
 const CHECK='<svg viewBox="0 0 10 10"><path d="M2 5.2l2 2 4-4.4"/></svg>';
 /* Phosphor Icons (MIT, regular), https://phosphoricons.com */
 const PH={"cube":"<path d=\"M223.68,66.15,135.68,18h0a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32h0l80.34,44L128,120,47.66,76ZM40,90l80,43.78v85.79L40,175.82Zm96,129.57V133.82L216,90v85.78Z\"/>","lightning":"<path d=\"M215.79,118.17a8,8,0,0,0-5-5.66L153.18,90.9l14.66-73.33a8,8,0,0,0-13.69-7l-112,120a8,8,0,0,0,3,13l57.63,21.61L88.16,238.43a8,8,0,0,0,13.69,7l112-120A8,8,0,0,0,215.79,118.17ZM109.37,214l10.47-52.38a8,8,0,0,0-5-9.06L62,132.71l84.62-90.66L136.16,94.43a8,8,0,0,0,5,9.06l52.8,19.8Z\"/>","gear-six":"<path d=\"M128,80a48,48,0,1,0,48,48A48.05,48.05,0,0,0,128,80Zm0,80a32,32,0,1,1,32-32A32,32,0,0,1,128,160Zm109.94-52.79a8,8,0,0,0-3.89-5.4l-29.83-17-.12-33.62a8,8,0,0,0-2.83-6.08,111.91,111.91,0,0,0-36.72-20.67,8,8,0,0,0-6.46.59L128,41.85,97.88,25a8,8,0,0,0-6.47-.6A112.1,112.1,0,0,0,54.73,45.15a8,8,0,0,0-2.83,6.07l-.15,33.65-29.83,17a8,8,0,0,0-3.89,5.4,106.47,106.47,0,0,0,0,41.56,8,8,0,0,0,3.89,5.4l29.83,17,.12,33.62a8,8,0,0,0,2.83,6.08,111.91,111.91,0,0,0,36.72,20.67,8,8,0,0,0,6.46-.59L128,214.15,158.12,231a7.91,7.91,0,0,0,3.9,1,8.09,8.09,0,0,0,2.57-.42,112.1,112.1,0,0,0,36.68-20.73,8,8,0,0,0,2.83-6.07l.15-33.65,29.83-17a8,8,0,0,0,3.89-5.4A106.47,106.47,0,0,0,237.94,107.21Zm-15,34.91-28.57,16.25a8,8,0,0,0-3,3c-.58,1-1.19,2.06-1.81,3.06a7.94,7.94,0,0,0-1.22,4.21l-.15,32.25a95.89,95.89,0,0,1-25.37,14.3L134,199.13a8,8,0,0,0-3.91-1h-.19c-1.21,0-2.43,0-3.64,0a8.08,8.08,0,0,0-4.1,1l-28.84,16.1A96,96,0,0,1,67.88,201l-.11-32.2a8,8,0,0,0-1.22-4.22c-.62-1-1.23-2-1.8-3.06a8.09,8.09,0,0,0-3-3.06l-28.6-16.29a90.49,90.49,0,0,1,0-28.26L61.67,97.63a8,8,0,0,0,3-3c.58-1,1.19-2.06,1.81-3.06a7.94,7.94,0,0,0,1.22-4.21l.15-32.25a95.89,95.89,0,0,1,25.37-14.3L122,56.87a8,8,0,0,0,4.1,1c1.21,0,2.43,0,3.64,0a8.08,8.08,0,0,0,4.1-1l28.84-16.1A96,96,0,0,1,188.12,55l.11,32.2a8,8,0,0,0,1.22,4.22c.62,1,1.23,2,1.8,3.06a8.09,8.09,0,0,0,3,3.06l28.6,16.29A90.49,90.49,0,0,1,222.9,142.12Z\"/>","wrench":"<path d=\"M226.76,69a8,8,0,0,0-12.84-2.88l-40.3,37.19-17.23-3.7-3.7-17.23,37.19-40.3A8,8,0,0,0,187,29.24,72,72,0,0,0,88,96,72.34,72.34,0,0,0,94,124.94L33.79,177c-.15.12-.29.26-.43.39a32,32,0,0,0,45.26,45.26c.13-.13.27-.28.39-.42L131.06,162A72,72,0,0,0,232,96,71.56,71.56,0,0,0,226.76,69ZM160,152a56.14,56.14,0,0,1-27.07-7,8,8,0,0,0-9.92,1.77L67.11,211.51a16,16,0,0,1-22.62-22.62L109.18,133a8,8,0,0,0,1.77-9.93,56,56,0,0,1,58.36-82.31l-31.2,33.81a8,8,0,0,0-1.94,7.1L141.83,108a8,8,0,0,0,6.14,6.14l26.35,5.66a8,8,0,0,0,7.1-1.94l33.81-31.2A56.06,56.06,0,0,1,160,152Z\"/>","x-circle":"<path d=\"M165.66,101.66,139.31,128l26.35,26.34a8,8,0,0,1-11.32,11.32L128,139.31l-26.34,26.35a8,8,0,0,1-11.32-11.32L116.69,128,90.34,101.66a8,8,0,0,1,11.32-11.32L128,116.69l26.34-26.35a8,8,0,0,1,11.32,11.32ZM232,128A104,104,0,1,1,128,24,104.11,104.11,0,0,1,232,128Zm-16,0a88,88,0,1,0-88,88A88.1,88.1,0,0,0,216,128Z\"/>","seal-check":"<path d=\"M225.86,102.82c-3.77-3.94-7.67-8-9.14-11.57-1.36-3.27-1.44-8.69-1.52-13.94-.15-9.76-.31-20.82-8-28.51s-18.75-7.85-28.51-8c-5.25-.08-10.67-.16-13.94-1.52-3.56-1.47-7.63-5.37-11.57-9.14C146.28,23.51,138.44,16,128,16s-18.27,7.51-25.18,14.14c-3.94,3.77-8,7.67-11.57,9.14C88,40.64,82.56,40.72,77.31,40.8c-9.76.15-20.82.31-28.51,8S41,67.55,40.8,77.31c-.08,5.25-.16,10.67-1.52,13.94-1.47,3.56-5.37,7.63-9.14,11.57C23.51,109.72,16,117.56,16,128s7.51,18.27,14.14,25.18c3.77,3.94,7.67,8,9.14,11.57,1.36,3.27,1.44,8.69,1.52,13.94.15,9.76.31,20.82,8,28.51s18.75,7.85,28.51,8c5.25.08,10.67.16,13.94,1.52,3.56,1.47,7.63,5.37,11.57,9.14C109.72,232.49,117.56,240,128,240s18.27-7.51,25.18-14.14c3.94-3.77,8-7.67,11.57-9.14,3.27-1.36,8.69-1.44,13.94-1.52,9.76-.15,20.82-.31,28.51-8s7.85-18.75,8-28.51c.08-5.25.16-10.67,1.52-13.94,1.47-3.56,5.37-7.63,9.14-11.57C232.49,146.28,240,138.44,240,128S232.49,109.73,225.86,102.82Zm-11.55,39.29c-4.79,5-9.75,10.17-12.38,16.52-2.52,6.1-2.63,13.07-2.73,19.82-.1,7-.21,14.33-3.32,17.43s-10.39,3.22-17.43,3.32c-6.75.1-13.72.21-19.82,2.73-6.35,2.63-11.52,7.59-16.52,12.38S132,224,128,224s-9.15-4.92-14.11-9.69-10.17-9.75-16.52-12.38c-6.1-2.52-13.07-2.63-19.82-2.73-7-.1-14.33-.21-17.43-3.32s-3.22-10.39-3.32-17.43c-.1-6.75-.21-13.72-2.73-19.82-2.63-6.35-7.59-11.52-12.38-16.52S32,132,32,128s4.92-9.15,9.69-14.11,9.75-10.17,12.38-16.52c2.52-6.1,2.63-13.07,2.73-19.82.1-7,.21-14.33,3.32-17.43S70.51,56.9,77.55,56.8c6.75-.1,13.72-.21,19.82-2.73,6.35-2.63,11.52-7.59,16.52-12.38S124,32,128,32s9.15,4.92,14.11,9.69,10.17,9.75,16.52,12.38c6.1,2.52,13.07,2.63,19.82,2.73,7,.1,14.33.21,17.43,3.32s3.22,10.39,3.32,17.43c.1,6.75.21,13.72,2.73,19.82,2.63,6.35,7.59,11.52,12.38,16.52S224,124,224,128,219.08,137.15,214.31,142.11ZM173.66,98.34a8,8,0,0,1,0,11.32l-56,56a8,8,0,0,1-11.32,0l-24-24a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35A8,8,0,0,1,173.66,98.34Z\"/>","clock":"<path d=\"M128,24A104,104,0,1,0,232,128,104.11,104.11,0,0,0,128,24Zm0,192a88,88,0,1,1,88-88A88.1,88.1,0,0,1,128,216Zm64-88a8,8,0,0,1-8,8H128a8,8,0,0,1-8-8V72a8,8,0,0,1,16,0v48h48A8,8,0,0,1,192,128Z\"/>","scribble-loop":"<path d=\"M253.93,154.63c-1.32-1.46-24.09-26.22-61-40.56-1.72-18.42-8.46-35.17-19.41-47.92C158.87,49,137.58,40,112,40,60.48,40,26.89,86.18,25.49,88.15a8,8,0,0,0,13,9.31C38.8,97.05,68.81,56,112,56c20.77,0,37.86,7.11,49.41,20.57,7.42,8.64,12.44,19.69,14.67,32A140.87,140.87,0,0,0,140.6,104c-26.06,0-47.93,6.81-63.26,19.69C63.78,135.09,56,151,56,167.25A47.59,47.59,0,0,0,69.87,201.3c9.66,9.62,23.06,14.7,38.73,14.7,51.81,0,81.18-42.13,84.49-84.42a161.43,161.43,0,0,1,49,33.79,8,8,0,1,0,11.86-10.74Zm-94.46,21.64C150.64,187.09,134.66,200,108.6,200,83.32,200,72,183.55,72,167.25,72,144.49,93.47,120,140.6,120a124.34,124.34,0,0,1,36.78,5.68C176.93,144.44,170.46,162.78,159.47,176.27Z\"/>","needle":"<path d=\"M189.66,66.34a8,8,0,0,1,0,11.32l-16,16a8,8,0,0,1-11.32-11.32l16-16A8,8,0,0,1,189.66,66.34ZM224,72a39.71,39.71,0,0,1-11.72,28.28l-24,24a8,8,0,0,1-4.3,2.23c-51.49,8.84-137.46,94.28-138.32,95.15h0a8,8,0,0,1-11.31-11.32h0C36,208.73,120.69,123.28,129.49,72a8,8,0,0,1,2.23-4.3l24-24A40,40,0,0,1,224,72Zm-16,0a24,24,0,0,0-41-17L144.77,77.29c-4.41,21.15-18.9,46.19-35.49,69.43,23.24-16.59,48.28-31.08,69.43-35.49L201,89A23.85,23.85,0,0,0,208,72Z\"/>","stack":"<path d=\"M230.91,172A8,8,0,0,1,228,182.91l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,36,169.09l92,53.65,92-53.65A8,8,0,0,1,230.91,172ZM220,121.09l-92,53.65L36,121.09A8,8,0,0,0,28,134.91l96,56a8,8,0,0,0,8.06,0l96-56A8,8,0,1,0,220,121.09ZM24,80a8,8,0,0,1,4-6.91l96-56a8,8,0,0,1,8.06,0l96,56a8,8,0,0,1,0,13.82l-96,56a8,8,0,0,1-8.06,0l-96-56A8,8,0,0,1,24,80Zm23.88,0L128,126.74,208.12,80,128,33.26Z\"/>","package":"<path d=\"M223.68,66.15,135.68,18a15.88,15.88,0,0,0-15.36,0l-88,48.17a16,16,0,0,0-8.32,14v95.64a16,16,0,0,0,8.32,14l88,48.17a15.88,15.88,0,0,0,15.36,0l88-48.17a16,16,0,0,0,8.32-14V80.18A16,16,0,0,0,223.68,66.15ZM128,32l80.34,44-29.77,16.3-80.35-44ZM128,120,47.66,76l33.9-18.56,80.34,44ZM40,90l80,43.78v85.79L40,175.82Zm176,85.78h0l-80,43.79V133.82l32-17.51V152a8,8,0,0,0,16,0V107.55L216,90v85.77Z\"/>","truck":"<path d=\"M255.42,117l-14-35A15.93,15.93,0,0,0,226.58,72H192V64a8,8,0,0,0-8-8H32A16,16,0,0,0,16,72V184a16,16,0,0,0,16,16H49a32,32,0,0,0,62,0h50a32,32,0,0,0,62,0h17a16,16,0,0,0,16-16V120A7.94,7.94,0,0,0,255.42,117ZM192,88h34.58l9.6,24H192ZM32,72H176v64H32ZM80,208a16,16,0,1,1,16-16A16,16,0,0,1,80,208Zm81-24H111a32,32,0,0,0-62,0H32V152H176v12.31A32.11,32.11,0,0,0,161,184Zm31,24a16,16,0,1,1,16-16A16,16,0,0,1,192,208Zm48-24H223a32.06,32.06,0,0,0-31-24V128h48Z\"/>","shield-check":"<path d=\"M208,40H48A16,16,0,0,0,32,56v56c0,52.72,25.52,84.67,46.93,102.19,23.06,18.86,46,25.26,47,25.53a8,8,0,0,0,4.2,0c1-.27,23.91-6.67,47-25.53C198.48,196.67,224,164.72,224,112V56A16,16,0,0,0,208,40Zm0,72c0,37.07-13.66,67.16-40.6,89.42A129.3,129.3,0,0,1,128,223.62a128.25,128.25,0,0,1-38.92-21.81C61.82,179.51,48,149.3,48,112l0-56,160,0ZM82.34,141.66a8,8,0,0,1,11.32-11.32L112,148.69l50.34-50.35a8,8,0,0,1,11.32,11.32l-56,56a8,8,0,0,1-11.32,0Z\"/>","hand-coins":"<path d=\"M230.33,141.06a24.43,24.43,0,0,0-21.24-4.23l-41.84,9.62A28,28,0,0,0,140,112H89.94a31.82,31.82,0,0,0-22.63,9.37L44.69,144H16A16,16,0,0,0,0,160v40a16,16,0,0,0,16,16H120a7.93,7.93,0,0,0,1.94-.24l64-16a6.94,6.94,0,0,0,1.19-.4L226,182.82l.44-.2a24.6,24.6,0,0,0,3.93-41.56ZM16,160H40v40H16Zm203.43,8.21-38,16.18L119,200H56V155.31l22.63-22.62A15.86,15.86,0,0,1,89.94,128H140a12,12,0,0,1,0,24H112a8,8,0,0,0,0,16h32a8.32,8.32,0,0,0,1.79-.2l67-15.41.31-.08a8.6,8.6,0,0,1,6.3,15.9ZM164,96a36,36,0,0,0,5.9-.48,36,36,0,1,0,28.22-47A36,36,0,1,0,164,96Zm60-12a20,20,0,1,1-20-20A20,20,0,0,1,224,84ZM164,40a20,20,0,0,1,19.25,14.61,36,36,0,0,0-15,24.93A20.42,20.42,0,0,1,164,80a20,20,0,0,1,0-40Z\"/>","percent":"<path d=\"M205.66,61.64l-144,144a8,8,0,0,1-11.32-11.32l144-144a8,8,0,0,1,11.32,11.31ZM50.54,101.44a36,36,0,0,1,50.92-50.91h0a36,36,0,0,1-50.92,50.91ZM56,76A20,20,0,1,0,90.14,61.84h0A20,20,0,0,0,56,76ZM216,180a36,36,0,1,1-10.54-25.46h0A35.76,35.76,0,0,1,216,180Zm-16,0a20,20,0,1,0-5.86,14.14A19.87,19.87,0,0,0,200,180Z\"/>","floppy-disk":"<path d=\"M219.31,72,184,36.69A15.86,15.86,0,0,0,172.69,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V83.31A15.86,15.86,0,0,0,219.31,72ZM168,208H88V152h80Zm40,0H184V152a16,16,0,0,0-16-16H88a16,16,0,0,0-16,16v56H48V48H172.69L208,83.31ZM160,72a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h56A8,8,0,0,1,160,72Z\"/>","download-simple":"<path d=\"M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0Zm-101.66,5.66a8,8,0,0,0,11.32,0l40-40a8,8,0,0,0-11.32-11.32L136,124.69V32a8,8,0,0,0-16,0v92.69L93.66,98.34a8,8,0,0,0-11.32,11.32Z\"/>","upload-simple":"<path d=\"M224,144v64a8,8,0,0,1-8,8H40a8,8,0,0,1-8-8V144a8,8,0,0,1,16,0v56H208V144a8,8,0,0,1,16,0ZM93.66,77.66,120,51.31V144a8,8,0,0,0,16,0V51.31l26.34,26.35a8,8,0,0,0,11.32-11.32l-40-40a8,8,0,0,0-11.32,0l-40,40A8,8,0,0,0,93.66,77.66Z\"/>","arrow-right":"<path d=\"M221.66,133.66l-72,72a8,8,0,0,1-11.32-11.32L196.69,136H40a8,8,0,0,1,0-16H196.69L138.34,61.66a8,8,0,0,1,11.32-11.32l72,72A8,8,0,0,1,221.66,133.66Z\"/>","trash":"<path d=\"M216,48H176V40a24,24,0,0,0-24-24H104A24,24,0,0,0,80,40v8H40a8,8,0,0,0,0,16h8V208a16,16,0,0,0,16,16H192a16,16,0,0,0,16-16V64h8a8,8,0,0,0,0-16ZM96,40a8,8,0,0,1,8-8h48a8,8,0,0,1,8,8v8H96Zm96,168H64V64H192ZM112,104v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Zm48,0v64a8,8,0,0,1-16,0V104a8,8,0,0,1,16,0Z\"/>","check":"<path d=\"M229.66,77.66l-128,128a8,8,0,0,1-11.32,0l-56-56a8,8,0,0,1,11.32-11.32L96,188.69,218.34,66.34a8,8,0,0,1,11.32,11.32Z\"/>","printer":"<path d=\"M214.67,72H200V40a8,8,0,0,0-8-8H64a8,8,0,0,0-8,8V72H41.33C27.36,72,16,82.77,16,96v80a8,8,0,0,0,8,8H56v32a8,8,0,0,0,8,8H192a8,8,0,0,0,8-8V184h32a8,8,0,0,0,8-8V96C240,82.77,228.64,72,214.67,72ZM72,48H184V72H72ZM184,208H72V160H184Zm40-40H200V152a8,8,0,0,0-8-8H64a8,8,0,0,0-8,8v16H32V96c0-4.41,4.19-8,9.33-8H214.67c5.14,0,9.33,3.59,9.33,8Zm-24-52a12,12,0,1,1-12-12A12,12,0,0,1,200,116Z\"/>","cylinder":"<path d=\"M128,16C87.63,16,56,35.33,56,60V196c0,24.67,31.63,44,72,44s72-19.33,72-44V60C200,35.33,168.37,16,128,16Zm0,16c26.49,0,56,11.5,56,28s-29.51,28-56,28S72,76.5,72,60,101.51,32,128,32Zm0,192c-29.83,0-56-13.08-56-28V88c13.1,9.85,33.14,16,56,16s42.9-6.2,56-16V196C184,210.92,157.83,224,128,224Z\"/>"};
-Object.assign(PH,{"file-pdf":"<path d=\"M224,152a8,8,0,0,1-8,8H192v16h16a8,8,0,0,1,0,16H192v16a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8h32A8,8,0,0,1,224,152ZM92,172a28,28,0,0,1-28,28H56v8a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8H64A28,28,0,0,1,92,172Zm-16,0a12,12,0,0,0-12-12H56v24h8A12,12,0,0,0,76,172Zm88,8a36,36,0,0,1-36,36H112a8,8,0,0,1-8-8V152a8,8,0,0,1,8-8h16A36,36,0,0,1,164,180Zm-16,0a20,20,0,0,0-20-20h-8v40h8A20,20,0,0,0,148,180ZM40,112V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.66,2.34l56,56A8,8,0,0,1,216,88v24a8,8,0,0,1-16,0V96H152a8,8,0,0,1-8-8V40H56v72a8,8,0,0,1-16,0ZM160,80h28.69L160,51.31Z\"/>","x":"<path d=\"M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/>","paper-plane-tilt":"<path d=\"M227.32,28.68a16,16,0,0,0-15.66-4.08l-.15,0L19.57,82.84a16,16,0,0,0-2.49,29.8L102,154l41.3,84.87A15.86,15.86,0,0,0,157.74,248q.69,0,1.38-.06a15.88,15.88,0,0,0,14-11.51l58.2-191.94c0-.05,0-.1,0-.15A16,16,0,0,0,227.32,28.68ZM157.83,231.85l-.05.14,0-.07-40.06-82.3,48-48a8,8,0,0,0-11.31-11.31l-48,48L24.08,98.25l-.07,0,.14,0L216,40Z\"/>","envelope-simple":"<path d=\"M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z\"/>","image":"<path d=\"M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V158.75l-26.07-26.06a16,16,0,0,0-22.63,0l-20,20-44-44a16,16,0,0,0-22.62,0L40,149.37V56ZM40,172l52-52,80,80H40Zm176,28H194.63l-36-36,20-20L216,181.38V200ZM144,100a12,12,0,1,1,12,12A12,12,0,0,1,144,100Z\"/>","gift":"<path d=\"M216,72H180.92c.39-.33.79-.65,1.17-1A29.53,29.53,0,0,0,192,49.57,32.62,32.62,0,0,0,158.44,16,29.53,29.53,0,0,0,137,25.91a54.94,54.94,0,0,0-9,14.48,54.94,54.94,0,0,0-9-14.48A29.53,29.53,0,0,0,97.56,16,32.62,32.62,0,0,0,64,49.57,29.53,29.53,0,0,0,73.91,71c.38.33.78.65,1.17,1H40A16,16,0,0,0,24,88v32a16,16,0,0,0,16,16v64a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V136a16,16,0,0,0,16-16V88A16,16,0,0,0,216,72ZM149,36.51a13.69,13.69,0,0,1,10-4.5h.49A16.62,16.62,0,0,1,176,49.08a13.69,13.69,0,0,1-4.5,10c-9.49,8.4-25.24,11.36-35,12.4C137.7,60.89,141,45.5,149,36.51Zm-64.09.36A16.63,16.63,0,0,1,96.59,32h.49a13.69,13.69,0,0,1,10,4.5c8.39,9.48,11.35,25.2,12.39,34.92-9.72-1-25.44-4-34.92-12.39a13.69,13.69,0,0,1-4.5-10A16.6,16.6,0,0,1,84.87,36.87ZM40,88h80v32H40Zm16,48h64v64H56Zm144,64H136V136h64Zm16-80H136V88h80v32Z\"/>","plus":"<path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/>"});
+Object.assign(PH,{"camera":"<path d=\"M208,56H180.28L166.65,35.56A8,8,0,0,0,160,32H96a8,8,0,0,0-6.65,3.56L75.71,56H48A24,24,0,0,0,24,80V192a24,24,0,0,0,24,24H208a24,24,0,0,0,24-24V80A24,24,0,0,0,208,56Zm8,136a8,8,0,0,1-8,8H48a8,8,0,0,1-8-8V80a8,8,0,0,1,8-8H80a8,8,0,0,0,6.66-3.56L100.28,48h55.43l13.63,20.44A8,8,0,0,0,176,72h32a8,8,0,0,1,8,8ZM128,88a44,44,0,1,0,44,44A44.05,44.05,0,0,0,128,88Zm0,72a28,28,0,1,1,28-28A28,28,0,0,1,128,160Z\"/>","image":"<path d=\"M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V158.75l-26.07-26.06a16,16,0,0,0-22.63,0l-20,20-44-44a16,16,0,0,0-22.62,0L40,149.37V56ZM40,172l52-52,80,80H40Zm176,28H194.63l-36-36,20-20L216,181.38V200ZM144,100a12,12,0,1,1,12,12A12,12,0,0,1,144,100Z\"/>","file-pdf":"<path d=\"M224,152a8,8,0,0,1-8,8H192v16h16a8,8,0,0,1,0,16H192v16a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8h32A8,8,0,0,1,224,152ZM92,172a28,28,0,0,1-28,28H56v8a8,8,0,0,1-16,0V152a8,8,0,0,1,8-8H64A28,28,0,0,1,92,172Zm-16,0a12,12,0,0,0-12-12H56v24h8A12,12,0,0,0,76,172Zm88,8a36,36,0,0,1-36,36H112a8,8,0,0,1-8-8V152a8,8,0,0,1,8-8h16A36,36,0,0,1,164,180Zm-16,0a20,20,0,0,0-20-20h-8v40h8A20,20,0,0,0,148,180ZM40,112V40A16,16,0,0,1,56,24h96a8,8,0,0,1,5.66,2.34l56,56A8,8,0,0,1,216,88v24a8,8,0,0,1-16,0V96H152a8,8,0,0,1-8-8V40H56v72a8,8,0,0,1-16,0ZM160,80h28.69L160,51.31Z\"/>","x":"<path d=\"M205.66,194.34a8,8,0,0,1-11.32,11.32L128,139.31,61.66,205.66a8,8,0,0,1-11.32-11.32L116.69,128,50.34,61.66A8,8,0,0,1,61.66,50.34L128,116.69l66.34-66.35a8,8,0,0,1,11.32,11.32L139.31,128Z\"/>","paper-plane-tilt":"<path d=\"M227.32,28.68a16,16,0,0,0-15.66-4.08l-.15,0L19.57,82.84a16,16,0,0,0-2.49,29.8L102,154l41.3,84.87A15.86,15.86,0,0,0,157.74,248q.69,0,1.38-.06a15.88,15.88,0,0,0,14-11.51l58.2-191.94c0-.05,0-.1,0-.15A16,16,0,0,0,227.32,28.68ZM157.83,231.85l-.05.14,0-.07-40.06-82.3,48-48a8,8,0,0,0-11.31-11.31l-48,48L24.08,98.25l-.07,0,.14,0L216,40Z\"/>","envelope-simple":"<path d=\"M224,48H32a8,8,0,0,0-8,8V192a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A8,8,0,0,0,224,48ZM203.43,64,128,133.15,52.57,64ZM216,192H40V74.19l82.59,75.71a8,8,0,0,0,10.82,0L216,74.19V192Z\"/>","image":"<path d=\"M216,40H40A16,16,0,0,0,24,56V200a16,16,0,0,0,16,16H216a16,16,0,0,0,16-16V56A16,16,0,0,0,216,40Zm0,16V158.75l-26.07-26.06a16,16,0,0,0-22.63,0l-20,20-44-44a16,16,0,0,0-22.62,0L40,149.37V56ZM40,172l52-52,80,80H40Zm176,28H194.63l-36-36,20-20L216,181.38V200ZM144,100a12,12,0,1,1,12,12A12,12,0,0,1,144,100Z\"/>","gift":"<path d=\"M216,72H180.92c.39-.33.79-.65,1.17-1A29.53,29.53,0,0,0,192,49.57,32.62,32.62,0,0,0,158.44,16,29.53,29.53,0,0,0,137,25.91a54.94,54.94,0,0,0-9,14.48,54.94,54.94,0,0,0-9-14.48A29.53,29.53,0,0,0,97.56,16,32.62,32.62,0,0,0,64,49.57,29.53,29.53,0,0,0,73.91,71c.38.33.78.65,1.17,1H40A16,16,0,0,0,24,88v32a16,16,0,0,0,16,16v64a16,16,0,0,0,16,16H200a16,16,0,0,0,16-16V136a16,16,0,0,0,16-16V88A16,16,0,0,0,216,72ZM149,36.51a13.69,13.69,0,0,1,10-4.5h.49A16.62,16.62,0,0,1,176,49.08a13.69,13.69,0,0,1-4.5,10c-9.49,8.4-25.24,11.36-35,12.4C137.7,60.89,141,45.5,149,36.51Zm-64.09.36A16.63,16.63,0,0,1,96.59,32h.49a13.69,13.69,0,0,1,10,4.5c8.39,9.48,11.35,25.2,12.39,34.92-9.72-1-25.44-4-34.92-12.39a13.69,13.69,0,0,1-4.5-10A16.6,16.6,0,0,1,84.87,36.87ZM40,88h80v32H40Zm16,48h64v64H56Zm144,64H136V136h64Zm16-80H136V88h80v32Z\"/>","plus":"<path d=\"M224,128a8,8,0,0,1-8,8H136v80a8,8,0,0,1-16,0V136H40a8,8,0,0,1,0-16h80V40a8,8,0,0,1,16,0v80h80A8,8,0,0,1,224,128Z\"/>"});
 const phSvg=n=>`<svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">${PH[n]}</svg>`;
 const RI={
   spool:'<ellipse cx="12" cy="6" rx="7" ry="2.6"/><path d="M5 6v12c0 1.5 3.1 2.6 7 2.6s7-1.1 7-2.6V6M5 12c0 1.5 3.1 2.6 7 2.6s7-1.1 7-2.6"/>',
@@ -1967,11 +1984,38 @@ function tintIcon(img,deg){
   for(let i=0;i<px.length;i+=4){const r=px[i],gg=px[i+1],b=px[i+2];let R=m[0]*r+m[1]*gg+m[2]*b,G=m[3]*r+m[4]*gg+m[5]*b,B=m[6]*r+m[7]*gg+m[8]*b;const L=.299*R+.587*G+.114*B;R=L+(R-L)*.88;G=L+(G-L)*.88;B=L+(B-L)*.88;px[i]=Math.max(0,Math.min(255,R));px[i+1]=Math.max(0,Math.min(255,G));px[i+2]=Math.max(0,Math.min(255,B));}
   g.putImageData(d,0,0);return c;
 }
+
+/* Фото изделия для открытки: хранится на этом устройстве, в таблицу не уходит */
+const PHOTO_KEY="p3dphotos";
+const photoKey=()=>cardOrder&&cardOrder.id?String(cardOrder.id):"draft";
+const photoLoad=id=>{try{return (JSON.parse(localStorage.getItem(PHOTO_KEY)||"{}"))[id]||null;}catch(e){return null;}};
+function photoSave(id,data){try{const all=JSON.parse(localStorage.getItem(PHOTO_KEY)||"{}");if(data)all[id]=data;else delete all[id];localStorage.setItem(PHOTO_KEY,JSON.stringify(all));return true;}catch(e){return false;}}
+const photoImg=src=>new Promise(res=>{if(!src)return res(null);const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=src;});
+async function photoFromFile(file){
+  const bmp=await createImageBitmap(file,{imageOrientation:"from-image"});
+  const S=720,c=document.createElement("canvas");c.width=c.height=S;const g=c.getContext("2d");
+  const side=Math.min(bmp.width,bmp.height);g.imageSmoothingQuality="high";
+  g.drawImage(bmp,(bmp.width-side)/2,(bmp.height-side)/2,side,side,0,0,S,S);
+  return c.toDataURL("image/jpeg",.86);
+}
+/* Цвет открытки: кольцо оттенков, перевод в печатные CMYK */
+const hsl2rgb=(h,s,l)=>{s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return [f(0),f(8),f(4)].map(v=>Math.round(v*255));};
+const rgb2hex=r=>"#"+r.map(v=>v.toString(16).padStart(2,"0")).join("");
+const hex2rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+function rgb2hue(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;if(!d)return 0;let h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h=Math.round(h*60);return h<0?h+360:h;}
+function rgb2cmyk([r,g,b]){r/=255;g/=255;b/=255;const k=1-Math.max(r,g,b);if(k>=1)return [0,0,0,100];return [(1-r-k)/(1-k),(1-g-k)/(1-k),(1-b-k)/(1-k),k].map(v=>Math.round(v*100));}
+const CARD_BASE_HUE=13;   // оттенок исходных оранжевых иконок
 async function drawCard(cv,o,d){
   try{await Promise.all([document.fonts.load('400 80px Midflite'),document.fonts.load('400 40px Inter'),document.fonts.load('500 30px Inter'),document.fonts.load('600 40px Inter')]);}catch(e){}
-  let img=await iconImg(d.logo); img=tintIcon(img,parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--icon-hue'))||0);
+  let img=await iconImg(d.logo);
+  const photo=d.photo?await photoImg(photoLoad(photoKey())):null;
+  const baseHex=d.color||null;
+  img=baseHex?tintIcon(img,rgb2hue(...hex2rgb(baseHex))-CARD_BASE_HUE):tintIcon(img,parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--icon-hue'))||0);
   cv.width=CARD_W; cv.height=CARD_H; const x=cv.getContext("2d");
-  const W=CARD_W,H=CARD_H,ink="#1f1c17",acc=(getComputedStyle(document.documentElement).getPropertyValue("--acc").trim()||"#e8552d"),muted="#8a8174",soft="#d9cfbd",cream="#fffaf0";
+  const W=CARD_W,H=CARD_H,ink="#1f1c17",acc=(d.color||getComputedStyle(document.documentElement).getPropertyValue("--acc").trim()||"#e8552d"),muted="#8a8174",soft="#d9cfbd",cream="#fffaf0";
+  /* Роли цветов (классы элементов под покраску): всё, что красится, берёт цвет отсюда. Остальное нейтральное. */
+  const ROLE={frame:ink,line:soft,page:cream,body:"#3a352d",name:ink,title:ink,label:muted,meta:muted,
+    topbar:acc,rule:acc,fieldLabel:acc,signature:acc,photoRing:acc,price:acc};
   const SF='"Inter","Avenir Next",Arial,sans-serif', SG='"Midflite","Inter",sans-serif';
   const pg=72, padX=150, cw=W-2*padX, cxm=W/2;           // поля листа, поля текста, середина
   const fillT=t=>{let r=String(t||"").replace(/\{customer\},\s*/g,o.customer?o.customer+", ":"").replace(/\{customer\}/g,o.customer||"").replace(/\{item\}/g,o.name||"").replace(/\{date\}/g,dfmt(o.date));return r.charAt(0).toUpperCase()+r.slice(1);};
@@ -1986,11 +2030,14 @@ async function drawCard(cv,o,d){
       const top=`ЗАКАЗ № ${String(o.id).slice(-4)}${d.showDate?"   ·   "+dfmt(o.date).toUpperCase():""}`;
       x.fillText(top,cxm,pg+98*f);
     }
-    const ls=210*f; if(draw&&img)x.drawImage(img,cxm-ls/2,y,ls,ls); y+=ls+70*f;
+    const ls=210*f;
+    if(draw&&photo){x.save();x.beginPath();x.arc(cxm,y+ls/2,ls/2,0,Math.PI*2);x.clip();x.drawImage(photo,cxm-ls/2,y,ls,ls);x.restore();
+      x.beginPath();x.arc(cxm,y+ls/2,ls/2+7,0,Math.PI*2);x.lineWidth=2;x.strokeStyle=ROLE.photoRing;x.stroke();}
+    else if(draw&&img)x.drawImage(img,cxm-ls/2,y,ls,ls); y+=ls+70*f;
     // заголовок
     x.font=`400 ${150*f}px ${SG}`; setLS(2*f);
-    wrap(fillT(d.title)||"Спасибо за заказ!",cw).forEach(l=>{y+=136*f;if(draw){x.fillStyle=ink;x.textAlign="center";x.fillText(l,cxm,y);}y+=14*f;});
-    y+=34*f; if(draw)rule(y,120*f,acc,6); y+=70*f;
+    wrap(fillT(d.title)||"Спасибо за заказ!",cw).forEach(l=>{y+=136*f;if(draw){x.fillStyle=ROLE.title;x.textAlign="center";x.fillText(l,cxm,y);}y+=14*f;});
+    y+=34*f; if(draw)rule(y,120*f,ROLE.rule,6); y+=70*f;
     // благодарность
     x.font=`400 ${40*f}px ${SF}`; setLS(0);
     wrap(fillT(d.greeting),cw-100).forEach(l=>{y+=68*f;if(draw){x.fillStyle="#3a352d";x.textAlign="center";x.fillText(l,cxm,y);}});
@@ -2002,11 +2049,11 @@ async function drawCard(cv,o,d){
     wrap(o.name||"",cw).forEach(l=>{y+=76*f;if(draw){x.fillStyle=ink;x.textAlign="center";x.fillText(l,cxm,y);}});
     const meta=[]; if(d.showParts){const ps=PARTS.filter(([k])=>o.parts&&o.parts[k]&&(o.parts[k][0]||o.parts[k][1])).map(p=>p[1].toLowerCase());if(ps.length)meta.push(ps.join(", "));}
     if(meta.length){x.font=`400 ${34*f}px ${SF}`;y+=10*f;wrap(meta.join(" · "),cw).forEach(l=>{y+=54*f;if(draw){x.fillStyle=muted;x.textAlign="center";x.fillText(l,cxm,y);}});}
-    if(d.showPrice){x.font=`600 ${44*f}px ${SF}`;y+=26*f+50*f;if(draw){x.fillStyle=acc;x.textAlign="center";x.fillText("Сумма заказа: "+fmt(o.sale)+" ₽",cxm,y);}}
+    if(d.showPrice){x.font=`600 ${44*f}px ${SF}`;y+=26*f+50*f;if(draw){x.fillStyle=ROLE.price;x.textAlign="center";x.fillText("Сумма заказа: "+fmt(o.sale)+" ₽",cxm,y);}}
     y+=70*f; if(draw)rule(y,cw,soft,2); y+=40*f;
     // дополнительные поля
     (d.fields||[]).filter(fl=>fl.t&&fl.t.trim()).forEach((fl,i,arr)=>{
-      y+=50*f; x.font=`500 ${24*f}px ${SF}`; setLS(6*f); if(draw){x.fillStyle=acc;x.textAlign="left";x.fillText((fl.l||"").toUpperCase(),padX,y);} y+=20*f;
+      y+=50*f; x.font=`500 ${24*f}px ${SF}`; setLS(6*f); if(draw){x.fillStyle=ROLE.fieldLabel;x.textAlign="left";x.fillText((fl.l||"").toUpperCase(),padX,y);} y+=20*f;
       x.font=`400 ${35*f}px ${SF}`; setLS(0); wrap(fillT(fl.t),cw).forEach(l=>{y+=56*f;if(draw){x.fillStyle="#3a352d";x.textAlign="left";x.fillText(l,padX,y);}});
       y+=36*f;
     });
@@ -2023,14 +2070,46 @@ async function drawCard(cv,o,d){
   // подпись
   const fy=H-pg-footH/2+10;
   x.strokeStyle=soft; x.lineWidth=2; x.beginPath(); x.moveTo(padX,H-pg-footH); x.lineTo(W-padX,H-pg-footH); x.stroke();
-  x.font=`400 ${84*Math.max(f,.8)}px ${SG}`; setLS(2); x.fillStyle=acc; x.textAlign="center"; x.textBaseline="middle"; x.fillText(fillT(d.signature).toUpperCase(),cxm,fy+10); x.textBaseline="alphabetic";
+  x.font=`400 ${84*Math.max(f,.8)}px ${SG}`; setLS(2); x.fillStyle=ROLE.signature; x.textAlign="center"; x.textBaseline="middle"; x.fillText(fillT(d.signature).toUpperCase(),cxm,fy+10); x.textBaseline="alphabetic";
   return {fits,f};
+}
+
+function colorRingHtml(d){
+  const base=d.color||(getComputedStyle(document.documentElement).getPropertyValue("--acc").trim()||"#e8552d");
+  const [r,g,b]=hex2rgb(base),h=d.hue!=null?d.hue:rgb2hue(r,g,b);
+  return `<div class="cring" id="cRing" data-h="${h}"><div class="cr-wrap"><div class="cr-wheel" id="crWheel" role="slider" aria-label="Оттенок открытки" aria-valuemin="0" aria-valuemax="359" aria-valuenow="${Math.round(h)}" tabindex="0"><i class="cr-thumb" id="crThumb"></i></div><div class="cr-sw" id="crSw"></div></div>
+    <div class="cr-ctl"><label>Насыщенность <input type="range" id="crS" min="30" max="78" value="${d.sat||62}"></label><label>Яркость <input type="range" id="crL" min="30" max="58" value="${d.light||46}"></label>
+      <div class="cr-out" id="crOut"></div><div class="hint">Показаны значения для печати: C, M, Y, K в процентах. Яркие неоновые оттенки принтер передаёт тусклее, поэтому диапазон ограничен печатным.</div>
+      <button class="chip" type="button" id="crReset">Цвет сайта</button></div></div>`;
+}
+function ringUpdate(commit){
+  const d=cardData,h=+$("cRing").dataset.h,sat=+$("crS").value,l=+$("crL").value,rgb=hsl2rgb(h,sat,l),hex=rgb2hex(rgb),cm=rgb2cmyk(rgb);
+  $("crSw").style.background=hex;$("crThumb").style.transform=`rotate(${h}deg) translateY(-62px)`;$("crWheel").setAttribute("aria-valuenow",Math.round(h));
+  $("crOut").textContent=`C ${cm[0]} · M ${cm[1]} · Y ${cm[2]} · K ${cm[3]}   ${hex.toUpperCase()}`;
+  if(commit){d.color=hex;d.hue=h;d.sat=sat;d.light=l;scheduleCard();}
+}
+function initRing(){
+  const w=$("crWheel");if(!w)return;
+  const d=cardData; if(!d.color){const base=getComputedStyle(document.documentElement).getPropertyValue("--acc").trim()||"#e8552d";const [r,g,b]=hex2rgb(base);$("cRing").dataset.h=rgb2hue(r,g,b);}
+  ringUpdate(false);
+  const pick=e=>{const b=w.getBoundingClientRect(),dx=e.clientX-(b.left+b.width/2),dy=e.clientY-(b.top+b.height/2);$("cRing").dataset.h=((Math.atan2(dy,dx)*180/Math.PI+90)+360)%360;ringUpdate(true);};
+  let drag=false;w.addEventListener("pointerdown",e=>{drag=true;w.setPointerCapture(e.pointerId);pick(e);});w.addEventListener("pointermove",e=>{if(drag)pick(e);});w.addEventListener("pointerup",()=>drag=false);
+  w.addEventListener("keydown",e=>{const st=e.shiftKey?15:5;if(e.key==="ArrowRight"||e.key==="ArrowUp"){$("cRing").dataset.h=(+$("cRing").dataset.h+st)%360;ringUpdate(true);e.preventDefault();}if(e.key==="ArrowLeft"||e.key==="ArrowDown"){$("cRing").dataset.h=(+$("cRing").dataset.h-st+360)%360;ringUpdate(true);e.preventDefault();}});
+  $("crS").oninput=()=>ringUpdate(true);$("crL").oninput=()=>ringUpdate(true);
+  $("crReset").onclick=()=>{delete cardData.color;delete cardData.hue;delete cardData.sat;delete cardData.light;renderCardForm();scheduleCard();};
 }
 function renderCardForm(){
   const d=cardData;
   $("cdForm").innerHTML=`
     <div><label>Заголовок</label><div class="inp"><input id="cdT" data-ck="title" type="text" value="${esc(d.title)}"></div></div>
     <div><label>Текст благодарности</label><div class="inp ta"><textarea data-ck="greeting" rows="4">${esc(d.greeting)}</textarea></div><div class="hint">Можно использовать {customer}, {item} и {date}: имя покупателя, название изделия и дату заказа.</div></div>
+    <div><label>Фото изделия вместо значка</label>
+      <div class="cdphoto"><div class="cdph-prev" id="cdPhPrev">${d.photo?'<img alt="" src="'+(photoLoad(photoKey())||"")+'">':""}</div>
+        <div class="cdph-btns"><label class="chip ic cdfile">${phSvg("image")}Загрузить фото<input id="cdPhotoFile" type="file" accept="image/*" hidden></label>
+          <label class="chip ic cdfile">${phSvg("camera")}Сделать фото<input id="cdPhotoCam" type="file" accept="image/*" capture="environment" hidden></label>
+          <button class="chip ic" type="button" id="cdPhotoDel"${d.photo?"":" hidden"}>${phSvg("x")}Убрать фото</button></div></div>
+      <div class="hint">Фото обрезается в круг и обводится тонкой рамкой. Оно хранится только на этом устройстве и в таблицу не отправляется.</div></div>
+    <div><label>Цвет открытки</label>${colorRingHtml(d)}</div>
     <div><label>Логотип</label><div class="logos" id="cdLogos">${LOGOS.map(n=>`<button type="button" data-logo="${n}" class="${d.logo===n?"on":""}" aria-label="${LOGO_RU[n]||n}" title="${LOGO_RU[n]||n}"><img src="icons/${n}.png?v=8" alt=""></button>`).join("")}</div></div>
     <div><div class="lbl" style="margin-bottom:var(--s-3)">Дополнительная информация для покупателя</div>
       ${d.fields.map((fl,i)=>`<div class="cfield"><div class="top"><div class="inp"><input data-fi="${i}" data-fk="l" type="text" value="${esc(fl.l)}" placeholder="Название поля" aria-label="Название поля"></div><button class="chip ic" type="button" data-rm="${i}" aria-label="Убрать поле">${phSvg("x")}</button></div><div class="inp ta"><textarea data-fi="${i}" data-fk="t" rows="3" placeholder="Текст поля" aria-label="Текст поля">${esc(fl.t)}</textarea></div></div>`).join("")}
@@ -2039,6 +2118,7 @@ function renderCardForm(){
     <div><label class="toggle"><input type="checkbox" data-tg="showDate"${d.showDate?" checked":""}>Показывать дату заказа</label>
       <label class="toggle" style="margin-top:var(--s-3)"><input type="checkbox" data-tg="showParts"${d.showParts?" checked":""}>Показывать, из чего состоит заказ</label>
       <label class="toggle" style="margin-top:var(--s-3)"><input type="checkbox" data-tg="showPrice"${d.showPrice?" checked":""}>Показывать сумму заказа</label></div>`;
+  initRing();
 }
 function scheduleCard(){
   clearTimeout(cardPrevT); cardPrevT=setTimeout(async()=>{
@@ -2092,7 +2172,14 @@ function initCard(){
     else if(t.dataset.tg){cardData[t.dataset.tg]=t.checked;}
     scheduleCard();
   });
+  f.addEventListener("change",async e=>{
+    const t=e.target;if(t.id!=="cdPhotoFile"&&t.id!=="cdPhotoCam")return;const file=t.files&&t.files[0];if(!file)return;
+    try{const data=await photoFromFile(file);if(!photoSave(photoKey(),data)){toast("Не хватило места для фото на этом устройстве");return;}cardData.photo=true;renderCardForm();scheduleCard();toast("Фото добавлено в открытку");}
+    catch(err){toast("Не удалось открыть это фото, попробуйте другое");}
+    t.value="";
+  });
   f.addEventListener("click",e=>{
+    if(e.target.closest("#cdPhotoDel")){photoSave(photoKey(),null);cardData.photo=false;renderCardForm();scheduleCard();return;}
     const lg=e.target.closest("[data-logo]"); if(lg){cardData.logo=lg.dataset.logo;f.querySelectorAll("[data-logo]").forEach(b=>b.classList.toggle("on",b===lg));scheduleCard();return;}
     const rm=e.target.closest("[data-rm]"); if(rm){cardData.fields.splice(+rm.dataset.rm,1);renderCardForm();scheduleCard();return;}
     if(e.target.closest("#cdAdd")){cardData.fields.push({l:"",t:""});renderCardForm();scheduleCard();const ins=f.querySelectorAll('[data-fk="l"]');if(ins.length)ins[ins.length-1].focus();}

@@ -11,9 +11,9 @@ const sel=".payback .pb,.rows .row,.fbody .crow,.fbig>div,.gt tbody tr";
 await p.evaluate(s=>{window.__min=1;window.__run=true;const f=()=>{document.querySelectorAll(s).forEach(e=>{if(e.offsetParent){const o=+getComputedStyle(e).opacity;if(o<window.__min)window.__min=o}});if(window.__run)requestAnimationFrame(f)};f()},sel);
 for(const v of ["60","70","80"]){await p.fill("#weight",v);await p.waitForTimeout(250);}
 await p.click("#weight ~ .st button:last-child"); await p.waitForTimeout(400);
-console.log("самая низкая непрозрачность блоков при смене значений:",await p.evaluate(()=>{window.__run=false;return window.__min}));
-await p.fill("#weight","95"); await p.waitForTimeout(100); console.log("поле подсвечено bump:",await p.evaluate(()=>document.querySelector("#weight").closest(".inp").classList.contains("bump")));
+const mn=await p.evaluate(()=>{window.__run=false;return window.__min});console.log((mn>=0.99?"OK  ":"FAIL"),"блоки не исчезают при смене значений, мин. непрозрачность:",mn);
+await p.fill("#weight","95"); await p.waitForTimeout(100); const bp=await p.evaluate(()=>document.querySelector("#weight").closest(".inp").classList.contains("bump"));console.log(bp?"OK  ":"FAIL","микроанимация смены значения в поле:",bp);
 // смена вкладки всё ещё анимируется
 await p.click('[data-tab="knit"]'); await p.waitForTimeout(60);
-console.log("вкладка: панель анимируется:",await p.evaluate(()=>getComputedStyle(document.querySelector("#pane-knit .panel")).animationName));
+const an=await p.evaluate(()=>getComputedStyle(document.querySelector("#pane-knit .panel")).animationName);console.log(an==="rise"?"OK  ":"FAIL","смена вкладки анимируется:",an);
 await b.close(); srv.close();

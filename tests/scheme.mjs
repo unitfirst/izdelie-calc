@@ -8,7 +8,7 @@ await p.addInitScript(()=>{try{localStorage.setItem("p3dintro","true");localStor
 await p.goto("http://localhost:8152/index.html"); await p.waitForTimeout(1500);
 await p.evaluate(()=>{document.querySelector(".dock").style.display="none"});
 console.log("свотчей:",await p.locator(".schemes .sw").count());
-for(const id of ["sage","lavender","rose"]){
+for(const id of ["sunset","rainbow","iridescent"]){
   await p.click(`.schemes .sw[data-sc="${id}"]`); await p.waitForTimeout(300);
   await p.evaluate(()=>window.scrollTo(0,0)); await p.waitForTimeout(200); await p.screenshot({path:`${OUT}/sc-${id}.png`});
 }

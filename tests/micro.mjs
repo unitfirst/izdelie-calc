@@ -18,4 +18,5 @@ await p.click("#calmBtn"); await p.waitForTimeout(3000);
 console.log("простой режим:",JSON.stringify(await probe()));
 await p.click("#calmBtn"); await p.waitForTimeout(3000);
 console.log("обратно:",JSON.stringify(await probe()));
+const ok=await p.evaluate(()=>getComputedStyle(document.querySelector(".inp")).transitionDuration!=="0s"&&!document.documentElement.classList.contains("swap"));console.log(ok?"OK  ":"FAIL","после всех переключений переходы вернулись, swap снят");
 await b.close(); srv.close();

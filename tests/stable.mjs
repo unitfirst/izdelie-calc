@@ -17,7 +17,7 @@ for (const [w,h,n] of [[1440,900,"d"],[390,844,"m"]]) {
   await p.waitForTimeout(600);
   // 2) шрифты
   const fonts=await p.evaluate(async()=>{await document.fonts.ready;return [...new Set([...document.fonts].filter(f=>f.status==="loaded").map(f=>f.family))].join(", ")});
-  ok(`${n}: загружены Alegreya и Inter`,/Alegreya/.test(fonts)&&/Inter/.test(fonts),fonts);
+  ok(`${n}: загружены Midflite и Inter`,/Midflite/.test(fonts)&&/Inter/.test(fonts),fonts);
   // 3) табличные цифры: ширина «1111» = «8888»
   const wd=await p.evaluate(()=>{const mk=t=>{const s=document.createElement("span");s.style.cssText="position:absolute;visibility:hidden;font-family:var(--serif);font-size:56px;font-variant-numeric:tabular-nums lining-nums";s.textContent=t;document.body.appendChild(s);const w=s.getBoundingClientRect().width;s.remove();return w};return [mk("1111"),mk("8888")]});
   ok(`${n}: цифры табличные (1111 = 8888)`,Math.abs(wd[0]-wd[1])<0.5,wd.map(x=>x.toFixed(1)).join(" / "));
