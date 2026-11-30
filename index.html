@@ -513,11 +513,17 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
     <div class="chips" id="oFilter"></div>
     <div id="orderList"></div>
     <div class="ofoot">
-      <button class="chip ic" id="oExpJson" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Скачать JSON</button>
-      <button class="chip ic" id="oExpCsv" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Скачать CSV</button>
-      <button class="chip ic" id="oImp" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></svg>Загрузить JSON</button>
-      <input type="file" id="oFile" accept=".json,application/json" hidden>
+      <button class="chip ic" id="oExpCsv" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Скачать для Excel (CSV)</button>
     </div>
+    <details class="syncset" id="backupSet">
+      <summary>Резервная копия</summary>
+      <p>Заказы и так хранятся в таблице. Файл нужен только на всякий случай: сохранить копию или вернуть её.</p>
+      <div class="ofoot">
+        <button class="chip ic" id="oExpJson" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7 11l5 5 5-5M5 20h14"/></svg>Скачать JSON</button>
+        <button class="chip ic" id="oImp" type="button"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 16V5M7 9l5-5 5 5M5 20h14"/></svg>Загрузить JSON</button>
+        <input type="file" id="oFile" accept=".json,application/json" hidden>
+      </div>
+    </details>
     <details class="syncset" id="syncSet">
       <summary>Связь с таблицей</summary>
       <p>Ссылка на скрипт Google Таблицы. Её настраивает тот, кто передал вам калькулятор. Если он дал ссылку на сайт целиком, ничего вписывать не нужно.</p>
@@ -950,8 +956,10 @@ const stampOf=o=>(o&&(o.updated||o.date))||"";
 const touch=o=>{o.updated=new Date().toISOString();queue.add(String(o.id));};
 const tombstone=o=>{const t={id:o.id,date:o.date,name:o.name,deleted:true,updated:new Date().toISOString()};tomb[o.id]=t;queue.add(String(o.id));};
 const SYNC_RE=/^https:\/\/script\.google\.com\/macros\/s\/[^\s?#]+\/exec$/;
+const ID_RE=/^[A-Za-z0-9_-]{20,}$/;
+const toScriptUrl=v=>{v=(v||"").trim();return SYNC_RE.test(v)?v:ID_RE.test(v)?`https://script.google.com/macros/s/${v}/exec`:"";};
 let syncUrl=(()=>{try{return localStorage.getItem("p3dsync")||"";}catch(e){return "";}})();
-(function(){const m=location.hash.match(/[#&]s=([^&]+)/);if(!m)return;try{const u=decodeURIComponent(m[1]);if(SYNC_RE.test(u)){syncUrl=u;try{localStorage.setItem("p3dsync",u);}catch(e){}}}catch(e){}})();
+(function(){const m=location.hash.match(/[#&]s=([^&]+)/);if(!m)return;try{const u=toScriptUrl(decodeURIComponent(m[1]));if(u){syncUrl=u;try{localStorage.setItem("p3dsync",u);}catch(e){}}}catch(e){}})();
 let syncing=false,syncErr="",lastSync=ls.get("p3dlast",""),syncTimer=null;
 function syncUI(){
   const el=$("syncLine"); if(!el)return;
@@ -1008,13 +1016,14 @@ const syncSoon=()=>{syncUI();clearTimeout(syncTimer);syncTimer=setTimeout(sync,4
 function initSync(){
   $("syncUrl").value=syncUrl;
   $("syncLine").onclick=()=>{if(!syncUrl){setTab("orders");calc();$("syncSet").open=true;}else sync();};
-  $("syncSaveBtn").onclick=()=>{const u=$("syncUrl").value.trim();
-    if(u&&!SYNC_RE.test(u)){alert("Это не похоже на ссылку скрипта. Она начинается с https://script.google.com/macros/s/ и заканчивается на /exec");return;}
+  $("syncSaveBtn").onclick=()=>{const raw=$("syncUrl").value.trim(), u=toScriptUrl(raw);
+    if(raw&&!u){alert("Это не похоже на ссылку скрипта. Она начинается с https://script.google.com/macros/s/ и заканчивается на /exec");return;}
+    $("syncUrl").value=u;
     syncUrl=u; try{localStorage.setItem("p3dsync",u);}catch(e){} syncErr=""; syncUI(); if(u)sync();};
   $("syncNowBtn").onclick=()=>sync();
   $("syncCopyBtn").onclick=async()=>{
     if(!syncUrl){alert("Сначала вставьте ссылку скрипта и сохраните.");return;}
-    const link=location.origin+location.pathname+"#s="+encodeURIComponent(syncUrl);
+    const link=location.origin+location.pathname+"#s="+syncUrl.match(/\/s\/([^/]+)\/exec/)[1];
     try{await navigator.clipboard.writeText(link);alert("Ссылка скопирована. Откройте её на другом устройстве, и заказы подтянутся.");}catch(e){prompt("Скопируйте ссылку:",link);}
   };
   window.addEventListener("online",sync);
