@@ -96,7 +96,7 @@ label{display:block;font-size:var(--t-xs);font-weight:500;letter-spacing:var(--l
 .inp span:not(.st){font:inherit;color:var(--muted);white-space:nowrap;margin-left:var(--s-1)}
 .inp:focus-within{border-color:var(--accent)}
 .hint{letter-spacing:var(--ls-small);font-size:var(--t-sm);color:var(--muted);margin-top:var(--s-2);line-height:1.35}
-.side{position:sticky;top:116px}
+.side{position:static}
 .grid.solo{grid-template-columns:minmax(0,1fr)}
 .grid.solo>.side{display:none}
 .receipt{margin-bottom:var(--s-8);background:var(--card);border:1.5px solid var(--ink);padding:var(--s-7) var(--s-7) var(--s-8);box-shadow:6px 6px 0 var(--accent);
@@ -609,8 +609,12 @@ html[data-grad] img[src*="icons/"]{filter:url(#icGrad)}
 .themebtn.on svg{stroke:currentColor}
 @media(max-width:600px){.hact{width:100%}.hact .newbtn{flex:1 1 auto;min-width:0}}
 
-/* Правая колонка: едет вместе со страницей и залипает низом, когда доезжает до конца (без собственной прокрутки) */
-@media(min-width:901px){.side{position:sticky;align-self:start;max-height:none;overflow:visible}}
+/* Две независимые колонки с родной прокруткой (sticky, как у правой колонки в первой версии): крутится та, над которой курсор; страница едет, только когда колонка упёрлась в край */
+@media(min-width:901px){
+.grid:not(.solo)>.side,.grid:not(.solo)>.colmain{position:sticky;top:116px;align-self:start;max-height:calc(100dvh - 116px - 104px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--bd2) transparent;padding:4px 10px 12px 4px;margin:-4px -10px -12px -4px}
+.grid:not(.solo)>.side::-webkit-scrollbar,.grid:not(.solo)>.colmain::-webkit-scrollbar{width:6px}
+.grid:not(.solo)>.side::-webkit-scrollbar-thumb,.grid:not(.solo)>.colmain::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:3px}
+}
 
 /* Открытка: фото и кольцо цвета */
 .cdphoto{display:flex;align-items:center;gap:var(--s-4);flex-wrap:wrap}
@@ -829,13 +833,6 @@ html[data-grad] .inp:focus-within{border-color:transparent}
 @media(max-width:860px){.cdbox{overflow:auto}.cdbox .cgrid{overflow:visible}.cdbox .cprev{overflow:visible}.cdbox .cform{overflow:visible}}
 
 
-.sidemore{position:sticky;bottom:118px;display:flex;align-items:center;gap:var(--s-2);margin:var(--s-3) auto 0;padding:var(--s-2) var(--s-4);border:0;border-radius:var(--r-pill);background:var(--card);color:var(--ink);font:500 var(--t-xs) var(--ui);cursor:pointer;box-shadow:0 8px 22px -8px rgba(0,0,0,.5);z-index:5}
-.sidemore[hidden]{display:none}
-.sidemore i{font-style:normal;display:inline-block;animation:sdn 1.4s ease-in-out infinite}
-@keyframes sdn{0%,100%{transform:translateY(0)}50%{transform:translateY(3px)}}
-html[data-mode="calm"] .sidemore{box-shadow:var(--lift)}
-html[data-mode="calm"] .sidemore i{animation:none}
-@media(max-width:900px){.sidemore{display:none!important}}
 
 /* Галочки превращены в тогглы */
 input[type="checkbox"]{-webkit-appearance:none;appearance:none;flex:none;width:38px;height:22px;margin:0;border-radius:99px;background:var(--bd2);position:relative;cursor:pointer;border:0;transition:background .2s;vertical-align:middle}
@@ -904,7 +901,7 @@ html[data-mode="calm"] .obfields{gap:var(--s-4)}
 </nav></div></div>
 
 <div class="grid">
-<div>
+<div class="colmain">
 <div id="pane-print">
   <section class="panel">
     <h2><span class="n"><img src="icons/spool.png?v=9" alt="" width="44" height="44"></span>Материал<button class="q" aria-expanded="false" aria-controls="tip1" title="Подсказка">?</button></h2>
@@ -1543,7 +1540,6 @@ function moveInd(anim){
 window.addEventListener("resize",()=>moveInd(false));
 function setTab(t){
   if(window.enterPulse)enterPulse();
-  setTimeout(()=>{if(window.fitSide){fitSide();sideMore();}},60);
   const ok=k=>k==="orders"||k==="guide"||k==="ideas"||state.parts[k];
   document.querySelectorAll(".tab").forEach(b=>b.hidden=!ok(b.dataset.tab));
   if(!["print","knit","ship","orders","guide","ideas"].includes(t)||!ok(t))t=PARTS.map(p=>p[0]).find(ok)||"orders";
@@ -2585,14 +2581,6 @@ document.addEventListener("input",e=>{const i=e.target;if(!i||!i.matches||!i.mat
 
 $("ideasBtn").onclick=()=>{setTab("ideas");window.scrollTo({top:0,behavior:"smooth"});};
 
-function fitSide(){const sd=document.querySelector(".side");if(!sd||!sd.offsetParent||innerWidth<=900){if(sd)sd.style.top="";return;}
-  const bottomGap=110,top=Math.min(116,innerHeight-sd.offsetHeight-bottomGap);sd.style.top=top+"px";}
-(function(){const sd=document.querySelector(".side");if(!sd)return;try{new ResizeObserver(()=>{fitSide();sideMore();}).observe(sd);}catch(e){}window.addEventListener("resize",fitSide);fitSide();setTimeout(sideMore,300);})();
-
-function sideMore(){const sd=document.querySelector(".side");if(!sd||innerWidth<=900)return;let b=sd.querySelector(".sidemore");
-  if(!b){b=document.createElement("button");b.type="button";b.className="sidemore";b.innerHTML='Дальше: общая сумма заказа <i aria-hidden="true">↓</i>';b.onclick=()=>{const t=document.querySelector("#saveBox")||document.querySelector(".combo");if(t)t.scrollIntoView({behavior:"smooth",block:"center"});};sd.appendChild(b);}
-  const prev=b.previousElementSibling;if(!prev){b.hidden=true;return;}const r=prev.getBoundingClientRect();b.hidden=!(r.bottom>innerHeight-130&&sd.offsetParent&&!(typeof saveVisible!=="undefined"&&saveVisible));}
-window.addEventListener("scroll",()=>{sideMore();},{passive:true});window.addEventListener("resize",sideMore);
 function swapGuard(fn){const h=document.documentElement;h.classList.add("swap");
   const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
   if(document.startViewTransition&&!reduce){try{document.startViewTransition(()=>{fn();});}catch(e){fn();}}else fn();
