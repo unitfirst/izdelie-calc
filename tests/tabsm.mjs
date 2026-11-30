@@ -1,0 +1,13 @@
+import { chromium } from "playwright-core";
+import http from "http"; import fs from "fs"; import path from "path";
+const ROOT=process.argv[2],OUT=process.argv[3];
+const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split("?")[0]);if(p==="/")p="/index.html";const f=path.join(ROOT,p);if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{"Content-Type":f.endsWith(".html")?"text/html; charset=utf-8":f.endsWith(".woff2")?"font/woff2":f.endsWith(".png")?"image/png":"application/octet-stream"});r.end(fs.readFileSync(f));}).listen(8146);
+const b=await chromium.launch({channel:"chrome",headless:true});
+const p=await (await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2})).newPage(); const errs=[]; p.on("pageerror",e=>errs.push(String(e)));
+await p.goto("http://localhost:8146/index.html"); await p.waitForTimeout(1500);
+await p.locator(".tabswrap").scrollIntoViewIfNeeded();
+const bb=await p.locator(".tabswrap").boundingBox();
+await p.screenshot({path:OUT+"/tabs-a.png",clip:{x:0,y:bb.y,width:390,height:bb.height}});
+await p.evaluate(()=>{document.querySelector(".tabs").scrollLeft=9999}); await p.waitForTimeout(400);
+await p.screenshot({path:OUT+"/tabs-b.png",clip:{x:0,y:bb.y,width:390,height:bb.height}});
+console.log(await p.evaluate(()=>document.querySelector(".tabswrap").className),errs); await b.close(); srv.close();
