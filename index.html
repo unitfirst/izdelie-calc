@@ -338,13 +338,22 @@ button[aria-busy="true"]{cursor:progress;animation:blink 1s ease-in-out infinite
 .tg.s{color:var(--c3)}.tg.c{color:var(--c4)}.tg.a{color:var(--muted)}
 @keyframes iconpop{0%{opacity:0;transform:translateY(6px) scale(.72) rotate(-8deg)}55%{opacity:1;transform:translateY(-3px) scale(1.08) rotate(3deg)}100%{transform:none}}
 @keyframes iconidle{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(-3deg)}}
-.panel h2 .n img{animation:iconpop .55s cubic-bezier(.3,1.4,.5,1) both}
-.panel:nth-of-type(2) h2 .n img{animation-delay:.06s}.panel:nth-of-type(3) h2 .n img{animation-delay:.12s}.panel:nth-of-type(4) h2 .n img{animation-delay:.18s}
-.tab.on .t3d{animation:iconpop .5s cubic-bezier(.3,1.4,.5,1) both,iconidle 2.8s ease-in-out .6s infinite}
+/* Появление: одна система для всего. Блоки выезжают сверху вниз ступенью 50 мс, иконки «выпрыгивают» следом. Смена вкладки повторяет это. */
+header,.syncline,#orderBar,.tabs,.grid .panel,.grid .receipt,.grid .combo,.ostat,.orow{animation:rise .42s cubic-bezier(.2,.7,.2,1) both}
+header{animation-delay:0s}.syncline{animation-delay:.05s}#orderBar{animation-delay:.1s}.tabs{animation-delay:.16s}
+.grid .panel{--d:.22s;animation-delay:var(--d)}
+.grid .panel:nth-of-type(2){--d:.27s}.grid .panel:nth-of-type(3){--d:.32s}.grid .panel:nth-of-type(4){--d:.37s}.grid .panel:nth-of-type(5){--d:.42s}.grid .panel:nth-of-type(6){--d:.47s}.grid .panel:nth-of-type(n+7){--d:.5s}
+.grid .receipt,.grid .combo{animation-delay:.3s}.grid .combo+.combo{animation-delay:.36s}
+.ostat:nth-child(2){animation-delay:.05s}.ostat:nth-child(3){animation-delay:.1s}.ostat:nth-child(4){animation-delay:.15s}
+.orow:nth-child(2){animation-delay:.04s}.orow:nth-child(3){animation-delay:.08s}.orow:nth-child(4){animation-delay:.12s}.orow:nth-child(n+5){animation-delay:.16s}
+.panel h2 .n img{animation:iconpop .55s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--d,.1s) + .14s)}
+#orderBar h2 .n img{animation-delay:.24s}
+.tab:nth-child(1){--td:.24s}.tab:nth-child(2){--td:.29s}.tab:nth-child(3){--td:.34s}.tab:nth-child(4){--td:.39s}.tab:nth-child(5){--td:.44s}
+.tab .t3d{animation:iconpop .5s cubic-bezier(.3,1.4,.5,1) both;animation-delay:var(--td,.24s)}
+.tab.on .t3d{animation:iconpop .5s cubic-bezier(.3,1.4,.5,1) both,iconidle 2.8s ease-in-out infinite;animation-delay:var(--td,.24s),calc(var(--td,.24s) + .8s)}
 @keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 @keyframes pulse{0%{opacity:.35;transform:translateY(3px)}100%{opacity:1;transform:none}}
 @keyframes blink{50%{opacity:.25}}
-#pane-print,#pane-knit,#pane-ship,#pane-orders{animation:rise .24s ease both}
 .pulse{animation:pulse .3s ease both}
 .syncline.busy i{animation:blink 1s ease-in-out infinite}
 .orow{transition:background .15s}
