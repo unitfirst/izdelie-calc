@@ -1,0 +1,13 @@
+import { chromium } from "playwright-core";
+import http from "http"; import fs from "fs"; import path from "path";
+const ROOT=process.argv[2],OUT=process.argv[3];
+const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split("?")[0]);if(p==="/")p="/index.html";const f=path.join(ROOT,p);if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{"Content-Type":f.endsWith(".html")?"text/html; charset=utf-8":f.endsWith(".woff2")?"font/woff2":f.endsWith(".png")?"image/png":"application/octet-stream"});r.end(fs.readFileSync(f));}).listen(8174);
+const b=await chromium.launch({channel:"chrome",headless:true});
+const p=await (await b.newContext({viewport:{width:1100,height:800},deviceScaleFactor:2})).newPage(); const errs=[]; p.on("pageerror",e=>errs.push(String(e)));
+await p.addInitScript(()=>{try{localStorage.setItem("p3dintro","true")}catch(e){}});
+await p.goto("http://localhost:8174/index.html"); await p.waitForTimeout(1500);
+const cb=p.locator("#incLabor"); await cb.scrollIntoViewIfNeeded(); await p.waitForTimeout(300);
+const before=await cb.isChecked(); await cb.click(); await p.waitForTimeout(400); const after=await cb.isChecked();
+console.log((before!==after?"OK  ":"FAIL"),"тоггл переключается:",before,"→",after);
+const bb=await cb.locator("xpath=..").boundingBox(); await p.screenshot({path:OUT+"/toggle.png",clip:{x:bb.x-10,y:bb.y-10,width:420,height:bb.height+20}});
+console.log(errs); await b.close(); srv.close();

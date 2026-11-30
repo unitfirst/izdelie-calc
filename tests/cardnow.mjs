@@ -11,7 +11,7 @@ p.on("dialog",d=>d.accept()); await p.click("#newOrder"); await p.waitForTimeout
 await p.fill("#ordName","Лисичка"); await p.fill("#ordCustomer","Маша"); await p.fill("#weight","50"); await p.waitForTimeout(300);
 await p.locator("#ordCard").scrollIntoViewIfNeeded(); await p.click("#ordCard"); await p.waitForTimeout(1500);
 console.log("окно открытки открыто:",await p.locator("#cardModal:not([hidden])").count()===1,"заголовок:",await p.textContent("#cdTitle"));
-await p.locator('#cdLogos button[data-logo="toys/dino"]').click(); await p.waitForTimeout(1200);
+await p.click('[data-ct="content"]'); await p.waitForTimeout(300); await p.fill('#lgQ','динозавр'); await p.waitForTimeout(300); await p.locator('#cdLogos button[data-logo="toys/dino"]').click(); await p.waitForTimeout(1200);
 await p.keyboard.press("Escape"); await p.waitForTimeout(500);
 await p.click("#ordSave"); await p.waitForTimeout(500);
 console.log("карточка у сохранённого заказа:",await p.evaluate(()=>{const o=JSON.parse(localStorage.getItem("p3dorders")).find(x=>x.name==="Лисичка");return o&&o.card&&o.card.logo}),errs);
