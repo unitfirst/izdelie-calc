@@ -12,14 +12,14 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var t=localStorage.getItem("p3dtheme");if(t)document.documentElement.setAttribute("data-theme",JSON.parse(t))}catch(e){}</script>
 <meta name="robots" content="noindex,nofollow">
-<link rel="preload" href="fonts/Highend.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/Midflite-C.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="icon" type="image/png" href="favicon.png">
 <style>
-/* Шрифты лежат в репозитории (OFL): Две гарнитуры: Highend для заголовков, Inter для текста, цифр, значений и цен. Цифры табличные, ноль с чертой. */
-@font-face{font-family:'Highend';font-style:normal;font-weight:400;font-display:block;src:url(fonts/Highend.woff2) format('woff2')}
+/* Шрифты лежат в репозитории (OFL): Две гарнитуры: Midflite для заголовков, Inter для текста, цифр, значений и цен. Цифры табличные, ноль с чертой. */
+@font-face{font-family:'Midflite';font-style:normal;font-weight:400;font-display:block;src:url(fonts/Midflite-C.woff2) format('woff2')}
 @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:block;src:url(fonts/Inter-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:block;src:url(fonts/Inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
@@ -32,7 +32,7 @@
   --accent:#e8552d;
   --c1:#e8552d; --c2:#f2a83b; --c3:#3a7d6b; --c4:#3d5a99; --c5:#9b6bb3; --c6:#8a8172; --c7:#a14f6b;
   --serif:var(--text);
-  --display:"Highend","Inter",Arial,sans-serif;
+  --display:"Midflite","Inter",Arial,sans-serif;
   --text:"Inter","Avenir Next","Helvetica Neue",Arial,sans-serif;
   --ui:var(--text);
   /* Типографика. Роли семейств: serif = заголовок страницы и крупные цифры; mono = подписи, поля, кнопки, вкладки, данные;
@@ -60,7 +60,7 @@ h1 em{color:var(--accent);font-style:normal;font-weight:400}
 .sub{color:var(--muted);max-width:380px;font-size:var(--t-md);line-height:1.5}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:var(--s-8);align-items:start}
 .panel{background:var(--card);border:1.5px solid var(--ink);border-radius:var(--r-sm);padding:var(--s-8) var(--s-8) var(--s-8);box-shadow:6px 6px 0 var(--shade);margin-bottom:var(--s-8)}
-.panel h2{font-family:var(--display);font-weight:400;font-size:30px;line-height:1.1;letter-spacing:0;text-transform:none;margin:0 0 var(--s-7);display:flex;align-items:center;gap:var(--s-1);min-height:44px}
+.panel h2{font-family:var(--display);font-weight:400;font-size:28px;letter-spacing:0;line-height:1.1;letter-spacing:0;text-transform:none;margin:0 0 var(--s-7);display:flex;align-items:center;gap:var(--s-1);min-height:44px}
 .panel h2 .n{width:44px;height:44px;flex:none;display:block;margin:-6px -3px -6px -6px}
 .panel h2 .n img{width:44px;height:44px;display:block}
 .tab .t3d{width:32px;height:32px;flex:none;margin:-4px 0}
@@ -191,7 +191,7 @@ footer{font-size:var(--t-sm);color:var(--muted);margin-top:var(--s-3);max-width:
 .pchip.on .bx svg{opacity:1}
 .oname-line{font-family:var(--text);font-size:var(--t-lg);font-weight:600;margin-top:var(--s-1);overflow-wrap:anywhere}
 .oname-line small{display:block;font-weight:400;font-size:var(--t-sm);color:var(--muted);margin-top:var(--s-1)}
-@media(max-width:600px){.panel h2{font-size:34px}header{grid-template-columns:minmax(0,1fr)}header h1{font-size:50px;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;height:2.5em}.newbtn{width:100%;justify-content:center}.incl{flex-direction:column;align-items:flex-start}.pchip{font-size:var(--t-xs)}}
+@media(max-width:600px){.panel h2{font-size:25px}header{grid-template-columns:minmax(0,1fr)}header h1{font-size:50px;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;height:2.5em}.newbtn{width:100%;justify-content:center}.incl{flex-direction:column;align-items:flex-start}.pchip{font-size:var(--t-xs)}}
 .fsave{padding:var(--s-5) var(--s-6) var(--s-6);border-top:1.5px solid var(--ink);background:var(--card)}
 .fsave .oname-line{margin-top:0}
 .combo{background:var(--card);border:1.5px solid var(--ink);box-shadow:6px 6px 0 var(--shade);padding:var(--s-6) var(--s-7);margin-bottom:var(--s-8);font-family:var(--ui);font-size:var(--t-sm)}
@@ -437,20 +437,20 @@ html{scrollbar-gutter:stable}
 @keyframes iconpop{0%{opacity:0;transform:translateY(6px) scale(.72) rotate(-8deg)}55%{opacity:1;transform:translateY(-3px) scale(1.08) rotate(3deg)}100%{transform:none}}
 @keyframes iconidle{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-2px) rotate(-3deg)}}
 /* Появление: одна система для всего. Блоки выезжают сверху вниз ступенью 50 мс, иконки «выпрыгивают» следом. Смена вкладки повторяет это. */
-header,.syncline,#orderBar,.tabs,.grid .panel,.grid .receipt,.grid .combo,.ostat,.orow{animation:rise .42s cubic-bezier(.2,.7,.2,1) both}
+header,.syncline,#orderBar,.tabs,.grid .panel,.grid .receipt,.grid .combo,.ostat,.orow{animation:rise .42s cubic-bezier(.2,.7,.2,1) backwards}
 header{animation-delay:0s}.syncline{animation-delay:.05s}#orderBar{animation-delay:.1s}.tabs{animation-delay:.16s}
 .grid .panel{--d:.22s;animation-delay:var(--d)}
 .grid .panel:nth-of-type(2){--d:.27s}.grid .panel:nth-of-type(3){--d:.32s}.grid .panel:nth-of-type(4){--d:.37s}.grid .panel:nth-of-type(5){--d:.42s}.grid .panel:nth-of-type(6){--d:.47s}.grid .panel:nth-of-type(n+7){--d:.5s}
 .grid .receipt,.grid .combo{animation-delay:.3s}.grid .combo+.combo{animation-delay:.36s}
 .ostat:nth-child(2){animation-delay:.05s}.ostat:nth-child(3){animation-delay:.1s}.ostat:nth-child(4){animation-delay:.15s}
 .orow:nth-child(2){animation-delay:.04s}.orow:nth-child(3){animation-delay:.08s}.orow:nth-child(4){animation-delay:.12s}.orow:nth-child(n+5){animation-delay:.16s}
-.panel h2 .n img{animation:iconpop .55s cubic-bezier(.3,1.4,.5,1) both;animation-delay:calc(var(--d,.1s) + .14s)}
+.panel h2 .n img{animation:iconpop .55s cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:calc(var(--d,.1s) + .14s)}
 #orderBar h2 .n img{animation-delay:.24s}
 .tab:nth-child(1){--td:.24s}.tab:nth-child(2){--td:.29s}.tab:nth-child(3){--td:.34s}.tab:nth-child(4){--td:.39s}.tab:nth-child(5){--td:.44s}.tab:nth-child(6){--td:.49s}
-.tab .t3d{animation:iconpop .5s cubic-bezier(.3,1.4,.5,1) both;animation-delay:var(--td,.24s)}
+.tab .t3d{animation:iconpop .5s cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:var(--td,.24s)}
 .tab.on .t3d{animation:iconpop .5s cubic-bezier(.3,1.4,.5,1) both,iconidle 2.8s ease-in-out infinite;animation-delay:var(--td,.24s),calc(var(--td,.24s) + .8s)}
 /* Всё внутри панелей появляется той же ступенью: порядок задаёт --i (JS), старт берёт у панели (--d) */
-.seg .chip,.gt tbody tr,.fields>div,.chips .chip,.pchips .pchip,.rows .row,.fbody .crow,.fbig>div,.payback .pb,.tips,.ofoot .chip,.xrow,.fsave{animation:rise .4s ease both;animation-delay:calc(var(--d,.2s) + .12s + var(--i,0) * .035s)}
+.seg .chip,.gt tbody tr,.fields>div,.chips .chip,.pchips .pchip,.rows .row,.fbody .crow,.fbig>div,.payback .pb,.tips,.ofoot .chip,.xrow,.fsave{animation:rise .4s ease backwards;animation-delay:calc(var(--d,.2s) + .12s + var(--i,0) * .035s)}
 .seg{--d:.12s}
 @keyframes rise{from{opacity:0}to{opacity:1}}
 @keyframes pulse{0%{opacity:.35;transform:translateY(3px)}100%{opacity:1;transform:none}}
@@ -1836,11 +1836,11 @@ function defaultCard(o){
   return Object.assign(base,tpl||{});
 }
 async function drawCard(cv,o,d){
-  try{await Promise.all([document.fonts.load('400 80px Highend'),document.fonts.load('400 40px Inter'),document.fonts.load('500 30px Inter'),document.fonts.load('600 40px Inter')]);}catch(e){}
+  try{await Promise.all([document.fonts.load('400 80px Midflite'),document.fonts.load('400 40px Inter'),document.fonts.load('500 30px Inter'),document.fonts.load('600 40px Inter')]);}catch(e){}
   const img=await iconImg(d.logo);
   cv.width=CARD_W; cv.height=CARD_H; const x=cv.getContext("2d");
   const W=CARD_W,H=CARD_H,ink="#1f1c17",acc="#e8552d",muted="#8a8174",soft="#d9cfbd",cream="#fffaf0";
-  const SF='"Inter","Avenir Next",Arial,sans-serif', SG='"Highend","Inter",sans-serif';
+  const SF='"Inter","Avenir Next",Arial,sans-serif', SG='"Midflite","Inter",sans-serif';
   const pg=72, padX=150, cw=W-2*padX, cxm=W/2;           // поля листа, поля текста, середина
   const fillT=t=>{let r=String(t||"").replace(/\{customer\},\s*/g,o.customer?o.customer+", ":"").replace(/\{customer\}/g,o.customer||"").replace(/\{item\}/g,o.name||"").replace(/\{date\}/g,dfmt(o.date));return r.charAt(0).toUpperCase()+r.slice(1);};
   const wrap=(t,maxW)=>{const out=[];String(t).split("\n").forEach(par=>{const words=par.split(/\s+/).filter(Boolean);let line="";words.forEach(w=>{const tt=line?line+" "+w:w;if(x.measureText(tt).width>maxW&&line){out.push(line);line=w;}else line=tt;});out.push(line);});return out;};
