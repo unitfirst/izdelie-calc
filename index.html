@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#f4efe4">
 <meta name="color-scheme" content="light dark">
-<script>try{var t=localStorage.getItem("p3dtheme");if(t)document.documentElement.setAttribute("data-theme",JSON.parse(t))}catch(e){}</script>
+<script>try{var t=localStorage.getItem("p3dtheme");if(t)document.documentElement.setAttribute("data-theme",JSON.parse(t));if(localStorage.getItem("p3dcalm")==="true")document.documentElement.setAttribute("data-mode","calm")}catch(e){}</script>
 <meta name="robots" content="noindex,nofollow">
 <link rel="preload" href="fonts/Midflite-C.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
@@ -273,7 +273,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr);gap:0}.side{position:static}.itemsum{width:100%;text-align:left;order:-1;padding:0 0 var(--s-3)}}
 .xm{display:none}
 @media(max-width:600px){.wrap{padding-left:var(--s-4);padding-right:var(--s-4)}.panel{padding:var(--s-6) var(--s-5) var(--s-7)}.fields{gap:var(--s-7)}.xhead{display:none}.xrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 24px;grid-template-areas:"n n d" "q p .";row-gap:var(--s-3);column-gap:var(--s-4);padding:var(--s-4) 0}.xn{grid-area:n}.xq{grid-area:q}.xp{grid-area:p}.xrow .xdel{grid-area:d;align-self:end}.xrow .inp input{font-size:var(--t-lg)}.xm{display:inline}.xd{display:none}.xfoot{flex-wrap:wrap;gap:var(--s-3)}}
-.syncline{height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;display:flex;align-items:center;gap:var(--s-2);margin:-26px 0 var(--s-6);font-family:var(--ui);font-size:var(--t-xs);color:var(--muted);cursor:pointer;-webkit-tap-highlight-color:transparent;width:fit-content}
+.syncline{height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;display:flex;align-items:center;gap:var(--s-2);margin:0;font-family:var(--ui);font-size:var(--t-xs);color:var(--muted);cursor:pointer;-webkit-tap-highlight-color:transparent;width:fit-content}
 .syncline i{width:9px;height:9px;border-radius:50%;background:var(--muted);flex:none}
 .syncline.ok i{background:var(--c3)}
 .syncline.busy i{background:var(--c2)}
@@ -548,6 +548,26 @@ header h1{font-size:40px;height:2.4em}
 .tabswrap.has-l::before,.tabswrap.has-r::after{opacity:1}
 .tab{flex:0 0 calc((100% - 3 * var(--s-2) - 2 * var(--s-2)) / 3.35);min-width:0;padding-inline:var(--s-2)}
 }
+
+/* Футер: статус связи и переключатель режима */
+footer{max-width:none}
+footer.pagefoot{max-width:none;margin-top:var(--s-9)}
+footer .footrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-4) var(--s-6);margin-top:var(--s-6);padding-top:var(--s-5);border-top:1px dashed var(--bd)}
+/* Простой режим («выключить дофамин»): без эффектов, без 3D-иконок, обычный шрифт, плоские поверхности */
+html[data-mode="calm"]{--paper:#fafafa;--card:#fff;--ink:#1c1c1c;--muted:#6e6e6e;--bd:#e4e4e4;--bd2:#cdcdcd;--lift:none;--dot:transparent;--surf:#2b2b2b;--surf-b:#2b2b2b;--accent:#c4512a;--display:"Inter",Arial,sans-serif;--r-sm:8px;--r-md:8px;--r-lg:10px}
+html[data-mode="calm"] body{background-image:none}
+html[data-mode="calm"] *,html[data-mode="calm"] *::before,html[data-mode="calm"] *::after{animation:none!important;transition:none!important}
+html[data-mode="calm"] h1{font-weight:600;font-size:clamp(26px,3.4vw,34px);letter-spacing:-.01em;min-height:1.3em}
+html[data-mode="calm"] .panel h2{font-weight:600;font-size:19px;letter-spacing:0}
+html[data-mode="calm"] .intro{display:none}
+html[data-mode="calm"] .panel h2 .n,html[data-mode="calm"] .tab .t3d,html[data-mode="calm"] .tab svg{display:none}
+html[data-mode="calm"] .receipt{-webkit-mask:none;mask:none;box-shadow:none}
+html[data-mode="calm"] .panel,html[data-mode="calm"] .tabs,html[data-mode="calm"] .combo,html[data-mode="calm"] .mbox,html[data-mode="calm"] .final,html[data-mode="calm"] .dock{box-shadow:none}
+html[data-mode="calm"] .newbtn,html[data-mode="calm"] .savebtn{box-shadow:none}
+html[data-mode="calm"] .tabind{border-radius:var(--r-md)}
+html[data-mode="calm"] .tab{padding-block:var(--s-3)}
+html[data-mode="calm"] .tabsbar{background:var(--paper)}
+html[data-mode="calm"] .themebtn{display:none}
 </style>
 </head>
 <body>
@@ -557,7 +577,6 @@ header h1{font-size:40px;height:2.4em}
   <h1 id="pageTitle">Калькулятор <em>изделия</em></h1>
   <div class="hact"><button class="themebtn" id="themeBtn" type="button" aria-label="Переключить тему" title="Тема: светлая или тёмная"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 14.5A8 8 0 1 1 9.5 4a6.5 6.5 0 0 0 10.5 10.5z"/></svg></button><button class="newbtn" id="newOrder" type="button"><svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 5h7M5 1.5v7"/></svg>Новый заказ</button></div>
 </header>
-<div class="syncline" id="syncLine" role="button" tabindex="0" title="Нажмите, чтобы синхронизировать сейчас"><i></i><span id="syncTxt"></span></div>
 
 <section class="panel orderbar" id="orderBar">
   <h2><span class="n"><img src="icons/pencil.png?v=7" alt="" width="44" height="44"></span>Текущий заказ<span class="otag" id="ordTag"></span><button class="q" aria-expanded="false" aria-controls="tipOB" title="Подсказка">?</button></h2>
@@ -1008,6 +1027,7 @@ header h1{font-size:40px;height:2.4em}
   <footer>Цены в пресетах пластика, принтеров, пряжи и служб доставки примерные, поправьте под себя. Средняя мощность у бытовых принтеров обычно 70–150 Вт; точнее всего замерить ваттметром из розетки. <button class="reset" id="reset">Сбросить всё</button></footer>
 </div>
 </div>
+<footer class="pagefoot"><div class="footrow"><div class="syncline" id="syncLine" role="button" tabindex="0" title="Нажмите, чтобы синхронизировать сейчас"><i></i><span id="syncTxt"></span></div><button class="reset" id="calmBtn" type="button" aria-pressed="false">Выключить дофамин</button></div></footer>
 </div>
 
 
@@ -2030,6 +2050,10 @@ function themeNow(){const t=document.documentElement.getAttribute("data-theme");
 function themeUI(){const d=themeNow()==="dark";$("themeBtn").classList.toggle("sun",d);$("themeBtn").setAttribute("aria-pressed",d);const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=d?"#16130f":"#f4efe4";}
 $("themeBtn").onclick=()=>{const n=themeNow()==="dark"?"light":"dark";document.documentElement.setAttribute("data-theme",n);ls.set("p3dtheme",n);themeUI();};
 themeUI();
+
+function calmUI(){const on=document.documentElement.getAttribute("data-mode")==="calm";const b=$("calmBtn");if(b){b.textContent=on?"Включить дофамин":"Выключить дофамин";b.setAttribute("aria-pressed",on);}requestAnimationFrame(()=>moveInd(false));}
+$("calmBtn").onclick=()=>{const on=document.documentElement.getAttribute("data-mode")==="calm";if(on)document.documentElement.removeAttribute("data-mode");else document.documentElement.setAttribute("data-mode","calm");ls.set("p3dcalm",!on);calmUI();};
+calmUI();
 function intro(){
   const force=location.search.includes("intro");
   if(!force&&(navigator.webdriver||ls.get("p3dintro",false)||matchMedia("(prefers-reduced-motion:reduce)").matches))return;
