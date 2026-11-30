@@ -2036,10 +2036,10 @@ function intro(){
   ls.set("p3dintro",true);
   const el=document.createElement("div"); el.className="intro"; el.setAttribute("role","presentation");
   const word="Калькулятор изделия";
-  el.innerHTML='<div class="ib"><img src="icons/print.png?v=7" alt="" width="128" height="128"><h2>'+[...word].map((c,k)=>'<i style="--k:'+k+'">'+(c===" "?"&nbsp;":c)+'</i>').join("")+'</h2><div class="il"></div><p>Печать, вязание, доставка. Всё посчитаем честно.</p></div><div class="skip">Нажмите, чтобы начать</div>';
+  el.innerHTML='<div class="ib"><img src="icons/print.png?v=7" alt="" width="128" height="128"><h2>'+[...word].map((c,k)=>'<i style="--k:'+k+'">'+(c===" "?"&nbsp;":c)+'</i>').join("")+'</h2><div class="il"></div><p>Печать, вязание, доставка. Всё посчитаем честно.</p></div><div class="skip">Нажмите в любом месте, чтобы продолжить</div>';
   document.body.appendChild(el);
   let done=false; const end=()=>{if(done)return;done=true;el.classList.add("out");setTimeout(()=>el.remove(),1100);};
-  el.addEventListener("click",end); document.addEventListener("keydown",end,{once:true}); setTimeout(end,3600);
+  el.addEventListener("click",end); document.addEventListener("keydown",e=>{if(!["Shift","Meta","Control","Alt","CapsLock","Tab"].includes(e.key))end();});
 }
 intro();
 initTax();
