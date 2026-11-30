@@ -27,7 +27,7 @@
   color-scheme:light;
   --card:#fffaf0;
   --ink:#1f1c17;
-  --muted:#7a7166;
+  --muted:#8d8478;
   --line:#d9cfbd;
   --accent:#e8552d;
   --c1:#e8552d; --c2:#f2a83b; --c3:#3a7d6b; --c4:#3d5a99; --c5:#9b6bb3; --c6:#8a8172; --c7:#a14f6b;
@@ -46,11 +46,11 @@
   --ls-display:0; --ls-figure:-.01em; --ls-small:.01em; --ls-caps-s:.025em; --ls-caps:.045em; --ls-over:.06em;
   --t-micro:.8125rem; --t-xs:.875rem; --t-sm:.9375rem; --t-md:1rem; --t-lg:1.125rem; --t-xl:1.5rem; --t-2xl:1.75rem; --t-3xl:2rem; --t-4xl:2.25rem; --t-hero:3.5rem;
 }
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#16130f; --dot:#2a251d; --shade:#000; --surf:#2a251e; --on-surf:#f4efe4; --surf-b:#4a443b; --tint:#2a251d; --tint2:#302a21; --tint3:#38322a; --warn:#e3a647; --card:#201c16; --ink:#f1ebdd; --muted:#a69d8d; --line:#3a342b; --accent:#f0653a; color-scheme:dark;}}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#16130f; --dot:#2a251d; --shade:#000; --surf:#2a251e; --on-surf:#f4efe4; --surf-b:#4a443b; --tint:#2a251d; --tint2:#302a21; --tint3:#38322a; --warn:#e3a647; --card:#201c16; --ink:#f1ebdd; --muted:#8f8677; --line:#3a342b; --accent:#f0653a; color-scheme:dark;}}
 :root[data-theme="dark"]{--paper:#16130f; --dot:#2a251d; --shade:#000; --surf:#2a251e; --on-surf:#f4efe4; --surf-b:#4a443b; --tint:#2a251d; --tint2:#302a21; --tint3:#38322a; --warn:#e3a647; --card:#201c16; --ink:#f1ebdd; --muted:#a69d8d; --line:#3a342b; --accent:#f0653a; color-scheme:dark;}
 *{box-sizing:border-box}
 button,input,select,textarea{font-family:inherit}
-html{font-size:15px}
+html{font-size:14px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);font-size:1rem;font-optical-sizing:auto;font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"zero" 1,"tnum" 1,"lnum" 1;-webkit-text-size-adjust:100%;
   background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:18px 18px;}
 .wrap{max-width:1180px;margin:0 auto;padding:var(--s-9) var(--s-7) 110px}
@@ -382,7 +382,8 @@ html{scrollbar-gutter:stable}
 .mhead{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s-4);margin-bottom:var(--s-5)}
 .mhead h3{font-family:var(--serif);font-size:var(--t-3xl);line-height:1.1;margin:var(--s-1) 0 0;font-weight:600;overflow-wrap:anywhere}
 .mclose{margin-left:0}
-.mfoot{display:flex;flex-wrap:wrap;gap:var(--s-3);margin-top:var(--s-6);padding-top:var(--s-5);border-top:1px dashed var(--line)}
+.mfoot{display:flex;flex-wrap:wrap;gap:var(--s-5);margin-top:var(--s-7);padding-top:var(--s-6);border-top:1px dashed var(--line)}
+.mfoot .savebtn{margin-bottom:var(--s-2)}
 .mfoot .odel{margin-left:auto;border-color:transparent;color:var(--muted)}
 .omfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:var(--s-5) var(--s-6);margin-bottom:var(--s-6)}
 .omfacts .lbl{margin-bottom:var(--s-1)}
@@ -497,13 +498,27 @@ header{animation-delay:0s}.syncline{animation-delay:.05s}#orderBar{animation-del
 @keyframes iletter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes iline{to{width:min(280px,60vw)}}
 @media(prefers-reduced-motion:reduce){.intro{display:none}}
+/* Воздух и второстепенный текст при базовом шрифте 14px */
+label{font-size:var(--t-sm);font-weight:400;margin-bottom:var(--s-2)}
+.hint{font-size:var(--t-xs);font-weight:400;margin-top:var(--s-3);line-height:1.45}
+.fields{gap:var(--s-9) var(--s-8)}
+.panel{padding:calc(var(--s-8) + var(--s-2));margin-bottom:var(--s-9)}
+.panel h2{margin-bottom:var(--s-8)}
+.chips{gap:var(--s-3);margin-bottom:var(--s-8)}
+.grid{gap:var(--s-9)}
+.receipt{padding:var(--s-8) var(--s-8) calc(var(--s-8) + var(--s-3))}
+.tabsbar{margin-bottom:var(--s-8)}
+.tips ul,.chint,.gnote,.note{line-height:1.55}
 @media(max-width:600px){
 .wrap{padding-top:var(--s-7)}
 header{gap:var(--s-5);margin-bottom:var(--s-7)}
 header h1{font-size:40px;height:2.4em}
-.panel{margin-bottom:var(--s-6)}
-.grid{gap:var(--s-6)}
-.tabsbar{margin-bottom:var(--s-2)}
+.panel{padding:var(--s-6) var(--s-5) var(--s-7);margin-bottom:var(--s-7)}
+.grid{gap:var(--s-7)}
+.receipt{padding:var(--s-6) var(--s-5) var(--s-7)}
+.fields{gap:var(--s-8)}
+.panel h2{margin-bottom:var(--s-6)}
+.tabsbar{margin-bottom:var(--s-4)}
 .dk-sum{min-width:0}
 .dk-btn{flex:none}
 .dk-btn svg,.dk-btn .ph{display:none}
@@ -1821,52 +1836,62 @@ function defaultCard(o){
   return Object.assign(base,tpl||{});
 }
 async function drawCard(cv,o,d){
-  try{await Promise.all([document.fonts.load('400 80px Highend'),document.fonts.load('400 40px Inter'),document.fonts.load('500 30px Inter'),document.fonts.load('700 40px Inter')]);}catch(e){}
+  try{await Promise.all([document.fonts.load('400 80px Highend'),document.fonts.load('400 40px Inter'),document.fonts.load('500 30px Inter'),document.fonts.load('600 40px Inter')]);}catch(e){}
   const img=await iconImg(d.logo);
   cv.width=CARD_W; cv.height=CARD_H; const x=cv.getContext("2d");
-  const W=CARD_W,H=CARD_H,ink="#1f1c17",acc="#e8552d",muted="#7a7166",cream="#fffaf0",paper="#f4efe4";
-  const SF='"Inter","Avenir Next",Arial,sans-serif', SR='"Inter",Arial,sans-serif';
-  const SG='"Highend","Inter",sans-serif';
-  const m=64,sh=22,cx=m,cy=m,cw=W-2*m-sh,ch=H-2*m-sh,band=104,padX=96;
+  const W=CARD_W,H=CARD_H,ink="#1f1c17",acc="#e8552d",muted="#8a8174",soft="#d9cfbd",cream="#fffaf0";
+  const SF='"Inter","Avenir Next",Arial,sans-serif', SG='"Highend","Inter",sans-serif';
+  const pg=72, padX=150, cw=W-2*padX, cxm=W/2;           // поля листа, поля текста, середина
   const fillT=t=>{let r=String(t||"").replace(/\{customer\},\s*/g,o.customer?o.customer+", ":"").replace(/\{customer\}/g,o.customer||"").replace(/\{item\}/g,o.name||"").replace(/\{date\}/g,dfmt(o.date));return r.charAt(0).toUpperCase()+r.slice(1);};
   const wrap=(t,maxW)=>{const out=[];String(t).split("\n").forEach(par=>{const words=par.split(/\s+/).filter(Boolean);let line="";words.forEach(w=>{const tt=line?line+" "+w:w;if(x.measureText(tt).width>maxW&&line){out.push(line);line=w;}else line=tt;});out.push(line);});return out;};
   const setLS=px=>{if("letterSpacing" in x)x.letterSpacing=px+"px";};
+  const rule=(y,w,col,lw)=>{x.strokeStyle=col;x.lineWidth=lw||2;x.beginPath();x.moveTo(cxm-w/2,y);x.lineTo(cxm+w/2,y);x.stroke();};
   function layout(f,draw){
-    let y=cy+band+44*f; x.textBaseline="alphabetic";
-    const ls=240*f; if(draw&&img)x.drawImage(img,cx+(cw-ls)/2,y,ls,ls); y+=ls+8*f;
-    x.font=`400 ${168*f}px ${SG}`; setLS(0);
-    wrap(fillT(d.title)||"Спасибо за заказ!",cw-2*padX).forEach(l=>{y+=150*f;if(draw){x.fillStyle=acc;x.textAlign="center";x.fillText(l,cx+cw/2,y);}y+=6*f;}); y+=10*f;
-    x.font=`400 ${44*f}px ${SF}`; setLS(0);
-    wrap(fillT(d.greeting),cw-2*padX-40).forEach(l=>{y+=62*f;if(draw){x.fillStyle=ink;x.textAlign="center";x.fillText(l,cx+cw/2,y);}});
-    y+=44*f;
-    if(draw){x.strokeStyle="#cdbf9f";x.lineWidth=3;x.setLineDash([12,10]);x.beginPath();x.moveTo(cx+padX,y);x.lineTo(cx+cw-padX,y);x.stroke();x.setLineDash([]);}
-    y+=46*f;
-    x.font=`500 ${28*f}px ${SF}`; setLS(4); if(draw){x.fillStyle=muted;x.textAlign="center";x.fillText("ВАШ ЗАКАЗ",cx+cw/2,y+28*f);} y+=44*f;
-    x.font=`700 ${62*f}px ${SR}`; setLS(0);
-    wrap(o.name||"",cw-2*padX).forEach(l=>{y+=66*f;if(draw){x.fillStyle=ink;x.textAlign="center";x.fillText(l,cx+cw/2,y);}});
-    const meta=[]; if(d.showDate)meta.push(dfmt(o.date));
-    if(d.showParts){const ps=PARTS.filter(([k])=>o.parts&&o.parts[k]&&(o.parts[k][0]||o.parts[k][1])).map(p=>p[1].toLowerCase());if(ps.length)meta.push(ps.join(", "));}
-    if(meta.length){x.font=`400 ${38*f}px ${SF}`;y+=14*f;wrap(meta.join(" · "),cw-2*padX).forEach(l=>{y+=48*f;if(draw){x.fillStyle=muted;x.textAlign="center";x.fillText(l,cx+cw/2,y);}});}
-    if(d.showPrice){x.font=`700 ${48*f}px ${SR}`;y+=14*f+54*f;if(draw){x.fillStyle=acc;x.textAlign="center";x.fillText("Сумма заказа: "+fmt(o.sale)+" ₽",cx+cw/2,y);}}
-    y+=50*f;
-    (d.fields||[]).filter(fl=>fl.t&&fl.t.trim()).forEach(fl=>{
-      x.font=`500 ${27*f}px ${SF}`; setLS(3.5); if(draw){x.fillStyle=muted;x.textAlign="left";x.fillText((fl.l||"").toUpperCase(),cx+padX,y+27*f);} y+=44*f;
-      x.font=`400 ${40*f}px ${SF}`; setLS(0); wrap(fillT(fl.t),cw-2*padX).forEach(l=>{y+=54*f;if(draw){x.fillStyle=ink;x.textAlign="left";x.fillText(l,cx+padX,y);}}); y+=34*f;
+    let y=pg+170*f; x.textBaseline="alphabetic";
+    // верхняя строка: номер и дата между тонкими линиями
+    if(draw){
+      x.font=`500 ${26*f}px ${SF}`; setLS(6*f); x.fillStyle=muted; x.textAlign="center";
+      const top=`ЗАКАЗ № ${String(o.id).slice(-4)}${d.showDate?"   ·   "+dfmt(o.date).toUpperCase():""}`;
+      x.fillText(top,cxm,pg+98*f);
+    }
+    const ls=210*f; if(draw&&img)x.drawImage(img,cxm-ls/2,y,ls,ls); y+=ls+70*f;
+    // заголовок
+    x.font=`400 ${150*f}px ${SG}`; setLS(2*f);
+    wrap(fillT(d.title)||"Спасибо за заказ!",cw).forEach(l=>{y+=136*f;if(draw){x.fillStyle=ink;x.textAlign="center";x.fillText(l,cxm,y);}y+=14*f;});
+    y+=34*f; if(draw)rule(y,120*f,acc,6); y+=70*f;
+    // благодарность
+    x.font=`400 ${40*f}px ${SF}`; setLS(0);
+    wrap(fillT(d.greeting),cw-100).forEach(l=>{y+=68*f;if(draw){x.fillStyle="#3a352d";x.textAlign="center";x.fillText(l,cxm,y);}});
+    y+=90*f;
+    // блок «Ваш заказ»
+    if(draw){rule(y,cw,soft,2);} y+=70*f;
+    x.font=`500 ${24*f}px ${SF}`; setLS(7*f); if(draw){x.fillStyle=muted;x.textAlign="center";x.fillText("ВАШ ЗАКАЗ",cxm,y);} y+=24*f;
+    x.font=`600 ${56*f}px ${SF}`; setLS(0);
+    wrap(o.name||"",cw).forEach(l=>{y+=76*f;if(draw){x.fillStyle=ink;x.textAlign="center";x.fillText(l,cxm,y);}});
+    const meta=[]; if(d.showParts){const ps=PARTS.filter(([k])=>o.parts&&o.parts[k]&&(o.parts[k][0]||o.parts[k][1])).map(p=>p[1].toLowerCase());if(ps.length)meta.push(ps.join(", "));}
+    if(meta.length){x.font=`400 ${34*f}px ${SF}`;y+=10*f;wrap(meta.join(" · "),cw).forEach(l=>{y+=54*f;if(draw){x.fillStyle=muted;x.textAlign="center";x.fillText(l,cxm,y);}});}
+    if(d.showPrice){x.font=`600 ${44*f}px ${SF}`;y+=26*f+50*f;if(draw){x.fillStyle=acc;x.textAlign="center";x.fillText("Сумма заказа: "+fmt(o.sale)+" ₽",cxm,y);}}
+    y+=70*f; if(draw)rule(y,cw,soft,2); y+=40*f;
+    // дополнительные поля
+    (d.fields||[]).filter(fl=>fl.t&&fl.t.trim()).forEach((fl,i,arr)=>{
+      y+=50*f; x.font=`500 ${24*f}px ${SF}`; setLS(6*f); if(draw){x.fillStyle=acc;x.textAlign="left";x.fillText((fl.l||"").toUpperCase(),padX,y);} y+=20*f;
+      x.font=`400 ${35*f}px ${SF}`; setLS(0); wrap(fillT(fl.t),cw).forEach(l=>{y+=56*f;if(draw){x.fillStyle="#3a352d";x.textAlign="left";x.fillText(l,padX,y);}});
+      y+=36*f;
     });
     return y;
   }
-  const footH=150, limit=cy+ch-footH-20;
+  const footH=190, limit=H-pg-footH-30;
   let f=1; x.save(); while(f>0.5&&layout(f,false)>limit)f-=0.04; const fits=layout(f,false)<=limit; x.restore();
-  x.fillStyle=paper; x.fillRect(0,0,W,H); x.fillStyle="#d8cfbf"; for(let yy=18;yy<H;yy+=36)for(let xx=18;xx<W;xx+=36){x.beginPath();x.arc(xx,yy,2,0,7);x.fill();}
-  x.fillStyle=ink; x.fillRect(cx+sh,cy+sh,cw,ch);
-  x.fillStyle=cream; x.fillRect(cx,cy,cw,ch);
-  x.fillStyle=acc; x.fillRect(cx,cy,cw,band); x.fillStyle=ink; x.fillRect(cx,cy+band-3,cw,6);
-  x.lineWidth=6; x.strokeStyle=ink; x.strokeRect(cx,cy,cw,ch);
-  x.font=`500 ${32*f}px ${SF}`; setLS(5); x.fillStyle="#fff"; x.textAlign="center"; x.textBaseline="middle";
-  x.fillText(`ЗАКАЗ № ${String(o.id).slice(-4)}  ·  ${dfmt(o.date).toUpperCase()}`,cx+cw/2,cy+band/2-2); x.textBaseline="alphabetic";
+  // лист: тёплая бумага, двойная тонкая рамка, без теней
+  x.fillStyle=cream; x.fillRect(0,0,W,H);
+  x.strokeStyle=ink; x.lineWidth=4; x.strokeRect(pg,pg,W-2*pg,H-2*pg);
+  x.strokeStyle=soft; x.lineWidth=2; x.strokeRect(pg+22,pg+22,W-2*pg-44,H-2*pg-44);
+  x.fillStyle=acc; x.fillRect(cxm-60,pg-3,120,10);
   layout(f,true);
-  x.strokeStyle=ink; x.lineWidth=3; x.beginPath(); x.moveTo(cx+padX,cy+ch-footH+10); x.lineTo(cx+cw-padX,cy+ch-footH+10); x.stroke();
-  x.font=`700 ${60*Math.max(f,.8)}px ${SR}`; setLS(0); x.fillStyle=acc; x.textAlign="center"; x.fillText(fillT(d.signature),cx+cw/2,cy+ch-footH/2+30);
+  // подпись
+  const fy=H-pg-footH/2+10;
+  x.strokeStyle=soft; x.lineWidth=2; x.beginPath(); x.moveTo(padX,H-pg-footH); x.lineTo(W-padX,H-pg-footH); x.stroke();
+  x.font=`400 ${84*Math.max(f,.8)}px ${SG}`; setLS(2); x.fillStyle=acc; x.textAlign="center"; x.textBaseline="middle"; x.fillText(fillT(d.signature).toUpperCase(),cxm,fy+10); x.textBaseline="alphabetic";
   return {fits,f};
 }
 function renderCardForm(){

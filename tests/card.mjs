@@ -1,0 +1,15 @@
+import { chromium } from "playwright-core";
+import http from "http"; import fs from "fs"; import path from "path";
+const ROOT=process.argv[2],OUT=process.argv[3];
+const srv=http.createServer((q,r)=>{let p=decodeURIComponent(q.url.split("?")[0]);if(p==="/")p="/index.html";const f=path.join(ROOT,p);if(!fs.existsSync(f)){r.writeHead(404);return r.end();}r.writeHead(200,{"Content-Type":f.endsWith(".html")?"text/html; charset=utf-8":f.endsWith(".woff2")?"font/woff2":f.endsWith(".png")?"image/png":"application/octet-stream"});r.end(fs.readFileSync(f));}).listen(8144);
+const b=await chromium.launch({channel:"chrome",headless:true});
+const p=await (await b.newContext({viewport:{width:1280,height:1000}})).newPage(); const errs=[]; p.on("pageerror",e=>errs.push(String(e)));
+await p.goto("http://localhost:8144/index.html"); await p.waitForTimeout(1200);
+await p.click('[data-tab="orders"]'); await p.waitForTimeout(500);
+await p.click(".orow .oname"); await p.waitForTimeout(500);
+await p.screenshot({path:OUT+"/om.png"});
+await p.click("#omCard"); await p.waitForTimeout(1500);
+const png=await p.evaluate(()=>document.getElementById("cardCanvas").toDataURL("image/png").split(",")[1]);
+fs.writeFileSync(OUT+"/card.png",Buffer.from(png,"base64"));
+await p.screenshot({path:OUT+"/card-modal.png"});
+console.log(errs); await b.close(); srv.close();
