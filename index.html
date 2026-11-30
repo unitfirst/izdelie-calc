@@ -885,6 +885,15 @@ html[data-mode="calm"] .obfields{gap:var(--s-4)}
 }
 html[data-mode="calm"] .final{-webkit-mask:none;mask:none;padding-bottom:0;box-shadow:var(--lift)}
 .fband{font-size:var(--t-md);font-weight:600;letter-spacing:0;padding:var(--s-4) var(--s-6)}
+/* «Изделие целиком»: верх по подобию чека: два блока друг под другом, себестоимость в рамке, цена на заливке схемы */
+html:not([data-mode="calm"]) .fbig{grid-template-columns:minmax(0,1fr);gap:var(--s-4);padding:var(--s-5) var(--s-6) var(--s-2);border-bottom:0}
+html:not([data-mode="calm"]) .fbig>div{padding:var(--s-5);border-radius:var(--r-sm)}
+html:not([data-mode="calm"]) .fbig>div:first-child{border:1.5px solid var(--ink)}
+html:not([data-mode="calm"]) .fbig .fsale{background:var(--grad);color:#fff;border:1.5px solid var(--accent)}
+html:not([data-mode="calm"]) .fbig .fsale .lbl{color:rgb(255 255 255 / .86)}
+html:not([data-mode="calm"]) .fbig .fsale .fv{color:#fff}
+html:not([data-mode="calm"]) .fbig .fsale .fv small{color:rgb(255 255 255 / .75)}
+html[data-theme="dark"]:not([data-mode="calm"]) .fbig>div:first-child{border-color:var(--bd2)}
 .receipt>.lbl:first-child,.receipt .lblrow .lbl{font-size:var(--t-sm);font-weight:500}
 
 /* Облако тегов в разбивке */
