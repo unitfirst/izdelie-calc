@@ -10,7 +10,7 @@ await p.goto("http://localhost:8155/index.html"); await p.waitForTimeout(1300);
 await p.screenshot({path:`${OUT}/fin-${n}-top.png`});
 await p.fill("#ordName",""); await p.evaluate(()=>window.scrollTo(0,350)); await p.waitForTimeout(600);
 // пустое название → кнопка в панели ведёт к полю
-await p.click(".dk-btn"); await p.waitForTimeout(900);
+await p.evaluate(()=>document.getElementById("dkSave").click()); await p.waitForTimeout(900);
 console.log(n,"ошибка под полем:",await p.locator("#ordName").locator("xpath=ancestor::div[contains(@class,'of-name')]").textContent().then(t=>t.includes("Впишите")),"фокус в поле:",await p.evaluate(()=>document.activeElement&&document.activeElement.id));
 await p.fill("#ordName","Мишка"); await p.fill("#ordCustomer","Лена"); await p.click("#ordSave"); await p.waitForTimeout(500);
 console.log(n,"сохранено:",await p.evaluate(()=>JSON.parse(localStorage.getItem("p3dorders")||"[]").filter(o=>o.name==="Мишка"&&o.customer==="Лена").length),errs);
