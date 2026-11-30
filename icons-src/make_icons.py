@@ -261,7 +261,17 @@ def m_book():
     rbox((0.2, 0.05, 0.7), (0.62, -0.47, 0.5), D, bevel=0.03)
     return dict(tilt=(0, 0, math.radians(-10)))
 
-MODELS = dict(print=m_print, yarn=m_yarn, box=m_box, clip=m_clip, pencil=m_pencil, spool=m_spool, bolt=m_bolt,
+def m_bulb():
+    sph(1.0, (0, 0, 1.55), O)
+    cyl(0.62, 0.34, (0, 0, 0.55), D, bevel=0.05)
+    cyl(0.5, 0.3, (0, 0, 0.22), D, bevel=0.05)
+    cyl(0.18, 0.2, (0, 0, 0.02), D, bevel=0.03)
+    for a in (-60, -30, 0, 30, 60):
+        t = math.radians(a)
+        rbox((0.12, 0.08, 0.34), (1.45 * math.sin(t), 0, 1.85 + 1.2 * math.cos(t) * 0.0 + (0.9 * math.cos(t) - 0.2)), D, rot=(0, -t, 0), bevel=0.03)
+    return dict(tilt=(0, 0, math.radians(-8)))
+
+MODELS = dict(bulb=m_bulb, print=m_print, yarn=m_yarn, box=m_box, clip=m_clip, pencil=m_pencil, spool=m_spool, bolt=m_bolt,
               shield=m_shield, piggy=m_piggy, clock=m_clock, stack=m_stack, weight=m_weight, truck=m_truck, angry=m_angry, book=m_book)
 
 def render(name):

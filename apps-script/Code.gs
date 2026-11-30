@@ -6,6 +6,7 @@
  * Лист "orders": id | updated | deleted | date | name | customer | status | cost | sale | profit | note | json
  * Источник истины — колонка json (весь заказ). Остальные колонки только чтобы таблицу было читать глазами.
  * Колонка by — кто последним менял заказ (имя из листа users).
+ * Лист "suggest": id | date | name | text. Сюда приходят предложения из вкладки «Что улучшить».
  *
  * Доступ только по ключам. Лист "users": name | key | active. Если листа нет или в нём нет строк с ключом,
  * скрипт отвечает "forbidden" всем (закрыто по умолчанию). Не удаляйте строки: отключайте словом "нет" в active.
@@ -27,9 +28,14 @@ function sheet_() {
   return sh;
 }
 
-// Запустить один раз вручную: создаёт лист users с примером.
+// Запустить один раз вручную: создаёт листы users и suggest.
 function setup() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
+  if (!ss.getSheetByName('suggest')) {
+    var g = ss.insertSheet('suggest');
+    g.appendRow(['id', 'date', 'name', 'text']);
+    g.setFrozenRows(1);
+  }
   if (!ss.getSheetByName('users')) {
     var u = ss.insertSheet('users');
     u.appendRow(['name', 'key', 'active']);
@@ -79,6 +85,17 @@ function doPost(e) {
     var body = JSON.parse(e.postData.contents);
     var user = auth_(body.k);
     if (!user) return out_({ ok: false, error: 'forbidden' });
+    if (body.suggest) {
+      var ss = SpreadsheetApp.getActiveSpreadsheet();
+      var g = ss.getSheetByName('suggest');
+      if (!g) { g = ss.insertSheet('suggest'); g.appendRow(['id', 'date', 'name', 'text']); g.setFrozenRows(1); }
+      var sid = String(body.suggest.id || '');
+      var last = g.getLastRow();
+      var have = last > 1 ? g.getRange(2, 1, last - 1, 1).getValues() : [];
+      for (var j = 0; j < have.length; j++) if (String(have[j][0]) === sid) return out_({ ok: true, suggest: true, saved: 0 });
+      g.appendRow([sid, String(body.suggest.ts || ''), user.name, String(body.suggest.text || '').slice(0, 2000)]);
+      return out_({ ok: true, suggest: true, saved: 1 });
+    }
     var incoming = body.orders || [];
     var sh = sheet_();
     var n = sh.getLastRow();
