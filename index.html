@@ -500,6 +500,18 @@ header{animation-delay:0s}.syncline{animation-delay:.05s}#orderBar{animation-del
 @keyframes iletter{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
 @keyframes iline{to{width:min(280px,60vw)}}
 @media(prefers-reduced-motion:reduce){.intro{display:none}}
+@media(max-width:600px){
+.wrap{padding-top:var(--s-7)}
+header{gap:var(--s-5);margin-bottom:var(--s-7)}
+header h1{font-size:40px;height:2.4em}
+.panel{margin-bottom:var(--s-6)}
+.grid{gap:var(--s-6)}
+.tabsbar{margin-bottom:var(--s-2)}
+.dk-sum{min-width:0}
+.dk-btn{flex:none}
+.dk-btn svg,.dk-btn .ph{display:none}
+.panel h2{flex-wrap:wrap;row-gap:var(--s-1)}
+}
 </style>
 </head>
 <body>
