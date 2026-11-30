@@ -7,7 +7,8 @@ argv = sys.argv[sys.argv.index("--") + 1:]
 OUT = argv[0]
 ONLY = argv[1].split(",") if len(argv) > 1 else None
 SIZE = 192
-FILL = 0.80  # доля кадра, которую занимает иконка по большей стороне
+FILL = 0.82  # макс. доля кадра по большей стороне
+DIAG = 1.0   # макс. диагональ габарита (вписать в круг): квадратные модели чуть мельче, узкие крупнее
 os.makedirs(OUT, exist_ok=True)
 
 def lin(h):
@@ -21,7 +22,12 @@ def mat(hexc, rough=0.62):
     m.use_nodes = True
     b = m.node_tree.nodes["Principled BSDF"]
     b.inputs["Base Color"].default_value = (*lin(hexc), 1)
-    b.inputs["Roughness"].default_value = rough
+    b.inputs["Roughness"].default_value = 0.42
+    for name, val in (("Coat Weight", 0.35), ("Coat Roughness", 0.18), ("Specular IOR Level", 0.55)):
+        try:
+            b.inputs[name].default_value = val
+        except KeyError:
+            pass
     return m
 
 def finish(o, color, bevel=0.0, seg=5, smooth=True):
@@ -98,20 +104,21 @@ def m_box():
     rbox((0.9, 0.06, 0.55), (0.0, -1.03, 0.85), CREAM, bevel=0.03)
 
 def m_clip():
-    rbox((1.9, 0.24, 2.5), (0, 0, 1.25), ORANGE, bevel=0.1)
-    rbox((1.5, 0.06, 2.05), (0, -0.14, 1.2), CREAM, bevel=0.04)
-    rbox((0.8, 0.34, 0.36), (0, -0.04, 2.55), INK, bevel=0.08)
-    for z, w in ((1.65, 1.0), (1.25, 1.0), (0.85, 0.6)):
-        rbox((w, 0.04, 0.11), (-(1.0 - w) / 2, -0.19, z), INK, bevel=0.03)
+    rbox((2.4, 0.28, 2.8), (0, 0, 1.4), ORANGE, bevel=0.12)
+    rbox((1.95, 0.06, 2.3), (0, -0.16, 1.35), CREAM, bevel=0.04)
+    rbox((1.0, 0.38, 0.4), (0, -0.04, 2.85), INK, bevel=0.09)
+    for z, w in ((1.85, 1.3), (1.4, 1.3), (0.95, 0.8)):
+        rbox((w, 0.04, 0.13), (-(1.3 - w) / 2, -0.21, z), INK, bevel=0.03)
+    return dict(tilt=(0, 0, math.radians(14)))
 
 def m_pencil():
     X = (0, math.pi / 2, 0)
-    cyl(0.5, 1.8, (0, 0, 0), ORANGE, rot=X, bevel=0.06)
-    cyl(0.52, 0.3, (-1.05, 0, 0), INK, rot=X, bevel=0.04)
-    cyl(0.5, 0.32, (-1.36, 0, 0), CREAM, rot=X, bevel=0.06)
-    cyl(0.5, 0.9, (1.35, 0, 0), CREAM, rot=X, r2=0.08, bevel=0.02)
-    cyl(0.12, 0.3, (1.95, 0, 0), INK, rot=X, r2=0.02, bevel=0.0)
-    return dict(tilt=(0, math.radians(-58), math.radians(-20)), fit=0.95)
+    cyl(0.62, 1.3, (0, 0, 0), ORANGE, rot=X, bevel=0.07)
+    cyl(0.64, 0.34, (-0.82, 0, 0), INK, rot=X, bevel=0.05)
+    cyl(0.62, 0.38, (-1.18, 0, 0), CREAM, rot=X, bevel=0.07)
+    cyl(0.62, 1.0, (1.15, 0, 0), CREAM, rot=X, r2=0.1, bevel=0.03)
+    cyl(0.15, 0.34, (1.8, 0, 0), INK, rot=X, r2=0.03, bevel=0.0)
+    return dict(tilt=(0, math.radians(-52), math.radians(-18)))
 
 def m_spool():
     cyl(1.15, 0.2, (0, 0, 0.1), INK)
@@ -121,15 +128,17 @@ def m_spool():
     cyl(0.92, 0.06, (0, 0, 0.9), CREAM, bevel=0.0)
 
 def m_bolt():
-    pts = [(0.4 * 1.5, 2.0), (-0.8 * 1.5, -0.1), (-0.05 * 1.5, -0.1), (-0.4 * 1.5, -2.0), (0.8 * 1.5, 0.3), (0.05 * 1.5, 0.3)]
+    pts = [(0.4 * 1.95, 2.0), (-0.8 * 1.95, -0.1), (-0.05 * 1.95, -0.1), (-0.4 * 1.95, -2.0), (0.8 * 1.95, 0.3), (0.05 * 1.95, 0.3)]
     prism(pts, 0.75, ORANGE, loc=(0, 0, 2.0), bevel=0.12)
     return dict(tilt=(0, 0, math.radians(30)))
 
 def m_shield():
-    pts = [(-1.0, 1.4), (-0.4, 1.7), (0, 1.8), (0.4, 1.7), (1.0, 1.4), (1.0, 0.2), (0.8, -0.5), (0.4, -1.1), (0, -1.7), (-0.4, -1.1), (-0.8, -0.5), (-1.0, 0.2)]
-    prism(pts, 0.75, ORANGE, loc=(0, 0, 1.8), bevel=0.12)
-    prism(pts, 0.14, CREAM, loc=(0, -0.42, 1.8), scale=0.66, bevel=0.04)
-    return dict(tilt=(0, 0, math.radians(30)))
+    pts = [(-1.3, 1.5), (-0.65, 1.68), (0, 1.78), (0.65, 1.68), (1.3, 1.5), (1.3, 0.4), (1.1, -0.3), (0.65, -0.95), (0, -1.5), (-0.65, -0.95), (-1.1, -0.3), (-1.3, 0.4)]
+    prism(pts, 0.8, ORANGE, loc=(0, 0, 1.8), bevel=0.14)
+    prism(pts, 0.14, CREAM, loc=(0, -0.45, 1.8), scale=0.72, bevel=0.04)
+    rbox((0.2, 0.12, 0.62), (-0.3, -0.58, 1.65), INK, rot=(0, math.radians(-45), 0), bevel=0.05)
+    rbox((0.2, 0.12, 1.05), (0.28, -0.58, 1.92), INK, rot=(0, math.radians(45), 0), bevel=0.05)
+    return dict(tilt=(0, 0, math.radians(28)))
 
 def m_piggy():
     sph(1.0, (0, 0, 1.15), ORANGE, scale=(1.3, 1.0, 1.0))
@@ -251,7 +260,8 @@ def render(name):
         return min(xs), max(xs), min(ys), max(ys)
     e.location = (0, 0, 0); e.scale = (1, 1, 1)
     x0, x1, y0, y1 = proj()
-    k = FILL * info.get("fit", 1.0) / max(x1 - x0, y1 - y0)
+    w, h = x1 - x0, y1 - y0
+    k = info.get("fit", 1.0) * min(FILL / max(w, h), DIAG / (w * w + h * h) ** 0.5)
     e.scale = (k, k, k)
     x0, x1, y0, y1 = proj()
     R = co.matrix_world.to_3x3()
