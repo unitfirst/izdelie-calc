@@ -23,7 +23,7 @@
 @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:block;src:url(fonts/Inter-cyrillic.woff2) format('woff2');unicode-range:U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116}
 @font-face{font-family:'Inter';font-style:normal;font-weight:100 900;font-display:block;src:url(fonts/Inter-latin.woff2) format('woff2');unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
 :root{
-  --paper:#f4efe4; --bd:#d6cbb7; --bd2:#bfb29b; --lift:0 1px 2px rgba(31,28,23,.05),0 12px 30px -16px rgba(31,28,23,.28); --dot:#d8cfbf; --shade:#1f1c17; --surf:#1f1c17; --on-surf:#fffaf0; --surf-b:#1f1c17; --tint:var(--tint); --tint2:var(--tint2); --tint3:var(--tint3); --warn:#a8701a;
+  --paper:#f4efe4; --bd:#d6cbb7; --bd2:#bfb29b; --lift:0 1px 2px rgba(31,28,23,.05),0 12px 30px -16px rgba(31,28,23,.28); --e2f:drop-shadow(0 1px 2px rgb(31 28 23 / .08)) drop-shadow(0 14px 22px rgb(31 28 23 / .16)); --e3:0 24px 56px -20px rgb(31 28 23 / .45),0 2px 6px rgb(31 28 23 / .10); --dot:#d8cfbf; --shade:#1f1c17; --surf:#1f1c17; --on-surf:#fffaf0; --surf-b:#1f1c17; --tint:#f8f1e2; --tint2:#f1e8d5; --tint3:#eadfc8; --warn:#a8701a;
   color-scheme:light;
   --card:#fffaf0;
   --ink:#1f1c17;
@@ -41,13 +41,13 @@
      → 2xl/3xl/4xl (цифры M/L/XL) → hero (главная цена). Веса: 400 текст, 600 акцент, 700 только заголовки секций. */
   /* Отступы: шаги 4·8·12·16·20·24·32·40·56. Радиусы: sm 4 (поля, мелкие), md 6 (кнопки, плитки), lg 10 (вкладки), pill. */
   --s-1:4px; --s-2:8px; --s-3:12px; --s-4:16px; --s-5:20px; --s-6:24px; --s-7:32px; --s-8:40px; --s-9:56px;
-  --r-sm:4px; --r-md:6px; --r-lg:10px; --r-pill:99px;
+  --r-sm:8px; --r-md:8px; --r-lg:12px; --r-pill:99px;
   /* Трекинг: display и цифры плотнее, капс-подписи шире, обычный текст 0. */
   --ls-display:0; --ls-figure:-.01em; --ls-small:.01em; --ls-caps-s:.005em; --ls-caps:.005em; --ls-over:.01em;
   --t-micro:.8125rem; --t-xs:.875rem; --t-sm:.9375rem; --t-md:1rem; --t-lg:1.125rem; --t-xl:1.5rem; --t-2xl:1.75rem; --t-3xl:2rem; --t-4xl:2.25rem; --t-hero:3.5rem;
 }
-@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#16130f; --bd:#3a342b; --bd2:#544c40; --lift:0 1px 2px rgba(0,0,0,.4),0 14px 34px -16px rgba(0,0,0,.7); --dot:#2a251d; --shade:#000; --surf:#2a251e; --on-surf:#f4efe4; --surf-b:#4a443b; --tint:#2a251d; --tint2:#302a21; --tint3:#38322a; --warn:#e3a647; --card:#201c16; --ink:#f1ebdd; --muted:#8f8677; --line:#3a342b; --accent:color-mix(in srgb,var(--acc) 86%,#fff); color-scheme:dark;}}
-:root[data-theme="dark"]{--paper:#16130f; --bd:#3a342b; --bd2:#544c40; --lift:0 1px 2px rgba(0,0,0,.4),0 14px 34px -16px rgba(0,0,0,.7); --dot:#2a251d; --shade:#000; --surf:#2a251e; --on-surf:#f4efe4; --surf-b:#4a443b; --tint:#2a251d; --tint2:#302a21; --tint3:#38322a; --warn:#e3a647; --card:#201c16; --ink:#f1ebdd; --muted:#a69d8d; --line:#3a342b; --accent:color-mix(in srgb,var(--acc) 86%,#fff); color-scheme:dark;}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--paper:#16130f; --bd:#3a342b; --bd2:#544c40; --lift:0 1px 2px rgba(0,0,0,.4),0 14px 34px -16px rgba(0,0,0,.7); --e2f:drop-shadow(0 1px 2px rgb(0 0 0 / .5)) drop-shadow(0 16px 24px rgb(0 0 0 / .55)); --e3:0 24px 56px -20px rgb(0 0 0 / .8),0 2px 6px rgb(0 0 0 / .4); --dot:#2a251d; --shade:#000; --surf:#2a251e; --on-surf:#f4efe4; --surf-b:#4a443b; --tint:#2a251d; --tint2:#302a21; --tint3:#38322a; --warn:#e3a647; --card:#201c16; --ink:#f1ebdd; --muted:#8f8677; --line:#3a342b; --accent:color-mix(in srgb,var(--acc) 86%,#fff); color-scheme:dark;}}
+:root[data-theme="dark"]{--paper:#16130f; --bd:#3a342b; --bd2:#544c40; --lift:0 1px 2px rgba(0,0,0,.4),0 14px 34px -16px rgba(0,0,0,.7); --e2f:drop-shadow(0 1px 2px rgb(0 0 0 / .5)) drop-shadow(0 16px 24px rgb(0 0 0 / .55)); --e3:0 24px 56px -20px rgb(0 0 0 / .8),0 2px 6px rgb(0 0 0 / .4); --dot:#2a251d; --shade:#000; --surf:#2a251e; --on-surf:#f4efe4; --surf-b:#4a443b; --tint:#2a251d; --tint2:#302a21; --tint3:#38322a; --warn:#e3a647; --card:#201c16; --ink:#f1ebdd; --muted:#a69d8d; --line:#3a342b; --accent:color-mix(in srgb,var(--acc) 86%,#fff); color-scheme:dark;}
 *{box-sizing:border-box}
 button,input,select,textarea{font-family:inherit}
 html{font-size:14px}
@@ -59,7 +59,7 @@ h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,4.6vw,56px);l
 h1 em{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:normal;font-weight:400}
 .sub{color:var(--muted);max-width:380px;font-size:var(--t-md);line-height:1.5}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:var(--s-8);align-items:start}
-.panel{background:var(--card);border:1.5px solid var(--ink);border-radius:var(--r-sm);padding:var(--s-8) var(--s-8) var(--s-8);box-shadow:6px 6px 0 var(--shade);margin-bottom:var(--s-8)}
+.panel{background:var(--card);border:1.5px solid var(--ink);border-radius:var(--r-lg);padding:var(--s-8) var(--s-8) var(--s-8);box-shadow:6px 6px 0 var(--shade);margin-bottom:var(--s-8)}
 .panel h2{font-family:var(--display);font-weight:400;font-size:28px;letter-spacing:0;line-height:1.1;letter-spacing:0;text-transform:none;margin:0 0 var(--s-7);display:flex;align-items:center;gap:var(--s-3);min-height:44px}
 .panel h2 .n{width:44px;height:44px;flex:none;display:block;margin:-6px 0 -6px -6px}
 .panel h2 .n img{width:44px;height:44px;display:block}
@@ -99,13 +99,13 @@ label{display:block;font-size:var(--t-xs);font-weight:500;letter-spacing:var(--l
 .side{position:static}
 .grid.solo{grid-template-columns:minmax(0,1fr)}
 .grid.solo>.side{display:none}
-.receipt{margin-bottom:var(--s-8);background:var(--card);border:1.5px solid var(--ink);padding:var(--s-7) var(--s-7) var(--s-8);box-shadow:6px 6px 0 var(--accent);
+.receipt{border-radius:var(--r-lg);margin-bottom:var(--s-8);background:var(--card);border:1.5px solid var(--ink);padding:var(--s-7) var(--s-7) var(--s-8);box-shadow:6px 6px 0 var(--accent);
   -webkit-mask:radial-gradient(circle 9px at 50% 9px,#000 98%,transparent 100%) bottom/22px 18px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 9px) no-repeat;mask:radial-gradient(circle 9px at 50% 9px,#000 98%,transparent 100%) bottom/22px 18px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 9px) no-repeat;border-bottom:0}
 .receipt .lbl{font-family:var(--ui);font-size:var(--t-micro);letter-spacing:var(--ls-over);text-transform:none;color:var(--muted)}
 .big{font-family:var(--serif);font-size:var(--t-hero);line-height:1;margin:var(--s-2) 0 var(--s-1);letter-spacing:var(--ls-display)}
 .big small{font-size:var(--t-2xl);color:var(--muted)}
 .per{font-family:var(--ui);font-size:var(--t-sm);color:var(--muted)}
-.bar{display:flex;height:14px;border:1.5px solid var(--ink);margin:var(--s-4) 0 var(--s-4);overflow:hidden}
+.bar{display:flex;height:14px;border:1.5px solid var(--ink);border-radius:var(--r-pill);margin:var(--s-4) 0 var(--s-4);overflow:hidden}
 .bar div{transition:flex-grow .35s}
 .rows{font-family:var(--ui);font-size:var(--t-sm)}
 .row{display:flex;align-items:center;gap:var(--s-3);padding:var(--s-2) 0;border-bottom:1px dashed var(--line)}
@@ -118,8 +118,8 @@ label{display:block;font-size:var(--t-xs);font-weight:500;letter-spacing:var(--l
 .receipt{background:var(--surf);color:var(--on-surf);border-color:var(--surf-b)}
 .receipt .lbl,.receipt .per,.receipt .row .pct,.receipt>.meta,.receipt .note{color:#bfb5a3}
 .receipt .row{border-bottom-color:#4a443b}
-.receipt .bar{border-color:var(--card)}
-.receipt .q{border-color:var(--card);color:var(--card)}
+.receipt .bar{border:0;height:12px}
+.receipt .q{border-color:var(--on-surf);color:var(--on-surf)}
 .receipt .q:hover{background:#3a352d}
 .duo{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-4);margin-top:var(--s-6)}
 .duo>div{display:flex;flex-direction:column;min-width:0;padding:var(--s-5) var(--s-5) var(--s-5);border-radius:var(--r-sm)}
@@ -163,7 +163,7 @@ footer{font-size:var(--t-sm);color:var(--muted);margin-top:var(--s-3);max-width:
 [hidden]{display:none!important}
 .tabsbar{position:sticky;top:0;z-index:20;margin:0 calc(-1 * var(--s-3)) var(--s-7);padding:var(--s-3) var(--s-3) var(--s-4);background:var(--paper)}
 .tabs{display:flex;gap:var(--s-2);padding:var(--s-2);margin-bottom:0;background:var(--card);border:1.5px solid var(--ink);border-radius:var(--r-lg);box-shadow:6px 6px 0 var(--shade)}
-.tab{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:var(--s-2);min-width:0;padding:var(--s-4) var(--s-4);border:0;border-radius:var(--r-md);background:transparent;color:var(--muted);font-family:var(--ui);font-size:var(--t-xs);letter-spacing:var(--ls-caps);text-transform:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s}
+.tab{flex:1 1 0;display:flex;align-items:center;justify-content:center;gap:var(--s-2);min-width:0;padding:var(--s-4) var(--s-4);border:0;border-radius:var(--r-md);background:transparent;color:color-mix(in srgb,var(--ink) 74%,transparent);font-family:var(--ui);font-size:var(--t-sm);font-weight:500;letter-spacing:var(--ls-small);text-transform:none;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s}
 .tab svg{width:22px;height:22px;flex:none;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .tab:hover{color:var(--ink);background:var(--tint2)}
 .tab.on{background:var(--ink);color:var(--card)}
@@ -171,7 +171,7 @@ footer{font-size:var(--t-sm);color:var(--muted);margin-top:var(--s-3);max-width:
 .tab .ts{display:none}
 .tab span{white-space:nowrap}
 @media(min-width:821px) and (max-width:1180px){.tab{padding-inline:var(--s-2);gap:var(--s-1)}.tab .t3d{width:28px;height:28px}}
-@media(max-width:820px){.tabs{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.tabs::-webkit-scrollbar{display:none}.tab{flex:0 0 auto;min-width:84px;scroll-snap-align:center}.tabs{top:8px;gap:var(--s-1);padding:var(--s-1);margin-bottom:var(--s-7);box-shadow:4px 4px 0 var(--shade)}.tab{flex-direction:column;gap:var(--s-2);padding:var(--s-3) var(--s-2) var(--s-3);font-size:var(--t-micro);letter-spacing:var(--ls-caps-s)}.tab .tl{display:none}.tab .ts{display:inline}.tab svg{width:24px;height:24px}.tab .t3d{width:30px;height:30px;margin:-2px 0}.panel h2 .n,.panel h2 .n img{width:38px;height:38px}}
+@media(max-width:820px){.tabs{overflow-x:auto;overflow-y:hidden;scrollbar-width:none;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}.tabs::-webkit-scrollbar{display:none}.tab{flex:0 0 auto;min-width:84px;scroll-snap-align:center}.tabs{top:8px;gap:var(--s-1);padding:var(--s-1);margin-bottom:var(--s-7);box-shadow:4px 4px 0 var(--shade)}.tab{flex-direction:column;gap:var(--s-2);padding:var(--s-3) var(--s-2) var(--s-3);font-size:var(--t-xs);letter-spacing:0}.tab .tl{display:none}.tab .ts{display:inline}.tab svg{width:24px;height:24px}.tab .t3d{width:30px;height:30px;margin:-2px 0}.panel h2 .n,.panel h2 .n img{width:38px;height:38px}}
 .itemsum{margin-left:auto;align-self:center;font-family:var(--ui);font-size:var(--t-xs);color:var(--muted);background:none;border:0;cursor:pointer;padding:0 0 var(--s-3);text-align:right}
 .itemsum b{color:var(--accent);font-family:var(--serif);font-size:var(--t-2xl);font-weight:600;margin-left:var(--s-2)}
 .newbtn{display:inline-flex;align-items:center;gap:var(--s-3);padding:var(--s-4) var(--s-6);border:1.5px solid var(--ink);border-radius:var(--r-pill);background:var(--grad);color:#fff;font-family:var(--ui);font-size:var(--t-sm);letter-spacing:var(--ls-caps);text-transform:none;cursor:pointer;box-shadow:4px 4px 0 var(--shade);transition:transform .1s,box-shadow .1s;-webkit-tap-highlight-color:transparent}
@@ -182,6 +182,7 @@ footer{font-size:var(--t-sm);color:var(--muted);margin-top:var(--s-3);max-width:
 .otag.saved{background:var(--c3);color:#fff}
 .incl{margin-top:var(--s-7);padding-top:var(--s-6);border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-4) var(--s-6)}
 .incl-lbl{font-size:var(--t-sm);color:var(--muted)}
+.incl>.hint{margin:0}
 .pchips{display:flex;flex-wrap:wrap;gap:var(--s-3)}
 .pchip{display:inline-flex;align-items:center;gap:var(--s-2);padding:var(--s-3) var(--s-4) var(--s-3) var(--s-3);border:1.5px solid var(--ink);border-radius:var(--r-pill);background:transparent;color:var(--muted);font-family:var(--ui);font-size:var(--t-sm);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s}
 .pchip .bx{width:18px;height:18px;border:1.5px solid currentColor;border-radius:50%;display:grid;place-items:center;flex:none}
@@ -237,8 +238,8 @@ footer{font-size:var(--t-sm);color:var(--muted);margin-top:var(--s-3);max-width:
 .chead{font-size:var(--t-micro);color:var(--muted);padding-top:0}
 .ctot{border-bottom:0;font-weight:600;padding-top:var(--s-3)}
 .ctot span:last-child{color:var(--accent)}
-.final{padding:0;border-width:2px;box-shadow:6px 6px 0 var(--accent);overflow:hidden}
-.fband{display:flex;justify-content:space-between;align-items:center;gap:var(--s-3);background:var(--accent);color:#fff;padding:var(--s-4) var(--s-6);font-size:var(--t-micro);letter-spacing:var(--ls-over);text-transform:none;border-bottom:2px solid var(--ink)}
+.final{border-radius:var(--r-lg);padding:0;border-width:2px;box-shadow:6px 6px 0 var(--accent);overflow:hidden}
+.fband{display:flex;justify-content:space-between;align-items:center;gap:var(--s-3);background:var(--acc);color:#fff;padding:var(--s-4) var(--s-6);font-size:var(--t-micro);letter-spacing:var(--ls-over);text-transform:none;border-bottom:2px solid var(--ink)}
 .fband span:last-child{opacity:.8}
 .fbig{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);border-bottom:1.5px solid var(--ink)}
 .fbig>div{display:flex;flex-direction:column;padding:var(--s-5) var(--s-6) var(--s-6);min-width:0}
@@ -305,7 +306,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .osearch{margin:0 0 var(--s-6)}
 .osearch .inp input{font-size:var(--t-lg)}
 .oempty .chip{margin-top:var(--s-4)}
-.dock{position:fixed;left:50%;bottom:18px;width:min(1252px,calc(100% - 24px));transform:translate(-50%,18px);opacity:0;pointer-events:none;transition:transform .22s ease,opacity .22s ease;z-index:30;display:flex;align-items:center;gap:var(--s-5);padding:var(--s-4) var(--s-4) var(--s-4) var(--s-7);background:var(--surf);color:var(--on-surf);border:1.5px solid var(--ink);border-radius:var(--r-md);box-shadow:4px 4px 0 var(--accent)}
+.dock{position:fixed;left:50%;bottom:18px;width:min(1252px,calc(100% - 24px));transform:translate(-50%,18px);opacity:0;pointer-events:none;transition:transform .22s ease,opacity .22s ease;z-index:30;display:flex;align-items:center;gap:var(--s-5);padding:var(--s-4) var(--s-4) var(--s-4) var(--s-7);background:var(--surf);color:var(--on-surf);border:1.5px solid var(--ink);border-radius:var(--r-lg);box-shadow:4px 4px 0 var(--accent)}
 .dock.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 .dock .lbl{font-family:var(--ui);font-size:var(--t-micro);letter-spacing:var(--ls-over);text-transform:none;color:#bfb5a3}
 .dock .lbl{white-space:nowrap}
@@ -320,14 +321,14 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .big,.duo .cost,.duo .price,.fbig .fv,.ostat .v,.pb .v,.itemsum b,.dk-v,.dk-cost b,.omoney b{font-variant-numeric:tabular-nums lining-nums}
 .tips ul{max-width:70ch}
 .dk-cost small{font-size:.6em;margin-left:var(--s-1)}
-.dk-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-3);padding:var(--s-4) var(--s-5);border:1.5px solid var(--card);border-radius:var(--r-md);background:var(--card);color:var(--ink);font-family:var(--ui);font-size:var(--t-sm);letter-spacing:var(--ls-caps);text-transform:none;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
+.dk-btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s-3);padding:var(--s-4) var(--s-5);border:1.5px solid var(--on-surf);border-radius:var(--r-md);background:var(--on-surf);color:var(--surf);font-family:var(--ui);font-size:var(--t-sm);letter-spacing:var(--ls-caps);text-transform:none;cursor:pointer;white-space:nowrap;-webkit-tap-highlight-color:transparent}
 .dk-btn:active{transform:translate(2px,2px)}
 @media(max-width:600px){.dock .lbl{letter-spacing:var(--ls-caps-s);font-size:var(--t-micro)}.dock{gap:var(--s-3);padding:var(--s-3) var(--s-3) var(--s-3) var(--s-4)}.dk-cost{display:none}.dk-sum{flex:1}.dk-v{font-size:var(--t-2xl)}.dk-btn{padding:var(--s-3) var(--s-4);font-size:var(--t-xs);letter-spacing:var(--ls-caps-s)}.wrap{padding-bottom:130px}}
 @media(prefers-reduced-motion:reduce){.dock{transition:none}}
 /* ---------- состояния и микроанимация ---------- */
 :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
 .inp input:focus-visible,.inp select:focus-visible,.dock :focus-visible{outline:none}
-.dk-btn:focus-visible{outline:2px solid var(--card);outline-offset:2px}
+.dk-btn:focus-visible{outline:2px solid var(--on-surf);outline-offset:2px}
 .inp{transition:border-color .15s,box-shadow .15s}
 .inp:focus-within{box-shadow:0 1.5px 0 var(--accent)}
 .chip,.pchip,.tab,.q,.st button,.newbtn,.savebtn,.dk-btn,.reset,.xdel,.xadd{transition:background .15s,color .15s,border-color .15s,transform .12s,box-shadow .12s,opacity .15s}
@@ -349,7 +350,14 @@ button[aria-busy="true"]{cursor:progress;animation:blink 1s ease-in-out infinite
 .gt td:first-child{font-weight:700;white-space:nowrap}
 .gt tbody tr:last-child td{border-bottom:0}
 .fillres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-4);margin:var(--s-5) 0 var(--s-3)}
-.fillres>div{padding:var(--s-4);background:var(--tint);border-radius:var(--r-lg)}
+.fillres>div{padding:var(--s-4);background:var(--card);border:1px solid var(--bd);border-radius:var(--r-sm)}
+.fillcard{margin:var(--s-8) 0;padding:var(--s-6);background:var(--tint);border:1px solid var(--bd2);border-radius:var(--r-lg)}
+@media(min-width:1181px){#fillCalc{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(min-width:601px) and (max-width:1180px){#fillCalc{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.fillcard .gh{margin-top:0}
+.fillcard .xfoot{margin-top:var(--s-4)}
+.fillhint{margin:var(--s-4) 0 0;max-width:78ch}
+@media(max-width:600px){.fillcard{padding:var(--s-5)}}
 .fillres small{display:block;color:var(--muted);font-size:var(--t-xs);margin-bottom:var(--s-1)}
 .fillres b{font-family:var(--ui);font-size:var(--t-xl);font-weight:500;font-variant-numeric:tabular-nums}
 @media(max-width:600px){.fillres{grid-template-columns:1fr}}
@@ -474,7 +482,7 @@ html.first .pchips .pchip{animation:rise .4s ease backwards;animation-delay:calc
   .newbtn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--shade)}
   .savebtn:hover{transform:translate(-1px,-1px);box-shadow:5px 5px 0 var(--accent)}
   .dk-btn:hover{transform:translate(-1px,-1px);box-shadow:2px 2px 0 var(--accent)}
-  .pchip:hover{background:var(--tint2)}.pchip.on:hover{background:#34302a}
+  .pchip:hover{background:var(--tint2)}.pchip.on:hover{background:color-mix(in srgb,var(--ink) 86%,var(--card))}
   .orow:hover{background:color-mix(in srgb,var(--accent) 4%,transparent)}
   .syncline:hover{opacity:.75}
 }
@@ -540,11 +548,15 @@ html.swap :not(.themebtn):not(.themebtn *),html.swap :not(.themebtn):not(.themeb
 /* Спокойный вид: тонкие рамки и мягкая тень вместо жёстких смещённых теней */
 .panel,.tabs,.combo,.mbox,.final{border:1px solid var(--bd);box-shadow:var(--lift)}
 .final{border-width:1px}
-.receipt{border-color:var(--surf);box-shadow:var(--lift)}
+.receipt{border-color:var(--surf);box-shadow:none}
+.side{filter:var(--e2f)}
+html[data-mode="calm"] .side{filter:none}
+.toast{box-shadow:var(--e3)}
+@media(min-width:701px){.mbox{box-shadow:var(--e3)}}
 .newbtn,.savebtn{box-shadow:0 8px 16px -10px color-mix(in srgb,var(--accent) 70%,transparent)}
 .savebtn{box-shadow:0 8px 16px -10px rgba(31,28,23,.5)}
 .newbtn:active,.savebtn:active{transform:translateY(1px);box-shadow:none}
-.dock{border:1px solid var(--surf-b);box-shadow:0 18px 40px -14px rgba(0,0,0,.55)}
+.dock{border:1px solid var(--surf-b);box-shadow:var(--e3)}
 .inp{border-bottom:1px solid var(--bd2)}
 .inp:focus-within{border-color:var(--accent);box-shadow:0 1px 0 var(--accent)}
 .chip,.pchip,.q,.st button,.themebtn{border-width:1px;border-color:var(--bd2)}
@@ -559,6 +571,7 @@ html.swap :not(.themebtn):not(.themebtn *),html.swap :not(.themebtn):not(.themeb
 .tabswrap::before{left:1px;border-radius:var(--r-lg) 0 0 var(--r-lg);background:linear-gradient(90deg,var(--card) 30%,transparent)}
 .tabswrap::after{right:1px;border-radius:0 var(--r-lg) var(--r-lg) 0;background:linear-gradient(270deg,var(--card) 30%,transparent)}
 .tabswrap.has-l::before,.tabswrap.has-r::after{opacity:1}
+@media(max-width:820px){.tabswrap::before,.tabswrap::after{top:9px;bottom:-7px}}
 .tab{flex:0 0 calc((100% - 3 * var(--s-2) - 2 * var(--s-2)) / 3.35);min-width:0;padding-inline:var(--s-2)}
 }
 
@@ -650,7 +663,7 @@ html[data-mode="calm"],html[data-mode="calm"][data-scheme]{
   --acc:#2747f5;--accent:#2747f5;--g1:#2747f5;--g2:#2747f5;--g3:#2747f5;--grad:#2747f5;
   --surf:#fff;--on-surf:#151514;--surf-b:#e3e3de;--tint:#efefeb;--tint2:#efefeb;--tint3:#efefeb;--dot:transparent;
   --lift:0 1px 2px rgb(20 20 18 / .05),0 0 0 1px rgb(20 20 18 / .04);--shade:transparent;
-  --display:"Inter",system-ui,sans-serif;--r-sm:10px;--r-md:8px;--r-lg:12px;
+  --display:"Inter",system-ui,sans-serif;--r-sm:8px;--r-md:8px;--r-lg:12px;
   --ls-display:-.02em;--ls-figure:0;--ls-small:0;--ls-caps-s:0;--ls-caps:0;--ls-over:0;
   --b1:#151514;--b2:#3d3d3a;--b3:#6d6d6a;--b4:#8f8f8b;--b5:#aeaeaa;--b6:#c9c9c5;--b7:#dcdcd8;
   --s-5:16px;--s-6:20px;--s-7:24px;--s-8:28px;--s-9:36px;
@@ -665,30 +678,30 @@ html[data-mode="calm"] .panel h2 .n,html[data-mode="calm"] .tab .t3d,html[data-m
 html[data-mode="calm"] h1{font-family:var(--text);font-weight:500;font-size:clamp(26px,3.2vw,34px);letter-spacing:-.025em;min-height:1.3em}
 html[data-mode="calm"] h1 em{background:none;color:var(--ink);-webkit-text-fill-color:currentColor;font-weight:500}
 html[data-mode="calm"] .panel h2{font-weight:600;font-size:16px;letter-spacing:-.01em}
-html[data-mode="calm"] .panel,html[data-mode="calm"] .combo,html[data-mode="calm"] .final,html[data-mode="calm"] .mbox{border:0;border-radius:14px;box-shadow:var(--lift);background:var(--card)}
+html[data-mode="calm"] .panel,html[data-mode="calm"] .combo,html[data-mode="calm"] .final,html[data-mode="calm"] .mbox{border:0;border-radius:var(--r-lg);box-shadow:var(--lift);background:var(--card)}
 html[data-mode="calm"] .panel{padding:var(--s-7);margin-bottom:var(--s-6)}
 html[data-mode="calm"] .tabs{border:0;border-radius:0;background:transparent;box-shadow:none;padding:0;gap:2px;border-bottom:1px solid var(--bd)}
 html[data-mode="calm"] .tabsbar{background:var(--paper);padding-bottom:0}
 html[data-mode="calm"] .tabind{display:none}
-html[data-mode="calm"] .tab{flex:0 0 auto;min-width:0;height:34px;padding:0 11px;border-radius:8px;background:none;color:var(--muted);font-weight:450;font-size:var(--t-md);margin-bottom:6px}
+html[data-mode="calm"] .tab{flex:0 0 auto;min-width:0;height:34px;padding:0 11px;border-radius:var(--r-sm);background:none;color:var(--muted);font-weight:450;font-size:var(--t-md);margin-bottom:6px}
 html[data-mode="calm"] .tab:hover{background:var(--tint2);color:var(--ink)}
 html[data-mode="calm"] .tab.on{background:var(--card);color:var(--ink);box-shadow:var(--lift);font-weight:550}
 html[data-mode="calm"] .tab span{white-space:nowrap}
-html[data-mode="calm"] .chip,html[data-mode="calm"] .pchip{border:1px solid var(--bd2);border-radius:10px;background:var(--card);color:var(--ink);font-weight:450}
+html[data-mode="calm"] .chip,html[data-mode="calm"] .pchip{border:1px solid var(--bd2);border-radius:var(--r-sm);background:var(--card);color:var(--ink);font-weight:450}
 html[data-mode="calm"] .chip.on,html[data-mode="calm"] .pchip.on{background:var(--ink);color:var(--card);border-color:var(--ink)}
 html[data-mode="calm"] .pchip.on .ph,html[data-mode="calm"] .pchip.on svg{color:var(--card)}
-html[data-mode="calm"] .inp{border:1px solid var(--bd);border-radius:10px;background:var(--card);padding:0 12px;min-height:40px}
+html[data-mode="calm"] .inp{border:1px solid var(--bd);border-radius:var(--r-sm);background:var(--card);padding:0 12px;min-height:40px}
 html[data-mode="calm"] .inp:focus-within{border-color:var(--acc);box-shadow:0 0 0 3px color-mix(in srgb,var(--acc) 18%,transparent)}
 html[data-mode="calm"] .inp{font-size:var(--t-lg)}
 html[data-mode="calm"] .inp input,html[data-mode="calm"] .inp select{font-size:var(--t-lg)}
 html[data-mode="calm"] label{font-weight:450;color:var(--muted)}
-html[data-mode="calm"] .newbtn{background:var(--card);color:var(--ink);border:1px solid var(--bd2);box-shadow:none;border-radius:10px;font-weight:500;padding:var(--s-3) var(--s-5)}
+html[data-mode="calm"] .newbtn{background:var(--card);color:var(--ink);border:1px solid var(--bd2);box-shadow:none;border-radius:var(--r-sm);font-weight:500;padding:var(--s-3) var(--s-5)}
 html[data-mode="calm"] .newbtn:hover{background:var(--tint2)}
-html[data-mode="calm"] .savebtn,html[data-mode="calm"] .dk-btn{background:var(--acc);color:#fff;border:0;border-radius:8px;box-shadow:none;font-weight:500}
+html[data-mode="calm"] .savebtn,html[data-mode="calm"] .dk-btn{background:var(--acc);color:#fff;border:0;border-radius:var(--r-sm);box-shadow:none;font-weight:500}
 html[data-mode="calm"] .themebtn{background:transparent;border-color:var(--bd2);color:var(--muted);box-shadow:none}
 html[data-mode="calm"] .themebtn:hover{background:var(--tint2);color:var(--ink)}
 html[data-mode="calm"] .themebtn.on{background:var(--card);color:var(--ink);border-color:var(--bd2);box-shadow:var(--lift)}
-html[data-mode="calm"] .receipt{-webkit-mask:none;mask:none;background:var(--card);color:var(--ink);border:0;box-shadow:var(--lift);border-radius:14px}
+html[data-mode="calm"] .receipt{-webkit-mask:none;mask:none;background:var(--card);color:var(--ink);border:0;box-shadow:var(--lift);border-radius:var(--r-lg)}
 html[data-mode="calm"] .receipt .lbl,html[data-mode="calm"] .receipt .per,html[data-mode="calm"] .receipt .row .pct,html[data-mode="calm"] .receipt>.meta,html[data-mode="calm"] .receipt .note,html[data-mode="calm"] .dock .lbl,html[data-mode="calm"] .dk-v small,html[data-mode="calm"] .fbig .fsale .lbl,html[data-mode="calm"] .fbig .fsale .fv small{color:var(--muted)}
 html[data-mode="calm"] .receipt .row{border-bottom-color:var(--bd)}
 html[data-mode="calm"] .receipt .row .dot{width:8px;height:8px;min-width:8px}
@@ -696,7 +709,7 @@ html[data-mode="calm"] .duo>div,html[data-mode="calm"] .costbox{border-color:var
 html[data-mode="calm"] .sale,html[data-mode="calm"] .ostat.acc,html[data-mode="calm"] .fbig .fsale,html[data-mode="calm"] .omtot .acc{background:var(--tint);color:var(--ink);border-color:transparent}
 html[data-mode="calm"] .sale .lbl,html[data-mode="calm"] .sale small{color:var(--muted)}
 html[data-mode="calm"] .fbig .fsale .fv,html[data-mode="calm"] .omtot .acc .v,html[data-mode="calm"] .dk-v,html[data-mode="calm"] .sale .price{color:var(--ink)}
-html[data-mode="calm"] .dock{background:var(--card);color:var(--ink);border:0;box-shadow:0 8px 28px rgb(20 20 18 / .12),0 0 0 1px rgb(20 20 18 / .05);border-radius:12px}
+html[data-mode="calm"] .dock{background:var(--card);color:var(--ink);border:0;box-shadow:0 8px 28px rgb(20 20 18 / .12),0 0 0 1px rgb(20 20 18 / .05);border-radius:var(--r-lg)}
 html[data-mode="calm"] .dk-cost{border-left-color:var(--bd)}
 html[data-mode="calm"] .dk-cost b,html[data-mode="calm"] .dk-cost .c-profit b,html[data-mode="calm"] .dk-cost .c-tax b{color:var(--ink)}
 html[data-mode="calm"] .tips ul{background:var(--tint)}
@@ -889,6 +902,8 @@ html[data-mode="calm"] .obfields{gap:var(--s-4)}
 }
 html[data-mode="calm"] .final{-webkit-mask:none;mask:none;padding-bottom:0;box-shadow:var(--lift)}
 .fband{font-size:var(--t-md);font-weight:600;letter-spacing:0;padding:var(--s-4) var(--s-6)}
+:root[data-theme="dark"] .fband,:root[data-theme="dark"] .fsave{border-color:var(--bd2)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .fband,:root:not([data-theme="light"]) .fsave{border-color:var(--bd2)}}
 /* У нижнего блока «Изделие целиком» нет рамки: край ему задаёт фестон */
 html .final{border:0}
 /* «Изделие целиком»: верх по подобию чека: два блока друг под другом, себестоимость в рамке, цена на заливке схемы */
@@ -900,6 +915,7 @@ html:not([data-mode="calm"]) .fbig .fsale .lbl{color:rgb(255 255 255 / .86)}
 html:not([data-mode="calm"]) .fbig .fsale .fv{color:#fff}
 html:not([data-mode="calm"]) .fbig .fsale .fv small{color:rgb(255 255 255 / .75)}
 html[data-theme="dark"]:not([data-mode="calm"]) .fbig>div:first-child{border-color:var(--bd2)}
+@media(prefers-color-scheme:dark){html:not([data-theme="light"]):not([data-mode="calm"]) .fbig>div:first-child{border-color:var(--bd2)}}
 .receipt>.lbl:first-child,.receipt .lblrow .lbl{font-size:var(--t-sm);font-weight:500}
 
 /* Облако тегов в разбивке */
@@ -916,7 +932,7 @@ html[data-bd="cloud"] .final .cl-row{display:none}
 .ct:focus-visible{outline:2px solid #fff;outline-offset:3px}
 .ct svg{width:44%;height:44%;flex:none}
 .ct .cv{font-size:12px;font-variant-numeric:tabular-nums;opacity:.92}
-.ctip{position:absolute;z-index:6;pointer-events:none;padding:var(--s-2) var(--s-3);border-radius:var(--r-md);background:#fffaf0;color:#1f1c17;box-shadow:0 8px 24px rgb(0 0 0 / .35);font:500 var(--t-xs)/1.35 var(--ui);white-space:nowrap;opacity:0;transform:translateY(3px);transition:opacity .12s,transform .12s}
+.ctip{position:absolute;z-index:6;pointer-events:none;padding:var(--s-2) var(--s-3);border-radius:var(--r-md);background:#fffaf0;color:#1f1c17;box-shadow:var(--e3);font:500 var(--t-xs)/1.35 var(--ui);white-space:nowrap;opacity:0;transform:translateY(3px);transition:opacity .12s,transform .12s}
 .ctip.on{opacity:1;transform:none}
 .ctip b{display:block;font-weight:700}
 .ctip span{font-variant-numeric:tabular-nums;color:#6b6356}
@@ -1108,7 +1124,7 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
     <div class="tips" id="tipS1"><div><ul>
       <li>Всё, во что заворачиваешь и кладёшь изделие: коробка или пакет, пупырчатая плёнка, бумага, скотч, наклейка, открытка, визитка.</li>
       <li><b>Цена за штуку:</b> если коробки покупаешь пачкой, дели цену пачки на количество.</li>
-      <li><b>Время на упаковку</b> — сколько минут уходит, чтобы упаковать, подписать и отнести посылку в пункт приёма.</li>
+      <li><b>Время на упаковку и отправку</b> — сколько минут уходит, чтобы упаковать, подписать, дойти до пункта приёма и отправить посылку. Считается по ставке твоего часа и входит в себестоимость.</li>
     </ul></div></div>
     <div class="xhead"><span>Что</span><span>Кол‑во</span><span>₽ за шт</span><span></span></div>
     <div id="packList"></div>
@@ -1119,7 +1135,7 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
       <div><label>Цена одной наклейки</label><div class="inp"><input id="stickerPrice" type="number" min="0" step="5"><span>₽</span></div><div class="hint" id="stickerHint"></div></div>
     </div>
     <div class="fields" style="margin-top:var(--s-8)">
-      <div><label>Время на упаковку</label><div class="inp"><input id="packMins" type="number" min="0" step="5"><span>мин</span></div></div>
+      <div><label>Время на упаковку и отправку</label><div class="inp"><input id="packMins" type="number" min="0" step="5"><span>мин</span></div></div>
       <div><label>Ставка твоего часа</label><div class="inp"><input data-rate type="number" min="0" step="50"><span>₽/ч</span></div><div class="hint">Общая для печати, вязания и упаковки</div></div>
     </div>
   </section>
@@ -1233,7 +1249,7 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
   </section>
 </div>
 <div id="pane-guide" hidden>
-  <div class="seg" id="guideSeg" role="tablist"><button type="button" class="chip on" data-seg="mat" role="tab">Материалы</button><button type="button" class="chip" data-seg="set" role="tab">Настройки</button><button type="button" class="chip" data-seg="add" role="tab">Добавки</button><button type="button" class="chip" data-seg="wt" role="tab">Вес и заполнение</button><button type="button" class="chip" data-seg="dry" role="tab">Сушка</button><button type="button" class="chip" data-seg="first" role="tab">Первая печать</button><button type="button" class="chip" data-seg="pre" role="tab">Как избежать брака</button><button type="button" class="chip" data-seg="prob" role="tab">Проблемы</button><button type="button" class="chip" data-seg="serv" role="tab">Обслуживание</button><button type="button" class="chip" data-seg="prn" role="tab">Принтеры</button></div>
+  <div class="seg" id="guideSeg" role="tablist"><button type="button" class="chip on" data-seg="mat" role="tab">Материалы</button><button type="button" class="chip" data-seg="set" role="tab">Настройки</button><button type="button" class="chip" data-seg="add" role="tab">Добавки</button><button type="button" class="chip" data-seg="wt" role="tab">Вес и заполнение</button><button type="button" class="chip" data-seg="dry" role="tab">Сушка</button><button type="button" class="chip" data-seg="first" role="tab">Первая печать</button><button type="button" class="chip" data-seg="mod" role="tab">Модели и лицензии</button><button type="button" class="chip" data-seg="cad" role="tab">Моделирование и ИИ</button><button type="button" class="chip" data-seg="pre" role="tab">Как избежать брака</button><button type="button" class="chip" data-seg="prob" role="tab">Проблемы</button><button type="button" class="chip" data-seg="serv" role="tab">Обслуживание</button><button type="button" class="chip" data-seg="prn" role="tab">Принтеры</button></div>
   <section class="panel gseg" data-seg="mat">
     <h2><span class="n"><img src="icons/spool.png?v=9" alt="" width="44" height="44"></span>Материалы: что, зачем, плюсы и минусы</h2>
     <div class="tscroll"><table class="gt wide"><thead><tr><th>Пластик</th><th>Для чего (примеры)</th><th>Плюсы</th><th>Минусы</th><th>Свойства</th></tr></thead><tbody><tr><td>PLA</td><td>фигурки, подставки, органайзеры, макеты, декор, учебные модели</td><td>самый простой, почти не коробится, не пахнет, дёшев, огромный выбор цветов</td><td>хрупкий, боится жары (размягчается около 50–60 °C), на солнце стареет</td><td>прочность на разрыв ≈ 57 МПа, эксплуатация −20…+40 °C, усадка 0,4–0,7 % <span class="tg a">среднее</span></td></tr><tr><td>PLA Tough (PLA-S)</td><td>защёлки, крепления, детали с лёгкой нагрузкой</td><td>прочнее обычного PLA на 20–30 %, так же прост</td><td>дороже, температура печати выше</td><td>данные сообщества Bambu <span class="tg c">сообщество</span></td></tr><tr><td>PETG</td><td>ёмкости, защёлки, крепёж, уличные мелочи, чехлы, корпуса</td><td>прочный и вязкий, держит удар, влагостойкий, химически стойкий</td><td>нити при влаге, липнет к гладкой пластине, царапается</td><td>≈ 55 МПа, удлинение до 40 %, размягчение ≈ 80 °C, эксплуатация −40…+70 °C, усадка 0,2 % <span class="tg a">среднее</span></td></tr><tr><td>ABS</td><td>корпуса электроники, детали в тепле, то, что склеивают и шлифуют ацетоном</td><td>ударопрочный, термостойкий, обрабатывается ацетоном</td><td>усадка и коробление, запах, нужен закрытый корпус</td><td>≈ 22 МПа, размягчение ≈ 100 °C, эксплуатация −40…+80 °C, усадка 0,8 % <span class="tg a">среднее</span></td></tr><tr><td>ASA</td><td>улица: кронштейны, садовые и автомобильные детали, вывески</td><td>как ABS, но стоек к ультрафиолету и погоде</td><td>усадка и запах, закрытая камера, вентиляция</td><td>эксплуатация до ≈ 90–100 °C <span class="tg a">среднее</span></td></tr><tr><td>TPU (Flex)</td><td>чехлы, ножки, уплотнители, амортизаторы, браслеты, шины для моделей</td><td>резиноподобный, упругий, износостойкий</td><td>медленная печать, сложен в AMS, мало ретракта</td><td>плавление 220–240 °C, твёрдость 95A у стандартной марки <span class="tg c">сообщество</span></td></tr><tr><td>PA (нейлон)</td><td>шестерни, втулки, петли, нагруженные узлы</td><td>самый износостойкий и прочный среди массовых, скользит</td><td>очень гигроскопичен (сушить), усадка, закрытая камера</td><td>прочность на разрыв 70–85 МПа, до ≈ 120 °C <span class="tg a">среднее</span></td></tr><tr><td>PC</td><td>прочные термостойкие детали, прозрачные крышки</td><td>максимальная прочность и теплостойкость из перечисленных</td><td>очень горячий стол и камера, на P1S только с ограничениями</td><td>до ≈ 110 °C <span class="tg a">среднее</span></td></tr><tr><td>PP</td><td>контейнеры, упаковка, живые петли</td><td>лёгкий, химически стойкий, влагостойкий, нетоксичный</td><td>плохо липнет к столу и между слоями, усадка</td><td>плавление 220–250 °C <span class="tg a">среднее</span></td></tr><tr><td>HIPS</td><td>растворимые в лимонене поддержки для ABS, макеты</td><td>лёгкий, электроизоляционный, хорошо шлифуется</td><td>нужна закрытая камера, запах</td><td>сопло ≈ 230–250 °C <span class="tg a">среднее</span></td></tr><tr><td>PVA, BVOH</td><td>растворимые поддержки к PLA и PETG</td><td>растворяются в воде, сложные внутренние полости</td><td>боятся влаги, дорогие, не со всем сочетаются</td><td>сопло 190–210 °C <span class="tg c">сообщество</span></td></tr><tr><td>PLA с наполнителем (Wood, Ceramo)</td><td>декор: фактура дерева или керамики</td><td>красивая фактура, лёгкая постобработка</td><td>часто нужно сопло крупнее, хрупче обычного PLA</td><td>условия зависят от марки <span class="tg a">среднее</span></td></tr></tbody></table></div>
@@ -1270,16 +1286,19 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
     </tbody></table></div>
     <p class="gnote">Если печатаешь «в вазу» (одна стенка), вес в два–три раза меньше, чем у такой же формы с заполнением. Широкая плоская деталь тяжелее высокой тонкой того же объёма: больше слоёв дна и крыши.</p>
 
+    <div class="fillcard">
     <h3 class="gh">Калькулятор заполнения</h3>
     <p class="gnote" style="margin-top:0">Слайсер показывает вес при одном заполнении. Здесь можно прикинуть, сколько будет весить деталь при другом, и сколько пластика сэкономишь. Стенки, дно и крыша от заполнения не зависят, поэтому вес падает не пропорционально.</p>
     <div class="fields" id="fillCalc">
       <div><label>Вес в слайсере</label><div class="inp"><input id="fillW" type="number" min="0" step="1" value="45"><span>г</span></div></div>
       <div><label>Заполнение в слайсере</label><div class="inp"><input id="fillP1" type="number" min="0" max="100" step="5" value="15"><span>%</span></div></div>
       <div><label>Какое заполнение хочешь</label><div class="inp"><input id="fillP2" type="number" min="0" max="100" step="5" value="30"><span>%</span></div></div>
-      <div><label>Доля стенок в весе</label><div class="inp"><input id="fillS" type="number" min="0" max="100" step="5" value="55"><span>%</span></div><div class="hint">Для небольших деталей 50–70%, для крупных и пустотелых 30–40%. Точнее видно в слайсере: вес стенок и вес заполнения показаны отдельно.</div></div>
+      <div><label>Доля стенок в весе</label><div class="inp"><input id="fillS" type="number" min="0" max="100" step="5" value="55"><span>%</span></div></div>
     </div>
+    <p class="hint fillhint">Доля стенок: для небольших деталей 50–70%, для крупных и пустотелых 30–40%. Точнее видно в слайсере: вес стенок и вес заполнения показаны отдельно.</p>
     <div class="fillres" id="fillRes" aria-live="polite"></div>
     <div class="xfoot"><button class="chip xadd" id="fillUse" type="button">Подставить в вес модели</button></div>
+    </div>
     <h3 class="gh">Какие модели печатать с малым заполнением, а какие с большим</h3>
     <div class="tscroll"><table class="gt wide"><thead><tr><th>Заполнение</th><th>Какие модели</th><th>Почему так</th></tr></thead><tbody>
       <tr><td>5–10% или пустотелая ваза</td><td>фигурки и игрушки на полку, вазы и кашпо, декор, макеты, брелки-украшения, лёгкие органайзеры, крышки и подставки без нагрузки</td><td>изделие только стоит и выглядит; прочность даёт оболочка, внутри заполнение почти не работает, а вес и время падают сильно</td></tr>
@@ -1312,6 +1331,74 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
       <li><b>Снимай модель, когда пластина остыла.</b> Гибкую пластину слегка согни, деталь отойдёт сама.</li>
     </ol>
     <ul class="gtips"><li>Для первой пробы возьми небольшую плоскую деталь на 15–20 минут.</li><li>Если сомневаетесь в первом слое, останови печать сразу: потерянные пять минут дешевле испорченных десяти часов.</li></ul>
+  </section>
+  <section class="panel gseg" data-seg="mod">
+    <h2><span class="n"><img src="icons/book.png?v=9" alt="" width="44" height="44"></span>Модели и лицензии</h2>
+    <p class="gnote" style="margin-top:0">Права задаются на каждую модель отдельно. Перед печатью на продажу открой страницу модели и прочитай лицензию: бесплатный файл не значит, что печати можно продавать.</p>
+    <h3 class="gh">Где брать модели</h3>
+    <div class="tscroll"><table class="gt "><thead><tr><th>Площадка</th><th>Что там</th><th>Можно ли продавать печати</th><th>Данные</th></tr></thead><tbody>
+      <tr><td>MakerWorld</td><td>бесплатные модели, готовые профили печати для Bambu Lab</td><td>по умолчанию лицензия «Standard Digital File License»: печать только для себя. Продавать печати можно по подписке «Commercial License Membership» у конкретного автора; купить права на одну модель нельзя. Сами файлы (STL, 3MF и другие) продавать и раздавать нельзя</td><td><span class="tg s">строго</span></td></tr>
+      <tr><td>Printables</td><td>бесплатные и платные модели, много открытых</td><td>у каждой модели своя лицензия, смотри блок «Лицензия» на странице модели</td><td><span class="tg a">среднее</span></td></tr>
+      <tr><td>Thingiverse</td><td>большой старый архив, часть моделей давно не обновляется</td><td>многие авторы выбирают лицензию Creative Commons с пометкой NC (некоммерческая): такие модели продавать нельзя</td><td><span class="tg c">сообщество</span></td></tr>
+      <tr><td>Thangs</td><td>каталог и подписки дизайнеров</td><td>для продажи нужна коммерческая лицензия конкретного дизайнера; она есть не у всех и не входит в обычную подписку на набор моделей</td><td><span class="tg c">сообщество</span></td></tr>
+      <tr><td>Cults3D</td><td>платные модели по одной</td><td>часть авторов продаёт коммерческую лицензию на отдельную модель, часть ставит некоммерческую: смотри условия у каждой</td><td><span class="tg c">сообщество</span></td></tr>
+    </tbody></table></div>
+    <h3 class="gh">Что значат лицензии Creative Commons</h3>
+    <div class="tscroll"><table class="gt "><thead><tr><th>Лицензия</th><th>Что разрешено</th><th>Продавать печати</th></tr></thead><tbody>
+      <tr><td>CC0 (общественное достояние)</td><td>делать с моделью что угодно, автора указывать не обязательно</td><td>да</td></tr>
+      <tr><td>CC BY</td><td>использовать и менять, указав автора</td><td>да, с указанием автора</td></tr>
+      <tr><td>CC BY-SA</td><td>то же, но изменённые версии нужно публиковать под такой же лицензией</td><td>да, с условиями</td></tr>
+      <tr><td>CC BY-ND</td><td>использовать, указав автора, но не менять модель</td><td>да, без изменений модели</td></tr>
+      <tr><td>Любая с NC (BY-NC, BY-NC-SA, BY-NC-ND)</td><td>только некоммерческое использование</td><td>нет</td></tr>
+    </tbody></table></div>
+    <h3 class="gh">Бесплатные модели для обучения</h3>
+    <ul class="gl">
+      <li><b>Калибровочные и тестовые модели:</b> кубик для калибровки размеров, температурная башня, тест мостов и нависаний, лодка Benchy. Ищи их на Printables и MakerWorld по названию. Печатай для себя, на продажу они не нужны.</li>
+      <li><b>Простые детали для первых недель:</b> подставки, органайзеры, ключницы, коробочки с крышкой. Хорошо учат первому слою, поддержкам и допускам. Лицензию проверь, даже если печатаешь только для практики: пригодится, когда начнёшь продавать.</li>
+      <li><b>Свои модели:</b> безопаснее всего для продажи. Автор ты, лицензии не нужны. Как их делать, смотри в сегменте «Моделирование и ИИ».</li>
+    </ul>
+    <h3 class="gh">Что брать для продажи</h3>
+    <ul class="gl">
+      <li><b>Модели с CC0 или CC BY:</b> продавать печати можно, во втором случае указывай автора в карточке товара.</li>
+      <li><b>Платные модели с коммерческой лицензией:</b> права дают на печать и продажу изделий, но не на раздачу самого файла.</li>
+      <li><b>Подписка автора на MakerWorld:</b> выгодна, если печатаешь много моделей одного автора; считай заранее, окупится ли она.</li>
+      <li><b>Заказ у дизайнера:</b> можно оговорить исключительные права. Требования и права записывай в переписке и сохраняй её.</li>
+    </ul>
+    <ul class="gtips"><li>Модели по чужим франшизам (персонажи, логотипы, фан-арт) часто не дают права на продажу, даже если файл бесплатный: права на персонажа остаются у правообладателя.</li><li>Сохраняй скриншот или PDF страницы модели с лицензией на дату, когда начал продавать: условия могут измениться.</li><li>Подписки и платные модели оплачиваются на иностранных площадках. Проверь, проходит ли оплата с твоих карт, прежде чем строить на этом ассортимент.</li></ul>
+    <p class="gnote">Проверено 01.12.2026 по блогу Bambu Lab о Commercial License Membership, справке Thangs и обзорам площадок. «строго» — страница самой площадки, «сообщество» — форумы и обзоры, «среднее» — формулировки расходятся или не проверены. Условия площадок меняются, а лицензия на странице модели главнее этой таблицы.</p>
+  </section>
+  <section class="panel gseg" data-seg="cad">
+    <h2><span class="n"><img src="icons/pencil.png?v=9" alt="" width="44" height="44"></span>Моделирование и ИИ</h2>
+    <h3 class="gh">Чем моделировать</h3>
+    <div class="tscroll"><table class="gt "><thead><tr><th>Программа</th><th>Для чего</th><th>Цена и условия</th><th>Данные</th></tr></thead><tbody>
+      <tr><td>Tinkercad</td><td>простые детали из готовых форм, работает в браузере, подходит начать за вечер</td><td>бесплатно</td><td><span class="tg c">сообщество</span></td></tr>
+      <tr><td>Blender</td><td>фигурки, органические формы, скульптинг</td><td>бесплатный и открытый, коммерческое использование разрешено</td><td><span class="tg c">сообщество</span></td></tr>
+      <tr><td>FreeCAD</td><td>точные детали по размерам: подставки, крепления, корпуса</td><td>бесплатный и открытый, коммерческое использование разрешено; осваивать дольше, чем Tinkercad</td><td><span class="tg c">сообщество</span></td></tr>
+      <tr><td>Fusion (Personal Use)</td><td>точные детали и сборки</td><td>бесплатная версия только для некоммерческого использования, условия по доходу и срок лицензии меняются: для продаж проверь актуальные условия Autodesk или бери другую программу</td><td><span class="tg a">среднее</span></td></tr>
+      <tr><td>Onshape Free</td><td>CAD в браузере</td><td>на бесплатном тарифе проекты публичные и использование некоммерческое: для продаж не подходит</td><td><span class="tg a">среднее</span></td></tr>
+    </tbody></table></div>
+    <ul class="gtips"><li>Для игрушек и фигурок подойдёт Blender, для подставок, органайзеров и всего, где важны размеры, FreeCAD или Tinkercad.</li><li>Начни с Tinkercad: первая своя модель за один вечер даёт больше, чем неделя выбора программы.</li></ul>
+    <h3 class="gh">Где взять модель, если сам не делаешь</h3>
+    <ul class="gl">
+      <li><b>Купить готовую с коммерческой лицензией:</b> Cults3D, Thangs, платные модели на Printables, подписки авторов на MakerWorld. Условия на странице каждой модели.</li>
+      <li><b>Заказать у дизайнера:</b> в задании укажи размеры, назначение и права: можно ли продавать печати, можно ли менять модель, нужны ли исключительные права. Договорённости сохрани в переписке.</li>
+      <li><b>Доработать открытую модель:</b> допускается по CC BY и CC BY-SA, по CC BY-ND менять нельзя. Лицензию смотри на странице модели.</li>
+    </ul>
+    <h3 class="gh">ИИ-генераторы 3D-моделей</h3>
+    <div class="tscroll"><table class="gt "><thead><tr><th>Сервис</th><th>Что делает</th><th>Права на результат</th><th>Данные</th></tr></thead><tbody>
+      <tr><td>Meshy</td><td>создаёт 3D-модель по тексту или картинке, умеет экспорт для печати</td><td>по официальной странице тарифов: на платном тарифе права на созданное принадлежат тебе, на бесплатном действует лицензия CC BY 4.0 (коммерческое использование с указанием авторства). Сторонние обзоры пишут иначе: условия сверяй на сайте сервиса</td><td><span class="tg s">строго</span></td></tr>
+      <tr><td>Tripo</td><td>тоже создаёт модели по тексту и картинке</td><td>источники расходятся: бесплатные результаты где-то описаны как некоммерческие, платные тарифы с правами на коммерческое использование. Официальные условия не проверены: перед продажей прочитай их на сайте сервиса</td><td><span class="tg a">среднее</span></td></tr>
+    </tbody></table></div>
+    <ul class="gtips"><li>Для продажи печатей бери платный тариф и сохрани условия на дату генерации.</li><li>Права сервиса не заменяют права на чужого персонажа или бренд: если попросишь у ИИ героя из франшизы, права на него остаются у правообладателя.</li></ul>
+    <h3 class="gh">Как довести ИИ-модель до печати</h3>
+    <ol class="gl">
+      <li><b>Выставь размер.</b> ИИ не знает реальных размеров: задай нужную высоту в слайсере и проверь, что деталь влезает в область печати (у P1S 256 × 256 × 256 мм).</li>
+      <li><b>Проверь замкнутость.</b> Дыры в поверхности и самопересечения слайсер не любит: используй ремонт сетки в слайсере или в Blender (3D Print Toolbox).</li>
+      <li><b>Проверь тонкие места.</b> Правило большого пальца: стенка не тоньше двух ширин линии, для сопла 0,4 мм это около 0,8 мм. Тонкие рожки, уши и пальцы часто ломаются.</li>
+      <li><b>Подготовь основание.</b> У ИИ-моделей редко есть плоское дно: срежь его в слайсере, чтобы деталь стояла на столе, или добавь подставку.</li>
+      <li><b>Сделай пробную печать</b> в маленьком масштабе: так видно нависания и лишние детали до того, как уйдут часы и пластик.</li>
+    </ol>
+    <p class="gnote">Проверено 01.12.2026 по документации Meshy (тарифы и лицензия), справке Thangs и обзорам CAD-программ и ИИ-сервисов. Тарифы и условия таких сервисов быстро меняются: перед платной подпиской или продажей открой текущие условия.</p>
   </section>
   <section class="panel gseg" data-seg="pre">
     <h2><span class="n"><img src="icons/shield.png?v=10" alt="" width="44" height="44"></span>Как избежать брака</h2>
@@ -1370,6 +1457,7 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
       <li>Страница P1S на bambulab.com и вики Bambu Lab (параметры принтера, таблица материалов, тепловая ползучесть, сушка, обслуживание P1, смазка ходовых винтов)</li>
       <li>Открытые справочники сообщества Bambu: Siraya Tech, 3DPrintForge, вики Polymaker</li>
       <li>Общие справочники по материалам: 3D Скилл, 3DTool, inner.su</li>
+      <li>Условия площадок моделей и ИИ-сервисов: блог Bambu Lab (Commercial License Membership), справка Thangs, документация Meshy, обзоры CAD-программ</li>
     </ul>
     <p class="gnote">Проверено 30.11.2026. Страницы вики Bambu Lab не открываются для автоматического чтения, поэтому часть значений помечена «среднее» или «сообщество»: перед важной печатью сверьтесь с профилем пластика в Bambu Studio.</p>
   </section>
@@ -1821,7 +1909,7 @@ function ship(s,itemG,declared){
   $("volHint").textContent=`Объёмный вес ${fmt(volKg)} кг${s.volOn&&volKg>realKg?" — считается он":""}`;
   $("insHint").textContent=`${fmt(ins)} ₽ от ценности ${fmt(declared)} ₽`;
   const delivery=deliv+ins+cod;
-  const parts=[["Упаковка",pack,"var(--b2)"],["Время на упаковку",packLab,"var(--b5)"],["Доставка"+(s.buyerPays?" · платит покупатель":""),deliv,"var(--b4)"],["Страховка",ins,"var(--b3)"],["Наложенный платёж",cod,"var(--b6)"]];
+  const parts=[["Упаковка",pack,"var(--b2)"],["Время на упаковку и отправку",packLab,"var(--b5)"],["Доставка"+(s.buyerPays?" · платит покупатель":""),deliv,"var(--b4)"],["Страховка",ins,"var(--b3)"],["Наложенный платёж",cod,"var(--b6)"]];
   const cost=pack+packLab+(s.buyerPays?0:delivery);
   const sale=Math.ceil(cost/10)*10;
   const full=pack+packLab+delivery;
@@ -1829,7 +1917,7 @@ function ship(s,itemG,declared){
   $("shTotal2").textContent=fmt(cost)+" ₽";
   $("shSale").innerHTML=fmt(sale)+" <small>₽</small>";
   $("shMeta").textContent=s.buyerPays?`покупатель платит за доставку ${fmt(Math.ceil(delivery/10)*10)} ₽`:`${s.carrier||"своя служба"}${s.zoneOn?` · ${s.zone} ×${zk}`:""} · ${fmt(kg)} кг к оплате`;
-  $("shBar").innerHTML=parts.map(p=>`<div style="flex-grow:${Math.max(p[1],0)};background:${p[2]};opacity:${s.buyerPays&&p[0]!=="Упаковка"&&p[0]!=="Время на упаковку"?.35:1}"></div>`).join("");
+  $("shBar").innerHTML=parts.map(p=>`<div style="flex-grow:${Math.max(p[1],0)};background:${p[2]};opacity:${s.buyerPays&&p[0]!=="Упаковка"&&p[0]!=="Время на упаковку и отправку"?.35:1}"></div>`).join("");
   $("shRows").innerHTML=parts.map(p=>`<div class="row"><span class="dot" style="background:${p[2]};color:${p[2]==="var(--b2)"?"var(--ink)":"#fff"}">${rowIc(p[0])}</span><span class="name">${p[0]}</span><span class="pct">${full?Math.round(p[1]/full*100):0}%</span><span class="val">${fmt(p[1])} ₽</span></div>`).join("");
   setCloud("shRows","shBar",parts);
   $("shNote").textContent=`Вес к оплате ${fmt(kg)} кг (${s.volOn&&volKg>realKg?"объёмный":"реальный"}). Тарифы примерные, сверь с калькулятором службы. Цена округлена вверх до 10 ₽.`;
