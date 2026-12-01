@@ -676,8 +676,10 @@ html[data-grad] img[src*="icons/"]{filter:url(#icGrad)}
 .themebtn.on svg{stroke:currentColor}
 @media(max-width:600px){.hact{width:100%}.hact .newbtn{flex:1 1 auto;min-width:0}}
 
-/* Колонки: обычный нативный скролл страницы; каждая колонка липнет краем (top задаёт JS: у высокой нижний край встаёт у низа окна, у короткой верхний у шапки) */
-@media(min-width:901px){.grid:not(.solo)>.side,.grid:not(.solo)>.colmain{position:sticky;top:112px;align-self:start}}
+/* Правая колонка с чеком липнет верхом (итог всегда виден); если чек выше окна, он листается внутри; левая колонка едет со страницей */
+@media(min-width:901px){.grid:not(.solo)>.side{position:sticky;top:112px;align-self:start;max-height:calc(100dvh - 112px - 104px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--bd2) transparent;padding:4px 10px 28px 4px;margin:-4px -10px -28px -4px}
+.grid:not(.solo)>.side::-webkit-scrollbar{width:6px}
+.grid:not(.solo)>.side::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:3px}}
 
 /* Открытка: фото и кольцо цвета */
 .cdphoto{display:flex;align-items:center;gap:var(--s-4);flex-wrap:wrap}
@@ -3282,14 +3284,19 @@ intro();
 initTax();
 initSync();
 
-/* Колонки: sticky-top = min(112, окно − высота колонки − 16): высокая колонка едет со страницей и встаёт нижним краем, короткая липнет сверху */
+/* Чек справа: на краю своей прокрутки колесо уходит странице */
 (function(){
   const wide=matchMedia("(min-width:901px)");
-  const els=()=>document.querySelectorAll(".grid:not(.solo)>.colmain,.grid:not(.solo)>.side");
-  const fit=()=>els().forEach(el=>{el.style.top=wide.matches?Math.min(112,Math.round(innerHeight-el.offsetHeight-16))+"px":"";});
-  const ro=window.ResizeObserver?new ResizeObserver(fit):null;
-  const init=()=>{els().forEach(el=>ro&&ro.observe(el));fit();};
-  init(); addEventListener("load",init); addEventListener("resize",fit);
+  const px=e=>e.deltaMode===1?e.deltaY*16:e.deltaMode===2?e.deltaY*innerHeight:e.deltaY;
+  const bind=el=>{ if(!el||el._edge)return; el._edge=1;
+    el.addEventListener("wheel",e=>{
+      if(!wide.matches||e.ctrlKey||!e.deltaY||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+      const d=px(e), top=el.scrollTop<=0, end=el.scrollTop+el.clientHeight>=el.scrollHeight-1;
+      if((d>0&&end)||(d<0&&top)){ window.scrollBy(0,d); e.preventDefault(); }
+    },{passive:false});
+  };
+  const init=()=>bind(document.querySelector(".grid>.side"));
+  init(); addEventListener("load",init);
 })();
 
 
