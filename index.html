@@ -1187,12 +1187,10 @@ header{animation-delay:0s}.syncline{animation-delay:.03s}#orderBar{animation-del
 .inp{transition:border-color .15s,background-color .15s,box-shadow .15s}
 .inp:hover:not(:focus-within){border-bottom-color:var(--ink);box-shadow:0 1px 0 var(--ink)}
 .inp:focus-within{background-color:transparent;border-bottom-color:var(--accent);box-shadow:0 1px 0 var(--accent)}
-/* Подгруппы полей: заголовок тесно к своим полям, между группами обычный ритм */
-.fgroup{font-size:var(--t-md);font-weight:600;line-height:1.3;margin:0;color:var(--ink)}
-.panel>.fgroup{margin-top:var(--s-7)}
-:is(#pane-print,#pane-knit,#pane-ship) .panel>.fgroup{margin-top:var(--s-7)}
-:is(#pane-print,#pane-knit,#pane-ship) .panel>.chips+.fgroup,:is(#pane-print,#pane-knit,#pane-ship) .panel>.newprn+.fgroup{margin-top:var(--s-6)}
-.panel>.fgroup+.fields,:is(#pane-print,#pane-knit,#pane-ship) .panel>.fgroup+.fields{margin-top:var(--s-4)}
+/* Подгруппы полей без заголовков: каждая тянется на всю ширину блока, между группами зазор чуть больше строкового */
+.panel .fields:not(.lic):not(#fillCalc){grid-template-columns:repeat(auto-fit,minmax(210px,1fr))}
+:is(#pane-print,#pane-knit,#pane-ship) .panel>.fields+.fields,.panel>.fields+.fields{margin-top:var(--s-8)}
+:is(#pane-print,#pane-knit,#pane-ship) .panel>.toggle+.fields{margin-top:var(--s-8)}
 /* Низ страницы: у правой колонки свой запас снизу (до линии подвала), у подвала на десктопе без места под нижнюю панель (её там нет) */
 .grid{margin-bottom:var(--s-8)}
 @media(min-width:901px){.wrap{padding-bottom:var(--s-8)}}
@@ -1322,12 +1320,10 @@ html[data-mode="calm"] .stylebtn{border:1px solid var(--bd)}
       <li><b>Несколько деталей за раз:</b> вес укажи суммарный для всего стола, а количество поставь в «Деталей за одну печать». В блоке «Одна печать» появится цена за штуку.</li>
     </ul></div></div>
     <div class="chips" id="matChips"></div>
-    <h3 class="fgroup">Катушка</h3>
     <div class="fields">
       <div><label>Цена катушки</label><div class="inp"><input id="spoolPrice" type="number" min="0" step="10"><span>₽</span></div></div>
       <div><label>Вес катушки</label><div class="inp"><input id="spoolWeight" type="number" min="1" step="50"><span>г</span></div></div>
     </div>
-    <h3 class="fgroup">Деталь</h3>
     <div class="fields">
       <div><label>Вес модели (из слайсера)</label><div class="inp"><input id="weight" type="number" min="0" step="1"><span>г</span></div><div class="hint">Вместе с поддержками и юбкой</div></div>
       <div><label>Деталей за одну печать</label><div class="inp"><input id="qty" type="number" min="1" step="1"><span>шт</span></div></div>
@@ -1354,22 +1350,18 @@ html[data-mode="calm"] .stylebtn{border:1px solid var(--bd)}
     </ul></div></div>
     <div class="chips" id="prnChips"></div>
     <div class="newprn" id="newPrn" hidden><div class="inp"><input id="newPrnName" type="text" placeholder="Название, например «Мой P1S»"></div><button class="chip on" id="newPrnSave" type="button">Сохранить</button><button class="chip" id="newPrnCancel" type="button">Отмена</button><div class="hint">Сохранятся текущие значения из полей ниже: мощность, цена принтера, срок службы, обслуживание и дата покупки.</div></div>
-    <h3 class="fgroup">Время печати</h3>
     <div class="fields">
       <div><label>Время печати: часы</label><div class="inp"><input id="hours" type="number" min="0" step="1"><span>ч</span></div><div class="hint">Из слайсера</div></div>
       <div><label>Время печати: минуты</label><div class="inp"><input id="mins" type="number" min="0" step="5"><span>мин</span></div></div>
     </div>
-    <h3 class="fgroup">Электричество</h3>
     <div class="fields">
       <div><label>Средняя мощность</label><div class="inp"><input id="power" type="number" min="0" step="5"><span>Вт</span></div><div class="hint">Не пиковая: стол нагрет, печать идёт</div></div>
       <div><label>Тариф на электричество</label><div class="inp"><input id="tariff" type="number" min="0" step="0.1"><span>₽/кВт·ч</span></div></div>
     </div>
-    <h3 class="fgroup">Принтер</h3>
     <div class="fields">
       <div><label>Стоимость принтера</label><div class="inp"><input id="printerPrice" type="number" min="0" step="1000"><span>₽</span></div></div>
       <div><label>Дата покупки</label><div class="inp"><input id="buyDate" type="date"></div><div class="hint" id="buyAge"></div></div>
     </div>
-    <h3 class="fgroup">Износ и обслуживание</h3>
     <div class="fields">
       <div><label>Срок службы</label><div class="inp"><input id="lifeHours" type="number" min="1" step="500"><span>ч печати</span></div></div>
       <div><label>Расходники и обслуживание</label><div class="inp"><input id="maint" type="number" min="0" step="1"><span>₽/ч</span></div><div class="hint">Сопла, ремни, смазка, клей для стола</div></div>
@@ -1396,14 +1388,12 @@ html[data-mode="calm"] .stylebtn{border:1px solid var(--bd)}
       <li><b>Ставка часа</b> — сколько хочешь получать за час ручной работы. Она одна на печать, вязание и упаковку: поле есть и на вкладках «Вязание» и «Упаковка», значения связаны. Для хобби можно поставить 0 или выключить галочку ниже.</li>
       <li><b>Наценка</b> добавляется сверху себестоимости. Если галочка «моё время» выключена, время всё равно учитывается в цене продажи, но без наценки.</li>
     </ul></div></div>
-    <h3 class="fgroup">Подготовка</h3>
     <div class="fields">
       <div><label>Подготовка: часы</label><div class="inp"><input id="laborH" type="number" min="0" step="1"><span>ч</span></div><div class="hint">Слайсинг, снятие поддержек, шлифовка</div></div>
       <div><label>Подготовка: минуты</label><div class="inp"><input id="labor" type="number" min="0" step="5"><span>мин</span></div></div>
       <div><label>Ставка твоего часа</label><div class="inp"><input id="rate" data-rate type="number" min="0" step="50"><span>₽/ч</span></div><div class="hint">Общая для печати, вязания и упаковки</div></div>
     </div>
     <label class="toggle"><input type="checkbox" id="incLabor" checked>Включать моё время в себестоимость</label>
-    <h3 class="fgroup">Брак и наценка</h3>
     <div class="fields">
       <div><label>Доля неудачных печатей</label><div class="inp"><input id="fail" type="number" min="0" max="90" step="1"><span>%</span></div><div class="hint">Перекладывается на удачные</div></div>
       <div><label>Наценка для продажи</label><div class="inp"><input id="markup" type="number" min="0" step="5"><span>%</span></div></div>
@@ -1419,11 +1409,9 @@ html[data-mode="calm"] .stylebtn{border:1px solid var(--bd)}
       <li>Название и сумму цели можно поменять на что угодно: второй принтер, AMS, сушилку, отпуск.</li>
     </ul></div></div>
     <p class="hint est" data-dismiss="est-payback"><span><b>Это прикидка.</b> Срок считается по среднему числу печатей в день и не учитывает простои, брак и колебания спроса.</span></p>
-    <h3 class="fgroup">Загрузка</h3>
     <div class="fields">
       <div><label>Печатает в день</label><div class="inp"><input id="dayHours" type="number" min="1" max="24" step="1"><span>ч</span></div></div>
     </div>
-    <h3 class="fgroup">Цель</h3>
     <div class="fields">
       <div><label>На что копим</label><div class="inp"><input id="goalName" type="text"></div></div>
       <div><label>Сумма цели</label><div class="inp"><input id="goal" type="number" min="0" step="1000"><span>₽</span></div></div>
@@ -1443,13 +1431,11 @@ html[data-mode="calm"] .stylebtn{border:1px solid var(--bd)}
       <li>Крючок или спицы на расчёт не влияют, это поле для памяти: с какой пряжей и каким инструментом вязали.</li>
     </ul></div></div>
     <div class="chips" id="yarnChips"></div>
-    <h3 class="fgroup">Моток</h3>
     <div class="fields">
       <div><label>Цена мотка</label><div class="inp"><input id="yarnPrice" type="number" min="0" step="10"><span>₽</span></div></div>
       <div><label>Вес мотка</label><div class="inp"><input id="yarnWeight" type="number" min="1" step="5"><span>г</span></div></div>
       <div><label>Длина мотка</label><div class="inp"><input id="yarnLen" type="number" min="0" step="10"><span>м</span></div><div class="hint" id="yarnThick"></div></div>
     </div>
-    <h3 class="fgroup">Расход</h3>
     <div class="fields">
       <div><label>Расход на изделие</label><div class="inp"><input id="yarnUse" type="number" min="0" step="5"><span>г</span></div><div class="hint" id="yarnHint"></div></div>
       <div><label>Крючок / спицы</label><div class="inp"><input id="hook" type="number" min="0" step="0.5"><span>мм</span></div></div>
@@ -1465,13 +1451,11 @@ html[data-mode="calm"] .stylebtn{border:1px solid var(--bd)}
       <li><b>Ставка</b> своя, не та, что во вкладке «Печать»: вязание долгое и ручное, и часто его оценивают иначе. Для подарка можно поставить 0.</li>
       <li><b>Наценка</b> — твоя прибыль сверху на пряжу, работу и материалы этой вкладки. У печати своя наценка во вкладке «Печать».</li>
     </ul></div></div>
-    <h3 class="fgroup">Время работы</h3>
     <div class="fields">
       <div><label>Время вязания: часы</label><div class="inp"><input id="knitHours" type="number" min="0" step="1"><span>ч</span></div></div>
       <div><label>Время вязания: минуты</label><div class="inp"><input id="knitMins" type="number" min="0" step="5"><span>мин</span></div></div>
       <div class="tp"><label>Сборка и оформление</label><div class="tpr"><div class="inp"><input id="assemblyH" type="number" min="0" step="1"><span>ч</span></div><div class="inp"><input id="assembly" type="number" min="0" step="5"><span>мин</span></div></div><div class="hint">Пришить, набить, собрать с печатью</div></div>
     </div>
-    <h3 class="fgroup">Ставка и наценка</h3>
     <div class="fields">
       <div><label>Ставка твоего часа</label><div class="inp"><input data-rate type="number" min="0" step="50"><span>₽/ч</span></div><div class="hint">Общая для печати, вязания и упаковки</div></div>
       <div><label>Наценка для продажи</label><div class="inp"><input id="itemMarkup" type="number" min="0" step="5"><span>%</span></div></div>
@@ -1520,11 +1504,9 @@ html[data-mode="calm"] .stylebtn{border:1px solid var(--bd)}
       <li><b>Габариты</b> — размеры коробки снаружи. По ним считается объёмный вес: длина × ширина × высота в см, делённые на 5000. Многие службы берут деньги за больший из двух весов, реальный или объёмный.</li>
       <li>Лёгкое, но объёмное изделие, например игрушка, часто стоит в доставке дороже, чем кажется по весу. Тогда помогает коробка поменьше или вакуумный пакет.</li>
     </ul></div></div>
-    <h3 class="fgroup">Вес</h3>
     <div class="fields">
       <div><label>Вес упаковки</label><div class="inp"><input id="packWeight" type="number" min="0" step="10"><span>г</span></div><div class="hint" id="parcelHint"></div></div>
     </div>
-    <h3 class="fgroup">Размер коробки</h3>
     <div class="fields">
       <div><label>Длина коробки</label><div class="inp"><input id="parcelL" type="number" min="0" step="1"><span>см</span></div></div>
       <div><label>Ширина коробки</label><div class="inp"><input id="parcelW" type="number" min="0" step="1"><span>см</span></div></div>
@@ -1549,12 +1531,10 @@ html[data-mode="calm"] .stylebtn{border:1px solid var(--bd)}
       <div class="chips" id="zoneChips"></div>
       <div class="fields"><div><label id="zoneMultLbl">Множитель тарифа</label><div class="inp"><input id="zoneMult" type="number" min="0.1" step="0.1"><span>×</span></div><div class="hint">Цена в это направление ÷ цена «по региону»</div></div></div>
     </div>
-    <h3 class="fgroup">Тариф</h3>
     <div class="fields">
       <div><label>Тариф до 1 кг</label><div class="inp"><input id="shipBase" type="number" min="0" step="10"><span>₽</span></div></div>
       <div><label>Каждый следующий кг</label><div class="inp"><input id="shipKg" type="number" min="0" step="10"><span>₽</span></div></div>
     </div>
-    <h3 class="fgroup">Дополнительно</h3>
     <div class="fields">
       <div><label>Страховка</label><div class="inp"><input id="insPct" type="number" min="0" step="0.25"><span>%</span></div><div class="hint" id="insHint"></div></div>
       <div><label>Наложенный платёж</label><div class="inp"><input id="codPct" type="number" min="0" step="0.5"><span>%</span></div><div class="hint">Комиссия, если платят при получении</div></div>
@@ -1612,12 +1592,10 @@ html[data-mode="calm"] .stylebtn{border:1px solid var(--bd)}
       <li>Реестр доходов и отчёт по месяцам нужны бухгалтеру или для самостоятельного заполнения декларации. Сама декларация подаётся через сервис налоговой или «Мой налог», калькулятор её не заменяет.</li>
     </ul></div></div>
     <p class="hint est" data-dismiss="est-tax"><span><b>Это прикидка.</b> Ставки и лимиты в пресетах примерные: сверь их с твоим режимом и регионом.</span></p>
-    <h3 class="fgroup">Режим</h3>
     <div class="fields">
       <div><label>Форма занятости</label><div class="inp"><select id="taxForm"><option value="npd">Самозанятый (НПД)</option><option value="usn">ИП, УСН «Доходы»</option><option value="own">Своя ставка</option></select></div></div>
       <div><label>Ставка налога</label><div class="inp"><input id="taxRate" type="number" min="0" max="60" step="0.5"><span>%</span></div></div>
     </div>
-    <h3 class="fgroup">Лимит</h3>
     <div class="fields">
       <div><label>Валюта лимита</label><div class="inp"><select id="taxCur"><option value="RUB">RUB, ₽</option><option value="USD">USD, $</option><option value="EUR">EUR, €</option></select></div></div>
       <div><label>Годовой лимит дохода</label><div class="inp"><input id="taxLimit" type="number" min="0" step="10000"><span id="taxLimCur">₽</span></div><div class="hint">0 — без лимита</div></div>
