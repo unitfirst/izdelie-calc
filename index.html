@@ -681,6 +681,43 @@ html[data-grad] img[src*="icons/"]{filter:url(#icGrad)}
 .grid:not(.solo)>.side::-webkit-scrollbar{width:6px}
 .grid:not(.solo)>.side::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:3px}}
 
+/* «Подробнее» в чеках: детали свёрнуты, итог и кнопка всегда на виду */
+.moretgl{display:flex;align-items:center;gap:var(--s-2);margin:var(--s-5) 0 0;padding:var(--s-1) 0;background:none;border:0;color:inherit;opacity:.72;font:inherit;font-size:var(--t-sm);cursor:pointer}
+.moretgl:hover{opacity:1}
+.moretgl svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .25s ease}
+.moretgl[aria-expanded="true"] svg{transform:rotate(180deg)}
+.more{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows .3s ease,visibility 0s .3s}
+.more.open{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows .3s ease,visibility 0s}
+.more>div{overflow:hidden;min-height:0}
+.combo .moretgl{margin:0 var(--s-6)}
+@media(prefers-reduced-motion:reduce){.more,.more.open,.moretgl svg{transition:none}}
+
+
+/* Один длинный чек: «Одна печать» и «Изделие целиком» в одной тёмной карточке с общим зубчатым краем */
+.rcard{position:relative;margin-bottom:var(--s-8);border-radius:var(--r-lg);background:var(--surf);color:var(--on-surf);--rl:color-mix(in srgb,currentColor 22%,transparent);
+  -webkit-mask:radial-gradient(circle 9px at 50% 9px,#000 98%,transparent 100%) bottom/22px 18px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 9px) no-repeat;mask:radial-gradient(circle 9px at 50% 9px,#000 98%,transparent 100%) bottom/22px 18px repeat-x,linear-gradient(#000,#000) top/100% calc(100% - 9px) no-repeat}
+.rcard{--rp:var(--s-8)}
+@media(max-width:600px){.rcard{--rp:var(--s-5)}}
+.rcard>.receipt{background:none;color:inherit;border:0;box-shadow:none;margin:0;border-radius:0;-webkit-mask:none;mask:none;padding:var(--rp) var(--rp) var(--s-5)}
+.rcard>.combo{background:none;color:inherit;border:0;border-top:1.5px dashed var(--rl);box-shadow:none;margin:0;padding:0 var(--rp) calc(var(--s-8) + 6px);border-radius:0}
+.rcard .combo .fband{background:none;color:color-mix(in srgb,currentColor 70%,transparent);border:0;padding:var(--s-6) 0 0}
+.rcard .combo .fbig{padding:var(--s-4) 0 var(--s-2)}
+.rcard .combo .fbig>div:first-child{border-color:var(--rl)}
+.rcard .combo .fbig .fv{color:inherit}
+html:not([data-mode="calm"]) .rcard .combo .fbig .fsale .fv{color:#fff}
+html[data-mode="calm"] .rcard{--rp:var(--s-5)}
+html:not([data-mode="calm"]) .rcard .cloud.fc{background:rgb(255 255 255 / .04);box-shadow:inset 0 0 0 1px rgb(255 255 255 / .08)}
+.rcard .combo .lbl,.rcard .combo .crow.chead{color:color-mix(in srgb,currentColor 65%,transparent)}
+.rcard .combo .crow{border-bottom-color:var(--rl)}
+.rcard .combo .fbody{padding:var(--s-3) 0 var(--s-4)}
+.rcard .combo .fsave{background:none;border-top:1px dashed var(--rl);padding:var(--s-5) 0 0}
+.rcard .combo .moretgl{margin:var(--s-3) 0 0;color:inherit}
+.rcard .combo .chint,.rcard .combo .osum-line{color:color-mix(in srgb,currentColor 70%,transparent)}
+.rcard .combo .savebtn{background:var(--on-surf);color:var(--surf);border-color:var(--on-surf)}
+.rcard .combo .ordcard .chip{background:none;color:inherit;border-color:var(--rl)}
+.rcard .receipt .moretgl{color:inherit}
+@media print{.rcard{-webkit-mask:none;mask:none}}
+
 /* Открытка: фото и кольцо цвета */
 .cdphoto{display:flex;align-items:center;gap:var(--s-4);flex-wrap:wrap}
 .cdph-prev{width:84px;height:84px;border-radius:50%;border:2px solid var(--accent);padding:3px;display:grid;place-items:center;background:var(--tint);flex:none;overflow:hidden}
@@ -1713,6 +1750,7 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
 </div>
 
 <div class="side">
+<div class="rcard">
 <aside class="receipt" id="rcItem" hidden>
   <div class="lblrow"><div class="lbl">Вязание и материалы</div><button class="q" aria-expanded="false" aria-controls="tipK5" title="Подсказка">?</button></div>
   <div class="tips" id="tipK5"><div><ul style="margin-top:var(--s-3)">
@@ -1725,11 +1763,14 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
     <div class="sale"><div class="lbl">Цена для продажи</div><div class="price" id="itSale"></div></div>
   </div>
   <div class="meta" id="itMeta"></div>
+  <button class="moretgl" type="button" data-more="it" aria-expanded="false"><span>Подробнее</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+  <div class="more" id="more-it"><div>
   <div class="lbl" style="margin-top:var(--s-7)">Из чего складывается себестоимость</div>
   <div class="bar" id="itBar"></div>
   <div class="rows" id="itRows"></div>
   <div class="total"><span>Себестоимость</span><span id="itTotal2"></span></div>
   <p class="note" id="itNote"></p>
+  </div></div>
 </aside>
 <aside class="receipt" id="rcShip" hidden>
   <div class="lblrow"><div class="lbl">Упаковка и доставка</div><button class="q" aria-expanded="false" aria-controls="tipS4" title="Подсказка">?</button></div>
@@ -1743,11 +1784,14 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
     <div class="sale"><div class="lbl">Добавить к цене</div><div class="price" id="shSale"></div></div>
   </div>
   <div class="meta" id="shMeta"></div>
+  <button class="moretgl" type="button" data-more="sh" aria-expanded="false"><span>Подробнее</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+  <div class="more" id="more-sh"><div>
   <div class="lbl" style="margin-top:var(--s-7)">Из чего складывается</div>
   <div class="bar" id="shBar"></div>
   <div class="rows" id="shRows"></div>
   <div class="total"><span>Себестоимость</span><span id="shTotal2"></span></div>
   <p class="note" id="shNote"></p>
+  </div></div>
 </aside>
 <aside class="receipt" id="rcPrint">
   <div class="lblrow"><div class="lbl">Одна печать</div><button class="q" aria-expanded="false" aria-controls="tip4" title="Подсказка">?</button></div>
@@ -1763,11 +1807,14 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
   </div>
   <div class="meta" id="saleMeta"></div>
   <div class="per" id="perPiece"></div>
+  <button class="moretgl" type="button" data-more="pr" aria-expanded="false"><span>Подробнее</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+  <div class="more" id="more-pr"><div>
   <div class="lbl" style="margin-top:var(--s-7)">Из чего складывается себестоимость</div>
   <div class="bar" id="bar"></div>
   <div class="rows" id="rows"></div>
   <div class="total"><span>Себестоимость</span><span id="total2"></span></div>
   <p class="note" id="note"></p>
+  </div></div>
 </aside>
   <div class="combo final" id="combo" hidden>
     <div class="fband"><span>Изделие целиком</span></div>
@@ -1776,11 +1823,14 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
       <div class="fsale"><div class="lbl">Цена для продажи</div><div class="fv" id="cbBigS"></div></div>
     </div>
     <div class="fbody">
+    <button class="moretgl" type="button" data-more="cb" aria-expanded="false"><span>Подробнее</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
+    <div class="more" id="more-cb"><div>
     <div class="cloud fc" id="cbCloud"></div>
     <div class="crow chead cl-row"><span></span><span>себестоимость</span><span>продажа</span></div>
     <div class="crow cl-row"><span id="cbPl">Печать</span><span id="cbPc"></span><span id="cbPs"></span></div>
     <div class="crow cl-row" id="cbKrow"><span>Вязание и материалы</span><span id="cbKc"></span><span id="cbKs"></span></div>
     <div class="crow cl-row" id="cbSrow"><span>Упаковка и доставка</span><span id="cbSc"></span><span id="cbSs"></span></div>
+    </div></div>
     <div class="crow" id="cbTaxRow" hidden><span id="cbTaxL"></span><span></span><span id="cbTaxV"></span></div>
     <div class="chint" id="cbBuyer" hidden></div>
     </div>
@@ -1792,6 +1842,7 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
     <div class="chint" id="ordMsg" hidden></div>
     </div>
   </div>
+</div>
   <footer><span data-dismiss="est-presets">Цены в пресетах пластика, принтеров, пряжи и служб доставки примерные, поправь под себя. Средняя мощность у бытовых принтеров обычно 70–150 Вт; точнее всего замерить ваттметром из розетки.</span> <button class="reset" id="reset">Сбросить всё</button></footer>
 </div>
 </div>
@@ -3283,6 +3334,14 @@ function intro(){
 intro();
 initTax();
 initSync();
+
+/* «Подробнее» в чеках: состояние помним */
+(function(){
+  let st={};try{st=JSON.parse(localStorage.getItem("p3dmore")||"{}")}catch(e){}
+  const apply=(btn,on)=>{const box=document.getElementById("more-"+btn.dataset.more);if(!box)return;box.classList.toggle("open",on);btn.setAttribute("aria-expanded",on);btn.firstElementChild.textContent=on?"Скрыть":"Подробнее";};
+  document.querySelectorAll("[data-more]").forEach(b=>apply(b,!!st[b.dataset.more]));
+  document.addEventListener("click",e=>{const b=e.target.closest("[data-more]");if(!b)return;const on=b.getAttribute("aria-expanded")!=="true";document.querySelectorAll('[data-more="'+b.dataset.more+'"]').forEach(x=>apply(x,on));st[b.dataset.more]=on?1:0;try{localStorage.setItem("p3dmore",JSON.stringify(st))}catch(_){}});
+})();
 
 /* Чек справа: на краю своей прокрутки колесо уходит странице */
 (function(){
