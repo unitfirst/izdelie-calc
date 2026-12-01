@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#f4efe4">
 <meta name="color-scheme" content="light dark">
-<script>try{var t=localStorage.getItem("p3dtheme");if(t)document.documentElement.setAttribute("data-theme",JSON.parse(t));if(localStorage.getItem("p3dcalm")==="true")document.documentElement.setAttribute("data-mode","calm");var sc=localStorage.getItem("p3dscheme");if(sc){sc=JSON.parse(sc);document.documentElement.setAttribute("data-scheme",sc);if(/^(sunset|aurora|peach|rainbow|iridescent)$/.test(sc))document.documentElement.setAttribute("data-grad","1")}}catch(e){}</script>
+<script>try{var _u=new URLSearchParams(location.search).get("ui");if(_u)localStorage.setItem("p3dui",JSON.stringify(_u==="v1"?"v1":"now"));if(JSON.parse(localStorage.getItem("p3dui")||"null")==="v1")document.documentElement.setAttribute("data-ui","v1")}catch(e){}try{var t=localStorage.getItem("p3dtheme");if(t)document.documentElement.setAttribute("data-theme",JSON.parse(t));if(localStorage.getItem("p3dcalm")==="true")document.documentElement.setAttribute("data-mode","calm");var sc=localStorage.getItem("p3dscheme");if(sc){sc=JSON.parse(sc);document.documentElement.setAttribute("data-scheme",sc);if(/^(sunset|aurora|peach|rainbow|iridescent)$/.test(sc))document.documentElement.setAttribute("data-grad","1")}}catch(e){}</script>
 <meta name="robots" content="noindex,nofollow">
 <link rel="preload" href="fonts/Midflite-C.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
@@ -1036,6 +1036,65 @@ html[data-bd="cloud"] .final .cl-row{display:none}
 html[data-mode="calm"] .ct{animation:none;box-shadow:none}
 html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
 @media(prefers-reduced-motion:reduce){.ct{animation:none}}
+
+/* ===== Оформление «Первая версия» (html[data-ui="v1"]): сериф для заголовка и крупных цифр, моно для подписей, полей, чипов и вкладок,
+   жёсткие чёрные границы и смещённые тени, один чёрный чек. Включается ?ui=v1 или кнопкой в подвале. Простой режим («без дофамина») не трогает. ===== */
+html[data-ui="v1"]:not([data-mode="calm"]){
+  --serif:"Iowan Old Style","Charter","Georgia",serif;
+  --display:var(--serif);
+  --mono:"SF Mono",ui-monospace,"Menlo","Monaco",monospace;
+  --ui:var(--mono);
+  --r-sm:3px; --r-md:4px; --r-lg:4px;
+  --ls-over:.14em; --ls-caps:.04em; --ls-caps-s:.1em; --ls-small:.01em;
+  --lift:none; --e2f:none; --e3:none;
+}
+html[data-ui="v1"]:not([data-mode="calm"]) body{background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:18px 18px}
+/* Заголовок */
+html[data-ui="v1"]:not([data-mode="calm"]) h1{font-family:var(--serif);font-weight:600;font-size:clamp(34px,4.6vw,56px);line-height:1.02;letter-spacing:-.02em;padding-bottom:var(--s-2)}
+html[data-ui="v1"]:not([data-mode="calm"]) h1 em{background:none;-webkit-background-clip:border-box;background-clip:border-box;color:var(--accent);font-style:italic;font-weight:600}
+/* Панели */
+html[data-ui="v1"]:not([data-mode="calm"]) .panel{border-radius:var(--r-lg);box-shadow:6px 6px 0 var(--ink);padding:var(--s-8) var(--s-8) 44px;margin-bottom:var(--s-8)}
+html[data-ui="v1"]:not([data-mode="calm"]) .grid .colmain{counter-reset:pn}
+html[data-ui="v1"]:not([data-mode="calm"]) .grid .colmain .panel h2{counter-increment:pn}
+html[data-ui="v1"]:not([data-mode="calm"]) .panel h2{font-family:var(--mono);font-size:12px;line-height:1.2;font-weight:600;letter-spacing:.14em;text-transform:uppercase;min-height:0;gap:var(--s-3);margin:0 0 var(--s-7)}
+html[data-ui="v1"]:not([data-mode="calm"]) .panel h2 .n{width:22px;height:22px;margin:0;border-radius:50%;background:var(--ink);color:var(--card);display:inline-grid;place-items:center}
+html[data-ui="v1"]:not([data-mode="calm"]) .panel h2 .n img{display:none}
+html[data-ui="v1"]:not([data-mode="calm"]) .grid .colmain .panel h2 .n::before{content:counter(pn);font:600 11px/1 var(--mono);letter-spacing:0}
+/* Подписи, поля */
+html[data-ui="v1"]:not([data-mode="calm"]) label,html[data-ui="v1"]:not([data-mode="calm"]) .hint{font-family:var(--text)}
+html[data-ui="v1"]:not([data-mode="calm"]) .inp{border-bottom:1.5px solid var(--ink)}
+html[data-ui="v1"]:not([data-mode="calm"]) .inp input,html[data-ui="v1"]:not([data-mode="calm"]) .inp select,html[data-ui="v1"]:not([data-mode="calm"]) .inp textarea{font-family:var(--mono);font-variant-numeric:tabular-nums;font-feature-settings:"zero" 1}
+html[data-ui="v1"]:not([data-mode="calm"]) .inp input[type=text]{font-size:16px}
+html[data-ui="v1"]:not([data-mode="calm"]) .inp span{font-family:var(--mono);font-size:13px}
+html[data-ui="v1"]:not([data-mode="calm"]) .inp:focus-within{border-color:var(--accent)}
+/* Чипы и кнопки */
+html[data-ui="v1"]:not([data-mode="calm"]) .chip,html[data-ui="v1"]:not([data-mode="calm"]) .pchip{font-family:var(--mono);font-size:13px;border:1.5px solid var(--ink);letter-spacing:0}
+html[data-ui="v1"]:not([data-mode="calm"]) .chip.on,html[data-ui="v1"]:not([data-mode="calm"]) .pchip.on{background:var(--ink);color:var(--card)}
+html[data-ui="v1"]:not([data-mode="calm"]) .newbtn{background:var(--accent);color:#fff;box-shadow:3px 3px 0 var(--ink);border-radius:var(--r-md);font-family:var(--mono);font-size:13px;letter-spacing:.04em}
+html[data-ui="v1"]:not([data-mode="calm"]) .savebtn{font-family:var(--mono);letter-spacing:.04em;border-radius:var(--r-md)}
+html[data-ui="v1"]:not([data-mode="calm"]) .themebtn{border-radius:50%}
+/* Вкладки: «папки» на общей линии */
+html[data-ui="v1"]:not([data-mode="calm"]) .tabsbar{padding:var(--s-3) var(--s-3) 0;margin-bottom:var(--s-7)}
+html[data-ui="v1"]:not([data-mode="calm"]) .tabs{background:none;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;box-shadow:none;padding:0;gap:var(--s-1);align-items:flex-end}
+html[data-ui="v1"]:not([data-mode="calm"]) .tabind{display:none}
+html[data-ui="v1"]:not([data-mode="calm"]) .tab{flex:0 1 auto;padding:var(--s-3) var(--s-5);border:1.5px solid var(--ink);border-bottom:0;border-radius:var(--r-md) var(--r-md) 0 0;background:color-mix(in srgb,var(--ink) 9%,var(--card));color:var(--muted);font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:-1.5px}
+html[data-ui="v1"]:not([data-mode="calm"]) .tab .t3d{display:none}
+html[data-ui="v1"]:not([data-mode="calm"]) .tab.on{background:var(--card);color:var(--ink);padding-bottom:calc(var(--s-3) + 1.5px)}
+html[data-ui="v1"]:not([data-mode="calm"]) .tab.on svg{stroke:currentColor}
+/* Строка «Что входит в заказ» */
+html[data-ui="v1"]:not([data-mode="calm"]) #orderBar h2{font-size:12px}
+html[data-ui="v1"]:not([data-mode="calm"]) #orderBar h2 .n{display:none}
+/* Чек: чёрный, подписи моно капсом, цифры сериф */
+html[data-ui="v1"]:not([data-mode="calm"]) .rcard{--rl:#4a443b}
+html[data-ui="v1"]:not([data-mode="calm"]) .side{filter:none}
+html[data-ui="v1"]:not([data-mode="calm"]) .rcw{filter:drop-shadow(6px 6px 0 var(--accent))}
+html[data-ui="v1"]:not([data-mode="calm"]) .receipt .lbl,html[data-ui="v1"]:not([data-mode="calm"]) .combo .lbl,html[data-ui="v1"]:not([data-mode="calm"]) .rcard .combo .fband,html[data-ui="v1"]:not([data-mode="calm"]) .receipt .lblrow .lbl,html[data-ui="v1"]:not([data-mode="calm"]) .receipt>.lbl:first-child{font-family:var(--mono);font-size:11px;font-weight:500;letter-spacing:.14em;text-transform:uppercase}
+html[data-ui="v1"]:not([data-mode="calm"]) .duo .cost,html[data-ui="v1"]:not([data-mode="calm"]) .duo .price,html[data-ui="v1"]:not([data-mode="calm"]) .fbig .fv{font-family:var(--serif);font-weight:400;letter-spacing:-.01em}
+html[data-ui="v1"]:not([data-mode="calm"]) .receipt .rows,html[data-ui="v1"]:not([data-mode="calm"]) .receipt .total,html[data-ui="v1"]:not([data-mode="calm"]) .receipt>.meta,html[data-ui="v1"]:not([data-mode="calm"]) .per,html[data-ui="v1"]:not([data-mode="calm"]) .crow{font-family:var(--mono)}
+html[data-ui="v1"]:not([data-mode="calm"]) .receipt .tips ul{font-family:var(--text)}
+html[data-ui="v1"]:not([data-mode="calm"]) .moretgl{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+/* Подвал-док */
+html[data-ui="v1"]:not([data-mode="calm"]) .dock{border-radius:var(--r-md);font-family:var(--mono)}
 </style>
 </head>
 <body>
@@ -1750,7 +1809,7 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
 </div>
 
 <div class="side">
-<div class="rcard">
+<div class="rcw"><div class="rcard">
 <aside class="receipt" id="rcItem" hidden>
   <div class="lblrow"><div class="lbl">Вязание и материалы</div><button class="q" aria-expanded="false" aria-controls="tipK5" title="Подсказка">?</button></div>
   <div class="tips" id="tipK5"><div><ul style="margin-top:var(--s-3)">
@@ -1842,11 +1901,11 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
     <div class="chint" id="ordMsg" hidden></div>
     </div>
   </div>
-</div>
+</div></div>
   <footer><span data-dismiss="est-presets">Цены в пресетах пластика, принтеров, пряжи и служб доставки примерные, поправь под себя. Средняя мощность у бытовых принтеров обычно 70–150 Вт; точнее всего замерить ваттметром из розетки.</span> <button class="reset" id="reset">Сбросить всё</button></footer>
 </div>
 </div>
-<footer class="pagefoot"><div class="footrow"><div class="schemes" id="schemes" role="group" aria-label="Цветовая схема сайта"></div><div class="syncline" id="syncLine" role="button" tabindex="0" title="Нажми, чтобы синхронизировать сейчас"><i></i><span id="syncTxt"></span></div><button class="reset" id="calmBtn" type="button" aria-pressed="false">Выключить дофамин</button></div></footer>
+<footer class="pagefoot"><div class="footrow"><div class="schemes" id="schemes" role="group" aria-label="Цветовая схема сайта"></div><div class="syncline" id="syncLine" role="button" tabindex="0" title="Нажми, чтобы синхронизировать сейчас"><i></i><span id="syncTxt"></span></div><button class="reset" id="uiBtn" type="button" aria-pressed="false">Оформление: первая версия</button> <button class="reset" id="calmBtn" type="button" aria-pressed="false">Выключить дофамин</button></div></footer>
 </div>
 
 
@@ -3318,6 +3377,9 @@ $("schemes").addEventListener("click",e=>{const b=e.target.closest(".sw");if(!b)
 schemeUI();
 
 function calmUI(){const on=document.documentElement.getAttribute("data-mode")==="calm";const b=$("calmBtn");if(b){b.textContent=on?"Включить дофамин":"Выключить дофамин";b.setAttribute("aria-pressed",on);}requestAnimationFrame(()=>moveInd(false));}
+function uiUI(){const on=document.documentElement.getAttribute("data-ui")==="v1";const b=$("uiBtn");if(b){b.textContent=on?"Оформление: как сейчас":"Оформление: первая версия";b.setAttribute("aria-pressed",on);}requestAnimationFrame(()=>moveInd(false));}
+$("uiBtn").onclick=()=>{const on=document.documentElement.getAttribute("data-ui")==="v1";swapGuard(()=>{if(on)document.documentElement.removeAttribute("data-ui");else document.documentElement.setAttribute("data-ui","v1");ls.set("p3dui",on?"now":"v1");uiUI();});};
+uiUI();
 $("calmBtn").onclick=()=>{const on=document.documentElement.getAttribute("data-mode")==="calm";swapGuard(()=>{if(on)document.documentElement.removeAttribute("data-mode");else document.documentElement.setAttribute("data-mode","calm");ls.set("p3dcalm",!on);calmUI();});};
 calmUI();
 function intro(){
