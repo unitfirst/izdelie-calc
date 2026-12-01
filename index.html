@@ -1375,6 +1375,15 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
 @media(max-width:600px){.rndcard{min-height:320px;padding:var(--s-7) var(--s-5)}.rnd-ico{width:104px;height:104px}.rnd-title{font-size:30px}.rnd-needs{font-size:var(--t-lg)}}
 .rnd-ico{width:200px;height:200px;margin-bottom:var(--s-4)}
 @media(max-width:600px){.rnd-ico{width:160px;height:160px}}
+/* Счётчик и номер идеи — в углах карточки */
+.rndwrap{position:relative}
+.rndn,.rndcnt{position:absolute;top:var(--s-4);z-index:1;font-size:var(--t-sm);color:var(--muted);font-variant-numeric:tabular-nums;margin:0;flex-basis:auto}
+.rndn{left:var(--s-5)}
+.rndcnt{right:var(--s-5);margin-left:0;text-align:right}
+.rndn:empty{display:none}
+.rndwrap .rndcard{margin-top:0}
+@media(max-width:600px){.rndn{left:var(--s-4)}.rndcnt{right:var(--s-4)}}
+.rndflt+.rndwrap{margin-top:var(--s-6)}
 </style>
 </head>
 <body>
@@ -1722,8 +1731,8 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
     <p class="gnote">Нажми кнопку, и калькулятор подскажет, что можно напечатать, и что для этого понадобится. Все идеи выполнимы на домашнем принтере вроде P1S; к каждой идее указано, чем она сложна. Готовую модель ищи на MakerWorld, Printables или Thangs по названию и проверяй лицензию (раздел «Модели и лицензии»). Если нужно электричество, берём готовые модули и безопасное питание 5 В от USB, без самодельной проводки от розетки.</p>
     <div class="rndflt" id="rndKind" role="group" aria-label="Тип идеи"></div>
     <div class="rndflt" id="rndLvl" role="group" aria-label="Сложность"></div>
-    <div class="rndcard" id="rndCard" aria-live="polite"><div class="rnd-empty">Нажми «Придумать идею», чтобы получить первую.</div></div>
-    <div class="rndact"><button type="button" class="savebtn ic" id="rndBtn">Придумать идею</button><span class="rndcnt" id="rndCnt"></span></div>
+    <div class="rndwrap"><span class="rndn" id="rndNum"></span><span class="rndcnt" id="rndCnt"></span><div class="rndcard" id="rndCard" aria-live="polite"><div class="rnd-empty">Нажми «Придумать идею», чтобы получить первую.</div></div></div>
+    <div class="rndact"><button type="button" class="savebtn ic" id="rndBtn">Придумать идею</button></div>
   </section>
   <section class="panel gseg" data-seg="mat">
     <h2><span class="n"><img src="icons/spool.png?v=9" alt="" width="44" height="44"></span>Материалы: что, зачем, плюсы и минусы</h2>
@@ -2410,6 +2419,7 @@ function rndFilters(){
 }
 function rndCount(){const n=rndPool().length;$("rndCnt").textContent=n?`в подборке ${n} ${plural(n,["идея","идеи","идей"])}`:"по этим условиям идей нет";$("rndBtn").disabled=!n;}
 function rndShow(i){
+  $("rndNum").textContent="Идея №"+((window.IDEAS||[]).indexOf(i)+1);
   const c=$("rndCard");
   c.innerHTML=`${i[4]?`<span class="rnd-ico" style="--ico:url(icons/line/${i[4]}.svg?v=3)" aria-hidden="true"></span>`:""}<div class="rnd-tags"><span class="rnd-tag k-${i[0]}">${RND_K[i[0]]}</span><span class="rnd-tag l-${i[1]}">${RND_L[i[1]]}</span></div><div class="rnd-title">${esc(i[2])}</div><div class="rnd-lbl">Что потребуется</div><div class="rnd-needs">${esc(i[3])}</div>`;
   c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop");
