@@ -2715,7 +2715,7 @@ const flowerPath=(x,cx,cy,r,col)=>{x.fillStyle=col;for(let i=0;i<5;i++){const a=
 async function drawCard(cv,o,d,opts){
   opts=opts||{};
   if(String(d.format).startsWith("tag")&&d.tpl!=="tag")d=Object.assign({},d,{tpl:"tag"});
-  try{await Promise.all([document.fonts.load('400 80px Midflite'),document.fonts.load('400 40px Inter'),document.fonts.load('500 30px Inter'),document.fonts.load('600 40px Inter')]);}catch(e){}
+  try{await Promise.all([document.fonts.load('400 80px Midflite','Аб№Ab'),document.fonts.load('400 40px Inter','Аб№Ab₽0'),document.fonts.load('500 30px Inter','Аб№Ab₽0'),document.fonts.load('600 40px Inter','Аб№Ab₽0')]);}catch(e){}
   const {w:W,h:H}=cardDims(d),k=opts.px?opts.px/W:1;
   cv.width=Math.round(W*k);cv.height=Math.round(H*k);const x=cv.getContext("2d");x.setTransform(k,0,0,k,0,0);
   const nar=W<H*.62,u=Math.min(W,H)/(nar?860:1240),mode=H>W*1.12?"tall":"wide";
@@ -2905,7 +2905,7 @@ function renderCardForm(){
     <div class="cfld"><label for="cdT">Заголовок</label><div class="inp"><input id="cdT" data-ck="title" type="text" value="${esc(d.title)}"></div></div>
     <div class="cfld"><label for="cdG">Благодарность</label><div class="inp ta"><textarea id="cdG" data-ck="greeting" rows="4">${esc(d.greeting)}</textarea></div><div class="hint">Можно использовать {customer}, {item} и {date}: имя покупателя, название изделия и дату заказа.</div></div>
     <div class="cfld"><label for="cdS">Подпись</label><div class="inp"><input id="cdS" data-ck="signature" type="text" value="${esc(d.signature)}"></div></div>
-    <div class="cfld"><label for="cdB">Внизу</label><div class="inp"><input id="cdB" data-ck="brand" type="text" value="${esc(d.brand||"")}"></div><label class="toggle"><input type="checkbox" data-tg="showBrand"${d.showBrand?" checked":""}>Показывать эту строку с цветком</label></div>
+    <div class="cfld"><label for="cdB">${(d.tpl==="tag"||String(d.format).startsWith("tag"))?"Название сверху":"Внизу"}</label><div class="inp"><input id="cdB" data-ck="brand" type="text" value="${esc(d.brand||"")}"></div><label class="toggle"><input type="checkbox" data-tg="showBrand"${d.showBrand?" checked":""}>${(d.tpl==="tag"||String(d.format).startsWith("tag"))?"Показывать название":"Показывать эту строку с цветком"}</label></div>
   </section>
   <section class="cgs cblock" data-cs="icon">
     <h3 class="cbh">Значок</h3>
