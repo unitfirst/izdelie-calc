@@ -284,7 +284,69 @@ def m_bulb():
     cyl(0.18, 0.2, (0, 0, 0.02), D, bevel=0.03)
     return dict(tilt=(0, 0, math.radians(-8)))
 
-MODELS = dict(bulb=m_bulb, print=m_print, yarn=m_yarn, box=m_box, clip=m_clip, pencil=m_pencil, spool=m_spool, bolt=m_bolt,
+
+def m_license():
+    # документ с печатью и лентой
+    rbox((2.1, 0.22, 2.7), (0, 0, 1.45), O, bevel=0.08)
+    for i, w in enumerate((1.5, 1.5, 1.0)):
+        rbox((w, 0.06, 0.14), (-0.3 + (w - 1.5) / 2, -0.15, 2.25 - i * 0.38), D, bevel=0.03)
+    cyl(0.5, 0.14, (0.55, -0.2, 0.55), D, rot=(math.pi / 2, 0, 0), bevel=0.04)
+    cyl(0.28, 0.06, (0.55, -0.3, 0.55), O, rot=(math.pi / 2, 0, 0), bevel=0.02)
+    rbox((0.24, 0.1, 0.62), (0.35, -0.16, 0.05), D, bevel=0.04, rot=(0, math.radians(14), 0))
+    rbox((0.24, 0.1, 0.62), (0.78, -0.16, 0.05), D, bevel=0.04, rot=(0, math.radians(-14), 0))
+    return dict(tilt=(0, 0, math.radians(-8)))
+
+def m_shapes():
+    # куб, шар и конус: «моделирование»
+    rbox((1.25, 1.25, 1.25), (-0.85, 0, 0.7), D, bevel=0.1, rot=(0, 0, math.radians(14)))
+    sph(0.72, (0.62, -0.1, 0.8), O)
+    cyl(0.62, 1.3, (0.05, 0.1, 2.0), O, r2=0.0, bevel=0.03)
+    cyl(0.5, 0.1, (0.05, 0.1, 1.38), D, bevel=0.02)
+    return dict(tilt=(0, 0, math.radians(-6)))
+
+def m_hook():
+    # крючок для вязания и клубок
+    sph(0.95, (-0.55, 0, 0.95), O)
+    torus(0.96, 0.05, (-0.55, 0, 0.95), D, rot=(math.radians(62), math.radians(0), math.radians(25)))
+    torus(0.96, 0.05, (-0.55, 0, 0.95), D, rot=(math.radians(118), math.radians(0), math.radians(-20)))
+    torus(0.96, 0.05, (-0.55, 0, 0.95), D, rot=(math.radians(90), math.radians(0), math.radians(60)))
+    cyl(0.12, 3.3, (0.55, 0, 1.75), D, rot=(0, math.radians(32), 0), bevel=0.02)
+    sph(0.2, (1.4, 0, 3.1), D, scale=(1, 0.8, 1.1))
+    cyl(0.17, 0.5, (0.45, 0, 0.6), O, rot=(0, math.radians(32), 0), bevel=0.04)
+    return dict(tilt=(0, 0, math.radians(-4)))
+
+def m_calc():
+    # калькулятор: экран и клавиши
+    rbox((1.95, 0.45, 2.7), (0, 0, 1.45), O, bevel=0.12)
+    rbox((1.5, 0.08, 0.6), (0, -0.25, 2.3), D, bevel=0.04)
+    for r in range(3):
+        for c in range(3):
+            rbox((0.4, 0.1, 0.34), (-0.55 + c * 0.55, -0.25, 1.65 - r * 0.48), D if (r, c) != (2, 2) else O, bevel=0.05)
+    return dict(tilt=(0, 0, math.radians(-8)))
+
+def m_infill():
+    # куб-сетка: заполнение
+    rbox((2.2, 1.0, 2.2), (0, 0, 1.2), O, bevel=0.1)
+    for x in (-0.55, 0.0, 0.55):
+        rbox((0.09, 0.06, 1.9), (x, -0.52, 1.2), D, bevel=0.02)
+    for z in (0.65, 1.2, 1.75):
+        rbox((1.9, 0.06, 0.09), (0, -0.52, z), D, bevel=0.02)
+    rbox((2.35, 1.1, 0.12), (0, 0, 0.12), D, bevel=0.04)
+    return dict(tilt=(0, 0, math.radians(-8)))
+
+def m_chart():
+    # лист со схемой: клетки узора
+    rbox((2.2, 0.22, 2.8), (0, 0, 1.5), O, bevel=0.08)
+    pat = ["1010", "0101", "1100", "0011"]
+    for r, row in enumerate(pat):
+        for c, ch in enumerate(row):
+            if ch == "1":
+                rbox((0.38, 0.07, 0.38), (-0.66 + c * 0.44, -0.16, 2.35 - r * 0.44), D, bevel=0.03)
+    rbox((1.7, 0.06, 0.1), (0, -0.15, 0.55), D, bevel=0.03)
+    rbox((1.2, 0.06, 0.1), (-0.25, -0.15, 0.3), D, bevel=0.03)
+    return dict(tilt=(0, 0, math.radians(-8)))
+
+MODELS = dict(license=m_license, shapes=m_shapes, hook=m_hook, calc=m_calc, infill=m_infill, chart=m_chart, bulb=m_bulb, print=m_print, yarn=m_yarn, box=m_box, clip=m_clip, pencil=m_pencil, spool=m_spool, bolt=m_bolt,
               shield=m_shield, piggy=m_piggy, clock=m_clock, stack=m_stack, weight=m_weight, truck=m_truck, angry=m_angry, book=m_book)
 
 def render(name):
