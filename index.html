@@ -2775,7 +2775,7 @@ async function drawCard(cv,o,d,opts){
       y+=para("ВАШ ЗАКАЗ",{size:rg.tagType&&nar?23:22,weight:500,color:R.label,ls:rg.tagType?2.4:5.5,w,al,x:X,y,f,dr})+gap(8,f);
       y+=para(o.name||"",{size:rg.tagType?40:36,weight:rg.tagType?400:500,color:R.name,lh:1.25,ls:rg.tagType?0:-1,w,al,x:X,y,f,dr,zone:"order"});
       const ps=d.showParts?PARTS.filter(([kk])=>kk!=="ship"&&o.parts&&o.parts[kk]&&(o.parts[kk][0]||o.parts[kk][1])).map(p=>p[1].toLowerCase()):[];
-      if(ps.length)y+=para(ps.join(", "),{size:rg.tagType?30:36,weight:400,color:R.meta,lh:1.5,w,al,x:X,y,f,dr});
+      if(ps.length>1)y+=gap(10,f)+para(ps.join(", "),{size:rg.tagType?30:36,weight:400,color:R.meta,lh:1.5,w,al,x:X,y:y+gap(10,f),f,dr});
       if(d.showPrice)y+=gap(14,f)+para("Сумма заказа: "+fmt(o.sale)+" ₽",{size:rg.tagType?30:36,weight:500,color:rg.tagType?R.price:R.name,w,al,x:X,y:y+gap(14,f),f,dr});
       return y-Y+gap(46,f);},
     fields:(X,Y,w,al,f,dr,rg)=>{let y=Y;(d.fields||[]).forEach((fl,i)=>{if(!(fl.t&&fl.t.trim()))return;
