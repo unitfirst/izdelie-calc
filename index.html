@@ -677,7 +677,7 @@ html[data-grad] img[src*="icons/"]{filter:url(#icGrad)}
 @media(max-width:600px){.hact{width:100%}.hact .newbtn{flex:1 1 auto;min-width:0}}
 
 /* Правая колонка с чеком липнет верхом (итог всегда виден); если чек выше окна, он листается внутри; левая колонка едет со страницей */
-@media(min-width:901px){.grid:not(.solo)>.side{position:sticky;top:88px;align-self:start;max-height:calc(100dvh - 88px - 104px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--bd2) transparent;padding:24px 10px 44px 4px;margin:-24px -10px -44px -4px;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 20px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to bottom,transparent,#000 20px,#000 calc(100% - 36px),transparent)}
+@media(min-width:901px){.grid:not(.solo)>.side{position:sticky;top:72px;align-self:start;max-height:calc(100dvh - 72px - 28px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--bd2) transparent;padding:24px 10px 44px 4px;margin:-24px -10px -44px -4px;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 20px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to bottom,transparent,#000 20px,#000 calc(100% - 36px),transparent)}
 .grid:not(.solo)>.side::-webkit-scrollbar{width:6px}
 .grid:not(.solo)>.side::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:3px}}
 
@@ -1057,7 +1057,6 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
 /* Десктоп: нижней панели с итогом нет (чек справа закреплён), поэтому чек делаем компактным, чтобы итог и кнопка сохранения были на первом экране */
 @media(min-width:901px){
   .dock{display:none}
-  .grid:not(.solo)>.side{max-height:calc(100dvh - 88px - 28px)}
   .rcard .duo,.rcard .combo .fbig{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-3)}
   html:not([data-mode="calm"]) .rcard .combo .fbig{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-3);padding:var(--s-3) 0 var(--s-2)}
   .rcard .duo{margin-top:var(--s-4)}
@@ -1106,6 +1105,38 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
 /* Блок «Заказ» только на вкладках расчёта */
 .grid.solo #ordPanel{display:none}
 
+/* Заголовки: H1 56 · H2 28 (блок, Midflite) · H3 20 (подблок, Midflite) · подзаголовки текста Inter 600 */
+#orderBar h2,.cblock .cbh{font-size:20px;line-height:1.15}
+.mhead h3{font-size:var(--t-2xl);font-weight:600;line-height:1.15}
+.gh{font-size:var(--t-lg)}
+/* Кнопки. Главное действие: заливка, радиус 8, высота 48. Действие второго плана: контур, радиус 8, высота 36.
+   Выбор из вариантов: контурная «таблетка» 36, выбранный залит. Мелкие круглые: шаги и подсказки 26. Ссылка: подчёркнутый текст. */
+.newbtn,.savebtn{min-height:48px;font-size:var(--t-sm);font-weight:500;box-sizing:border-box}
+.newbtn{height:48px;padding-block:0}
+.savebtn{padding-block:var(--s-3)}
+html:not([data-mode="calm"]) .newbtn{border-radius:var(--r-md)}
+.chip,.pchip{min-height:36px;font-size:var(--t-sm)}
+.pchip{padding-block:0}
+.chip.ic,.chip.xadd{border-radius:var(--r-md)}
+.q{width:26px;height:26px}
+
+/* Верх страницы компактнее: шапка, строка «Что входит в заказ» и вкладки */
+@media(min-width:821px){
+  .wrap{padding-top:var(--s-6)}
+  header{margin-bottom:var(--s-4);gap:var(--s-4)}
+  h1{font-size:clamp(30px,3.4vw,44px);line-height:1.1;padding-bottom:0;min-height:0}
+  .themebtn{width:40px;height:40px}
+  .themebtn svg{width:20px;height:20px}
+  .newbtn{height:40px;min-height:40px;padding-inline:var(--s-5)}
+  #orderBar.panel{margin-bottom:var(--s-2)}
+  #orderBar h2{font-size:17px}
+  #orderBar h2 .n,#orderBar h2 .n img{width:26px;height:26px}
+  #orderBar .pchip{min-height:30px;font-size:var(--t-xs);padding-inline:var(--s-2) var(--s-3)}
+  .tabsbar{padding:var(--s-2) var(--s-3) var(--s-3);margin-bottom:var(--s-5)}
+  .tabs{padding:var(--s-1);gap:var(--s-1)}
+  .tab{padding:var(--s-2) var(--s-3);font-size:var(--t-sm)}
+  .tab .t3d{width:26px;height:26px;margin:-2px 0}
+}
 /* ===== Оформление «Первая версия» (html[data-ui="v1"]): сериф для заголовка и крупных цифр, моно для подписей, полей, чипов и вкладок,
    жёсткие чёрные границы и смещённые тени, один чёрный чек. Включается ?ui=v1 или кнопкой в подвале. Простой режим («без дофамина») не трогает. ===== */
 html[data-ui="v1"]:not([data-mode="calm"]){
@@ -2519,7 +2550,7 @@ function initSync(){
   document.addEventListener("visibilitychange",()=>{if(!document.hidden)sync();});
   setInterval(()=>{if(!document.hidden)sync();},90000);
   syncUI(); sync();
-  if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost"))navigator.serviceWorker.register("sw.js").catch(()=>{});
+  if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("sw.js").catch(()=>{});navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!window._swr){window._swr=1;location.reload();}});}
 }
 const stCls=s=>"st-"+s.replace(/\s+/g,"-");
 const dfmt=d=>new Date(d).toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"});
