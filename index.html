@@ -1137,6 +1137,17 @@ html:not([data-mode="calm"]) .newbtn{border-radius:var(--r-md)}
   .tab{padding:var(--s-2) var(--s-3);font-size:var(--t-sm)}
   .tab .t3d{width:26px;height:26px;margin:-2px 0}
 }
+/* Появление при загрузке и смене вкладки: блок возникает целиком (фон и содержимое вместе), без пошагового проявления внутри. Между блоками короткая лесенка. */
+html.enter .seg .chip,html.enter .segg .chip,html.enter .gt tbody tr,html.enter .fields>div,html.enter .chips .chip,html.enter .rows .row,html.enter .fbody .crow,html.enter .fbig>div,html.enter .payback .pb,html.enter .tips,html.enter .ofoot .chip,html.enter .xrow,html.enter .fsave,html.first .pchips .pchip{animation:none}
+.rcw{animation:rise .42s cubic-bezier(.2,.7,.2,1) backwards;animation-delay:.12s}
+.grid .rcard .receipt,.grid .rcard .combo{animation:none}
+header{animation-delay:0s}.syncline{animation-delay:.03s}#orderBar{animation-delay:.06s}.tabs{animation-delay:.09s}
+.grid .panel{--d:.12s}
+.grid .panel:nth-of-type(2){--d:.16s}.grid .panel:nth-of-type(3){--d:.2s}.grid .panel:nth-of-type(4){--d:.24s}.grid .panel:nth-of-type(5){--d:.28s}.grid .panel:nth-of-type(6){--d:.32s}.grid .panel:nth-of-type(n+7){--d:.35s}
+.panel h2 .n img{animation-delay:calc(var(--d,.1s) + .06s)}
+#orderBar h2 .n img{animation-delay:.12s}
+.tab:nth-child(1){--td:.12s}.tab:nth-child(2){--td:.15s}.tab:nth-child(3){--td:.18s}.tab:nth-child(4){--td:.21s}.tab:nth-child(5){--td:.24s}.tab:nth-child(6){--td:.27s}
+@media(prefers-reduced-motion:reduce){.rcw,header,.tabs,.grid .panel{animation:none}}
 /* ===== Оформление «Первая версия» (html[data-ui="v1"]): сериф для заголовка и крупных цифр, моно для подписей, полей, чипов и вкладок,
    жёсткие чёрные границы и смещённые тени, один чёрный чек. Включается ?ui=v1 или кнопкой в подвале. Простой режим («без дофамина») не трогает. ===== */
 html[data-ui="v1"]:not([data-mode="calm"]){
