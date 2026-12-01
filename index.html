@@ -2758,7 +2758,7 @@ async function drawCard(cv,o,d,opts){
   const mix=(a,b,t)=>{try{const A=hex2rgb(a),B=hex2rgb(b);return rgb2hex(A.map((v,i)=>Math.round(v+(B[i]-v)*t)));}catch(e){return b;}};
   const head=`ЗАКАЗ № ${String(o.id).slice(-4)}${d.showDate?"   ·   "+dfmt(o.date):""}`.toUpperCase();
   const SL={
-    head:(X,Y,w,al,f,dr,rg)=>para(head,{size:22,weight:500,color:R.label,ls:5.5,w,al,x:X,y:Y,f,dr,zone:"head"})+gap(44,f),
+    head:(X,Y,w,al,f,dr,rg)=>para(head,{size:22,weight:500,color:R.label,ls:3.5,w,al,x:X,y:Y,f,dr,zone:"head"})+gap(rg.rings?96:44,f),
     mark:(X,Y,w,al,f,dr,rg)=>{const m=(rg.mark||210)*f*u,cx=al==="center"?X+w/2:X+m/2;
       if(dr){const cy=Y+m/2;
         if(rg.disc){x.fillStyle="#fff";x.beginPath();x.arc(cx,cy,m/2+14*u,0,Math.PI*2);x.fill();}
@@ -2776,7 +2776,7 @@ async function drawCard(cv,o,d,opts){
       y+=para(o.name||"",{size:rg.tagType?40:36,weight:rg.tagType?400:500,color:R.name,lh:1.25,ls:rg.tagType?0:-1,w,al,x:X,y,f,dr,zone:"order"});
       const ps=d.showParts?PARTS.filter(([kk])=>kk!=="ship"&&o.parts&&o.parts[kk]&&(o.parts[kk][0]||o.parts[kk][1])).map(p=>p[1].toLowerCase()):[];
       if(ps.length)y+=para(ps.join(", "),{size:rg.tagType?30:36,weight:400,color:R.meta,lh:1.5,w,al,x:X,y,f,dr});
-      if(d.showPrice)y+=gap(14,f)+para("Сумма заказа: "+fmt(o.sale)+" ₽",{size:rg.tagType?30:36,weight:500,color:R.price,w,al,x:X,y:y+gap(14,f),f,dr});
+      if(d.showPrice)y+=gap(14,f)+para("Сумма заказа: "+fmt(o.sale)+" ₽",{size:rg.tagType?30:36,weight:500,color:rg.tagType?R.price:R.name,w,al,x:X,y:y+gap(14,f),f,dr});
       return y-Y+gap(46,f);},
     fields:(X,Y,w,al,f,dr,rg)=>{let y=Y;(d.fields||[]).forEach((fl,i)=>{if(!(fl.t&&fl.t.trim()))return;
       y+=para((fl.l||"").toUpperCase(),{size:22,weight:500,color:R.fieldLabel,ls:rg.tagType?2.4:5,w,al:"left",x:X,y,f,dr})+gap(10,f);
@@ -2862,8 +2862,8 @@ async function drawCard(cv,o,d,opts){
         const bw=W*.38;return {bg:()=>{frame();x.fillStyle=paint(0,0,bw,H);x.fillRect(0,0,bw,H);ghost(num,bw-30*u,H-90*u,320*u,"#fff","right");scallopV(bw,0,H,16*u,stops?"#fff":base);},regions:[{x:50*u,y:60*u,w:bw-100*u,h:H-120*u,slots:["mark","title"],foot:["brand"],al:"center",titleColor:"#fff",disc:true,mark:170,titleSize:105,onDark:true},{x:bw+56*u,y:pg+40*u,w:W-bw-56*u-pg-30*u,h:H-2*pg-40*u,slots:["greet","order","sep","fields"],foot:["sign"],al:"left",signSize:64}]};},
       stamp:()=>{
         const bg=()=>{frame();x.setLineDash([22*u,14*u]);x.strokeStyle=R.topbar;x.lineWidth=5*u;x.strokeRect(pg,pg,W-2*pg,H-2*pg);x.setLineDash([]);[[pg,pg],[W-pg,pg],[pg,H-pg],[W-pg,H-pg]].forEach(([a,b])=>{x.fillStyle=R.page;x.fillRect(a-22*u,b-22*u,44*u,44*u);diamond(a,b,14*u,base);});};
-        if(mode==="tall")return {bg,regions:[{x:pg+90*u,y:pg+90*u,w:W-2*(pg+90*u),h:H-2*pg-140*u,slots:["head","mark","title","greet","sep","order","sep","fields"],foot:["sign","brand"],al:"center",mark:230,rings:true,titleSize:130}]};
-        const cx=W*.42;return {bg,regions:[{x:pg+70*u,y:pg+90*u,w:cx-pg-90*u,h:H-2*pg-140*u,slots:["head","mark","title"],foot:["sign","brand"],al:"center",mark:200,rings:true,titleSize:105,signSize:60},{x:cx+30*u,y:pg+90*u,w:W-cx-pg-100*u,h:H-2*pg-140*u,slots:["greet","sep","order","sep","fields"],al:"left"}]};},
+        if(mode==="tall")return {bg,regions:[{x:pg+90*u,y:pg+90*u,w:W-2*(pg+90*u),h:H-2*pg-140*u,slots:["head","mark","title","greet","sep","order","sep","fields"],foot:["sign","brand"],al:"center",mark:170,rings:true,titleSize:130}]};
+        const cx=W*.42;return {bg,regions:[{x:pg+70*u,y:pg+90*u,w:cx-pg-90*u,h:H-2*pg-140*u,slots:["head","mark","title"],foot:["sign","brand"],al:"center",mark:150,rings:true,titleSize:105,signSize:60},{x:cx+30*u,y:pg+90*u,w:W-cx-pg-100*u,h:H-2*pg-140*u,slots:["greet","sep","order","sep","fields"],al:"left"}]};},
       stripe:()=>{
         const brandTxt=()=>{if(!d.showBrand||!d.brand)return;x.save();x.textBaseline="middle";x.textAlign="left";
           /* знак: название шрифтом заголовка, цветок, затем номер заказа и дата */
