@@ -662,8 +662,10 @@ html[data-grad] img[src*="icons/"]{filter:url(#icGrad)}
 .themebtn.on svg{stroke:currentColor}
 @media(max-width:600px){.hact{width:100%}.hact .newbtn{flex:1 1 auto;min-width:0}}
 
-/* Правая колонка с итогами закреплена, как в первой версии; левая едет вместе со страницей */
-@media(min-width:901px){.grid:not(.solo)>.side{position:sticky;top:116px;align-self:start}}
+/* Две независимые колонки: обе sticky, у каждой своя прокрутка; страница едет, только когда колонка упёрлась в край */
+@media(min-width:901px){.grid:not(.solo)>.side,.grid:not(.solo)>.colmain{position:sticky;top:112px;align-self:start;max-height:calc(100dvh - 112px - 8px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--bd2) transparent;padding:4px 10px 96px 4px;margin:-4px -10px -96px -4px}
+.grid:not(.solo)>.side::-webkit-scrollbar,.grid:not(.solo)>.colmain::-webkit-scrollbar{width:6px}
+.grid:not(.solo)>.side::-webkit-scrollbar-thumb,.grid:not(.solo)>.colmain::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:3px}}
 
 /* Открытка: фото и кольцо цвета */
 .cdphoto{display:flex;align-items:center;gap:var(--s-4);flex-wrap:wrap}
@@ -3252,6 +3254,21 @@ function intro(){
 intro();
 initTax();
 initSync();
+
+/* Колонки: на краю своей прокрутки колесо уходит странице (не зависит от цепочки скролла браузера и инерции трекпада) */
+(function(){
+  const wide=matchMedia("(min-width:901px)");
+  const px=e=>e.deltaMode===1?e.deltaY*16:e.deltaMode===2?e.deltaY*innerHeight:e.deltaY;
+  const bind=el=>{ if(!el||el._edge)return; el._edge=1;
+    el.addEventListener("wheel",e=>{
+      if(!wide.matches||e.ctrlKey||!e.deltaY||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
+      const d=px(e), top=el.scrollTop<=0, end=el.scrollTop+el.clientHeight>=el.scrollHeight-1;
+      if((d>0&&end)||(d<0&&top)){ window.scrollBy(0,d); e.preventDefault(); }
+    },{passive:false});
+  };
+  const init=()=>{document.querySelectorAll(".grid:not(.solo)>.colmain,.grid:not(.solo)>.side").forEach(bind);};
+  init(); addEventListener("load",init);
+})();
 
 
 /* Калькулятор заполнения: вес = стенки + заполнение × доля */
