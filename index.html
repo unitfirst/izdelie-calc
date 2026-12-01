@@ -1303,6 +1303,8 @@ html[data-mode="calm"] .inp .st button{width:34px;height:34px}
 /* «Новый заказ» той же высоты, что круглые кнопки рядом (48; в «Спокойном» 36) */
 .newbtn{min-height:48px;box-sizing:border-box}
 html[data-mode="calm"] .newbtn{min-height:36px}
+/* Строка налога: подпись на два столбца, пустой средний не сжимает текст */
+#cbTaxRow #cbTaxL{grid-column:1/3}#cbTaxRow>span:nth-child(2){display:none}
 </style>
 </head>
 <body>
