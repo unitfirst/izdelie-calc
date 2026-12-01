@@ -942,6 +942,10 @@ html:not([data-mode="calm"]) .fbig .fsale .fv{color:#fff}
 html:not([data-mode="calm"]) .fbig .fsale .fv small{color:rgb(255 255 255 / .75)}
 html[data-theme="dark"]:not([data-mode="calm"]) .fbig>div:first-child{border-color:var(--bd2)}
 @media(prefers-color-scheme:dark){html:not([data-theme="light"]):not([data-mode="calm"]) .fbig>div:first-child{border-color:var(--bd2)}}
+/* «Изделие целиком»: без второй заливки и жёстких линий. Шапка — подпись на общем фоне, разделители и рамка тонкие */
+.fband{background:transparent;color:var(--muted);border-bottom:0;font-size:var(--t-sm);font-weight:500;padding:var(--s-6) var(--s-6) 0}
+.fsave{border-top:1px solid var(--bd)}
+html:not([data-mode="calm"]) .fbig>div:first-child{border:1px solid var(--bd2)}
 .receipt>.lbl:first-child,.receipt .lblrow .lbl{font-size:var(--t-sm);font-weight:500}
 
 /* Облако тегов в разбивке */
