@@ -10,7 +10,7 @@
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="theme-color" content="#f4efe4">
 <meta name="color-scheme" content="light dark">
-<script>try{var _u=new URLSearchParams(location.search).get("ui");if(_u)localStorage.setItem("p3dui",JSON.stringify(_u==="v1"?"v1":"now"));if(JSON.parse(localStorage.getItem("p3dui")||"null")==="v1")document.documentElement.setAttribute("data-ui","v1")}catch(e){}try{var t=localStorage.getItem("p3dtheme");if(t)document.documentElement.setAttribute("data-theme",JSON.parse(t));if(localStorage.getItem("p3dcalm")==="true")document.documentElement.setAttribute("data-mode","calm");var sc=localStorage.getItem("p3dscheme");if(sc){sc=JSON.parse(sc);document.documentElement.setAttribute("data-scheme",sc);if(/^(sunset|aurora|peach|rainbow|iridescent)$/.test(sc))document.documentElement.setAttribute("data-grad","1")}}catch(e){}</script>
+<script>try{var _u=new URLSearchParams(location.search).get("ui");if(_u){localStorage.setItem("p3dui",JSON.stringify(_u==="v1"?"v1":"now"));if(_u==="v1")localStorage.setItem("p3dcalm","false")}if(JSON.parse(localStorage.getItem("p3dui")||"null")==="v1")document.documentElement.setAttribute("data-ui","v1")}catch(e){}try{var t=localStorage.getItem("p3dtheme");if(t)document.documentElement.setAttribute("data-theme",JSON.parse(t));if(localStorage.getItem("p3dcalm")==="true")document.documentElement.setAttribute("data-mode","calm");var sc=localStorage.getItem("p3dscheme");if(sc){sc=JSON.parse(sc);document.documentElement.setAttribute("data-scheme",sc);if(/^(sunset|aurora|peach|rainbow|iridescent)$/.test(sc))document.documentElement.setAttribute("data-grad","1")}}catch(e){}</script>
 <meta name="robots" content="noindex,nofollow">
 <link rel="preload" href="fonts/Midflite-C.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
@@ -27,7 +27,7 @@
   color-scheme:light;
   --card:#fffaf0;
   --ink:#1f1c17;
-  --muted:#8d8478;
+  --muted:#6e675b;
   --line:#d9cfbd;
   --acc:#e8552d; --g1:var(--acc); --g2:var(--acc); --g3:var(--acc); --grad:var(--acc); --accent:var(--acc); --icon-hue:0; --icon-f:hue-rotate(calc(var(--icon-hue) * 1deg)) saturate(.88);
   --c1:var(--accent); --c2:#f2a83b; --c3:#3a7d6b; --c4:#3d5a99; --c5:#9b6bb3; --c6:#8a8172; --c7:#a14f6b;
@@ -1037,6 +1037,61 @@ html[data-mode="calm"] .ct{animation:none;box-shadow:none}
 html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
 @media(prefers-reduced-motion:reduce){.ct{animation:none}}
 
+
+
+/* Выбор оформления: маленький список в правом углу подвала */
+.stylemenu{position:relative;margin-left:auto}
+.stylebtn{display:inline-flex;align-items:center;gap:var(--s-2);font:inherit;font-family:var(--ui);font-size:var(--t-xs);color:var(--muted);background:none;border:1.5px solid var(--bd2);border-radius:var(--r-pill);padding:var(--s-1) var(--s-3);cursor:pointer}
+.stylebtn b{font-weight:500;color:var(--ink)}
+.stylebtn svg{width:12px;height:12px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;transition:transform .2s}
+.stylebtn[aria-expanded="true"] svg{transform:rotate(180deg)}
+.stylebtn:hover{border-color:var(--ink)}
+.stylebtn:focus-visible,.stylelist button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.stylelist{position:absolute;right:0;bottom:calc(100% + var(--s-2));z-index:30;min-width:220px;padding:var(--s-1);background:var(--card);border:1.5px solid var(--ink);border-radius:var(--r-md);box-shadow:4px 4px 0 var(--shade);display:flex;flex-direction:column}
+.stylelist[hidden]{display:none}
+.stylelist button{display:flex;align-items:center;gap:var(--s-3);width:100%;text-align:left;font:inherit;font-family:var(--ui);font-size:var(--t-sm);color:var(--ink);background:none;border:0;border-radius:var(--r-sm);padding:var(--s-2) var(--s-3);cursor:pointer}
+.stylelist button:hover{background:var(--tint2)}
+.stylelist button i{width:14px;height:14px;flex:none;border:1.5px solid var(--ink);border-radius:50%;display:inline-block}
+.stylelist button.on i{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 2.5px var(--card)}
+
+/* ===== Единая система (проход по консистентности) ===== */
+/* Иконки: у 3D-значков разный охват холста (от 128 до 164 из 192), поэтому в интерфейсе выравниваем оптический размер масштабом; в открытке значки не трогаем */
+.n img[src*="icons/angry.png"],.tab img[src*="icons/angry.png"]{scale:1.12}
+.n img[src*="icons/bolt.png"],.tab img[src*="icons/bolt.png"]{scale:0.91}
+.n img[src*="icons/book.png"],.tab img[src*="icons/book.png"]{scale:1.04}
+.n img[src*="icons/box.png"],.tab img[src*="icons/box.png"]{scale:1.10}
+.n img[src*="icons/bulb.png"],.tab img[src*="icons/bulb.png"]{scale:0.96}
+.n img[src*="icons/calc.png"],.tab img[src*="icons/calc.png"]{scale:1.03}
+.n img[src*="icons/chart.png"],.tab img[src*="icons/chart.png"]{scale:1.06}
+.n img[src*="icons/clip.png"],.tab img[src*="icons/clip.png"]{scale:1.06}
+.n img[src*="icons/clock.png"],.tab img[src*="icons/clock.png"]{scale:1.08}
+.n img[src*="icons/hook.png"],.tab img[src*="icons/hook.png"]{scale:0.91}
+.n img[src*="icons/infill.png"],.tab img[src*="icons/infill.png"]{scale:1.15}
+.n img[src*="icons/license.png"],.tab img[src*="icons/license.png"]{scale:0.95}
+.n img[src*="icons/pencil.png"],.tab img[src*="icons/pencil.png"]{scale:0.91}
+.n img[src*="icons/piggy.png"],.tab img[src*="icons/piggy.png"]{scale:0.91}
+.n img[src*="icons/print.png"],.tab img[src*="icons/print.png"]{scale:0.91}
+.n img[src*="icons/shapes.png"],.tab img[src*="icons/shapes.png"]{scale:0.96}
+.n img[src*="icons/shield.png"],.tab img[src*="icons/shield.png"]{scale:1.04}
+.n img[src*="icons/spool.png"],.tab img[src*="icons/spool.png"]{scale:1.14}
+.n img[src*="icons/stack.png"],.tab img[src*="icons/stack.png"]{scale:1.14}
+.n img[src*="icons/truck.png"],.tab img[src*="icons/truck.png"]{scale:0.94}
+.n img[src*="icons/weight.png"],.tab img[src*="icons/weight.png"]{scale:0.96}
+.n img[src*="icons/yarn.png"],.tab img[src*="icons/yarn.png"]{scale:0.91}
+/* Поля: значение, выпадающий список и дата одного размера; единица измерения мельче и спокойнее значения */
+.fields .inp{font-size:1.35rem}
+.fields .inp input,.fields .inp select,.fields .inp input[type=text],.fields .inp input[type=date]{font-size:1.35rem}
+.fields .inp span:not(.st){font-size:.7em;font-weight:500}
+.fields .inp input[type=date]{font-variant-numeric:tabular-nums}
+.fields>div>label{color:color-mix(in srgb,var(--ink) 70%,transparent)}
+/* Чипы одной высоты */
+.chip,.pchip{min-height:34px;box-sizing:border-box;display:inline-flex;align-items:center}
+/* Вкладки: подпись чуть крупнее и плотнее, активная жирнее */
+.tab{font-size:var(--t-md);font-weight:500}
+.tab.on{font-weight:600}
+/* Блок «Заказ» только на вкладках расчёта */
+.grid.solo #ordPanel{display:none}
+
 /* ===== Оформление «Первая версия» (html[data-ui="v1"]): сериф для заголовка и крупных цифр, моно для подписей, полей, чипов и вкладок,
    жёсткие чёрные границы и смещённые тени, один чёрный чек. Включается ?ui=v1 или кнопкой в подвале. Простой режим («без дофамина») не трогает. ===== */
 html[data-ui="v1"]:not([data-mode="calm"]){
@@ -1905,7 +1960,7 @@ html[data-ui="v1"]:not([data-mode="calm"]) .dock{border-radius:var(--r-md);font-
   <footer><span data-dismiss="est-presets">Цены в пресетах пластика, принтеров, пряжи и служб доставки примерные, поправь под себя. Средняя мощность у бытовых принтеров обычно 70–150 Вт; точнее всего замерить ваттметром из розетки.</span> <button class="reset" id="reset">Сбросить всё</button></footer>
 </div>
 </div>
-<footer class="pagefoot"><div class="footrow"><div class="schemes" id="schemes" role="group" aria-label="Цветовая схема сайта"></div><div class="syncline" id="syncLine" role="button" tabindex="0" title="Нажми, чтобы синхронизировать сейчас"><i></i><span id="syncTxt"></span></div><button class="reset" id="uiBtn" type="button" aria-pressed="false">Оформление: первая версия</button> <button class="reset" id="calmBtn" type="button" aria-pressed="false">Выключить дофамин</button></div></footer>
+<footer class="pagefoot"><div class="footrow"><div class="schemes" id="schemes" role="group" aria-label="Цветовая схема сайта"></div><div class="syncline" id="syncLine" role="button" tabindex="0" title="Нажми, чтобы синхронизировать сейчас"><i></i><span id="syncTxt"></span></div><div class="stylemenu" id="styleMenu"><button class="stylebtn" id="styleBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="styleList"><span>Оформление</span><b id="styleCur">Как сейчас</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><div class="stylelist" id="styleList" role="menu" aria-label="Оформление сайта" hidden><button type="button" role="menuitemradio" data-style="now"><i></i>Как сейчас</button><button type="button" role="menuitemradio" data-style="v1"><i></i>Первая версия</button><button type="button" role="menuitemradio" data-style="calm"><i></i>Простое, без дофамина</button></div></div></div></footer>
 </div>
 
 
@@ -3376,12 +3431,22 @@ function schemeUI(){const cur=schemeNow();$("schemes").innerHTML='<span>Цвет
 $("schemes").addEventListener("click",e=>{const b=e.target.closest(".sw");if(!b)return;const id=b.dataset.sc;swapGuard(()=>{if(id==="terracotta")document.documentElement.removeAttribute("data-scheme");else document.documentElement.setAttribute("data-scheme",id);ls.set("p3dscheme",id==="terracotta"?"":id);gradFilter();schemeUI();});});
 schemeUI();
 
-function calmUI(){const on=document.documentElement.getAttribute("data-mode")==="calm";const b=$("calmBtn");if(b){b.textContent=on?"Включить дофамин":"Выключить дофамин";b.setAttribute("aria-pressed",on);}requestAnimationFrame(()=>moveInd(false));}
-function uiUI(){const on=document.documentElement.getAttribute("data-ui")==="v1";const b=$("uiBtn");if(b){b.textContent=on?"Оформление: как сейчас":"Оформление: первая версия";b.setAttribute("aria-pressed",on);}requestAnimationFrame(()=>moveInd(false));}
-$("uiBtn").onclick=()=>{const on=document.documentElement.getAttribute("data-ui")==="v1";swapGuard(()=>{if(on)document.documentElement.removeAttribute("data-ui");else document.documentElement.setAttribute("data-ui","v1");ls.set("p3dui",on?"now":"v1");uiUI();});};
-uiUI();
-$("calmBtn").onclick=()=>{const on=document.documentElement.getAttribute("data-mode")==="calm";swapGuard(()=>{if(on)document.documentElement.removeAttribute("data-mode");else document.documentElement.setAttribute("data-mode","calm");ls.set("p3dcalm",!on);calmUI();});};
-calmUI();
+function calmUI(){requestAnimationFrame(()=>moveInd(false));}
+function curStyle(){const h=document.documentElement;return h.getAttribute("data-mode")==="calm"?"calm":h.getAttribute("data-ui")==="v1"?"v1":"now";}
+function styleUI(){const cur=curStyle(),names={now:"Как сейчас",v1:"Первая версия",calm:"Простое"};$("styleCur").textContent=names[cur];document.querySelectorAll("#styleList [data-style]").forEach(b=>{const on=b.dataset.style===cur;b.classList.toggle("on",on);b.setAttribute("aria-checked",on);});calmUI();}
+function setStyle(v){const h=document.documentElement;swapGuard(()=>{h.removeAttribute("data-ui");h.removeAttribute("data-mode");if(v==="v1")h.setAttribute("data-ui","v1");if(v==="calm")h.setAttribute("data-mode","calm");ls.set("p3dui",v==="v1"?"v1":"now");ls.set("p3dcalm",v==="calm");styleUI();});}
+(function(){const btn=$("styleBtn"),list=$("styleList");
+  const close=(focus)=>{list.hidden=true;btn.setAttribute("aria-expanded","false");if(focus)btn.focus();};
+  const open=()=>{list.hidden=false;btn.setAttribute("aria-expanded","true");const on=list.querySelector(".on")||list.firstElementChild;on.focus();};
+  btn.onclick=()=>{list.hidden?open():close(false);};
+  list.onclick=e=>{const b=e.target.closest("[data-style]");if(!b)return;setStyle(b.dataset.style);close(true);};
+  list.onkeydown=e=>{const items=[...list.querySelectorAll("[data-style]")],i=items.indexOf(document.activeElement);
+    if(e.key==="Escape"){e.preventDefault();close(true);}
+    else if(e.key==="ArrowDown"){e.preventDefault();items[(i+1)%items.length].focus();}
+    else if(e.key==="ArrowUp"){e.preventDefault();items[(i-1+items.length)%items.length].focus();}};
+  document.addEventListener("click",e=>{if(!list.hidden&&!e.target.closest("#styleMenu"))close(false);});
+  styleUI();
+})();
 function intro(){
   const force=location.search.includes("intro");
   if(!force&&(navigator.webdriver||ls.get("p3dintro",false)||matchMedia("(prefers-reduced-motion:reduce)").matches))return;
