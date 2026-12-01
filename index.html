@@ -1439,10 +1439,11 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
 @media(max-width:600px){.gloss{grid-template-columns:minmax(0,1fr)}.gloss dt{padding:var(--s-4) 0 var(--s-1);border-bottom:0;max-width:none}.gloss dd{padding:0 0 var(--s-4)}}
 .term{display:inline;padding:0;margin:0;border:0;background:none;color:inherit;font:inherit;text-align:inherit;cursor:help;white-space:nowrap}
 .term .tw{text-decoration:underline dotted var(--muted);text-decoration-thickness:1px;text-underline-offset:.22em}
-.term i{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:.8em;height:.8em;margin-left:.1em;border:1px solid var(--muted);border-radius:50%;font-style:normal;color:var(--muted);vertical-align:.02em}
-.term i::before{content:"?";font:600 .5em/1 var(--ui);transform:translateY(.02em)}
+.term i{display:inline-block;position:relative;box-sizing:border-box;width:.7em;height:.7em;margin-left:.14em;border:1px solid var(--muted);border-radius:50%;font-style:normal;color:var(--muted);vertical-align:0}
+.term i::before{content:"?";position:absolute;inset:0;display:grid;place-items:center;font:600 .52em/1 var(--ui)}
 .term:hover i,.term:focus-visible i,.term[aria-expanded="true"] i{background:var(--ink);border-color:var(--ink);color:var(--card)}
 .term:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
+#termPop::before{content:"";position:absolute;left:0;right:0;top:-12px;height:12px}
 #termPop{position:fixed;z-index:300;display:none;width:min(320px,calc(100vw - 24px));padding:var(--s-4) var(--s-5);background:var(--ink);color:var(--card);border-radius:var(--r-md);box-shadow:0 18px 44px -12px rgb(20 16 10 / .55),0 3px 10px rgb(20 16 10 / .25);font-size:var(--t-sm);line-height:1.5;text-align:left;font-weight:400;font-family:var(--ui)}
 #termPop.on{display:block}
 #termPop b{display:block;margin:0 0 var(--s-1);font-weight:600}
@@ -1457,15 +1458,16 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
 .omphoto .chip{min-height:44px;box-sizing:border-box}
 .omph-btns{display:flex;gap:var(--s-3);flex-wrap:wrap}.omphoto .gnote{flex-basis:100%;margin:0}
 @media(max-width:600px){.oav{width:48px;height:48px}.omph-prev{width:80px;height:80px}}
-.termsfoot{margin-top:var(--s-5);font-size:var(--t-xs);color:var(--muted)}
-.termsfoot summary{cursor:pointer;list-style:none;display:flex;gap:var(--s-2);align-items:center;padding:var(--s-2) 0}
-.termsfoot summary::-webkit-details-marker{display:none}
-.termsfoot summary::after{content:"+";margin-left:auto;font-size:var(--t-md)}
-.termsfoot[open] summary::after{content:"–"}
-.termsfoot .glq{margin:var(--s-2) 0}.termsfoot .glq input{height:36px;font-size:var(--t-sm)}
-.termsfoot .gloss dt,.termsfoot .gloss dd{padding:var(--s-2) 0;font-size:var(--t-xs);line-height:1.5}
-.termsfoot .gloss dt{color:var(--ink)}.termsfoot .gloss dd{color:var(--muted)}
-.tfnote{margin:var(--s-3) 0 0;font-size:var(--t-xs)}
+.linkbtn{padding:0;border:0;background:none;color:inherit;font:inherit;text-decoration:underline;cursor:pointer}
+.srcfoot{margin-top:var(--s-5);font-size:var(--t-xs);color:var(--muted)}
+.srcfoot summary{cursor:pointer;list-style:none;display:flex;gap:var(--s-2);align-items:center;padding:var(--s-2) 0}
+.srcfoot summary::-webkit-details-marker{display:none}
+.srcfoot summary::after{content:"+";margin-left:auto;font-size:var(--t-md)}
+.srcfoot[open] summary::after{content:"–"}
+.srcfoot .gl{margin:var(--s-2) 0;font-size:var(--t-xs);line-height:1.5;max-width:90ch}
+.srcfoot li{margin:0 0 var(--s-1)}
+.tfnote{margin:var(--s-3) 0 0;font-size:var(--t-xs);line-height:1.5;max-width:90ch}
+.gloss dt.hit,.gloss dt.hit+dd{background:color-mix(in srgb,var(--accent) 12%,transparent)}
 .glq{margin:var(--s-3) 0}.glq input{width:100%;height:40px;padding:0 var(--s-4);border:1px solid var(--bd2);border-radius:var(--r-md);background:var(--card);color:var(--ink);font:var(--t-md) var(--ui)}
 </style>
 </head>
@@ -1806,7 +1808,7 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
     <div class="gsgrp"><span class="gsglbl">Печать</span><div class="gsbtns"><button type="button" class="chip" data-seg="set" role="tab">Настройки</button><button type="button" class="chip" data-seg="first" role="tab">Первая печать</button><button type="button" class="chip" data-seg="wt" role="tab">Вес и заполнение</button><button type="button" class="chip" data-seg="pre" role="tab">Как избежать брака</button><button type="button" class="chip" data-seg="prob" role="tab">Проблемы</button></div></div>
     <div class="gsgrp"><span class="gsglbl">Принтер</span><div class="gsbtns"><button type="button" class="chip" data-seg="prn" role="tab">Принтеры</button><button type="button" class="chip" data-seg="serv" role="tab">Обслуживание</button></div></div>
     <div class="gsgrp"><span class="gsglbl">Вязание</span><div class="gsbtns"><button type="button" class="chip" data-seg="kny" role="tab">Пряжа</button><button type="button" class="chip" data-seg="knt" role="tab">Крючки и приёмы</button><button type="button" class="chip" data-seg="knc" role="tab">Расход и время</button><button type="button" class="chip" data-seg="knq" role="tab">Брак и уход</button><button type="button" class="chip" data-seg="knp" role="tab">Схемы</button></div></div>
-    <div class="gsgrp"><span class="gsglbl">Идеи</span><div class="gsbtns"><button type="button" class="chip" data-seg="rnd" role="tab">Что напечатать</button></div></div>
+    <div class="gsgrp"><span class="gsglbl">Идеи</span><div class="gsbtns"><button type="button" class="chip" data-seg="rnd" role="tab">Что напечатать</button><button type="button" class="chip" data-seg="terms" role="tab">Термины</button></div></div>
     <div class="gsgrp"><span class="gsglbl">Модели</span><div class="gsbtns"><button type="button" class="chip" data-seg="mod" role="tab">Модели и лицензии</button><button type="button" class="chip" data-seg="cad" role="tab">Моделирование и ИИ</button></div></div>
   </div>
   <section class="panel gseg" data-seg="rnd">
@@ -1816,7 +1818,14 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
     <div class="rndflt" id="rndLvl" role="group" aria-label="Сложность"></div>
     <div class="rndwrap"><span class="rndn" id="rndNum"></span><span class="rndcnt" id="rndCnt"></span><div class="rndcard" id="rndCard" aria-live="polite"><div class="rnd-empty">Нажми «Придумать идею», чтобы получить первую.</div></div></div>
     <div class="rndact"><button type="button" class="savebtn ic" id="rndBtn">Придумать идею</button><button type="button" class="chip" id="rndSave" disabled>Добавить в мои идеи</button></div>
+    <p class="gnote rndtermnote">Непонятное слово? Рядом с ним значок «?» с пояснением, а все термины с поиском собраны <button type="button" class="linkbtn" id="rndTermsOpen">на вкладке «Термины»</button>.</p>
     <div class="rndmy" id="rndMy" hidden><h3 class="gh">Мои идеи <span id="rndMyN"></span></h3><div class="rndmy-list" id="rndMyList"></div><p class="gnote">Список хранится только в этом браузере на этом устройстве.</p></div>
+  </section>
+  <section class="panel gseg" data-seg="terms">
+    <h2><span class="n"><img src="icons/spool.png?v=9" alt="" width="44" height="44"></span>Термины: что значат слова из идей</h2>
+    <p class="gnote">Все слова, у которых в идеях стоит значок «?», собраны здесь. Найди нужное по слову.</p>
+    <div class="glq"><input type="search" id="glQ" placeholder="Найти термин: посадка, заполнение, PETG, ESP32…" aria-label="Поиск по терминам"></div>
+    <dl class="gloss" id="rndGloss"></dl>
   </section>
   <section class="panel gseg" data-seg="mat">
     <h2><span class="n"><img src="icons/spool.png?v=9" alt="" width="44" height="44"></span>Материалы: что, зачем, плюсы и минусы</h2>
@@ -2178,16 +2187,6 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
     </ul>
     <p class="gnote">Условия использования схем меняются от автора к автору, поэтому общая таблица даёт ориентир: перед продажей изделий открой условия именно этой схемы.</p>
   </section>
-  <section class="panel gsrc">
-    <ul class="gl src">
-      <li>Страница P1S на bambulab.com и вики Bambu Lab (параметры принтера, таблица материалов, тепловая ползучесть, сушка, обслуживание P1, смазка ходовых винтов)</li>
-      <li>Открытые справочники сообщества Bambu: Siraya Tech, 3DPrintForge, вики Polymaker</li>
-      <li>Общие справочники по материалам: 3D Скилл, 3DTool, inner.su</li>
-      <li>Вязание: стандарт Craft Yarn Council (категории пряжи и ориентиры по крючкам), правила CPSC о мелких деталях в детских товарах, практика мастериц</li>
-      <li>Условия площадок моделей и ИИ-сервисов: блог Bambu Lab (Commercial License Membership), справка Thangs, документация Meshy, обзоры CAD-программ</li>
-    </ul>
-    <p class="gnote">Проверено 30.11.2026. Страницы вики Bambu Lab не открываются для автоматического чтения, поэтому часть значений помечена «среднее» или «сообщество»: перед важной печатью сверьтесь с профилем пластика в Bambu Studio.</p>
-  </section>
 </div>
 <div id="pane-ideas" hidden>
   <section class="panel">
@@ -2309,7 +2308,13 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
 <footer class="presetnote"><span data-dismiss="est-presets">Цены в пресетах пластика, принтеров, пряжи и служб доставки примерные, поправь под себя. Средняя мощность у бытовых принтеров обычно 70–150 Вт; точнее всего замерить ваттметром из розетки.</span> <button class="reset" id="reset">Сбросить всё</button></footer>
 </div>
 </div>
-<footer class="pagefoot"><div class="footrow"><div class="schemes" id="schemes" role="group" aria-label="Цветовая схема сайта"></div><div class="syncline" id="syncLine" role="button" tabindex="0" title="Нажми, чтобы синхронизировать сейчас"><i></i><span id="syncTxt"></span></div><div class="stylemenu" id="styleMenu"><button class="stylebtn" id="styleBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="styleList"><span>Оформление</span><b id="styleCur">Как сейчас</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><div class="stylelist" id="styleList" role="menu" aria-label="Оформление сайта" hidden><button type="button" role="menuitemradio" data-style="now"><i></i>Как сейчас</button><button type="button" role="menuitemradio" data-style="v1"><i></i>Первая версия</button><button type="button" role="menuitemradio" data-style="calm"><i></i>Простое, без дофамина</button></div></div></div><details class="termsfoot" id="termsFoot"><summary>Термины: что значат слова из идей и расчётов <span id="termsN"></span></summary><div class="glq"><input type="search" id="glQ" placeholder="Найти: посадка, заполнение, PETG, ESP32…" aria-label="Поиск по терминам"></div><dl class="gloss" id="rndGloss"></dl><p class="tfnote">Справочные данные (температуры, допуски, размеры). Проверено 1 декабря 2026, сверяются раз в неделю.</p></details></footer>
+<footer class="pagefoot"><div class="footrow"><div class="schemes" id="schemes" role="group" aria-label="Цветовая схема сайта"></div><div class="syncline" id="syncLine" role="button" tabindex="0" title="Нажми, чтобы синхронизировать сейчас"><i></i><span id="syncTxt"></span></div><div class="stylemenu" id="styleMenu"><button class="stylebtn" id="styleBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="styleList"><span>Оформление</span><b id="styleCur">Как сейчас</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><div class="stylelist" id="styleList" role="menu" aria-label="Оформление сайта" hidden><button type="button" role="menuitemradio" data-style="now"><i></i>Как сейчас</button><button type="button" role="menuitemradio" data-style="v1"><i></i>Первая версия</button><button type="button" role="menuitemradio" data-style="calm"><i></i>Простое, без дофамина</button></div></div></div><details class="srcfoot" id="srcFoot"><summary>Источники и проверка данных</summary><ul class="gl src">
+      <li>Страница P1S на bambulab.com и вики Bambu Lab (параметры принтера, таблица материалов, тепловая ползучесть, сушка, обслуживание P1, смазка ходовых винтов)</li>
+      <li>Открытые справочники сообщества Bambu: Siraya Tech, 3DPrintForge, вики Polymaker</li>
+      <li>Общие справочники по материалам: 3D Скилл, 3DTool, inner.su</li>
+      <li>Вязание: стандарт Craft Yarn Council (категории пряжи и ориентиры по крючкам), правила CPSC о мелких деталях в детских товарах, практика мастериц</li>
+      <li>Условия площадок моделей и ИИ-сервисов: блог Bambu Lab (Commercial License Membership), справка Thangs, документация Meshy, обзоры CAD-программ</li>
+    </ul><p class="tfnote">Проверено 30.11.2026. Страницы вики Bambu Lab не открываются для автоматического чтения, поэтому часть значений помечена «среднее» или «сообщество»: перед важной печатью сверьтесь с профилем пластика в Bambu Studio.</p></details></footer>
 </div>
 
 
@@ -2573,9 +2578,9 @@ function rndGlossRender(q){
   const list=RND_GLOSS.filter(([t,d])=>!q||(t+" "+d).toLowerCase().includes(q));
   box.innerHTML=list.length?list.map(([t,d],k)=>`<dt id="gl-${RND_GLOSS.findIndex(x=>x[0]===t)}">${esc(t)}</dt><dd>${esc(d)}</dd>`).join(""):'<p class="gnote">Такого термина нет. Попробуй другое слово.</p>';
 }
-(function(){const d=$("termsFoot");if(!d)return;let ok=0;
-  d.addEventListener("toggle",()=>{if(d.open&&!ok){ok=1;rndGlossRender("");$("glQ").addEventListener("input",e=>rndGlossRender(e.target.value));}});
-  $("termsN").textContent="· "+RND_GLOSS.length;})();
+(function(){const ob=$("rndTermsOpen");if(ob)ob.onclick=()=>openTerms();const q=$("glQ");if(q)q.addEventListener("input",e=>rndGlossRender(e.target.value));rndGlossRender("");})();
+function openTerms(gi){setGuideSeg("terms",true);const q=$("glQ");if(q&&q.value){q.value="";rndGlossRender("");}
+  setTimeout(()=>{const t=gi!==undefined&&gi!==""?document.getElementById("gl-"+gi):null;const h=t||$("rndGloss");h.scrollIntoView({behavior:"smooth",block:t?"center":"start"});if(t){t.classList.add("hit");setTimeout(()=>t.classList.remove("hit"),2200);}},80);}
 const RND_TERMS=[
 [/посадк\p{L}*/iu,"Посадка"],[/зазор\p{L}*|допуск\p{L}*/iu,"Зазор и допуск"],[/пробн\p{L}*\s+(?:кусоч\p{L}*|печат\p{L}*)/iu,"Пробная печать"],
 [/штангенциркул\p{L}*/iu,"Штангенциркуль"],[/STL|3MF/u,"Модель, STL, 3MF"],[/слайсер\p{L}*/iu,"Слайсер"],
@@ -2609,16 +2614,19 @@ function termify(txt,seen){
   function show(b){
     if(cur===b)return; hide(); cur=b;
     const g=RND_GLOSS[+b.dataset.gi], p=get();
-    p.innerHTML=`<b>${esc(g[0])}</b>${esc(g[1])}`;
+    p.innerHTML=`<b>${esc(g[0])}</b>${esc(g[1])}<a href="#" data-gl="${+b.dataset.gi}">Все термины</a>`;
     p.classList.add("on"); b.setAttribute("aria-expanded","true"); b.setAttribute("aria-describedby","termPop");
     const r=b.getBoundingClientRect(), w=p.offsetWidth, h=p.offsetHeight;
     let x=Math.min(Math.max(12,r.left+r.width/2-w/2),innerWidth-w-12);
     let y=r.bottom+8; if(y+h>innerHeight-12&&r.top-h-8>12)y=r.top-h-8;
     p.style.left=x+"px"; p.style.top=y+"px";
   }
-  document.addEventListener("mouseover",e=>{const b=e.target.closest&&e.target.closest(".term");if(b&&hover())show(b);else if(cur&&hover()&&!(e.target.closest&&e.target.closest("#termPop")))hide();});
-  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".term");if(b){e.preventDefault();e.stopPropagation();cur===b&&!hover()?hide():show(b);}else if(!(e.target.closest&&e.target.closest("#termPop")))hide();},true);
-  document.addEventListener("focusin",e=>{const b=e.target.closest&&e.target.closest(".term");if(b){if(b.matches(":focus-visible"))show(b);}else hide();});
+  let ht=0;
+  document.addEventListener("mouseover",e=>{if(!hover())return;const b=e.target.closest&&e.target.closest(".term"),inPop=e.target.closest&&e.target.closest("#termPop");
+    if(b||inPop){clearTimeout(ht);if(b)show(b);}else if(cur){clearTimeout(ht);ht=setTimeout(hide,250);}});
+  document.addEventListener("click",e=>{const l=e.target.closest&&e.target.closest("[data-gl]");if(l){e.preventDefault();hide();openTerms(l.dataset.gl);return;}
+    const b=e.target.closest&&e.target.closest(".term");if(b){e.preventDefault();e.stopPropagation();cur===b&&!hover()?hide():show(b);}else if(!(e.target.closest&&e.target.closest("#termPop")))hide();},true);
+  document.addEventListener("focusin",e=>{const b=e.target.closest&&e.target.closest(".term");if(b){if(b.matches(":focus-visible"))show(b);}else if(!(e.target.closest&&e.target.closest("#termPop")))hide();});
   document.addEventListener("keydown",e=>{if(e.key==="Escape"&&cur){e.stopPropagation();const b=cur;hide();b.focus();}},true);
   addEventListener("scroll",hide,true);addEventListener("resize",hide);
 })();
