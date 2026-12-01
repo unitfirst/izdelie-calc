@@ -2714,7 +2714,6 @@ function defaultCard(o){
 const flowerPath=(x,cx,cy,r,col)=>{x.fillStyle=col;for(let i=0;i<5;i++){const a=i*Math.PI*2/5-Math.PI/2;x.beginPath();x.arc(cx+Math.cos(a)*r*.62,cy+Math.sin(a)*r*.62,r*.42,0,Math.PI*2);x.fill();}x.globalCompositeOperation="destination-out";x.beginPath();x.arc(cx,cy,r*.2,0,Math.PI*2);x.fill();x.globalCompositeOperation="source-over";};
 async function drawCard(cv,o,d,opts){
   opts=opts||{};
-  if(String(d.format).startsWith("tag")&&d.tpl!=="tag")d=Object.assign({},d,{tpl:"tag"});
   try{await Promise.all([document.fonts.load('400 80px Midflite','Аб№Ab'),document.fonts.load('400 40px Inter','Аб№Ab₽0'),document.fonts.load('500 30px Inter','Аб№Ab₽0'),document.fonts.load('600 40px Inter','Аб№Ab₽0')]);}catch(e){}
   const {w:W,h:H}=cardDims(d),k=opts.px?opts.px/W:1;
   cv.width=Math.round(W*k);cv.height=Math.round(H*k);const x=cv.getContext("2d");x.setTransform(k,0,0,k,0,0);
@@ -2763,10 +2762,10 @@ async function drawCard(cv,o,d,opts){
     greet:(X,Y,w,al,f,dr,rg)=>para(fillT(d.greeting),{size:rg.greetSize||37,color:R.body,lh:1.58,ls:.1,w:al==="center"?w-60*u:w,x:al==="center"?X+30*u:X,al,y:Y,f,dr,zone:"greeting"})+gap(56,f),
     sep:(X,Y,w,al,f,dr,rg)=>{if(dr){x.strokeStyle=R.line;x.lineWidth=2*u;x.beginPath();x.moveTo(X,Y+gap(14,f));x.lineTo(X+w,Y+gap(14,f));x.stroke();}return gap(46,f);},
     order:(X,Y,w,al,f,dr,rg)=>{let y=Y;
-      y+=para("ВАШ ЗАКАЗ",{size:21,weight:500,color:R.label,ls:rg.tagType?2.4:5.5,w,al,x:X,y,f,dr})+gap(8,f);
-      y+=para(o.name||"",{size:rg.tagType?54:62,weight:rg.tagType?500:600,color:R.name,lh:1.15,ls:rg.tagType?-.4:-1,w,al,x:X,y,f,dr,zone:"order"});
+      y+=para("ВАШ ЗАКАЗ",{size:rg.tagType&&nar?23:21,weight:500,color:R.label,ls:rg.tagType?2.4:5.5,w,al,x:X,y,f,dr})+gap(8,f);
+      y+=para(o.name||"",{size:rg.tagType?40:62,weight:rg.tagType?400:600,color:R.name,lh:1.25,ls:rg.tagType?0:-1,w,al,x:X,y,f,dr,zone:"order"});
       const ps=d.showParts?PARTS.filter(([kk])=>o.parts&&o.parts[kk]&&(o.parts[kk][0]||o.parts[kk][1])).map(p=>p[1].toLowerCase()):[];
-      if(ps.length)y+=para(ps.join(", "),{size:rg.tagType?30:34,color:R.meta,lh:1.5,w,al,x:X,y,f,dr});
+      if(ps.length)y+=para(ps.join(", "),{size:rg.tagType?30:34,weight:400,color:R.meta,lh:1.5,w,al,x:X,y,f,dr});
       if(d.showPrice)y+=gap(14,f)+para("Сумма заказа: "+fmt(o.sale)+" ₽",{size:rg.tagType?30:44,weight:rg.tagType?500:600,color:R.price,w,al,x:X,y:y+gap(14,f),f,dr});
       return y-Y+gap(46,f);},
     fields:(X,Y,w,al,f,dr,rg)=>{let y=Y;(d.fields||[]).forEach((fl,i)=>{if(!(fl.t&&fl.t.trim()))return;
@@ -2775,24 +2774,24 @@ async function drawCard(cv,o,d,opts){
     sign:(X,Y,w,al,f,dr,rg)=>para(fillT(d.signature).toUpperCase(),{size:rg.signSize||96,family:SG,color:R.signature,ls:-1,lh:.95,w,al,x:X,y:Y,f,dr,zone:"signature"})+gap(24,f),
     tagsp1:(X,Y,w,al,f,dr,rg)=>(rg.slack||0)*.382,
     tagsp2:(X,Y,w,al,f,dr,rg)=>(rg.slack||0)*.618,
-    tagbrand:(X,Y,w,al,f,dr,rg)=>{const sz=(nar?34:30)*f*u,ruleY=sz+gap(22,f);
-      if(dr){x.textBaseline="alphabetic";x.fillStyle=R.name;x.font=`600 ${sz}px ${SF}`;LS(2.4*f*u);x.textAlign="left";x.fillText((d.showBrand&&d.brand?d.brand:"").toUpperCase(),X,Y+sz);
-        x.font=`500 ${21*f*u}px ${SF}`;LS(2.4*f*u);x.textAlign="right";x.fillText((nar?`№ ${num}`:`№ ${num}${d.showDate?"  ·  "+dfmt(o.date):""}`).toUpperCase(),X+w,Y+sz);
+    tagbrand:(X,Y,w,al,f,dr,rg)=>{const sz=(nar?23:21)*f*u,ruleY=sz+gap(22,f);
+      if(dr){x.textBaseline="alphabetic";x.fillStyle=R.name;x.font=`500 ${sz}px ${SF}`;LS(2.4*f*u);x.textAlign="left";x.fillText((d.showBrand&&d.brand?d.brand:"").toUpperCase(),X,Y+sz);
+        x.font=`500 ${sz}px ${SF}`;LS(2.4*f*u);x.textAlign="right";x.fillText((nar?`№ ${num}`:`№ ${num}${d.showDate?"  ·  "+dfmt(o.date):""}`).toUpperCase(),X+w,Y+sz);
         x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.moveTo(X,Y+ruleY);x.lineTo(X+w,Y+ruleY);x.stroke();zones.push({id:"brand",x:X,y:Y,w:w/2,h:sz*1.3});}
       return ruleY+gap(46,f);},
     tagrow:(X,Y,w,al,f,dr,rg)=>{const NM={print:"Печать",knit:"Вязание",ship:"Упаковка"},items=PARTS.map(p=>[NM[p[0]]||p[1],!!(o.parts&&o.parts[p[0]]&&(o.parts[p[0]][0]||o.parts[p[0]][1]))]);
-      const r=15*f*u,lab=(nar?23:19)*f*u,top=gap(40,f),colw=w/items.length;
+      const r=15*f*u,lab=(nar?23:21)*f*u,top=gap(40,f),colw=w/items.length;
       if(dr){x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.moveTo(X,Y);x.lineTo(X+w,Y);x.stroke();
-        items.forEach(([t,on],i)=>{const cx=X+colw*(i+.5),cy=Y+top+r;x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.stroke();
+        items.forEach(([t,on],i)=>{const cx=X+r+colw*i,cy=Y+top+r;x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.stroke();
           if(on){const k=r*.52;x.lineWidth=2.6*u;x.beginPath();x.moveTo(cx-k,cy-k);x.lineTo(cx+k,cy+k);x.moveTo(cx+k,cy-k);x.lineTo(cx-k,cy+k);x.stroke();}
-          x.fillStyle=R.name;x.font=`500 ${lab}px ${SF}`;LS(2*f*u);x.textAlign="center";x.textBaseline="alphabetic";x.fillText(t.toUpperCase(),cx,cy+r+lab*1.9);});}
+          x.fillStyle=R.name;x.font=`500 ${lab}px ${SF}`;LS(2.4*f*u);x.textAlign="left";x.textBaseline="alphabetic";x.fillText(t.toUpperCase(),cx-r,cy+r+lab*1.9);});}
       return top+r*2+lab*2.9+gap(26,f);},
-    tagsign:(X,Y,w,al,f,dr,rg)=>{const s=(nar?24:21)*f*u,sg=(rg.signSize||58)*f*u;
+    tagsign:(X,Y,w,al,f,dr,rg)=>{const s=(nar?23:21)*f*u,sg=(rg.signSize||58)*f*u;
       if(dr){x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.moveTo(X,Y);x.lineTo(X+w,Y);x.stroke();x.textBaseline="alphabetic";x.fillStyle=R.name;
         x.font=`500 ${s}px ${SF}`;LS(2.4*f*u);x.textAlign="left";x.fillText("ОТ МАСТЕРА:",X,Y+gap(40,f)+s);
         x.font=`400 ${sg}px ${SG}`;LS(0);x.textAlign="right";x.fillText(fillT(d.signature),X+w,Y+gap(38,f)+sg*.82);zones.push({id:"signature",x:X+w*.4,y:Y+gap(18,f),w:w*.6,h:sg*1.3});}
       return gap(38,f)+sg+gap(28,f);},
-    tagfoot:(X,Y,w,al,f,dr,rg)=>{const s=(nar?22:19)*f*u;
+    tagfoot:(X,Y,w,al,f,dr,rg)=>{const s=(nar?23:21)*f*u;
       if(dr){x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.moveTo(X,Y);x.lineTo(X+w,Y);x.stroke();x.textBaseline="alphabetic";x.fillStyle=R.name;x.font=`500 ${s}px ${SF}`;LS(2.4*f*u);x.textAlign="left";x.fillText("ИЗГОТОВЛЕНО ВРУЧНУЮ",X,Y+gap(38,f)+s);}
       return gap(38,f)+s;},
     brand:(X,Y,w,al,f,dr,rg)=>{if(!d.showBrand||!d.brand)return 0;const size=26*f*u;x.font=`500 ${size}px ${SF}`;LS(2.4*f*u);const tw=x.measureText(d.brand).width,fr=size*.62,tot=tw+fr*2.6;
@@ -2811,18 +2810,17 @@ async function drawCard(cv,o,d,opts){
     const frame=()=>{x.fillStyle=R.page;x.fillRect(0,0,W,H);};
     const T={
       tag:()=>{
+        /* Три стиля текста: display (Midflite), текст (Inter 400), метка (Inter 500, капс). Всё по левому краю, один отступ слева. */
         R.fieldLabel=R.name;R.price=R.name;R.meta=muted;
-        const safePx=5*PXMM,hY=Math.max(pg*.95,safePx+27*u),hX=Math.max(pg*.8,safePx+27*u);
-        const back=d.side==="back",tint=mix(base,"#fffaf0",.8),hole=(hx,hy)=>{x.fillStyle="#fffaf0";x.beginPath();x.arc(hx,hy,17*u,0,Math.PI*2);x.fill();x.strokeStyle=R.name;x.lineWidth=2*u;x.stroke();};
-        const paintBg=()=>{x.fillStyle=tint;x.fillRect(0,0,W,H);};
+        const back=d.side==="back",tint=mix(base,"#fffaf0",.8),paintBg=()=>{x.fillStyle=tint;x.fillRect(0,0,W,H);};
         if(mode==="tall"){
-          const reg={x:pg+54*u,y:hY+64*u,w:W-2*(pg+54*u),h:H-hY-64*u-pg-10*u},bg=()=>{paintBg();hole(W/2,hY);};
-          if(!back)return {bg,regions:[Object.assign({},reg,{golden:true,slots:["tagbrand","tagsp1","mark","title","order","tagsp2"],foot:["tagrow","tagsign","tagfoot"],al:"center",mark:Math.round(reg.w/u*.42),titleSize:nar?96:112,signSize:nar?50:58})]};
-          return {bg,regions:[Object.assign({},reg,{slots:["tagbrand","tagsp1","greet","sep","fields"],golden:true,foot:["tagfoot"],al:"left",greetSize:nar?40:46})]};
+          const ix=pg+30*u,reg={x:ix,y:pg*.8,w:W-2*ix,h:H-pg*.8-pg*.9},bg=paintBg;
+          if(!back)return {bg,regions:[Object.assign({},reg,{golden:true,slots:["tagbrand","tagsp1","mark","title","order","tagsp2"],foot:["tagrow","tagsign","tagfoot"],al:"left",mark:Math.round(reg.w/u*.3),titleSize:nar?92:104,signSize:nar?50:56})]};
+          return {bg,regions:[Object.assign({},reg,{slots:["tagbrand","tagsp1","greet","sep","fields"],golden:true,foot:["tagfoot"],al:"left",greetSize:nar?38:42})]};
         }
-        const cx=W*.46,bgw=()=>{paintBg();hole(hX,H/2);x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.moveTo(cx,pg+30*u);x.lineTo(cx,H-pg-30*u);x.stroke();};
-        const lx=Math.max(pg+60*u,hX+55*u),L={x:lx,y:pg+40*u,w:cx-lx-40*u,h:H-2*pg-70*u},Rr={x:cx+44*u,y:pg+40*u,w:W-cx-pg-90*u,h:H-2*pg-70*u};
-        if(!back)return {bg:bgw,regions:[Object.assign({},L,{golden:true,slots:["tagbrand","tagsp1","mark","title","tagsp2"],foot:["tagfoot"],al:"center",mark:Math.round(L.w/u*.4),titleSize:96}),Object.assign({},Rr,{golden:true,slots:["tagsp1","order","tagsp2"],foot:["tagrow","tagsign"],al:"left",signSize:52})]};
+        const cx=W*.46,bgw=()=>{paintBg();x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.moveTo(cx,pg+30*u);x.lineTo(cx,H-pg-30*u);x.stroke();};
+        const lx=pg+50*u,L={x:lx,y:pg+30*u,w:cx-lx-40*u,h:H-2*pg-50*u},Rr={x:cx+44*u,y:pg+30*u,w:W-cx-pg-80*u,h:H-2*pg-50*u};
+        if(!back)return {bg:bgw,regions:[Object.assign({},L,{golden:true,slots:["tagbrand","tagsp1","mark","title","tagsp2"],foot:["tagfoot"],al:"left",mark:Math.round(L.w/u*.32),titleSize:92}),Object.assign({},Rr,{golden:true,slots:["tagsp1","order","tagsp2"],foot:["tagrow","tagsign"],al:"left",signSize:50})]};
         return {bg:bgw,regions:[Object.assign({},L,{slots:["tagbrand","greet"],foot:["tagfoot"],al:"left",greetSize:40}),Object.assign({},Rr,{slots:["fields"],al:"left"})]};
       },
       classic:()=>{
@@ -2905,7 +2903,7 @@ function renderCardForm(){
     <div class="cfld"><label for="cdT">Заголовок</label><div class="inp"><input id="cdT" data-ck="title" type="text" value="${esc(d.title)}"></div></div>
     <div class="cfld"><label for="cdG">Благодарность</label><div class="inp ta"><textarea id="cdG" data-ck="greeting" rows="4">${esc(d.greeting)}</textarea></div><div class="hint">Можно использовать {customer}, {item} и {date}: имя покупателя, название изделия и дату заказа.</div></div>
     <div class="cfld"><label for="cdS">Подпись</label><div class="inp"><input id="cdS" data-ck="signature" type="text" value="${esc(d.signature)}"></div></div>
-    <div class="cfld"><label for="cdB">${(d.tpl==="tag"||String(d.format).startsWith("tag"))?"Название сверху":"Внизу"}</label><div class="inp"><input id="cdB" data-ck="brand" type="text" value="${esc(d.brand||"")}"></div><label class="toggle"><input type="checkbox" data-tg="showBrand"${d.showBrand?" checked":""}>${(d.tpl==="tag"||String(d.format).startsWith("tag"))?"Показывать название":"Показывать эту строку с цветком"}</label></div>
+    <div class="cfld"><label for="cdB">${d.tpl==="tag"?"Название сверху":"Внизу"}</label><div class="inp"><input id="cdB" data-ck="brand" type="text" value="${esc(d.brand||"")}"></div><label class="toggle"><input type="checkbox" data-tg="showBrand"${d.showBrand?" checked":""}>${d.tpl==="tag"?"Показывать название":"Показывать эту строку с цветком"}</label></div>
   </section>
   <section class="cgs cblock" data-cs="icon">
     <h3 class="cbh">Значок</h3>
@@ -2953,7 +2951,7 @@ function fitPreview(r){
   cv.style.width=Math.floor(Math.min(availW,availH*r.W/r.H))+"px";cv.style.height="auto";
 }
 window.addEventListener("resize",()=>{if(cardData&&!$("cardModal").hidden)scheduleCard();});
-function syncSides(){const w=$("pvSides");if(!w)return;const tag=cardData.tpl==="tag"||String(cardData.format).startsWith("tag");w.hidden=!tag;if(!tag&&cardData.side==="back")cardData.side="front";w.querySelectorAll("[data-side]").forEach(b=>{const on=b.dataset.side===(cardData.side||"front");b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});}
+function syncSides(){const w=$("pvSides");if(!w)return;const tag=cardData.tpl==="tag";w.hidden=!tag;if(!tag&&cardData.side==="back")cardData.side="front";w.querySelectorAll("[data-side]").forEach(b=>{const on=b.dataset.side===(cardData.side||"front");b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});}
 function scheduleCard(){
   clearTimeout(cardPrevT); cardPrevT=setTimeout(async()=>{
     const r=await drawCard($("cardCanvas"),cardOrder,cardData);
@@ -2986,7 +2984,7 @@ function pdfFromJpeg(jpg,w,h,mmW,mmH){
 }
 const slug=t=>String(t||"заказ").toLowerCase().replace(/[^a-zа-яё0-9]+/gi,"-").replace(/^-+|-+$/g,"").slice(0,40)||"заказ";
 async function exportCard(kind){
-  const isTag=cardData.tpl==="tag"||String(cardData.format).startsWith("tag");
+  const isTag=cardData.tpl==="tag";
   let cv=$("cardCanvas"),dm=cardDims(cardData);
   const nm=`открытка-${slug(cardOrder.name)}-${(FORMATS[cardData.format]||FORMATS.a5).name.toLowerCase()}`;
   if(isTag){
@@ -3022,7 +3020,7 @@ function initCard(){
   f.addEventListener("click",e=>{
     const T=e.target;
     const tp=T.closest("[data-tpl]");if(tp){cardData.tpl=tp.dataset.tpl;renderCardForm();scheduleCard();return;}
-    const fm=T.closest("[data-fmt]");if(fm){cardData.format=fm.dataset.fmt;renderCardForm();scheduleCard();return;}
+    const fm=T.closest("[data-fmt]");if(fm){cardData.format=fm.dataset.fmt;if(String(cardData.format).startsWith("tag"))cardData.tpl="tag";renderCardForm();scheduleCard();return;}
     const orr=T.closest("[data-orient]");if(orr){cardData.orient=orr.dataset.orient;renderCardForm();scheduleCard();return;}
     const mk=T.closest("[data-mark]");if(mk){cardData.photo=mk.dataset.mark==="photo";renderCardForm();scheduleCard();return;}
     const lc=T.closest("[data-lcat]");if(lc){logoCat=lc.dataset.lcat;logoQ="";logoAll=false;$("markBody").innerHTML=iconsBlockHtml(cardData);return;}
