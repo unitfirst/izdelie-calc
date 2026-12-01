@@ -1360,6 +1360,19 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
 .rnd-ico{display:block;width:72px;height:72px;margin-bottom:var(--s-2);background:var(--ink);-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
 .rndcard{position:relative}
 @media(max-width:600px){.rnd-ico{width:60px;height:60px}}
+/* Карточка идеи: по центру, крупнее; без кнопки «Назад» */
+.rndcard{align-items:center;text-align:center;justify-content:center;min-height:360px;padding:var(--s-8) var(--s-7);gap:var(--s-4)}
+.rnd-ico{width:132px;height:132px;margin:0 auto var(--s-3)}
+.rnd-tags{justify-content:center}
+.rnd-tag{font-size:var(--t-sm);padding:var(--s-2) var(--s-4)}
+.rnd-title{font-size:clamp(28px,4.2vw,44px);line-height:1.12;max-width:20ch;margin:0 auto}
+.rnd-lbl{margin-top:var(--s-5);font-size:var(--t-sm)}
+.rnd-needs{font-size:var(--t-xl);line-height:1.5;max-width:46ch;margin:0 auto}
+.rnd-empty{margin:auto;font-size:var(--t-lg);text-align:center}
+.rndact{justify-content:center}
+.rndact .savebtn{flex:1 1 320px;justify-content:center;font-size:var(--t-lg);padding-block:var(--s-5)}
+.rndcnt{margin-left:0;flex-basis:100%;text-align:center}
+@media(max-width:600px){.rndcard{min-height:320px;padding:var(--s-7) var(--s-5)}.rnd-ico{width:104px;height:104px}.rnd-title{font-size:30px}.rnd-needs{font-size:var(--t-lg)}}
 </style>
 </head>
 <body>
@@ -1708,7 +1721,7 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
     <div class="rndflt" id="rndKind" role="group" aria-label="Тип идеи"></div>
     <div class="rndflt" id="rndLvl" role="group" aria-label="Сложность"></div>
     <div class="rndcard" id="rndCard" aria-live="polite"><div class="rnd-empty">Нажми «Придумать идею», чтобы получить первую.</div></div>
-    <div class="rndact"><button type="button" class="savebtn ic" id="rndBtn">Придумать идею</button><button type="button" class="chip" id="rndBack" disabled>Назад</button><span class="rndcnt" id="rndCnt"></span></div>
+    <div class="rndact"><button type="button" class="savebtn ic" id="rndBtn">Придумать идею</button><span class="rndcnt" id="rndCnt"></span></div>
   </section>
   <section class="panel gseg" data-seg="mat">
     <h2><span class="n"><img src="icons/spool.png?v=9" alt="" width="44" height="44"></span>Материалы: что, зачем, плюсы и минусы</h2>
@@ -2398,7 +2411,6 @@ function rndShow(i){
   const c=$("rndCard");
   c.innerHTML=`${i[4]?`<span class="rnd-ico" style="--ico:url(icons/line/${i[4]}.svg?v=3)" aria-hidden="true"></span>`:""}<div class="rnd-tags"><span class="rnd-tag k-${i[0]}">${RND_K[i[0]]}</span><span class="rnd-tag l-${i[1]}">${RND_L[i[1]]}</span></div><div class="rnd-title">${esc(i[2])}</div><div class="rnd-lbl">Что потребуется</div><div class="rnd-needs">${esc(i[3])}</div>`;
   c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop");
-  $("rndBack").disabled=RND.pos<=0;
 }
 function rndNext(){
   const pool=rndPool(); if(!pool.length)return;
@@ -2411,7 +2423,6 @@ function rndInit(){
   const go=()=>{rndFilters();rndCount();};
   if(window.IDEAS){go();}else{const sc=document.createElement("script");sc.src="ideas.js?v=2";sc.onload=go;sc.onerror=()=>{$("rndCard").innerHTML='<div class="rnd-empty">Не удалось загрузить идеи. Проверь соединение и обнови страницу.</div>';RND.ready=false;};document.head.appendChild(sc);}
   $("rndBtn").onclick=rndNext;
-  $("rndBack").onclick=()=>{if(RND.pos>0){RND.pos--;rndShow(RND.hist[RND.pos]);}};
 }
 function setGuideSeg(id,remember){
   if(id==="rnd")rndInit();
