@@ -1341,6 +1341,22 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
 :root[data-theme="dark"] .mback{background:rgba(0,0,0,.82)}
 :root[data-theme="dark"] .mbox{border-color:var(--bd2);box-shadow:0 0 0 1px rgb(255 255 255 / .06),0 30px 80px -10px #000}
 .mbox .gt{--gl:var(--bd2)}
+/* Идеи для печати: фильтры, карточка, кнопка */
+.rndflt{display:flex;flex-wrap:wrap;gap:var(--s-2);margin:0 0 var(--s-3)}
+.rndflt+.rndcard{margin-top:var(--s-6)}
+.rndcard{border:1px solid var(--bd2);border-radius:var(--r-lg);background:var(--tint);padding:var(--s-7) var(--s-7) var(--s-6);min-height:210px;display:flex;flex-direction:column;gap:var(--s-3)}
+.rndcard.pop{animation:rise .28s ease both}
+.rnd-tags{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+.rnd-tag{font-size:var(--t-micro);padding:var(--s-1) var(--s-3);border-radius:var(--r-pill);border:1px solid var(--bd2);color:var(--muted);background:var(--card)}
+.rnd-tag.k-pk,.rnd-tag.k-pe{border-color:var(--accent);color:var(--ink)}
+.rnd-title{font-family:var(--serif);font-size:var(--t-3xl);line-height:1.15;font-weight:600;overflow-wrap:anywhere}
+.rnd-lbl{font-size:var(--t-micro);color:var(--muted);margin-top:var(--s-3);letter-spacing:var(--ls-caps)}
+.rnd-needs{font-size:var(--t-lg);line-height:1.5;overflow-wrap:anywhere}
+.rnd-empty{color:var(--muted);font-size:var(--t-md);margin:auto 0}
+.rndact{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-4);margin-top:var(--s-5)}
+.rndcnt{font-size:var(--t-sm);color:var(--muted);margin-left:auto}
+@media(max-width:600px){.rndcard{padding:var(--s-5);min-height:190px}.rnd-title{font-size:var(--t-2xl)}.rndact .savebtn{flex:1 1 100%;justify-content:center}.rndcnt{margin-left:0;flex-basis:100%}}
+@media(prefers-reduced-motion:reduce){.rndcard.pop{animation:none}}
 </style>
 </head>
 <body>
@@ -1680,8 +1696,17 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
     <div class="gsgrp"><span class="gsglbl">Печать</span><div class="gsbtns"><button type="button" class="chip" data-seg="set" role="tab">Настройки</button><button type="button" class="chip" data-seg="first" role="tab">Первая печать</button><button type="button" class="chip" data-seg="wt" role="tab">Вес и заполнение</button><button type="button" class="chip" data-seg="pre" role="tab">Как избежать брака</button><button type="button" class="chip" data-seg="prob" role="tab">Проблемы</button></div></div>
     <div class="gsgrp"><span class="gsglbl">Принтер</span><div class="gsbtns"><button type="button" class="chip" data-seg="prn" role="tab">Принтеры</button><button type="button" class="chip" data-seg="serv" role="tab">Обслуживание</button></div></div>
     <div class="gsgrp"><span class="gsglbl">Вязание</span><div class="gsbtns"><button type="button" class="chip" data-seg="kny" role="tab">Пряжа</button><button type="button" class="chip" data-seg="knt" role="tab">Крючки и приёмы</button><button type="button" class="chip" data-seg="knc" role="tab">Расход и время</button><button type="button" class="chip" data-seg="knq" role="tab">Брак и уход</button><button type="button" class="chip" data-seg="knp" role="tab">Схемы</button></div></div>
+    <div class="gsgrp"><span class="gsglbl">Идеи</span><div class="gsbtns"><button type="button" class="chip" data-seg="rnd" role="tab">Что напечатать</button></div></div>
     <div class="gsgrp"><span class="gsglbl">Модели</span><div class="gsbtns"><button type="button" class="chip" data-seg="mod" role="tab">Модели и лицензии</button><button type="button" class="chip" data-seg="cad" role="tab">Моделирование и ИИ</button></div></div>
   </div>
+  <section class="panel gseg" data-seg="rnd">
+    <h2><span class="n"><img src="icons/bulb.png?v=9" alt="" width="44" height="44"></span>Что напечатать: идея для старта</h2>
+    <p class="gnote">Нажми кнопку, и калькулятор подскажет, что можно напечатать, и что для этого понадобится. Все идеи выполнимы на домашнем принтере вроде P1S; к каждой идее указано, чем она сложна. Готовую модель ищи на MakerWorld, Printables или Thangs по названию и проверяй лицензию (раздел «Модели и лицензии»). Если нужно электричество, берём готовые модули и безопасное питание 5 В от USB, без самодельной проводки от розетки.</p>
+    <div class="rndflt" id="rndKind" role="group" aria-label="Тип идеи"></div>
+    <div class="rndflt" id="rndLvl" role="group" aria-label="Сложность"></div>
+    <div class="rndcard" id="rndCard" aria-live="polite"><div class="rnd-empty">Нажми «Придумать идею», чтобы получить первую.</div></div>
+    <div class="rndact"><button type="button" class="savebtn ic" id="rndBtn">Придумать идею</button><button type="button" class="chip" id="rndBack" disabled>Назад</button><span class="rndcnt" id="rndCnt"></span></div>
+  </section>
   <section class="panel gseg" data-seg="mat">
     <h2><span class="n"><img src="icons/spool.png?v=9" alt="" width="44" height="44"></span>Материалы: что, зачем, плюсы и минусы</h2>
     <div class="tscroll"><table class="gt wide"><thead><tr><th>Пластик</th><th>Для чего (примеры)</th><th>Плюсы</th><th>Минусы</th><th>Свойства</th></tr></thead><tbody><tr><td>PLA</td><td>фигурки, подставки, органайзеры, макеты, декор, учебные модели</td><td>самый простой, почти не коробится, не пахнет, дёшев, огромный выбор цветов</td><td>хрупкий, боится жары (размягчается около 50–60 °C), на солнце стареет</td><td>прочность на разрыв ≈ 57 МПа, эксплуатация −20…+40 °C, усадка 0,4–0,7 % <span class="tg a">среднее</span></td></tr><tr><td>PLA Tough (PLA-S)</td><td>защёлки, крепления, детали с лёгкой нагрузкой</td><td>прочнее обычного PLA на 20–30 %, так же прост</td><td>дороже, температура печати выше</td><td>данные сообщества Bambu <span class="tg c">сообщество</span></td></tr><tr><td>PETG</td><td>ёмкости, защёлки, крепёж, уличные мелочи, чехлы, корпуса</td><td>прочный и вязкий, держит удар, влагостойкий, химически стойкий</td><td>нити при влаге, липнет к гладкой пластине, царапается</td><td>≈ 55 МПа, удлинение до 40 %, размягчение ≈ 80 °C, эксплуатация −40…+70 °C, усадка 0,2 % <span class="tg a">среднее</span></td></tr><tr><td>ABS</td><td>корпуса электроники, детали в тепле, то, что склеивают и шлифуют ацетоном</td><td>ударопрочный, термостойкий, обрабатывается ацетоном</td><td>усадка и коробление, запах, нужен закрытый корпус</td><td>≈ 22 МПа, размягчение ≈ 100 °C, эксплуатация −40…+80 °C, усадка 0,8 % <span class="tg a">среднее</span></td></tr><tr><td>ASA</td><td>улица: кронштейны, садовые и автомобильные детали, вывески</td><td>как ABS, но стоек к ультрафиолету и погоде</td><td>усадка и запах, закрытая камера, вентиляция</td><td>эксплуатация до ≈ 90–100 °C <span class="tg a">среднее</span></td></tr><tr><td>TPU (Flex)</td><td>чехлы, ножки, уплотнители, амортизаторы, браслеты, шины для моделей</td><td>резиноподобный, упругий, износостойкий</td><td>медленная печать, сложен в AMS, мало ретракта</td><td>плавление 220–240 °C, твёрдость 95A у стандартной марки <span class="tg c">сообщество</span></td></tr><tr><td>PA (нейлон)</td><td>шестерни, втулки, петли, нагруженные узлы</td><td>самый износостойкий и прочный среди массовых, скользит</td><td>очень гигроскопичен (сушить), усадка, закрытая камера</td><td>прочность на разрыв 70–85 МПа, до ≈ 120 °C <span class="tg a">среднее</span></td></tr><tr><td>PC</td><td>прочные термостойкие детали, прозрачные крышки</td><td>максимальная прочность и теплостойкость из перечисленных</td><td>очень горячий стол и камера, на P1S только с ограничениями</td><td>до ≈ 110 °C <span class="tg a">среднее</span></td></tr><tr><td>PP</td><td>контейнеры, упаковка, живые петли</td><td>лёгкий, химически стойкий, влагостойкий, нетоксичный</td><td>плохо липнет к столу и между слоями, усадка</td><td>плавление 220–250 °C <span class="tg a">среднее</span></td></tr><tr><td>HIPS</td><td>растворимые в лимонене поддержки для ABS, макеты</td><td>лёгкий, электроизоляционный, хорошо шлифуется</td><td>нужна закрытая камера, запах</td><td>сопло ≈ 230–250 °C <span class="tg a">среднее</span></td></tr><tr><td>PVA, BVOH</td><td>растворимые поддержки к PLA и PETG</td><td>растворяются в воде, сложные внутренние полости</td><td>боятся влаги, дорогие, не со всем сочетаются</td><td>сопло 190–210 °C <span class="tg c">сообщество</span></td></tr><tr><td>PLA с наполнителем (Wood, Ceramo)</td><td>декор: фактура дерева или керамики</td><td>красивая фактура, лёгкая постобработка</td><td>часто нужно сопло крупнее, хрупче обычного PLA</td><td>условия зависят от марки <span class="tg a">среднее</span></td></tr></tbody></table></div>
@@ -2356,7 +2381,37 @@ function renderList(key){
 const listSum=key=>state[key].reduce((a,x)=>a+(x.q||0)*(x.p||0),0);
 const ICO={"-1":'<svg viewBox="0 0 10 10"><path d="M1.5 5h7"/></svg>',"1":'<svg viewBox="0 0 10 10"><path d="M1.5 5h7M5 1.5v7"/></svg>'};
 function labelTables(){document.querySelectorAll(".gt").forEach(t=>{const h=[...t.querySelectorAll("thead th")].map(x=>x.textContent.trim());t.querySelectorAll("tbody tr").forEach(r=>[...r.children].forEach((c,i)=>{c.setAttribute("data-label",h[i]||"");if(i>0&&!c.querySelector(":scope>.cv")){const w=document.createElement("div");w.className="cv";while(c.firstChild)w.appendChild(c.firstChild);c.appendChild(w);}const cv=c.querySelector(":scope>.cv")||c;const tg=[...cv.querySelectorAll(":scope>.tg")];if(tg.length){const bx=document.createElement("div");bx.className="tgs";tg.forEach(x=>bx.appendChild(x));cv.appendChild(bx);if(!cv.textContent.replace(bx.textContent,"").trim())cv.classList.add("tonly");}}));});}
+const RND={kind:"all",lvl:0,bag:[],hist:[],pos:-1,loading:false};
+const RND_K={p:"Только печать",pk:"Печать + вязание",pe:"Печать + электрика"};
+const RND_L={1:"Для старта",2:"Средняя",3:"С опытом"};
+function rndPool(){return (window.IDEAS||[]).filter(i=>(RND.kind==="all"||i[0]===RND.kind)&&(!RND.lvl||i[1]===RND.lvl));}
+function rndFilters(){
+  const mk=(el,items,cur,set)=>{el.innerHTML="";items.forEach(([v,t])=>{const b=document.createElement("button");b.type="button";b.className="chip"+(String(v)===String(cur)?" on":"");b.textContent=t;b.onclick=()=>{set(v);RND.bag=[];rndFilters();rndCount();};el.appendChild(b);});};
+  mk($("rndKind"),[["all","Любая"],["p",RND_K.p],["pk",RND_K.pk],["pe",RND_K.pe]],RND.kind,v=>RND.kind=v);
+  mk($("rndLvl"),[[0,"Любая сложность"],[1,RND_L[1]],[2,RND_L[2]],[3,RND_L[3]]],RND.lvl,v=>RND.lvl=+v);
+}
+function rndCount(){const n=rndPool().length;$("rndCnt").textContent=n?`в подборке ${n} ${plural(n,["идея","идеи","идей"])}`:"по этим условиям идей нет";$("rndBtn").disabled=!n;}
+function rndShow(i){
+  const c=$("rndCard");
+  c.innerHTML=`<div class="rnd-tags"><span class="rnd-tag k-${i[0]}">${RND_K[i[0]]}</span><span class="rnd-tag l-${i[1]}">${RND_L[i[1]]}</span></div><div class="rnd-title">${esc(i[2])}</div><div class="rnd-lbl">Что потребуется</div><div class="rnd-needs">${esc(i[3])}</div>`;
+  c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop");
+  $("rndBack").disabled=RND.pos<=0;
+}
+function rndNext(){
+  const pool=rndPool(); if(!pool.length)return;
+  if(RND.pos<RND.hist.length-1){RND.pos++;rndShow(RND.hist[RND.pos]);return;}
+  if(!RND.bag.length){RND.bag=pool.slice().sort(()=>Math.random()-.5);const last=RND.hist[RND.hist.length-1];if(last&&RND.bag.length>1&&RND.bag[RND.bag.length-1]===last)RND.bag.unshift(RND.bag.pop());}
+  const it=RND.bag.pop(); RND.hist.push(it); if(RND.hist.length>60)RND.hist.shift(); RND.pos=RND.hist.length-1; rndShow(it);
+}
+function rndInit(){
+  if(RND.ready)return; RND.ready=true;
+  const go=()=>{rndFilters();rndCount();};
+  if(window.IDEAS){go();}else{const sc=document.createElement("script");sc.src="ideas.js?v=1";sc.onload=go;sc.onerror=()=>{$("rndCard").innerHTML='<div class="rnd-empty">Не удалось загрузить идеи. Проверь соединение и обнови страницу.</div>';RND.ready=false;};document.head.appendChild(sc);}
+  $("rndBtn").onclick=rndNext;
+  $("rndBack").onclick=()=>{if(RND.pos>0){RND.pos--;rndShow(RND.hist[RND.pos]);}};
+}
 function setGuideSeg(id,remember){
+  if(id==="rnd")rndInit();
   document.querySelectorAll("#pane-guide .gseg").forEach(p=>p.hidden=p.dataset.seg!==id);
   document.querySelectorAll("#guideSeg .chip").forEach(b=>{const on=b.dataset.seg===id;b.classList.toggle("on",on);b.setAttribute("aria-selected",on);});
   if(remember){try{localStorage.setItem("p3dseg",id);}catch(e){}}
