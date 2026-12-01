@@ -2721,10 +2721,16 @@ function recolorIcon(img,hex){
     if(s>.3&&l>.2){const sh=l/.56,nl=Math.max(neutral?.4:.2,Math.min(.9,tl*sh+(neutral?.12:0))),ns=neutral?0:Math.min(1,s*Math.max(.35,Math.min(1.2,ts/.85))),[r,gg,b]=hsl2rgb(th,ns*100,nl*100);px[i]=r;px[i+1]=gg;px[i+2]=b;}}
   g.putImageData(d,0,0);return c;
 }
+function careText(o){
+  const has=k=>!!(o&&o.parts&&o.parts[k]&&(o.parts[k][0]||o.parts[k][1]));
+  const knit="Вязаное стирайте вручную при 30 °C без отжима и отбеливателя, сушите, разложив горизонтально.";
+  const prn="Пластик не оставляйте на солнце и рядом с батареей, протирайте влажной тканью.";
+  return has("knit")&&has("print")?knit+" "+prn:has("knit")?knit:has("print")?prn:knit+" "+prn;
+}
 function defaultCard(o){
   const tpl=ls.get("p3dcardtpl",null);
-  const base={format:"a5",orient:"port",tpl:"tag",color:PRINT_SWATCHES[0][1],hue:rgb2hue(...hex2rgb(PRINT_SWATCHES[0][1])),title:"Спасибо за заказ!",greeting:"{customer}, спасибо, что выбрали ручную работу. Изделие «{item}» сделано специально для вас. Надеюсь, оно будет радовать вас каждый день.",signature:"С теплом",brand:BRAND,showBrand:true,logo:(o.parts&&o.parts.knit&&(o.parts.knit[0]||o.parts.knit[1]))?"line/yarn":"line/printer",showDate:true,showParts:true,showPrice:false,
-    fields:[{l:"Как ухаживать",t:"Вязаное стирайте вручную при 30 °C без отжима и отбеливателя, сушите, разложив горизонтально. Пластиковые детали не оставляйте на солнце и рядом с батареей, протирайте влажной тканью."},{l:"Если что-то не так",t:"Напишите мне в течение 14 дней: поправлю или заменю, если изделие пострадало в дороге."}]};
+  const base={format:"a5",orient:"port",tpl:"tag",color:PRINT_SWATCHES[0][1],hue:rgb2hue(...hex2rgb(PRINT_SWATCHES[0][1])),title:"Спасибо за заказ!",greeting:"{customer}, изделие «{item}» сделано вручную специально для вас. Надеюсь, оно будет радовать каждый день.",signature:"С теплом",brand:BRAND,showBrand:true,logo:(o.parts&&o.parts.knit&&(o.parts.knit[0]||o.parts.knit[1]))?"line/yarn":"line/printer",showDate:true,showParts:true,showPrice:false,
+    fields:[{l:"Как ухаживать",t:careText(o)},{l:"Если что-то не так",t:"Напишите мне в течение 14 дней: поправлю или заменю, если изделие пострадало в дороге."}]};
   return Object.assign(base,tpl||{});
 }
 const flowerPath=(x,cx,cy,r,col)=>{x.fillStyle=col;for(let i=0;i<5;i++){const a=i*Math.PI*2/5-Math.PI/2;x.beginPath();x.arc(cx+Math.cos(a)*r*.62,cy+Math.sin(a)*r*.62,r*.42,0,Math.PI*2);x.fill();}x.globalCompositeOperation="destination-out";x.beginPath();x.arc(cx,cy,r*.2,0,Math.PI*2);x.fill();x.globalCompositeOperation="source-over";};
@@ -2758,6 +2764,8 @@ async function drawCard(cv,o,d,opts){
   const para=(txt,p)=>{
     const size=snapTs(p.size)*p.f*u;x.font=`${p.weight||400} ${size}px ${p.family||SF}`;LS((p.ls||0)*p.f*u);
     const words=String(txt).split("\n").flatMap((par,i,a)=>par.split(/\s+/).filter(Boolean).concat(i<a.length-1?["\n"]:[]));
+    const long=w=>{if(w==="\n"||x.measureText(w).width<=p.w)return [w];const out=[];let c="";for(const ch of w){if(c&&x.measureText(c+ch).width>p.w){out.push(c);c=ch;}else c+=ch;}out.push(c);return out;};
+    words.splice(0,words.length,...words.flatMap(long));
     const lines=[];let line="";words.forEach(w=>{if(w==="\n"){lines.push(line);line="";return;}const t=line?line+" "+w:w;if(x.measureText(t).width>p.w&&line){lines.push(line);line=w;}else line=t;});lines.push(line);
     const lh=size*(p.lh||1.5);
     if(p.dr){x.fillStyle=p.color;x.textAlign=p.al==="center"?"center":"left";x.textBaseline="alphabetic";const ax=p.al==="center"?p.x+p.w/2:p.x;lines.forEach((l,i)=>x.fillText(l,ax,p.y+lh*i+size*.9*((p.lh||1.5)>1.2?1.12:1)));
@@ -2823,12 +2831,16 @@ async function drawCard(cv,o,d,opts){
           if(on){const k=r*.52;x.lineWidth=2.6*u;x.beginPath();x.moveTo(cx-k,cy-k);x.lineTo(cx+k,cy+k);x.moveTo(cx+k,cy-k);x.lineTo(cx-k,cy+k);x.stroke();}
           x.fillStyle=R.name;x.font=`500 ${lab}px ${SF}`;LS(2.4*f*u);x.textAlign="left";x.textBaseline="alphabetic";x.fillText(t.toUpperCase(),cx-r,cy+r+lab*1.9);});}
       return top+r*2+lab*2.9+gap(26,f);},
-    tagsign:(X,Y,w,al,f,dr,rg)=>{const s=22*f*u,sg=(rg.signSize||58)*f*u;
+    tagsign:(X,Y,w,al,f,dr,rg)=>{const s=22*f*u,sg0=(rg.signSize||58),sig=fillT(d.signature);let sg=sg0*f*u;
+      x.font=`500 ${s}px ${SF}`;LS(2.4*f*u);const lw=x.measureText("ОТ МАСТЕРА:").width+gap(28,f);
+      x.font=`400 ${sg}px ${SG}`;LS(0);const tw=x.measureText(sig).width,avail=w-lw;let wrap=false;
+      /* длинная подпись: сначала сжимаем до 60%, потом переносим на строки под меткой */
+      if(tw>avail){const k=avail/tw;if(k>=.6)sg*=k;else wrap=true;}
       if(dr){x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.moveTo(X,Y);x.lineTo(X+w,Y);x.stroke();x.textBaseline="alphabetic";x.fillStyle=R.name;
         x.font=`500 ${s}px ${SF}`;LS(2.4*f*u);x.textAlign="left";x.fillText("ОТ МАСТЕРА:",X,Y+gap(40,f)+s);
-        x.font=`400 ${sg}px ${SG}`;LS(0);x.textAlign="right";x.fillText(fillT(d.signature),X+w,Y+gap(38,f)+sg*.82);zones.push({id:"signature",x:X+w*.4,y:Y+gap(18,f),w:w*.6,h:sg*1.3});}
-      return gap(38,f)+sg+gap(28,f);},
-    tagfoot:(X,Y,w,al,f,dr,rg)=>{const s=22*f*u;
+        if(!wrap){x.font=`400 ${sg}px ${SG}`;LS(0);x.textAlign="right";x.fillText(sig,X+w,Y+gap(38,f)+sg*.82);zones.push({id:"signature",x:X+w*.4,y:Y+gap(18,f),w:w*.6,h:sg*1.3});}}
+      if(wrap){const h=para(sig,{size:sg0*.8,weight:400,family:SG,color:R.name,lh:1.05,w,al:"left",x:X,y:Y+gap(40,f)+s+gap(16,f),f,dr,zone:"signature"});return gap(40,f)+s+gap(16,f)+h+gap(28,f);}
+      return gap(38,f)+sg0*f*u+gap(28,f);},    tagfoot:(X,Y,w,al,f,dr,rg)=>{const s=22*f*u;
       if(dr){x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.moveTo(X,Y);x.lineTo(X+w,Y);x.stroke();x.textBaseline="alphabetic";x.fillStyle=R.name;x.font=`500 ${s}px ${SF}`;LS(2.4*f*u);x.textAlign="left";x.fillText("ИЗГОТОВЛЕНО ВРУЧНУЮ",X,Y+gap(38,f)+s);}
       return gap(38,f)+s;},
     brand:(X,Y,w,al,f,dr,rg)=>{if(!d.showBrand||!d.brand)return 0;const size=26*f*u;x.font=`400 ${size}px ${SG}`;LS(.6*f*u);const tw=x.measureText(d.brand).width,fr=size*.62,tot=tw+fr*2.6;
@@ -2884,7 +2896,7 @@ async function drawCard(cv,o,d,opts){
         if(mode==="tall"){const sw=120*u;return {bg:()=>{frame();x.fillStyle=paint(0,0,0,H);x.fillRect(0,0,sw,H);scallopV(sw,0,H,14*u,stops?"#fff":base);brandTxt();},regions:[{x:sw+70*u,y:pg+50*u,w:W-sw-70*u-pg-30*u,h:H-2*pg-90*u,slots:["mark","title","rule","greet","order","sep","fields"],foot:["sign"],al:"left",mark:180,titleSize:135}]};}
         const sh=110*u;return {bg:()=>{frame();x.fillStyle=paint(0,0,W,0);x.fillRect(0,0,W,sh);scallop(0,sh,W,14*u,1,stops?"#fff":base);brandTxt();},regions:[{x:pg+30*u,y:sh+50*u,w:W*.42-pg,h:H-sh-90*u,slots:["mark","title","rule"],foot:["sign"],al:"left",mark:170,titleSize:110,signSize:64},{x:W*.50,y:sh+50*u,w:W*.5-pg-40*u,h:H-sh-90*u,slots:["greet","order","sep","fields"],al:"left"}]};}
     };
-    if(d.side==="back"&&two)return T.tag();
+    if(d.side==="back"&&two){if(d.tpl!=="tag")d=Object.assign({},d,{tagBg:false});return T.tag();}
     return (T[d.tpl]||T.classic)();
   })();
   if(d.tpl==="tag")lay.regions.forEach(rg=>{rg.tagType=true;});
@@ -2957,7 +2969,7 @@ function renderCardForm(){
   <section class="cgs cblock" data-cs="show">
     <h3 class="cbh">Что показать про заказ</h3>
     <label class="toggle"><input type="checkbox" data-tg="showDate"${d.showDate?" checked":""}>Дата заказа сверху</label>
-    <label class="toggle"><input type="checkbox" data-tg="showParts"${d.showParts?" checked":""}>Из чего состоит заказ</label>
+    <label class="toggle"><input type="checkbox" data-tg="showParts"${d.showParts?" checked":""}>Состав под названием (печать, вязание)</label>
     <label class="toggle"><input type="checkbox" data-tg="showPrice"${d.showPrice?" checked":""}>Сумма заказа</label>
   </section>
   <section class="cgs cblock" data-cs="extra">
