@@ -53,12 +53,12 @@ button,input,select,textarea{font-family:inherit}
 html{font-size:14px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);font-size:1rem;font-optical-sizing:auto;font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"zero" 1,"tnum" 1,"lnum" 1;-webkit-text-size-adjust:100%;
   }
-.wrap{max-width:1320px;margin:0 auto;padding:var(--s-9) var(--s-7) 110px}
+.wrap{max-width:1560px;margin:0 auto;padding:var(--s-9) var(--s-7) 110px}
 header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--s-6);margin-bottom:var(--s-8)}
 h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,4.6vw,56px);line-height:1.2;margin:0;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:clip;min-height:1.2em;padding-bottom:var(--s-1)}
 h1 em{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:normal;font-weight:400}
 .sub{color:var(--muted);max-width:380px;font-size:var(--t-md);line-height:1.5}
-.grid{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:var(--s-8);align-items:start}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) clamp(390px,26vw,470px);gap:var(--s-8);align-items:start}
 .panel{background:var(--card);border:1.5px solid var(--ink);border-radius:var(--r-lg);padding:var(--s-8) var(--s-8) var(--s-8);box-shadow:6px 6px 0 var(--shade);margin-bottom:var(--s-8)}
 .panel h2{font-family:var(--display);font-weight:400;font-size:28px;letter-spacing:0;line-height:1.1;letter-spacing:0;text-transform:none;margin:0 0 var(--s-7);display:flex;align-items:center;gap:var(--s-3);min-height:44px}
 .panel h2 .n{width:44px;height:44px;flex:none;display:block;margin:-6px 0 -6px -6px}
@@ -81,9 +81,9 @@ h1 em{background:var(--grad);-webkit-background-clip:text;background-clip:text;c
 .newprn .inp{flex:1 1 220px}
 .newprn .hint{flex-basis:100%;margin:0}
 .fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:var(--s-8) var(--s-8);--fcol:var(--s-8)}
-@media(min-width:601px){#pane-print .fields,#pane-knit .fields,#pane-ship .fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 label{display:block;font-size:var(--t-xs);font-weight:500;letter-spacing:var(--ls-small);color:var(--muted);margin-bottom:var(--s-1);line-height:1.3}
 .tp{grid-column:1/-1}.tpr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-5) var(--fcol,var(--s-5))}
+@media(min-width:601px){.tp{grid-column:span 2}}
 .toggle,.cinc{white-space:normal;overflow:visible}
 .inp{font-family:var(--ui);font-size:var(--t-xl);font-weight:400;display:flex;align-items:center;min-height:40px;border-bottom:1.5px solid var(--ink)}
 .fields>div{min-width:0}
@@ -316,7 +316,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .osearch{margin:0 0 var(--s-6)}
 .osearch .inp input{font-size:var(--t-lg)}
 .oempty .chip{margin-top:var(--s-4)}
-.dock{position:fixed;left:50%;bottom:18px;width:min(1392px,calc(100% - 24px));transform:translate(-50%,18px);opacity:0;pointer-events:none;transition:transform .22s ease,opacity .22s ease;z-index:30;display:flex;align-items:center;gap:var(--s-5);padding:var(--s-4) var(--s-4) var(--s-4) var(--s-7);background:var(--surf);color:var(--on-surf);border:1.5px solid var(--ink);border-radius:var(--r-lg);box-shadow:4px 4px 0 var(--accent)}
+.dock{position:fixed;left:50%;bottom:18px;width:min(1632px,calc(100% - 24px));transform:translate(-50%,18px);opacity:0;pointer-events:none;transition:transform .22s ease,opacity .22s ease;z-index:30;display:flex;align-items:center;gap:var(--s-5);padding:var(--s-4) var(--s-4) var(--s-4) var(--s-7);background:var(--surf);color:var(--on-surf);border:1.5px solid var(--ink);border-radius:var(--r-lg);box-shadow:4px 4px 0 var(--accent)}
 .dock.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 .dock .lbl{font-family:var(--ui);font-size:var(--t-micro);letter-spacing:var(--ls-over);text-transform:none;color:#bfb5a3}
 .dock .lbl{white-space:nowrap}
@@ -359,6 +359,7 @@ button[aria-busy="true"]{cursor:progress;animation:blink 1s ease-in-out infinite
 .gt td:first-child,.gt th:first-child{padding-left:0}
 .gt td:first-child{font-weight:700;white-space:nowrap}
 .gt tbody tr:last-child td{border-bottom:0}
+.wtab4{table-layout:fixed;width:100%}.wtab4 th:nth-child(1){width:34%}.wtab4 th:nth-child(2){width:26%}.wtab4 th:nth-child(3){width:20%}.wtab4 th:nth-child(4){width:20%}
 .wtab{table-layout:fixed;width:100%}.wtab th:nth-child(1){width:31%}.wtab th:nth-child(2){width:27%}.wtab th:nth-child(3){width:12%}.wtab th:nth-child(4){width:30%}
 .fillres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-4);margin:var(--s-5) 0 var(--s-3)}
 .fillres>div{padding:var(--s-4);background:var(--tint);border-radius:var(--r-sm)}
@@ -416,7 +417,8 @@ html{scrollbar-gutter:stable}
 .mbox.wide{width:min(1240px,100%)}
 .mhead{display:flex;justify-content:space-between;align-items:flex-start;gap:var(--s-4);margin-bottom:var(--s-5)}
 .mhead h3{font-family:var(--serif);font-size:var(--t-3xl);line-height:1.1;margin:var(--s-1) 0 0;font-weight:600;overflow-wrap:anywhere}
-.mclose{margin-left:0}
+.mclose{margin-left:0;width:44px;height:44px}
+.mclose svg{width:16px;height:16px}
 .mfoot{display:flex;flex-wrap:wrap;gap:var(--s-5);margin-top:var(--s-7);padding-top:var(--s-6);border-top:1px dashed var(--line)}
 .mfoot .savebtn{margin-bottom:var(--s-2)}
 .mfoot .odel{margin-left:auto;border-color:transparent;color:var(--muted)}
@@ -437,8 +439,13 @@ html{scrollbar-gutter:stable}
 .cprev{position:sticky;top:var(--s-4)}
 #cardCanvas{width:100%;height:auto;border:1.5px solid var(--ink);display:block;background:var(--paper);aspect-ratio:1240/1754}
 .logos{display:grid;grid-template-columns:repeat(auto-fill,minmax(56px,1fr));gap:var(--s-2);max-height:252px;overflow:auto;padding:2px}
-.logos button{width:56px;height:56px;border:1.5px solid var(--ink);border-radius:var(--r-md);background:transparent;padding:var(--s-1);cursor:pointer}
-.logos button.on{background:var(--ink)}
+.logos button{width:56px;height:56px;border:1px solid var(--bd2);border-radius:var(--r-md);background:transparent;padding:var(--s-2);cursor:pointer}
+.logos button:hover{background:var(--tint2)}
+.logos button.on{background:var(--tint);border-color:var(--ink);box-shadow:0 0 0 1px var(--ink)}
+#cdLogos{gap:var(--s-3);padding:var(--s-1)}
+#cdLogos+button{margin-top:var(--s-5)}
+:root[data-theme="dark"] .logos img[src*="/line/"]{filter:invert(1)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) .logos img[src*="/line/"]{filter:invert(1)}}
 .logos img{width:100%;height:100%;object-fit:contain;display:block}
 .inp.ta{align-items:stretch;min-height:0}
 .inp textarea{flex:1;min-width:0;border:0;background:transparent;font-family:var(--text);font-size:var(--t-lg);line-height:1.5;padding:var(--s-2) 0;color:var(--ink);outline:none;resize:vertical;min-height:120px}
@@ -846,7 +853,7 @@ html[data-scheme="rainbow"]{--gline:linear-gradient(90deg,var(--g1),var(--g2),va
 .cring-d{margin-top:var(--s-4)}.cring-d summary{cursor:pointer;color:var(--muted);font-size:var(--t-sm)}
 .cr-wrap{margin-top:var(--s-3)}
 .cprev{position:sticky;top:0;display:flex;flex-direction:column;gap:var(--s-3);min-width:0}
-.pvbar{display:flex;gap:var(--s-2);flex-wrap:wrap}
+.pvbar{display:flex;gap:var(--s-2);flex-wrap:wrap;padding:var(--s-1) var(--s-1) var(--s-2)}
 .pvbar .chip[aria-pressed="true"]{background:var(--ink);color:var(--card);border-color:var(--ink)}
 .pvwrap{position:relative;margin:0 auto;max-width:100%;max-height:calc(100dvh - 250px);width:fit-content}
 .pvwrap #cardCanvas{display:block;width:auto;height:auto;max-width:100%;max-height:calc(100dvh - 250px);aspect-ratio:auto;border:0;box-shadow:var(--lift);background:#fffaf0}
@@ -871,8 +878,13 @@ html[data-grad] .inp:focus-within{border-color:transparent}
 .cdbox .cdfoot{flex:none;margin-top:var(--s-4)}
 .cgs .cgl{font-weight:600;font-size:var(--t-md);margin:var(--s-7) 0 var(--s-3)}.cgs>.cgl:first-child{margin-top:0}
 /* Конструктор открытки: раздельные блоки, как в калькуляторе; полосы прокрутки не показываем */
-.cblock{background:var(--card);border:1px solid var(--bd);border-radius:var(--r-lg);padding:var(--s-5);margin:0 0 var(--s-4)}
-.cblock .cbh{font-family:var(--text);font-size:var(--t-lg);font-weight:600;letter-spacing:-.01em;line-height:1.3;margin:0 0 var(--s-4)}
+.cdbox{background:var(--paper)}
+.cblock,.cdbox .cprev{background:var(--card);border:1px solid var(--bd);border-radius:var(--r-lg);box-shadow:var(--lift);padding:var(--s-6);margin:0 0 var(--s-5)}
+.cdbox .cprev{margin-bottom:0}
+.cblock .cbh{font-family:var(--display);font-weight:400;font-size:26px;letter-spacing:0;line-height:1.1;margin:0 0 var(--s-5)}
+.cfield{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0 0 var(--s-5);margin:0 0 var(--s-5)}
+.cfield:last-of-type{margin-bottom:var(--s-4)}
+.pvsides{display:inline-flex;gap:var(--s-2);margin-left:var(--s-2)}
 .cblock .cbh+.cgl{margin-top:0}
 #cdTabs,.ctabs{display:none}
 .cform,.logos,.cprev,.mbox{scrollbar-width:none}
@@ -1286,6 +1298,7 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
     <div class="gsgrp"><span class="gsglbl">Пластик</span><div class="gsbtns"><button type="button" class="chip on" data-seg="mat" role="tab">Материалы</button><button type="button" class="chip" data-seg="add" role="tab">Добавки</button><button type="button" class="chip" data-seg="dry" role="tab">Сушка</button></div></div>
     <div class="gsgrp"><span class="gsglbl">Печать</span><div class="gsbtns"><button type="button" class="chip" data-seg="set" role="tab">Настройки</button><button type="button" class="chip" data-seg="first" role="tab">Первая печать</button><button type="button" class="chip" data-seg="wt" role="tab">Вес и заполнение</button><button type="button" class="chip" data-seg="pre" role="tab">Как избежать брака</button><button type="button" class="chip" data-seg="prob" role="tab">Проблемы</button></div></div>
     <div class="gsgrp"><span class="gsglbl">Принтер</span><div class="gsbtns"><button type="button" class="chip" data-seg="prn" role="tab">Принтеры</button><button type="button" class="chip" data-seg="serv" role="tab">Обслуживание</button></div></div>
+    <div class="gsgrp"><span class="gsglbl">Вязание</span><div class="gsbtns"><button type="button" class="chip" data-seg="kny" role="tab">Пряжа</button><button type="button" class="chip" data-seg="knt" role="tab">Крючки и приёмы</button><button type="button" class="chip" data-seg="knc" role="tab">Расход и время</button><button type="button" class="chip" data-seg="knq" role="tab">Брак и уход</button><button type="button" class="chip" data-seg="knp" role="tab">Схемы</button></div></div>
     <div class="gsgrp"><span class="gsglbl">Модели</span><div class="gsbtns"><button type="button" class="chip" data-seg="mod" role="tab">Модели и лицензии</button><button type="button" class="chip" data-seg="cad" role="tab">Моделирование и ИИ</button></div></div>
   </div>
   <section class="panel gseg" data-seg="mat">
@@ -1537,11 +1550,123 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
     <p class="gnote">Данные с официальной страницы P1S и из вики Bambu Lab, 30.11.2026. Углепластики и стеклопластики (CF, GF) сильно стачивают сопло: для них нужно закалённое.</p>
     <p class="gnote">Другие принтеры появятся здесь отдельными карточками: у каждого свои область печати, температуры и совместимость пластиков.</p>
   </section>
+  <section class="panel gseg" data-seg="kny">
+    <h2><span class="n"><img src="icons/yarn.png?v=9" alt="" width="44" height="44"></span>Пряжа: что выбрать</h2>
+    <p class="gnote" style="margin-top:0">Пряжу выбирай под изделие: игрушкам нужна форма, вещам на тело мягкость и тепло. Названия ниже совпадают с пресетами в калькуляторе на вкладке «Вязание».</p>
+    <div class="tscroll"><table class="gt"><thead><tr><th>Пряжа</th><th>Для чего</th><th>Плюсы</th><th>Минусы</th><th>Данные</th></tr></thead><tbody>
+      <tr><td>Хлопок</td><td>игрушки, корзинки, салфетки, летние вещи</td><td>держит форму, петли ровные, хорошо стирается</td><td>не тянется, рука устаёт; тяжелеет от воды; нить может расслаиваться</td><td><span class="tg a">среднее</span></td></tr>
+      <tr><td>Акрил</td><td>игрушки, пледы, недорогие вещи</td><td>недорогой, много цветов, лёгкий, стирается без хлопот</td><td>электризуется, образует катышки; плавится от горячего утюга</td><td><span class="tg a">среднее</span></td></tr>
+      <tr><td>Меринос</td><td>шапки, шарфы, детские вещи</td><td>мягкий, тёплый, упругий</td><td>дороже; садится при неправильной стирке; нужен деликатный уход</td><td><span class="tg a">среднее</span></td></tr>
+      <tr><td>Плюшевая</td><td>мягкие игрушки, пледы</td><td>очень мягкая, крупные петли вяжутся быстро</td><td>петли плохо видны; сложно распускать; нужен опыт</td><td><span class="tg a">среднее</span></td></tr>
+      <tr><td>Мохер</td><td>воздушные шарфы и свитера</td><td>лёгкий, с пушистым ореолом</td><td>трудно распускать; линяет; дорогой; может вызывать аллергию</td><td><span class="tg a">среднее</span></td></tr>
+    </tbody></table></div>
+    <ul class="gtips"><li>Бери пряжу одной партии: у разных партий оттенок чуть отличается, и на готовой вещи это видно.</li><li>Покупай с запасом на один моток: докупить ту же партию потом бывает невозможно.</li><li>На этикетке смотри метраж и вес мотка: их вводят в калькулятор на вкладке «Вязание».</li><li>Сначала свяжи образец и постирай его так, как будет стирать покупатель: так видно усадку и линьку до начала работы.</li></ul>
+    <p class="gnote">Описания типичные для таких волокон, у конкретной пряжи свойства зависят от состава и производителя: смотри этикетку.</p>
+  </section>
+  <section class="panel gseg" data-seg="knt">
+    <h2><span class="n"><img src="icons/pencil.png?v=9" alt="" width="44" height="44"></span>Крючки, спицы и приёмы</h2>
+    <h3 class="gh">Какой крючок или спицы к какой пряжи</h3>
+    <div class="tscroll"><table class="gt wtab4"><thead><tr><th>Категория пряжи</th><th>Метраж на 100 г</th><th>Крючок, мм</th><th>Спицы, мм</th></tr></thead><tbody>
+      <tr><td>Кружевная (0)</td><td>около 400–800 м</td><td>1,6–2,25</td><td>1,5–2,25</td></tr>
+      <tr><td>Носочная, тонкая (1)</td><td>около 350–450 м</td><td>2,25–3,5</td><td>2,25–3,25</td></tr>
+      <tr><td>Лёгкая, спорт (2)</td><td>около 250–350 м</td><td>3,5–4,5</td><td>3,25–3,75</td></tr>
+      <tr><td>Средняя, DK (3)</td><td>около 200–280 м</td><td>4,5–5,5</td><td>3,75–4,5</td></tr>
+      <tr><td>Плотная, worsted (4)</td><td>около 150–220 м</td><td>5,5–6,5</td><td>4,5–5,5</td></tr>
+      <tr><td>Толстая (5)</td><td>около 100–150 м</td><td>6,5–9</td><td>5,5–8</td></tr>
+      <tr><td>Очень толстая (6)</td><td>около 50–100 м</td><td>9–15</td><td>8–12,75</td></tr>
+    </tbody></table></div>
+    <p class="hint est" data-dismiss="est-hooks"><span><b>Это ориентиры.</b> Категории и диапазоны крючков взяты по стандарту Craft Yarn Council, но они лишь рекомендация. Метраж на 100 г указан грубо по рынку и сильно зависит от состава. Для своей пряжи смотри этикетку и свяжи образец.</span></p>
+    <ul class="gtips"><li>Для игрушек (амигуруми) обычно берут крючок на 0,5–1 мм меньше рекомендованного, чтобы набивка не просвечивала сквозь петли. Это принятая практика мастериц, не правило.</li><li>Держи рядом образец 10 × 10 см каждого проекта: по нему считают расход и проверяют усадку после стирки.</li></ul>
+    <h3 class="gh">Основные приёмы</h3>
+    <div class="tscroll"><table class="gt"><thead><tr><th>Приём</th><th>Что это</th><th>Где нужен</th></tr></thead><tbody>
+      <tr><td>Воздушная петля</td><td>базовая цепочка из петель, с неё начинается ряд или основа изделия</td><td>всё вязание крючком</td></tr>
+      <tr><td>Магическое кольцо</td><td>затягивающийся стартовый узел, без отверстия в центре</td><td>игрушки, круглые детали</td></tr>
+      <tr><td>Столбик без накида</td><td>самый плотный и простой столбик</td><td>игрушки, корзинки, плотное полотно</td></tr>
+      <tr><td>Столбик с накидом</td><td>выше и свободнее столбика без накида</td><td>одежда, пледы, быстрые работы</td></tr>
+      <tr><td>Прибавка</td><td>две петли в одну: полотно или деталь расширяются</td><td>объём, круг, форма игрушки</td></tr>
+      <tr><td>Убавка</td><td>две петли в одну с сокращением: деталь сужается</td><td>верх головы, носок, лапа игрушки</td></tr>
+      <tr><td>Соединительный столбик</td><td>короткая петля для соединения рядов и закрепления нити</td><td>замкнутые круги, окончание работы</td></tr>
+    </tbody></table></div>
+  </section>
+  <section class="panel gseg" data-seg="knc">
+    <h2><span class="n"><img src="icons/clock.png?v=9" alt="" width="44" height="44"></span>Расход пряжи и время</h2>
+    <p class="gnote" style="margin-top:0">Расход зависит от пряжи, крючка и плотности вашей вязки, поэтому надёжнее считать его по своему образцу.</p>
+    <h3 class="gh">Как посчитать самому</h3>
+    <ol class="gl">
+      <li><b>Свяжи образец 10 × 10 см</b> той пряжей и тем крючком, которым будешь работать.</li>
+      <li><b>Взвесь образец или посчитай длину нити</b>, которая на него ушла: распусти и измерь.</li>
+      <li><b>Умножь на площадь изделия.</b> Расход = площадь изделия, делённая на 100 см², умноженная на расход образца. Для объёмных деталей считай площадь поверхности.</li>
+      <li><b>Добавь запас 10–15%</b> на швы, закрепление нитей и пробные ряды.</li>
+    </ol>
+    <h3 class="gh">Прикидки по готовым изделиям</h3>
+    <div class="tscroll"><table class="gt"><thead><tr><th>Изделие</th><th>Размер</th><th>Пряжа (хлопок, средняя)</th><th>Время работы</th></tr></thead><tbody>
+      <tr><td>Игрушка малая</td><td>высота 10–12 см</td><td>около 60–100 м</td><td>2–5 часов</td></tr>
+      <tr><td>Игрушка средняя</td><td>высота 20–25 см</td><td>около 150–300 м</td><td>6–12 часов</td></tr>
+      <tr><td>Игрушка большая</td><td>высота 35–40 см</td><td>около 350–600 м</td><td>15–30 часов</td></tr>
+      <tr><td>Шапка взрослая</td><td>обхват 54–58 см</td><td>около 150–250 м</td><td>3–6 часов</td></tr>
+      <tr><td>Шарф</td><td>20 × 150 см</td><td>около 250–400 м</td><td>6–12 часов</td></tr>
+      <tr><td>Плед</td><td>100 × 130 см</td><td>около 1000–1800 м</td><td>25–60 часов</td></tr>
+    </tbody></table></div>
+    <p class="hint est" data-dismiss="est-knit-usage"><span><b>Это прикидки, а не замеры.</b> Цифры взяты по порядку величин для средней пряжи и среднего темпа работы. У опытной мастерицы время может быть вдвое меньше. Свои значения замеряй по таймеру на двух-трёх изделиях и вноси в калькулятор.</span></p>
+    <ul class="gtips"><li>В цене вязания время обычно главная статья: считай его по реальной работе, а не по ощущениям.</li><li>Засекай только вязание: распускание и переделки в нормальной цене тоже есть, но их долю считай отдельно.</li></ul>
+  </section>
+  <section class="panel gseg" data-seg="knq">
+    <h2><span class="n"><img src="icons/shield.png?v=10" alt="" width="44" height="44"></span>Брак, безопасность и уход</h2>
+    <h3 class="gh">Что чаще всего идёт не так</h3>
+    <div class="tscroll"><table class="gt"><thead><tr><th>Что видно</th><th>Почему так</th><th>Как исправить</th></tr></thead><tbody>
+      <tr><td>Края неровные, полотно «ведёт»</td><td>лишние или пропущенные петли в ряду</td><td>считай петли в конце каждого ряда; отмечай первую петлю маркером</td></tr>
+      <tr><td>Через петли виден наполнитель</td><td>крючок слишком крупный или вязка слабая</td><td>возьми крючок на 0,5–1 мм меньше и вяжи плотнее</td></tr>
+      <tr><td>Деталь растянулась или перекосилась</td><td>разное натяжение нити, неравномерная набивка</td><td>держи нить одинаково; набивай небольшими порциями, формируя деталь</td></tr>
+      <tr><td>Оттенок в одном изделии разный</td><td>мотки из разных партий</td><td>бери одну партию; при смене мотка чередуй нити на стыке</td></tr>
+      <tr><td>Узлы и торчащие кончики</td><td>нить завязана узлом, а не спрятана</td><td>закрепляй нить вязаным способом и прячи кончик в толщу полотна</td></tr>
+      <tr><td>Изделие село после стирки</td><td>усадка шерсти или хлопка</td><td>перед работой постирай образец; в описании пиши режим стирки</td></tr>
+    </tbody></table></div>
+    <h3 class="gh">Безопасность игрушек</h3>
+    <ul class="gl">
+      <li><b>Мелкие детали опасны для детей до трёх лет:</b> глаза, носы, пуговицы, бусины. Для малышей делай детали вышитыми или вязаными и пришивай намертво.</li>
+      <li><b>Проверь крепление:</b> потяни каждую деталь с усилием. Деталь не должна отрываться.</li>
+      <li><b>Требования к продаже игрушек зависят от страны.</b> В США действует правило о мелких деталях (CPSC), в России и странах ЕАЭС есть технический регламент о безопасности игрушек: перед продажей игрушек детям уточни актуальные требования и маркировку.</li>
+    </ul>
+    <p class="hint est" data-dismiss="est-toy-law"><span><b>Это справочная заметка, а не юридическая консультация.</b> Правила меняются, проверь их на официальных страницах до продажи детских изделий.</span></p>
+    <h3 class="gh">Как ухаживать за вязаным</h3>
+    <div class="tscroll"><table class="gt"><thead><tr><th>Материал</th><th>Стирка</th><th>Сушка</th></tr></thead><tbody>
+      <tr><td>Хлопок</td><td>вручную или деликатный режим, 30–40 °C</td><td>разложить горизонтально, не вешать мокрым</td></tr>
+      <tr><td>Акрил</td><td>30 °C, деликатный режим</td><td>разложить, не гладить горячим утюгом</td></tr>
+      <tr><td>Шерсть и меринос</td><td>вручную в прохладной воде, без отжима и трения</td><td>разложить на полотенце, придать форму</td></tr>
+      <tr><td>Мохер и плюш</td><td>только вручную, мягко</td><td>разложить, расчесать мягкой щёткой</td></tr>
+    </tbody></table></div>
+    <p class="gnote">Режимы общие: у конкретной пряжи они могут отличаться, ориентируйся на этикетку мотка.</p>
+  </section>
+  <section class="panel gseg" data-seg="knp">
+    <h2><span class="n"><img src="icons/book.png?v=9" alt="" width="44" height="44"></span>Схемы и выкройки</h2>
+    <h3 class="gh">Где брать схемы</h3>
+    <ul class="gl">
+      <li><b>Каталоги авторских схем:</b> крупные площадки с описаниями и схемами от авторов (например, Ravelry, Etsy). Платные и бесплатные.</li>
+      <li><b>Сообщества и видеоуроки:</b> тематические группы и каналы с пошаговыми разборами. Условия использования указаны у автора.</li>
+      <li><b>Свои схемы:</b> записывай количество петель в каждом ряду, размер крючка, пряжу и вес готового изделия: это и схема, и основа для расчёта цены.</li>
+    </ul>
+    <h3 class="gh">Что можно делать со схемой</h3>
+    <div class="tscroll"><table class="gt"><thead><tr><th>Ситуация</th><th>Что обычно разрешено</th></tr></thead><tbody>
+      <tr><td>Связать изделие для себя или в подарок</td><td>разрешено почти всегда</td></tr>
+      <tr><td>Продавать готовые изделия</td><td>зависит от автора: часть разрешает с указанием автора, часть запрещает; читай условия схемы</td></tr>
+      <tr><td>Продавать или раздавать саму схему и файл</td><td>запрещено без отдельного права; чаще всего нельзя вообще</td></tr>
+      <tr><td>Изделия по чужим персонажам и брендам</td><td>права на персонажа остаются у правообладателя, даже если схема бесплатная</td></tr>
+    </tbody></table></div>
+    <h3 class="gh">Как читать схему</h3>
+    <ul class="gl">
+      <li><b>Сначала прочитай описание целиком:</b> размер, пряжа, крючок, плотность вязки, термины.</li>
+      <li><b>Следи, какая система терминов:</b> в американских и британских схемах названия столбиков различаются, и это частый источник ошибок. Американский single crochet соответствует британскому double crochet и русскому столбику без накида.</li>
+      <li><b>Повторы</b> в схеме показывают скобками или звёздочками: выполняй их столько раз, сколько указано.</li>
+      <li><b>Считай петли в конце ряда:</b> число в скобках в конце строки обычно подсказывает, сколько петель должно получиться.</li>
+    </ul>
+    <p class="gnote">Условия использования схем меняются от автора к автору, поэтому общая таблица даёт ориентир: перед продажей изделий открой условия именно этой схемы.</p>
+  </section>
   <section class="panel gsrc">
     <ul class="gl src">
       <li>Страница P1S на bambulab.com и вики Bambu Lab (параметры принтера, таблица материалов, тепловая ползучесть, сушка, обслуживание P1, смазка ходовых винтов)</li>
       <li>Открытые справочники сообщества Bambu: Siraya Tech, 3DPrintForge, вики Polymaker</li>
       <li>Общие справочники по материалам: 3D Скилл, 3DTool, inner.su</li>
+      <li>Вязание: стандарт Craft Yarn Council (категории пряжи и ориентиры по крючкам), правила CPSC о мелких деталях в детских товарах, практика мастериц</li>
       <li>Условия площадок моделей и ИИ-сервисов: блог Bambu Lab (Commercial License Membership), справка Thangs, документация Meshy, обзоры CAD-программ</li>
     </ul>
     <p class="gnote">Проверено 30.11.2026. Страницы вики Bambu Lab не открываются для автоматического чтения, поэтому часть значений помечена «среднее» или «сообщество»: перед важной печатью сверьтесь с профилем пластика в Bambu Studio.</p>
@@ -1672,7 +1797,7 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
         <div class="cform" id="cdForm"></div>
       </div>
       <div class="cprev">
-        <div class="pvbar"><button type="button" class="chip" id="pvReal" aria-pressed="false">Натуральная величина</button><button type="button" class="chip" id="pvSafe" aria-pressed="false">Поля печати</button></div>
+        <div class="pvbar"><button type="button" class="chip" id="pvReal" aria-pressed="false">Натуральная величина</button><button type="button" class="chip" id="pvSafe" aria-pressed="false">Поля печати</button><span class="pvsides" id="pvSides" hidden><button type="button" class="chip on" data-side="front" aria-pressed="true">Лицо</button><button type="button" class="chip" data-side="back" aria-pressed="false">Оборот</button></span></div>
         <div class="pvwrap" id="pvWrap"><canvas id="cardCanvas" aria-label="Предпросмотр открытки"></canvas><div class="pvov" id="pvOv"></div><div class="pvguide" id="pvGuide" hidden></div></div>
         <p class="gnote" id="cdWarn" hidden></p>
       </div>
@@ -2638,36 +2763,38 @@ async function drawCard(cv,o,d,opts){
     greet:(X,Y,w,al,f,dr,rg)=>para(fillT(d.greeting),{size:rg.greetSize||37,color:R.body,lh:1.58,ls:.1,w:al==="center"?w-60*u:w,x:al==="center"?X+30*u:X,al,y:Y,f,dr,zone:"greeting"})+gap(56,f),
     sep:(X,Y,w,al,f,dr,rg)=>{if(dr){x.strokeStyle=R.line;x.lineWidth=2*u;x.beginPath();x.moveTo(X,Y+gap(14,f));x.lineTo(X+w,Y+gap(14,f));x.stroke();}return gap(46,f);},
     order:(X,Y,w,al,f,dr,rg)=>{let y=Y;
-      y+=para("ВАШ ЗАКАЗ",{size:21,weight:500,color:R.label,ls:5.5,w,al,x:X,y,f,dr})+gap(8,f);
-      y+=para(o.name||"",{size:62,weight:600,color:R.name,lh:1.15,ls:-1,w,al,x:X,y,f,dr,zone:"order"});
+      y+=para("ВАШ ЗАКАЗ",{size:21,weight:500,color:R.label,ls:rg.tagType?2.4:5.5,w,al,x:X,y,f,dr})+gap(8,f);
+      y+=para(o.name||"",{size:rg.tagType?54:62,weight:rg.tagType?500:600,color:R.name,lh:1.15,ls:rg.tagType?-.4:-1,w,al,x:X,y,f,dr,zone:"order"});
       const ps=d.showParts?PARTS.filter(([kk])=>o.parts&&o.parts[kk]&&(o.parts[kk][0]||o.parts[kk][1])).map(p=>p[1].toLowerCase()):[];
-      if(ps.length)y+=para(ps.join(", "),{size:34,color:R.meta,lh:1.5,w,al,x:X,y,f,dr});
-      if(d.showPrice)y+=gap(14,f)+para("Сумма заказа: "+fmt(o.sale)+" ₽",{size:44,weight:600,color:R.price,w,al,x:X,y:y+gap(14,f),f,dr});
+      if(ps.length)y+=para(ps.join(", "),{size:rg.tagType?30:34,color:R.meta,lh:1.5,w,al,x:X,y,f,dr});
+      if(d.showPrice)y+=gap(14,f)+para("Сумма заказа: "+fmt(o.sale)+" ₽",{size:rg.tagType?30:44,weight:rg.tagType?500:600,color:R.price,w,al,x:X,y:y+gap(14,f),f,dr});
       return y-Y+gap(46,f);},
     fields:(X,Y,w,al,f,dr,rg)=>{let y=Y;(d.fields||[]).forEach((fl,i)=>{if(!(fl.t&&fl.t.trim()))return;
-      y+=para((fl.l||"").toUpperCase(),{size:21,weight:600,color:R.fieldLabel,ls:5,w,al:"left",x:X,y,f,dr})+gap(10,f);
+      y+=para((fl.l||"").toUpperCase(),{size:21,weight:rg.tagType?500:600,color:R.fieldLabel,ls:rg.tagType?2.4:5,w,al:"left",x:X,y,f,dr})+gap(10,f);
       y+=para(fillT(fl.t),{size:33,color:R.body,lh:1.55,ls:.05,w,al:"left",x:X,y,f,dr,zone:"field"+i})+gap(30,f);});return y-Y;},
     sign:(X,Y,w,al,f,dr,rg)=>para(fillT(d.signature).toUpperCase(),{size:rg.signSize||96,family:SG,color:R.signature,ls:-1,lh:.95,w,al,x:X,y:Y,f,dr,zone:"signature"})+gap(24,f),
-    tagbrand:(X,Y,w,al,f,dr,rg)=>{const sz=30*f*u,ruleY=sz+gap(22,f);
+    tagsp1:(X,Y,w,al,f,dr,rg)=>(rg.slack||0)*.382,
+    tagsp2:(X,Y,w,al,f,dr,rg)=>(rg.slack||0)*.618,
+    tagbrand:(X,Y,w,al,f,dr,rg)=>{const sz=(nar?34:30)*f*u,ruleY=sz+gap(22,f);
       if(dr){x.textBaseline="alphabetic";x.fillStyle=R.name;x.font=`600 ${sz}px ${SF}`;LS(2.4*f*u);x.textAlign="left";x.fillText((d.showBrand&&d.brand?d.brand:"").toUpperCase(),X,Y+sz);
         x.font=`500 ${21*f*u}px ${SF}`;LS(2.4*f*u);x.textAlign="right";x.fillText((nar?`№ ${num}`:`№ ${num}${d.showDate?"  ·  "+dfmt(o.date):""}`).toUpperCase(),X+w,Y+sz);
         x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.moveTo(X,Y+ruleY);x.lineTo(X+w,Y+ruleY);x.stroke();zones.push({id:"brand",x:X,y:Y,w:w/2,h:sz*1.3});}
       return ruleY+gap(46,f);},
     tagrow:(X,Y,w,al,f,dr,rg)=>{const NM={print:"Печать",knit:"Вязание",ship:"Упаковка"},items=PARTS.map(p=>[NM[p[0]]||p[1],!!(o.parts&&o.parts[p[0]]&&(o.parts[p[0]][0]||o.parts[p[0]][1]))]);
-      const r=15*f*u,lab=19*f*u,top=gap(30,f),colw=w/items.length;
+      const r=15*f*u,lab=(nar?23:19)*f*u,top=gap(40,f),colw=w/items.length;
       if(dr){x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.moveTo(X,Y);x.lineTo(X+w,Y);x.stroke();
         items.forEach(([t,on],i)=>{const cx=X+colw*(i+.5),cy=Y+top+r;x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.stroke();
           if(on){const k=r*.52;x.lineWidth=2.6*u;x.beginPath();x.moveTo(cx-k,cy-k);x.lineTo(cx+k,cy+k);x.moveTo(cx+k,cy-k);x.lineTo(cx-k,cy+k);x.stroke();}
           x.fillStyle=R.name;x.font=`500 ${lab}px ${SF}`;LS(2*f*u);x.textAlign="center";x.textBaseline="alphabetic";x.fillText(t.toUpperCase(),cx,cy+r+lab*1.9);});}
-      return top+r*2+lab*2.9+gap(18,f);},
-    tagsign:(X,Y,w,al,f,dr,rg)=>{const s=21*f*u,sg=(rg.signSize||58)*f*u;
+      return top+r*2+lab*2.9+gap(26,f);},
+    tagsign:(X,Y,w,al,f,dr,rg)=>{const s=(nar?24:21)*f*u,sg=(rg.signSize||58)*f*u;
       if(dr){x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.moveTo(X,Y);x.lineTo(X+w,Y);x.stroke();x.textBaseline="alphabetic";x.fillStyle=R.name;
-        x.font=`500 ${s}px ${SF}`;LS(2.4*f*u);x.textAlign="left";x.fillText("ОТ МАСТЕРА:",X,Y+gap(32,f)+s);
-        x.font=`400 ${sg}px ${SG}`;LS(0);x.textAlign="right";x.fillText(fillT(d.signature),X+w,Y+gap(30,f)+sg*.82);zones.push({id:"signature",x:X+w*.4,y:Y+gap(18,f),w:w*.6,h:sg*1.3});}
-      return gap(30,f)+sg+gap(20,f);},
-    tagfoot:(X,Y,w,al,f,dr,rg)=>{const s=19*f*u;
-      if(dr){x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.moveTo(X,Y);x.lineTo(X+w,Y);x.stroke();x.textBaseline="alphabetic";x.fillStyle=R.name;x.font=`500 ${s}px ${SF}`;LS(2.4*f*u);x.textAlign="left";x.fillText("ИЗГОТОВЛЕНО ВРУЧНУЮ",X,Y+gap(30,f)+s);}
-      return gap(30,f)+s;},
+        x.font=`500 ${s}px ${SF}`;LS(2.4*f*u);x.textAlign="left";x.fillText("ОТ МАСТЕРА:",X,Y+gap(40,f)+s);
+        x.font=`400 ${sg}px ${SG}`;LS(0);x.textAlign="right";x.fillText(fillT(d.signature),X+w,Y+gap(38,f)+sg*.82);zones.push({id:"signature",x:X+w*.4,y:Y+gap(18,f),w:w*.6,h:sg*1.3});}
+      return gap(38,f)+sg+gap(28,f);},
+    tagfoot:(X,Y,w,al,f,dr,rg)=>{const s=(nar?22:19)*f*u;
+      if(dr){x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.moveTo(X,Y);x.lineTo(X+w,Y);x.stroke();x.textBaseline="alphabetic";x.fillStyle=R.name;x.font=`500 ${s}px ${SF}`;LS(2.4*f*u);x.textAlign="left";x.fillText("ИЗГОТОВЛЕНО ВРУЧНУЮ",X,Y+gap(38,f)+s);}
+      return gap(38,f)+s;},
     brand:(X,Y,w,al,f,dr,rg)=>{if(!d.showBrand||!d.brand)return 0;const size=26*f*u;x.font=`500 ${size}px ${SF}`;LS(2.4*f*u);const tw=x.measureText(d.brand).width,fr=size*.62,tot=tw+fr*2.6;
       if(dr){const sx=al==="center"?X+w/2-tot/2:X;x.fillStyle=rg.onDark?"#fff":R.brand;x.textAlign="left";x.textBaseline="alphabetic";x.fillText(d.brand,sx,Y+size*.95);
         const layer=x;flowerPath(layer,sx+tw+fr*1.5,Y+size*.55,fr,rg.onDark?"#fff":R.brand);zones.push({id:"brand",x:sx,y:Y,w:tot,h:size*1.2});}
@@ -2684,9 +2811,20 @@ async function drawCard(cv,o,d,opts){
     const frame=()=>{x.fillStyle=R.page;x.fillRect(0,0,W,H);};
     const T={
       tag:()=>{
-        const tint=mix(base,"#fffaf0",.8),hole=(hx,hy)=>{x.fillStyle="#fffaf0";x.beginPath();x.arc(hx,hy,17*u,0,Math.PI*2);x.fill();x.strokeStyle=R.name;x.lineWidth=2*u;x.stroke();};
-        if(mode==="tall")return {bg:()=>{x.fillStyle=tint;x.fillRect(0,0,W,H);hole(W/2,pg*.95);},regions:[{x:pg+54*u,y:pg*.95+64*u,w:W-2*(pg+54*u),h:H-pg*.95-64*u-pg-10*u,slots:(nar&&H<1500)?["tagbrand","mark","title","order"]:W>1100?["tagbrand","mark","title","order","greet","fields"]:["tagbrand","mark","title","order","greet"],foot:["tagrow","tagsign","tagfoot"],al:"center",mark:nar?230:300,titleSize:nar?96:112,signSize:nar?50:58,greetSize:33}]};
-        const cx=W*.46;return {bg:()=>{x.fillStyle=tint;x.fillRect(0,0,W,H);hole(pg*.8,H/2);x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.moveTo(cx,pg+30*u);x.lineTo(cx,H-pg-30*u);x.stroke();},regions:[{x:pg+60*u,y:pg+40*u,w:cx-pg-100*u,h:H-2*pg-70*u,slots:["tagbrand","mark","title"],foot:["tagfoot"],al:"center",mark:230,titleSize:96},{x:cx+44*u,y:pg+40*u,w:W-cx-pg-90*u,h:H-2*pg-70*u,slots:["greet","order","fields"],foot:["tagrow","tagsign"],al:"left",greetSize:33,signSize:52}]};},
+        R.fieldLabel=R.name;R.price=R.name;R.meta=muted;
+        const safePx=5*PXMM,hY=Math.max(pg*.95,safePx+27*u),hX=Math.max(pg*.8,safePx+27*u);
+        const back=d.side==="back",tint=mix(base,"#fffaf0",.8),hole=(hx,hy)=>{x.fillStyle="#fffaf0";x.beginPath();x.arc(hx,hy,17*u,0,Math.PI*2);x.fill();x.strokeStyle=R.name;x.lineWidth=2*u;x.stroke();};
+        const paintBg=()=>{x.fillStyle=tint;x.fillRect(0,0,W,H);};
+        if(mode==="tall"){
+          const reg={x:pg+54*u,y:hY+64*u,w:W-2*(pg+54*u),h:H-hY-64*u-pg-10*u},bg=()=>{paintBg();hole(W/2,hY);};
+          if(!back)return {bg,regions:[Object.assign({},reg,{golden:true,slots:["tagbrand","tagsp1","mark","title","order","tagsp2"],foot:["tagrow","tagsign","tagfoot"],al:"center",mark:Math.round(reg.w/u*.42),titleSize:nar?96:112,signSize:nar?50:58})]};
+          return {bg,regions:[Object.assign({},reg,{slots:["tagbrand","tagsp1","greet","sep","fields"],golden:true,foot:["tagfoot"],al:"left",greetSize:nar?40:46})]};
+        }
+        const cx=W*.46,bgw=()=>{paintBg();hole(hX,H/2);x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.moveTo(cx,pg+30*u);x.lineTo(cx,H-pg-30*u);x.stroke();};
+        const lx=Math.max(pg+60*u,hX+55*u),L={x:lx,y:pg+40*u,w:cx-lx-40*u,h:H-2*pg-70*u},Rr={x:cx+44*u,y:pg+40*u,w:W-cx-pg-90*u,h:H-2*pg-70*u};
+        if(!back)return {bg:bgw,regions:[Object.assign({},L,{golden:true,slots:["tagbrand","tagsp1","mark","title","tagsp2"],foot:["tagfoot"],al:"center",mark:Math.round(L.w/u*.4),titleSize:96}),Object.assign({},Rr,{golden:true,slots:["tagsp1","order","tagsp2"],foot:["tagrow","tagsign"],al:"left",signSize:52})]};
+        return {bg:bgw,regions:[Object.assign({},L,{slots:["tagbrand","greet"],foot:["tagfoot"],al:"left",greetSize:40}),Object.assign({},Rr,{slots:["fields"],al:"left"})]};
+      },
       classic:()=>{
         const bg=()=>{frame();x.strokeStyle=R.frame;x.lineWidth=4*u;x.strokeRect(pg,pg,W-2*pg,H-2*pg);x.strokeStyle=R.line;x.lineWidth=2*u;x.strokeRect(pg+22*u,pg+22*u,W-2*pg-44*u,H-2*pg-44*u);x.fillStyle=paint(W/2-60*u,0,W/2+60*u,0);x.fillRect(W/2-60*u,pg-3*u,120*u,10*u);const ci=pg+22*u;[[ci,ci],[W-ci,ci],[ci,H-ci],[W-ci,H-ci]].forEach(([a,b])=>diamond(a,b,9*u,base));};
         if(mode==="tall")return {bg,regions:[{x:pg+86*u,y:pg+110*u,w:W-2*(pg+86*u),h:H-2*pg-160*u,slots:["head","mark","title","rule","greet","sep","order","sep","fields"],foot:["sign","brand"],al:"center"}]};
@@ -2710,6 +2848,7 @@ async function drawCard(cv,o,d,opts){
     };
     return (T[d.tpl]||T.classic)();
   })();
+  if(d.tpl==="tag")lay.regions.forEach(rg=>{rg.tagType=true;});
   /* подбор кегля: самый крупный, при котором всё помещается; нижний порог .45 */
   const used=(rg,f,dr,y0)=>{let y=y0;const al=rg.al;
     (rg.slots||[]).forEach(s=>{y+=SL[s](rg.x,y,rg.w,al,f,dr,rg);});return y-y0;};
@@ -2717,7 +2856,7 @@ async function drawCard(cv,o,d,opts){
   const fits=f=>lay.regions.every(rg=>used(rg,f,false,rg.y)+footH(rg,f)<=rg.h+1);
   let f=1;x.save();while(f>.45&&!fits(f))f-=.03;const ok=fits(f);x.restore();
   lay.bg();
-  lay.regions.forEach(rg=>{used(rg,f,true,rg.y);let y=rg.y+rg.h-footH(rg,f);(rg.foot||[]).forEach(s=>{y+=SL[s](rg.x,y,rg.w,rg.al,f,true,rg);});});
+  lay.regions.forEach(rg=>{if(rg.golden){rg.slack=Math.max(0,rg.h-used(rg,f,false,rg.y)-footH(rg,f));}used(rg,f,true,rg.y);let y=rg.y+rg.h-footH(rg,f);(rg.foot||[]).forEach(s=>{y+=SL[s](rg.x,y,rg.w,rg.al,f,true,rg);});});
   x.setTransform(1,0,0,1,0,0);
   return {fits:ok,f,zones,W,H,k};
 }
@@ -2798,7 +2937,7 @@ function initRing(){
 }
 /* миниатюры шаблонов рисуются из реального содержимого в выбранном формате */
 let thumbT=null;
-function scheduleThumbs(){clearTimeout(thumbT);thumbT=setTimeout(async()=>{const row=$("tplRow");if(!row||!cardData)return;for(const b of row.querySelectorAll(".tpl")){const cv=b.querySelector("canvas");await drawCard(cv,cardOrder,Object.assign({},cardData,{tpl:b.dataset.tpl}),{px:150});}},300);}
+function scheduleThumbs(){clearTimeout(thumbT);thumbT=setTimeout(async()=>{const row=$("tplRow");if(!row||!cardData)return;for(const b of row.querySelectorAll(".tpl")){const cv=b.querySelector("canvas");await drawCard(cv,cardOrder,Object.assign({},cardData,{tpl:b.dataset.tpl,side:"front"}),{px:150});}},300);}
 function drawZones(r){
   const ov=$("pvOv");if(!ov)return;const sel=ov.dataset.hl||"";
   ov.innerHTML=r.zones.filter(z=>z.id!=="head").map(z=>`<button type="button" class="zn${sel===z.id?" hl":""}" data-zone="${z.id}" aria-label="Изменить: ${zoneName(z.id)}" style="left:${z.x/r.W*100}%;top:${z.y/r.H*100}%;width:${z.w/r.W*100}%;height:${z.h/r.H*100}%"><span>${zoneName(z.id)}</span></button>`).join("");
@@ -2810,16 +2949,17 @@ function fitPreview(r){
   const cv=$("cardCanvas"),box=document.querySelector(".cdbox .cprev");if(!cv||!box)return;
   if($("pvWrap").classList.contains("real")){cv.style.width="100%";return;}
   const narrow=matchMedia("(max-width:860px)").matches;
-  const availW=box.clientWidth-2,availH=narrow?window.innerWidth*0.9:Math.max(260,window.innerHeight-300);
+  const pad=parseFloat(getComputedStyle(box).paddingLeft)||0,availW=box.clientWidth-2*pad-2,availH=narrow?window.innerWidth*0.9:Math.max(260,window.innerHeight-370);
   cv.style.width=Math.floor(Math.min(availW,availH*r.W/r.H))+"px";cv.style.height="auto";
 }
 window.addEventListener("resize",()=>{if(cardData&&!$("cardModal").hidden)scheduleCard();});
+function syncSides(){const w=$("pvSides");if(!w)return;const tag=cardData.tpl==="tag"||String(cardData.format).startsWith("tag");w.hidden=!tag;if(!tag&&cardData.side==="back")cardData.side="front";w.querySelectorAll("[data-side]").forEach(b=>{const on=b.dataset.side===(cardData.side||"front");b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});}
 function scheduleCard(){
   clearTimeout(cardPrevT); cardPrevT=setTimeout(async()=>{
     const r=await drawCard($("cardCanvas"),cardOrder,cardData);
     const cvs=$("cardCanvas");cvs.style.aspectRatio=r.W+"/"+r.H;
     const w=$("cdWarn"); w.hidden=r.fits; if(!r.fits)w.textContent=`Текст не помещается в ${(FORMATS[cardData.format]||FORMATS.a5).name} даже в мелком шрифте. Сократи текст благодарности или дополнительные поля.`;
-    fitPreview(r); drawZones(r); scheduleThumbs();
+    syncSides(); fitPreview(r); drawZones(r); scheduleThumbs();
   },120);
   clearTimeout(cardSaveT); cardSaveT=setTimeout(()=>{const real=orders.find(x=>x.id===cardOrder.id);if(real){real.card=JSON.parse(JSON.stringify(cardData));touch(real);saveOrders();syncSoon();}else cardDraft=JSON.parse(JSON.stringify(cardData));},800);
 }
@@ -2846,10 +2986,19 @@ function pdfFromJpeg(jpg,w,h,mmW,mmH){
 }
 const slug=t=>String(t||"заказ").toLowerCase().replace(/[^a-zа-яё0-9]+/gi,"-").replace(/^-+|-+$/g,"").slice(0,40)||"заказ";
 async function exportCard(kind){
-  const r=await drawCard($("cardCanvas"),cardOrder,cardData),cv=$("cardCanvas"),dm=cardDims(cardData);
+  const isTag=cardData.tpl==="tag"||String(cardData.format).startsWith("tag");
+  let cv=$("cardCanvas"),dm=cardDims(cardData);
   const nm=`открытка-${slug(cardOrder.name)}-${(FORMATS[cardData.format]||FORMATS.a5).name.toLowerCase()}`;
-  if(kind==="png"){cv.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=nm+".png";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);},"image/png");return;}
-  cv.toBlob(async b=>{const jpg=new Uint8Array(await b.arrayBuffer());const blob=pdfFromJpeg(jpg,dm.w,dm.h,dm.mmW,dm.mmH);const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=nm+".pdf";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);},"image/jpeg",.92);
+  if(isTag){
+    /* бирка двусторонняя: лицо и оборот рядом на одном листе, между ними линия сгиба */
+    const A=document.createElement("canvas"),B=document.createElement("canvas");
+    await drawCard(A,cardOrder,Object.assign({},cardData,{tpl:"tag",side:"front"}));await drawCard(B,cardOrder,Object.assign({},cardData,{tpl:"tag",side:"back"}));
+    const gap=Math.round(6*PXMM),c=document.createElement("canvas");c.width=A.width+gap+B.width;c.height=A.height;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(A,0,0);g.drawImage(B,A.width+gap,0);
+    g.strokeStyle="#bbb";g.setLineDash([12,10]);g.lineWidth=2;g.beginPath();g.moveTo(A.width+gap/2,0);g.lineTo(A.width+gap/2,c.height);g.stroke();
+    cv=c;dm={w:c.width,h:c.height,mmW:dm.mmW*2+6,mmH:dm.mmH};
+  }else{await drawCard(cv,cardOrder,cardData);}
+  if(kind==="png"){cv.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=nm+(isTag?"-обе-стороны":"")+".png";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);},"image/png");return;}
+  cv.toBlob(async b=>{const jpg=new Uint8Array(await b.arrayBuffer());const blob=pdfFromJpeg(jpg,dm.w,dm.h,dm.mmW,dm.mmH);const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=nm+(isTag?"-обе-стороны":"")+".pdf";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);},"image/jpeg",.92);
 }
 function initCard(){
   const f=$("cdForm");
@@ -2891,6 +3040,7 @@ function initCard(){
     cardTab="content";renderCardForm();
     const el=id.startsWith("field")?f.querySelector(`textarea[data-fi="${id.slice(5)}"][data-fk="t"]`):f.querySelector(ZONE_INPUT[id]);
     if(el){el.focus();el.scrollIntoView({block:"center",behavior:"smooth"});}});
+  $("pvSides").onclick=e=>{const b=e.target.closest("[data-side]");if(!b)return;cardData.side=b.dataset.side;scheduleCard();};
   $("pvReal").onclick=()=>{const on=$("pvReal").getAttribute("aria-pressed")!=="true";$("pvReal").setAttribute("aria-pressed",on);const d=cardDims(cardData);$("pvWrap").style.width=on?`${Math.round(d.mmW/25.4*96)}px`:"";$("pvWrap").classList.toggle("real",on);};
   $("pvSafe").onclick=()=>{const on=$("pvSafe").getAttribute("aria-pressed")!=="true";$("pvSafe").setAttribute("aria-pressed",on);$("pvGuide").hidden=!on;};
   $("cdPdf").onclick=()=>exportCard("pdf");
