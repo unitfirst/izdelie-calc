@@ -1305,6 +1305,37 @@ html[data-mode="calm"] .inp .st button{width:34px;height:34px}
 html[data-mode="calm"] .newbtn{min-height:36px}
 /* Строка налога: подпись на два столбца, пустой средний не сжимает текст */
 #cbTaxRow #cbTaxL{grid-column:1/3}#cbTaxRow>span:nth-child(2){display:none}
+/* Модальное окно заказа — по оформлению: скругления, рамки, цифры и таблица как у панелей страницы */
+.mbox{border-radius:var(--r-lg)}
+.mbox .mhead{padding-bottom:var(--s-4)}
+.mbox .omfacts{gap:var(--s-6) var(--s-7)}
+.mbox .omfacts .lbl{color:var(--muted)}
+.mbox .gt{min-width:0}
+.mbox .gt td+td,.mbox .gt th+th{border-left:0}
+.mbox .omtot{gap:var(--s-4);margin-top:var(--s-7)}
+.mbox .omtot>div{border-radius:var(--r-md);padding:var(--s-4) var(--s-5)}
+/* «Как сейчас»: мягкая рамка, как у карточек страницы */
+html:not([data-ui="v1"]):not([data-mode="calm"]) .mbox{border:1px solid var(--bd);box-shadow:var(--e3)}
+html:not([data-ui="v1"]):not([data-mode="calm"]) .mbox .omtot>div{border:1px solid var(--bd2)}
+html:not([data-ui="v1"]):not([data-mode="calm"]) .mbox .omtot>.acc{border-color:var(--surf)}
+html:not([data-ui="v1"]):not([data-mode="calm"]) .mbox .gt th{border-bottom-color:var(--bd2)}
+html:not([data-ui="v1"]):not([data-mode="calm"]) .mbox .omtot .v{font-family:var(--ui);font-weight:500}
+/* «Первая версия»: жёсткая рамка и смещённая тень, как у панелей */
+@media(min-width:701px){html[data-ui="v1"]:not([data-mode="calm"]) .mbox{border:1.5px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}}
+html[data-ui="v1"]:not([data-mode="calm"]) .mbox .omtot>div{border:1.5px solid var(--ink);border-radius:var(--r-sm)}
+html[data-ui="v1"]:not([data-mode="calm"]) .mbox .mhead h3{font-family:var(--serif)}
+/* «Спокойное»: без рамок-теней, тонкие линии, плитки-подложки */
+html[data-mode="calm"] .mbox .omtot>div{border:1px solid var(--bd);border-radius:var(--r-md);background:var(--card)}
+html[data-mode="calm"] .mbox .omtot>.acc{background:var(--tint);border-color:transparent}
+html[data-mode="calm"] .mbox .omtot .v{font-family:var(--ui);font-weight:500;font-size:var(--t-xl)}
+html[data-mode="calm"] .mbox .gt th{border-bottom:1px solid var(--bd)}
+html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
+@media(max-width:700px){.mbox .omtot{grid-template-columns:repeat(2,minmax(0,1fr))}.mbox .omtot .v{font-size:var(--t-xl)}.mbox{border-radius:var(--r-lg) var(--r-lg) 0 0}}
+/* Строка заказа: целиком открывает карточку; ховер — скруглённая плашка с отступом от краёв контейнера */
+.orow{position:relative;isolation:isolate;padding-inline:var(--s-5)}
+.orow::before{content:"";position:absolute;inset:var(--s-2) var(--s-2);border-radius:var(--r-md);background:transparent;transition:background .15s;z-index:-1;pointer-events:none}
+@media(hover:hover){.orow:hover{background:none}.orow:hover::before{background:color-mix(in srgb,var(--accent) 6%,transparent)}}
+.orow:focus-visible{outline:2px solid var(--accent);outline-offset:-2px;border-radius:var(--r-md)}
 </style>
 </head>
 <body>
@@ -2732,13 +2763,12 @@ function renderOrders(){
   $("oSearchBox").hidden=orders.length<4; if(typeof renderTax==="function")renderTax();
   const q=oQuery.trim().toLowerCase();
   const list=orders.filter(o=>(oFilter==="Все"||o.status===oFilter)&&(!q||[o.name,o.customer,o.note].join(" ").toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date));
-  $("orderList").innerHTML=list.length?list.map(o=>{const pf=Math.round((o.sale-o.cost-(o.tax||0))*100)/100;return `<div class="orow${o.id===lastAdded?" fresh":""}">
+  $("orderList").innerHTML=list.length?list.map(o=>{const pf=Math.round((o.sale-o.cost-(o.tax||0))*100)/100;return `<div class="orow${o.id===lastAdded?" fresh":""}" data-row="${o.id}" tabindex="0" role="button" aria-label="Открыть карточку заказа: ${esc(o.name||"Без названия")}">
       <div><div class="oname">${esc(o.name||"Без названия")}${o.demo?" <span class=\"otag\">пример</span>":""}</div>
       <div class="ometa">${[dfmt(o.date),o.customer,o.note].filter(Boolean).map(esc).join(" · ")}</div></div>
       <div class="omoney"><b>${fmt(o.sale)} ₽</b><span class="pf">прибыль ${fmt(pf)} ₽</span><span>себестоимость ${fmt(o.cost)} ₽</span>${o.tax?`<span>налог ${fmt(o.tax)} ₽</span>`:""}</div>
       <div class="oact">
         <select data-id="${o.id}" class="${stCls(o.status)}" aria-label="Статус заказа">${STATUSES.map(s=>`<option${s===o.status?" selected":""}>${s}</option>`).join("")}</select>
-        <button class="chip ic" data-details="${o.id}" type="button">${phSvg("envelope-simple")}Карточка и открытка</button>
         <button class="chip ic" data-open="${o.id}" type="button">${ic("open")}Открыть расчёт</button>
         <button class="chip ic odel" data-del="${o.id}" type="button" title="Удалить заказ">${ic("del")}Удалить</button>
       </div></div>`;}).join("")
@@ -2782,9 +2812,9 @@ $("ordSave").onclick=()=>{
 };
 $("oFilter").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;oFilter=b.dataset.f;renderOrders();});
 $("orderList").addEventListener("change",e=>{const sel=e.target.closest("select[data-id]");if(!sel)return;const o=orders.find(x=>x.id===sel.dataset.id);if(o){o.status=sel.value;touch(o);saveOrders();renderOrders();syncSoon();}});
+$("orderList").addEventListener("keydown",e=>{if((e.key==="Enter"||e.key===" ")&&e.target.classList&&e.target.classList.contains("orow")){e.preventDefault();e.target.click();}});
 $("orderList").addEventListener("click",e=>{
-  const dt=e.target.closest("[data-details]"); if(dt){const o=orderById(dt.dataset.details);if(o)openOrderModal(o,dt);return;}
-  const rowEl=e.target.closest(".orow"); if(rowEl&&!e.target.closest("select,button,a,.oact")){const nm=rowEl.querySelector("[data-details]");if(nm){const o=orderById(nm.dataset.details);if(o)openOrderModal(o,rowEl);return;}}
+  const rowEl=e.target.closest(".orow"); if(rowEl&&rowEl.dataset.row&&!e.target.closest("select,button,a,.oact")){const o=orderById(rowEl.dataset.row);if(o)openOrderModal(o,rowEl);return;}
   const op=e.target.closest("[data-open]"), dl=e.target.closest("[data-del]");
   if(e.target.closest("[data-go]")){setTab("print");calc();window.scrollTo({top:0,behavior:"smooth"});return;}
   if(op){const o=orders.find(x=>x.id===op.dataset.open);if(!o||!confirm(`Открыть расчёт «${o.name}»? Текущие значения полей заменятся.`))return;
