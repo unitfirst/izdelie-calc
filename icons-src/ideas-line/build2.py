@@ -46,6 +46,8 @@ for r in rounds:
 for i,x in enumerate(rows[:400]): pass
 names=[(x[4],short(x[2]),x[0]) for x in rows[:400]]+picker
 assert len(set(x[4] for x in rows))==len(rows)
+EN=json.load(open('en.json',encoding='utf-8'))
+rows=[r[:5]+[EN[str(i)]] for i,r in enumerate(rows)]
 open(REPO+'/ideas.js','w',encoding='utf-8').write('window.IDEAS='+json.dumps(rows,ensure_ascii=False,separators=(',',':'))+';\n')
 cats={'p':[],'pk':[],'pe':[]}
 for ic,n,k in names: cats[k].append(ic)
