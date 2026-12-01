@@ -2808,7 +2808,7 @@ async function drawCard(cv,o,d,opts){
     tagrow:(X,Y,w,al,f,dr,rg)=>{const NM={print:"Печать",knit:"Вязание",ship:"Упаковка"},items=PARTS.filter(p=>p[0]!=="ship").map(p=>[NM[p[0]]||p[1],!!(o.parts&&o.parts[p[0]]&&(o.parts[p[0]][0]||o.parts[p[0]][1]))]);
       const r=15*f*u,lab=22*f*u,top=gap(40,f),colw=w/items.length;
       if(dr){x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.moveTo(X,Y);x.lineTo(X+w,Y);x.stroke();
-        items.forEach(([t,on],i)=>{const cx=X+r+colw*i,cy=Y+top+r;x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.stroke();
+        items.forEach(([t,on],i)=>{const cx=X+r+(items.length===2?(i?w*(nar?.34:.3):0):colw*i),cy=Y+top+r;x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.stroke();
           if(on){const k=r*.52;x.lineWidth=2.6*u;x.beginPath();x.moveTo(cx-k,cy-k);x.lineTo(cx+k,cy+k);x.moveTo(cx+k,cy-k);x.lineTo(cx-k,cy+k);x.stroke();}
           x.fillStyle=R.name;x.font=`500 ${lab}px ${SF}`;LS(2.4*f*u);x.textAlign="left";x.textBaseline="alphabetic";x.fillText(t.toUpperCase(),cx-r,cy+r+lab*1.9);});}
       return top+r*2+lab*2.9+gap(26,f);},
