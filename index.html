@@ -1054,6 +1054,20 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
 .stylelist button i{width:14px;height:14px;flex:none;border:1.5px solid var(--ink);border-radius:50%;display:inline-block}
 .stylelist button.on i{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 2.5px var(--card)}
 
+/* Десктоп: нижней панели с итогом нет (чек справа закреплён), поэтому чек делаем компактным, чтобы итог и кнопка сохранения были на первом экране */
+@media(min-width:901px){
+  .dock{display:none}
+  .grid:not(.solo)>.side{max-height:calc(100dvh - 88px - 28px)}
+  .rcard .duo,.rcard .combo .fbig{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-3)}
+  html:not([data-mode="calm"]) .rcard .combo .fbig{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-3);padding:var(--s-3) 0 var(--s-2)}
+  .rcard .duo{margin-top:var(--s-4)}
+  html:not([data-mode="calm"]) .rcard .combo .fbig>div,.rcard .duo .costbox,.rcard .duo .sale{padding:var(--s-3) var(--s-4)}
+  .rcard .duo .cost,.rcard .duo .price,.rcard .combo .fbig .fv{font-size:var(--t-2xl)}
+  .rcard>.receipt{padding-top:var(--s-6);padding-bottom:var(--s-4)}
+  .rcard .combo .fband{padding-top:var(--s-5)}
+  .rcard .combo .fsave{padding-top:var(--s-4)}
+  .rcard .combo .osum-line{border-top:0;padding-top:0;margin-top:0}
+}
 /* ===== Единая система (проход по консистентности) ===== */
 /* Иконки: у 3D-значков разный охват холста (от 128 до 164 из 192), поэтому в интерфейсе выравниваем оптический размер масштабом; в открытке значки не трогаем */
 .n img[src*="icons/angry.png"],.tab img[src*="icons/angry.png"]{scale:1.12}
