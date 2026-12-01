@@ -10,7 +10,7 @@ await p.click('[data-tab="orders"]'); await p.waitForTimeout(400); await p.click
 const rows=[]; let bad=0;
 const combos=[["a6","port"],["a6","land"],["a5","port"],["a5","land"],["sq","port"]];
 fs.mkdirSync(OUT+"/matrix",{recursive:true});
-for(const tpl of ["classic","minimal","band","stamp","stripe"]){
+for(const tpl of ["tag","classic","minimal","band","stamp","stripe"]){
  for(const [fmt,or] of combos){
   const r=await p.evaluate(async([tpl,fmt,or])=>{cardData.tpl=tpl;cardData.format=fmt;cardData.orient=or;const rr=await drawCard(document.getElementById("cardCanvas"),cardOrder,cardData);return {fits:rr.fits,f:+rr.f.toFixed(2),W:rr.W,H:rr.H,png:document.getElementById("cardCanvas").toDataURL("image/png").split(",")[1]};},[tpl,fmt,or]);
   fs.writeFileSync(`${OUT}/matrix/${tpl}-${fmt}-${or}.png`,Buffer.from(r.png,"base64"));

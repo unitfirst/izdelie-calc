@@ -53,9 +53,9 @@ button,input,select,textarea{font-family:inherit}
 html{font-size:14px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);font-size:1rem;font-optical-sizing:auto;font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"zero" 1,"tnum" 1,"lnum" 1;-webkit-text-size-adjust:100%;
   }
-.wrap{max-width:1180px;margin:0 auto;padding:var(--s-9) var(--s-7) 110px}
+.wrap{max-width:1320px;margin:0 auto;padding:var(--s-9) var(--s-7) 110px}
 header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--s-6);margin-bottom:var(--s-8)}
-h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,4.6vw,56px);line-height:1.2;margin:0;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-height:1.2em;padding-bottom:var(--s-1)}
+h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,4.6vw,56px);line-height:1.2;margin:0;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:clip;min-height:1.2em;padding-bottom:var(--s-1)}
 h1 em{background:var(--grad);-webkit-background-clip:text;background-clip:text;color:transparent;font-style:normal;font-weight:400}
 .sub{color:var(--muted);max-width:380px;font-size:var(--t-md);line-height:1.5}
 .grid{display:grid;grid-template-columns:minmax(0,1fr) 390px;gap:var(--s-8);align-items:start}
@@ -81,6 +81,7 @@ h1 em{background:var(--grad);-webkit-background-clip:text;background-clip:text;c
 .newprn .inp{flex:1 1 220px}
 .newprn .hint{flex-basis:100%;margin:0}
 .fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:var(--s-8) var(--s-8);--fcol:var(--s-8)}
+@media(min-width:601px){#pane-print .fields,#pane-knit .fields,#pane-ship .fields{grid-template-columns:repeat(2,minmax(0,1fr))}}
 label{display:block;font-size:var(--t-xs);font-weight:500;letter-spacing:var(--ls-small);color:var(--muted);margin-bottom:var(--s-1);line-height:1.3}
 .tp{grid-column:1/-1}.tpr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-5) var(--fcol,var(--s-5))}
 .toggle,.cinc{white-space:normal;overflow:visible}
@@ -183,6 +184,14 @@ footer{font-size:var(--t-sm);color:var(--muted);margin-top:var(--s-3);max-width:
 .incl{margin-top:var(--s-7);padding-top:var(--s-6);border-top:1px dashed var(--line);display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-4) var(--s-6)}
 .incl-lbl{font-size:var(--t-sm);color:var(--muted)}
 .incl>.hint{margin:0}
+.hintok{font-family:var(--ui);font-size:var(--t-xs);color:var(--ink);background:transparent;border:1px solid var(--bd2);border-radius:var(--r-pill);padding:var(--s-1) var(--s-3);margin-left:var(--s-3);cursor:pointer;white-space:nowrap;transition:background .15s,border-color .15s}
+.hintok:hover{background:var(--tint2);border-color:var(--ink)}
+.hint[data-dismiss],span[data-dismiss]{transition:opacity .18s}
+.est{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-3);margin:var(--s-3) 0 var(--s-5);max-width:78ch}
+.est b{font-weight:600;color:var(--ink)}
+.est .hintok{margin-left:0}
+span[data-dismiss].out{opacity:0}
+.hint[data-dismiss].out{opacity:0}
 .pchips{display:flex;flex-wrap:wrap;gap:var(--s-3)}
 .pchip{display:inline-flex;align-items:center;gap:var(--s-2);padding:var(--s-3) var(--s-4) var(--s-3) var(--s-3);border:1.5px solid var(--ink);border-radius:var(--r-pill);background:transparent;color:var(--muted);font-family:var(--ui);font-size:var(--t-sm);cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background .15s,color .15s}
 .pchip .bx{width:18px;height:18px;border:1.5px solid currentColor;border-radius:50%;display:grid;place-items:center;flex:none}
@@ -192,7 +201,7 @@ footer{font-size:var(--t-sm);color:var(--muted);margin-top:var(--s-3);max-width:
 .pchip.on .bx svg{opacity:1}
 .oname-line{font-family:var(--text);font-size:var(--t-lg);font-weight:600;margin-top:var(--s-1);overflow-wrap:anywhere}
 .oname-line small{display:block;font-weight:400;font-size:var(--t-sm);color:var(--muted);margin-top:var(--s-1)}
-@media(max-width:600px){.panel h2{font-size:25px}header{grid-template-columns:minmax(0,1fr)}header h1{font-size:50px;white-space:normal;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;line-clamp:2;height:2.5em}.newbtn{width:100%;justify-content:center}.incl{flex-direction:column;align-items:flex-start}.pchip{font-size:var(--t-xs)}}
+@media(max-width:600px){.panel h2{font-size:25px}header{grid-template-columns:minmax(0,1fr)}header h1{font-size:50px;white-space:normal;height:2.5em}.newbtn{width:100%;justify-content:center}.incl{flex-direction:column;align-items:flex-start}.pchip{font-size:var(--t-xs)}}
 .fsave{padding:var(--s-5) var(--s-6) var(--s-6);border-top:1.5px solid var(--ink);background:var(--card)}
 .fsave .oname-line{margin-top:0}
 .combo{background:var(--card);border:1.5px solid var(--ink);box-shadow:6px 6px 0 var(--shade);padding:var(--s-6) var(--s-7);margin-bottom:var(--s-8);font-family:var(--ui);font-size:var(--t-sm)}
@@ -281,6 +290,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .syncline.ok i{background:var(--c3)}
 .syncline.busy i{background:var(--c2)}
 .syncline.bad i{background:var(--accent)}
+@media(max-width:600px){.syncline{height:auto;min-height:20px;white-space:normal;align-items:flex-start;line-height:1.35}.syncline i{margin-top:5px}}
 .syncline.bad{color:var(--accent)}
 .syncset{margin-top:var(--s-7);border-top:1px dashed var(--line);padding-top:var(--s-6);font-size:var(--t-sm)}
 .syncset summary{cursor:pointer;font-family:var(--ui);font-size:var(--t-xs);letter-spacing:var(--ls-caps);text-transform:none;color:var(--muted)}
@@ -306,7 +316,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .osearch{margin:0 0 var(--s-6)}
 .osearch .inp input{font-size:var(--t-lg)}
 .oempty .chip{margin-top:var(--s-4)}
-.dock{position:fixed;left:50%;bottom:18px;width:min(1252px,calc(100% - 24px));transform:translate(-50%,18px);opacity:0;pointer-events:none;transition:transform .22s ease,opacity .22s ease;z-index:30;display:flex;align-items:center;gap:var(--s-5);padding:var(--s-4) var(--s-4) var(--s-4) var(--s-7);background:var(--surf);color:var(--on-surf);border:1.5px solid var(--ink);border-radius:var(--r-lg);box-shadow:4px 4px 0 var(--accent)}
+.dock{position:fixed;left:50%;bottom:18px;width:min(1392px,calc(100% - 24px));transform:translate(-50%,18px);opacity:0;pointer-events:none;transition:transform .22s ease,opacity .22s ease;z-index:30;display:flex;align-items:center;gap:var(--s-5);padding:var(--s-4) var(--s-4) var(--s-4) var(--s-7);background:var(--surf);color:var(--on-surf);border:1.5px solid var(--ink);border-radius:var(--r-lg);box-shadow:4px 4px 0 var(--accent)}
 .dock.show{transform:translate(-50%,0);opacity:1;pointer-events:auto}
 .dock .lbl{font-family:var(--ui);font-size:var(--t-micro);letter-spacing:var(--ls-over);text-transform:none;color:#bfb5a3}
 .dock .lbl{white-space:nowrap}
@@ -349,25 +359,32 @@ button[aria-busy="true"]{cursor:progress;animation:blink 1s ease-in-out infinite
 .gt td:first-child,.gt th:first-child{padding-left:0}
 .gt td:first-child{font-weight:700;white-space:nowrap}
 .gt tbody tr:last-child td{border-bottom:0}
+.wtab{table-layout:fixed;width:100%}.wtab th:nth-child(1){width:31%}.wtab th:nth-child(2){width:27%}.wtab th:nth-child(3){width:12%}.wtab th:nth-child(4){width:30%}
 .fillres{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s-4);margin:var(--s-5) 0 var(--s-3)}
-.fillres>div{padding:var(--s-4);background:var(--card);border:1px solid var(--bd);border-radius:var(--r-sm)}
-.fillcard{margin:var(--s-8) 0;padding:var(--s-6);background:var(--tint);border:1px solid var(--bd2);border-radius:var(--r-lg)}
+.fillres>div{padding:var(--s-4);background:var(--tint);border-radius:var(--r-sm)}
 @media(min-width:1181px){#fillCalc{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(min-width:601px) and (max-width:1180px){#fillCalc{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.fillcard .gh{margin-top:0}
-.fillcard .xfoot{margin-top:var(--s-4)}
 .fillhint{margin:var(--s-4) 0 0;max-width:78ch}
-@media(max-width:600px){.fillcard{padding:var(--s-5)}}
+.fillres+.xfoot{margin-top:var(--s-5)}
 .fillres small{display:block;color:var(--muted);font-size:var(--t-xs);margin-bottom:var(--s-1)}
 .fillres b{font-family:var(--ui);font-size:var(--t-xl);font-weight:500;font-variant-numeric:tabular-nums}
 @media(max-width:600px){.fillres{grid-template-columns:1fr}}
 .gnote{letter-spacing:var(--ls-small);font-size:var(--t-sm);color:var(--muted);line-height:1.55;margin-top:var(--s-4);max-width:78ch}
-.gh{font-family:var(--text);font-size:var(--t-sm);letter-spacing:var(--ls-over);text-transform:none;font-weight:700;margin:var(--s-7) 0 var(--s-3)}
+.gh{font-family:var(--text);font-size:var(--t-lg);letter-spacing:-.01em;text-transform:none;font-weight:600;line-height:1.3;margin:var(--s-9) 0 var(--s-3)}
+.panel h2+.gh,.panel h2+.gnote+.gh{margin-top:var(--s-6)}
+.gh+.gnote,.gh+.tscroll,.gh+.gl{margin-top:0}
+.panel h2+.gnote{font-size:var(--t-md);line-height:1.55;margin-top:calc(-1 * var(--s-3))}
 .gl{margin:0;padding-left:var(--s-5);font-size:var(--t-md);line-height:1.6;max-width:78ch}
 .gl li{margin:0 0 var(--s-3)}
 .gtips{margin:var(--s-5) 0 0;padding:var(--s-4) var(--s-5) var(--s-4) var(--s-7);background:var(--tint);border-left:3px solid var(--accent);font-size:var(--t-md);line-height:1.55;max-width:78ch}
 .gtips li{margin:0 0 var(--s-2)}.gtips li:last-child{margin:0}
 .seg{display:flex;flex-wrap:wrap;gap:var(--s-2);margin:0 0 var(--s-6)}
+.segg{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--s-5) var(--s-8);margin:0 0 var(--s-7)}
+.gsgrp{display:flex;flex-direction:column;gap:var(--s-2);min-width:0}
+.gsglbl{font-size:var(--t-xs);color:var(--muted);padding-left:var(--s-1)}
+.gsbtns{display:flex;flex-wrap:wrap;gap:var(--s-2)}
+@media(min-width:601px){.segg{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:var(--s-5) var(--s-8)}}
+@media(max-width:600px){.segg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:var(--s-6);margin:0 calc(-1 * var(--s-4)) var(--s-5);padding:0 var(--s-4) var(--s-2)}.segg::-webkit-scrollbar{display:none}.gsbtns{flex-wrap:nowrap}.gsgrp{flex:none}.segg .chip{flex:none}}
 .tgs{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-2)}
 .tgs .tg{margin:0}
 .cv.tonly>.tgs{margin-top:0}
@@ -438,6 +455,7 @@ html{scrollbar-gutter:stable}
 .tabs{position:relative}
 .tabind{position:absolute;top:var(--s-2);bottom:var(--s-2);left:0;width:var(--w,0);transform:translateX(var(--x,0));background:var(--ink);border-radius:var(--r-md);pointer-events:none;z-index:0}
 .tabind.go{transition:transform .32s cubic-bezier(.3,.9,.3,1),width .32s cubic-bezier(.3,.9,.3,1)}
+@media(max-width:820px){.tabind{top:var(--s-1);bottom:var(--s-1)}}
 .tab{position:relative;z-index:1}
 .tab.on{background:transparent}
 .tab .t3d{transition:transform .25s cubic-bezier(.3,1.4,.5,1)}
@@ -469,7 +487,7 @@ header{animation-delay:0s}.syncline{animation-delay:.05s}#orderBar{animation-del
 .tab .t3d{animation:iconpop .5s cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:var(--td,.24s)}
 .tab.on .t3d{animation:iconpop .5s cubic-bezier(.3,1.4,.5,1) both,iconidle 2.8s ease-in-out infinite;animation-delay:var(--td,.24s),calc(var(--td,.24s) + .8s)}
 /* Всё внутри панелей появляется той же ступенью: порядок задаёт --i (JS), старт берёт у панели (--d) */
-html.enter .seg .chip,html.enter .gt tbody tr,html.enter .fields>div,html.enter .chips .chip,html.enter .rows .row,html.enter .fbody .crow,html.enter .fbig>div,html.enter .payback .pb,html.enter .tips,html.enter .ofoot .chip,html.enter .xrow,html.enter .fsave{animation:rise .4s ease backwards;animation-delay:calc(var(--d,.2s) + .12s + var(--i,0) * .035s)}
+html.enter .seg .chip,html.enter .segg .chip,html.enter .gt tbody tr,html.enter .fields>div,html.enter .chips .chip,html.enter .rows .row,html.enter .fbody .crow,html.enter .fbig>div,html.enter .payback .pb,html.enter .tips,html.enter .ofoot .chip,html.enter .xrow,html.enter .fsave{animation:rise .4s ease backwards;animation-delay:calc(var(--d,.2s) + .12s + var(--i,0) * .035s)}
 html.first .pchips .pchip{animation:rise .4s ease backwards;animation-delay:calc(var(--d,.2s) + .12s + var(--i,0) * .035s)}
 .seg{--d:.12s}
 @keyframes rise{from{opacity:0}to{opacity:1}}
@@ -615,7 +633,8 @@ img[src*="icons/"]{filter:var(--icon-f)}
 .orderbar .incl{margin:0}
 /* «Что входит в заказ» и вкладки — одна группа: близко друг к другу, дальше от остального */
 #orderBar.panel{margin-bottom:var(--s-1)}
-.tabsbar{padding-top:var(--s-2);margin-bottom:var(--s-9)}
+.tabsbar{padding-top:var(--s-2);margin-bottom:var(--s-6)}
+@media(max-width:820px){.tabsbar{margin-bottom:var(--s-5)}.tabs{margin-bottom:0}}
 
 .ordcard{margin-top:var(--s-3)}
 .ordcard .chip{width:100%;justify-content:center}
@@ -851,9 +870,16 @@ html[data-grad] .inp:focus-within{border-color:transparent}
 .cdbox .pvwrap #cardCanvas{max-height:none;width:auto;height:auto}
 .cdbox .cdfoot{flex:none;margin-top:var(--s-4)}
 .cgs .cgl{font-weight:600;font-size:var(--t-md);margin:var(--s-7) 0 var(--s-3)}.cgs>.cgl:first-child{margin-top:0}
-.tplrow{grid-template-columns:repeat(5,minmax(0,1fr))}
-.tpl canvas{max-height:96px}
-@media(max-width:860px){.cdbox{overflow:auto}.cdbox .cgrid{overflow:visible}.cdbox .cprev{overflow:visible}.cdbox .cform{overflow:visible}}
+/* Конструктор открытки: раздельные блоки, как в калькуляторе; полосы прокрутки не показываем */
+.cblock{background:var(--card);border:1px solid var(--bd);border-radius:var(--r-lg);padding:var(--s-5);margin:0 0 var(--s-4)}
+.cblock .cbh{font-family:var(--text);font-size:var(--t-lg);font-weight:600;letter-spacing:-.01em;line-height:1.3;margin:0 0 var(--s-4)}
+.cblock .cbh+.cgl{margin-top:0}
+#cdTabs,.ctabs{display:none}
+.cform,.logos,.cprev,.mbox{scrollbar-width:none}
+.cform::-webkit-scrollbar,.logos::-webkit-scrollbar,.cprev::-webkit-scrollbar,.mbox::-webkit-scrollbar{display:none}
+.tplrow{grid-template-columns:repeat(3,minmax(0,1fr))}
+.tpl{grid-template-rows:104px auto;align-items:center}.tpl canvas{max-height:104px;width:auto;max-width:100%}
+@media(max-width:860px){.cdbox{overflow:auto;scrollbar-width:none}.cdbox::-webkit-scrollbar{display:none}.cdbox .cgrid{overflow:visible;flex:none}.cdbox .cpanel{overflow:visible;max-height:none}.cdbox .cprev{overflow:visible;max-height:none}.cdbox .cform{overflow:visible;flex:none}.cdbox .cdfoot{position:sticky;bottom:calc(-1 * var(--s-5));background:var(--card);padding-bottom:var(--s-3);z-index:2}}
 
 
 
@@ -957,7 +983,7 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
     <li><b>Что входит в заказ:</b> отметь нужные части. Неотмеченные вкладки скрываются и не входят в итог. Название изделия, покупателя, статус и заметку впиши внизу, рядом с кнопкой «Добавить в заказы».</li>
     <li>Когда всё посчитано, нажми «Добавить в заказы» в итоговом блоке. Если заказ открыт из истории, кнопка обновит его, а не создаст копию.</li>
   </ul></div></div>
-  <div class="incl"><div class="pchips" id="partChips"></div><div class="hint">Неотмеченные вкладки скрываются и не входят в итог.</div></div>
+  <div class="incl"><div class="pchips" id="partChips"></div><div class="hint" data-dismiss="parts">Неотмеченные вкладки скрываются и не входят в итог.</div></div>
 </section>
 
 <div class="tabsbar"><div class="tabswrap"><nav class="tabs"><span class="tabind" id="tabInd" aria-hidden="true"></span>
@@ -1058,6 +1084,7 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
       <li><b>Часов в день:</b> 24 — жёсткий максимум. Реалистично 14–20 с учётом снятия деталей, ночей без присмотра и обслуживания.</li>
       <li>Название и сумму цели можно поменять на что угодно: второй принтер, AMS, сушилку, отпуск.</li>
     </ul></div></div>
+    <p class="hint est" data-dismiss="est-payback"><span><b>Это прикидка.</b> Срок считается по среднему числу печатей в день и не учитывает простои, брак и колебания спроса.</span></p>
     <div class="fields">
       <div><label>Печатает в день</label><div class="inp"><input id="dayHours" type="number" min="1" max="24" step="1"><span>ч</span></div></div>
       <div><label>На что копим</label><div class="inp"><input id="goalName" type="text"></div></div>
@@ -1165,6 +1192,7 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
       <li><b>Наложенный платёж</b> — если покупатель платит при получении, служба берёт комиссию. Если оплата заранее, ставь 0.</li>
       <li><b>Доставку оплачивает покупатель:</b> тогда она не входит в твою цену, а показывается отдельной строкой, сколько назвать покупателю.</li>
     </ul></div></div>
+    <p class="hint est" data-dismiss="est-ship"><span><b>Это прикидка.</b> Тарифы служб примерные: точную цену покажет калькулятор самой службы доставки.</span></p>
     <div class="chips" id="carrierChips"></div>
     <label class="toggle" style="margin:0 0 var(--s-5)"><input type="checkbox" id="zoneOn">Учитывать направление доставки</label>
     <div id="zoneBox" hidden>
@@ -1229,6 +1257,7 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
       <li>Пресеты ставки и лимита примерные, сверь их с твоим режимом и регионом. Для USD и EUR укажи курс в рублях: заказы считаются в рублях, лимит сравнивается после пересчёта.</li>
       <li>Реестр доходов и отчёт по месяцам нужны бухгалтеру или для самостоятельного заполнения декларации. Сама декларация подаётся через сервис налоговой или «Мой налог», калькулятор её не заменяет.</li>
     </ul></div></div>
+    <p class="hint est" data-dismiss="est-tax"><span><b>Это прикидка.</b> Ставки и лимиты в пресетах примерные: сверь их с твоим режимом и регионом.</span></p>
     <div class="fields">
       <div><label>Форма занятости</label><div class="inp"><select id="taxForm"><option value="npd">Самозанятый (НПД)</option><option value="usn">ИП, УСН «Доходы»</option><option value="own">Своя ставка</option></select></div></div>
       <div><label>Ставка налога</label><div class="inp"><input id="taxRate" type="number" min="0" max="60" step="0.5"><span>%</span></div></div>
@@ -1249,7 +1278,12 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
   </section>
 </div>
 <div id="pane-guide" hidden>
-  <div class="seg" id="guideSeg" role="tablist"><button type="button" class="chip on" data-seg="mat" role="tab">Материалы</button><button type="button" class="chip" data-seg="set" role="tab">Настройки</button><button type="button" class="chip" data-seg="add" role="tab">Добавки</button><button type="button" class="chip" data-seg="wt" role="tab">Вес и заполнение</button><button type="button" class="chip" data-seg="dry" role="tab">Сушка</button><button type="button" class="chip" data-seg="first" role="tab">Первая печать</button><button type="button" class="chip" data-seg="mod" role="tab">Модели и лицензии</button><button type="button" class="chip" data-seg="cad" role="tab">Моделирование и ИИ</button><button type="button" class="chip" data-seg="pre" role="tab">Как избежать брака</button><button type="button" class="chip" data-seg="prob" role="tab">Проблемы</button><button type="button" class="chip" data-seg="serv" role="tab">Обслуживание</button><button type="button" class="chip" data-seg="prn" role="tab">Принтеры</button></div>
+  <div class="segg" id="guideSeg" role="tablist">
+    <div class="gsgrp"><span class="gsglbl">Пластик</span><div class="gsbtns"><button type="button" class="chip on" data-seg="mat" role="tab">Материалы</button><button type="button" class="chip" data-seg="add" role="tab">Добавки</button><button type="button" class="chip" data-seg="dry" role="tab">Сушка</button></div></div>
+    <div class="gsgrp"><span class="gsglbl">Печать</span><div class="gsbtns"><button type="button" class="chip" data-seg="set" role="tab">Настройки</button><button type="button" class="chip" data-seg="first" role="tab">Первая печать</button><button type="button" class="chip" data-seg="wt" role="tab">Вес и заполнение</button><button type="button" class="chip" data-seg="pre" role="tab">Как избежать брака</button><button type="button" class="chip" data-seg="prob" role="tab">Проблемы</button></div></div>
+    <div class="gsgrp"><span class="gsglbl">Принтер</span><div class="gsbtns"><button type="button" class="chip" data-seg="prn" role="tab">Принтеры</button><button type="button" class="chip" data-seg="serv" role="tab">Обслуживание</button></div></div>
+    <div class="gsgrp"><span class="gsglbl">Модели</span><div class="gsbtns"><button type="button" class="chip" data-seg="mod" role="tab">Модели и лицензии</button><button type="button" class="chip" data-seg="cad" role="tab">Моделирование и ИИ</button></div></div>
+  </div>
   <section class="panel gseg" data-seg="mat">
     <h2><span class="n"><img src="icons/spool.png?v=9" alt="" width="44" height="44"></span>Материалы: что, зачем, плюсы и минусы</h2>
     <div class="tscroll"><table class="gt wide"><thead><tr><th>Пластик</th><th>Для чего (примеры)</th><th>Плюсы</th><th>Минусы</th><th>Свойства</th></tr></thead><tbody><tr><td>PLA</td><td>фигурки, подставки, органайзеры, макеты, декор, учебные модели</td><td>самый простой, почти не коробится, не пахнет, дёшев, огромный выбор цветов</td><td>хрупкий, боится жары (размягчается около 50–60 °C), на солнце стареет</td><td>прочность на разрыв ≈ 57 МПа, эксплуатация −20…+40 °C, усадка 0,4–0,7 % <span class="tg a">среднее</span></td></tr><tr><td>PLA Tough (PLA-S)</td><td>защёлки, крепления, детали с лёгкой нагрузкой</td><td>прочнее обычного PLA на 20–30 %, так же прост</td><td>дороже, температура печати выше</td><td>данные сообщества Bambu <span class="tg c">сообщество</span></td></tr><tr><td>PETG</td><td>ёмкости, защёлки, крепёж, уличные мелочи, чехлы, корпуса</td><td>прочный и вязкий, держит удар, влагостойкий, химически стойкий</td><td>нити при влаге, липнет к гладкой пластине, царапается</td><td>≈ 55 МПа, удлинение до 40 %, размягчение ≈ 80 °C, эксплуатация −40…+70 °C, усадка 0,2 % <span class="tg a">среднее</span></td></tr><tr><td>ABS</td><td>корпуса электроники, детали в тепле, то, что склеивают и шлифуют ацетоном</td><td>ударопрочный, термостойкий, обрабатывается ацетоном</td><td>усадка и коробление, запах, нужен закрытый корпус</td><td>≈ 22 МПа, размягчение ≈ 100 °C, эксплуатация −40…+80 °C, усадка 0,8 % <span class="tg a">среднее</span></td></tr><tr><td>ASA</td><td>улица: кронштейны, садовые и автомобильные детали, вывески</td><td>как ABS, но стоек к ультрафиолету и погоде</td><td>усадка и запах, закрытая камера, вентиляция</td><td>эксплуатация до ≈ 90–100 °C <span class="tg a">среднее</span></td></tr><tr><td>TPU (Flex)</td><td>чехлы, ножки, уплотнители, амортизаторы, браслеты, шины для моделей</td><td>резиноподобный, упругий, износостойкий</td><td>медленная печать, сложен в AMS, мало ретракта</td><td>плавление 220–240 °C, твёрдость 95A у стандартной марки <span class="tg c">сообщество</span></td></tr><tr><td>PA (нейлон)</td><td>шестерни, втулки, петли, нагруженные узлы</td><td>самый износостойкий и прочный среди массовых, скользит</td><td>очень гигроскопичен (сушить), усадка, закрытая камера</td><td>прочность на разрыв 70–85 МПа, до ≈ 120 °C <span class="tg a">среднее</span></td></tr><tr><td>PC</td><td>прочные термостойкие детали, прозрачные крышки</td><td>максимальная прочность и теплостойкость из перечисленных</td><td>очень горячий стол и камера, на P1S только с ограничениями</td><td>до ≈ 110 °C <span class="tg a">среднее</span></td></tr><tr><td>PP</td><td>контейнеры, упаковка, живые петли</td><td>лёгкий, химически стойкий, влагостойкий, нетоксичный</td><td>плохо липнет к столу и между слоями, усадка</td><td>плавление 220–250 °C <span class="tg a">среднее</span></td></tr><tr><td>HIPS</td><td>растворимые в лимонене поддержки для ABS, макеты</td><td>лёгкий, электроизоляционный, хорошо шлифуется</td><td>нужна закрытая камера, запах</td><td>сопло ≈ 230–250 °C <span class="tg a">среднее</span></td></tr><tr><td>PVA, BVOH</td><td>растворимые поддержки к PLA и PETG</td><td>растворяются в воде, сложные внутренние полости</td><td>боятся влаги, дорогие, не со всем сочетаются</td><td>сопло 190–210 °C <span class="tg c">сообщество</span></td></tr><tr><td>PLA с наполнителем (Wood, Ceramo)</td><td>декор: фактура дерева или керамики</td><td>красивая фактура, лёгкая постобработка</td><td>часто нужно сопло крупнее, хрупче обычного PLA</td><td>условия зависят от марки <span class="tg a">среднее</span></td></tr></tbody></table></div>
@@ -1271,23 +1305,7 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
     <ul class="gtips"><li>Любой «абразивный» пластик (CF, GF, glow) печатай закалённым соплом.</li><li>На катушке всегда указаны диапазон сопла и стола: он важнее общих таблиц.</li><li>Один и тот же PETG или PLA разных марок ведёт себя по-разному: после смены марки печатай пробный образец.</li></ul>
   </section>
   <section class="panel gseg" data-seg="wt">
-    <h2><span class="n"><img src="icons/weight.png?v=9" alt="" width="44" height="44"></span>Вес изделия и заполнение</h2>
-    <p class="gnote" style="margin-top:0">Вес модели ты берёшь из слайсера, но заранее прикинуть его полезно: по нему считаются пластик, время и доставка. Ниже ориентиры для PLA, сопла 0,4 мм, 2 стенок и заполнения 15%. Это порядок величин, а не обещание: у каждой модели свой объём, поэтому всегда сверяйся со слайсером.</p>
-    <div class="tscroll"><table class="gt"><thead><tr><th>Изделие</th><th>Размер</th><th>Вес</th><th>Как предмет в руке</th></tr></thead><tbody>
-      <tr><td>Брелок</td><td>4 × 3 см, толщина 4 мм</td><td>4–6 г</td><td>как лист бумаги А4 (5 г)</td></tr>
-      <tr><td>Магнит на холодильник</td><td>5 см, толщина 6 мм</td><td>8–12 г</td><td>как две монеты по 5 ₽ (по 6,5 г)</td></tr>
-      <tr><td>Шахматная пешка</td><td>высота 5 см</td><td>12–20 г</td><td>как батарейка AA (23 г), чуть легче</td></tr>
-      <tr><td>Фигурка</td><td>высота 6 см</td><td>15–30 г</td><td>как пять кубиков сахара (по 5 г)</td></tr>
-      <tr><td>Подставка под телефон</td><td>10 × 8 × 8 см</td><td>40–70 г</td><td>как куриное яйцо (60 г)</td></tr>
-      <tr><td>Ваза в одну стенку</td><td>высота 15 см</td><td>60–120 г</td><td>как шоколадка (100 г)</td></tr>
-      <tr><td>Стакан для карандашей</td><td>высота 9 см</td><td>90–130 г</td><td>как банан без кожуры (120 г)</td></tr>
-      <tr><td>Органайзер</td><td>20 × 12 × 6 см</td><td>150–250 г</td><td>как яблоко (180 г) или смартфон (190 г)</td></tr>
-      <tr><td>Крупная фигура</td><td>высота 25 см</td><td>300–500 г</td><td>как пачка сахара 500 г</td></tr>
-    </tbody></table></div>
-    <p class="gnote">Если печатаешь «в вазу» (одна стенка), вес в два–три раза меньше, чем у такой же формы с заполнением. Широкая плоская деталь тяжелее высокой тонкой того же объёма: больше слоёв дна и крыши.</p>
-
-    <div class="fillcard">
-    <h3 class="gh">Калькулятор заполнения</h3>
+    <h2><span class="n"><img src="icons/piggy.png?v=9" alt="" width="44" height="44"></span>Калькулятор заполнения</h2>
     <p class="gnote" style="margin-top:0">Слайсер показывает вес при одном заполнении. Здесь можно прикинуть, сколько будет весить деталь при другом, и сколько пластика сэкономишь. Стенки, дно и крыша от заполнения не зависят, поэтому вес падает не пропорционально.</p>
     <div class="fields" id="fillCalc">
       <div><label>Вес в слайсере</label><div class="inp"><input id="fillW" type="number" min="0" step="1" value="45"><span>г</span></div></div>
@@ -1296,9 +1314,72 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
       <div><label>Доля стенок в весе</label><div class="inp"><input id="fillS" type="number" min="0" max="100" step="5" value="55"><span>%</span></div></div>
     </div>
     <p class="hint fillhint">Доля стенок: для небольших деталей 50–70%, для крупных и пустотелых 30–40%. Точнее видно в слайсере: вес стенок и вес заполнения показаны отдельно.</p>
+    <p class="hint est" data-dismiss="est-fill"><span><b>Это прикидка.</b> Результат зависит от доли стенок и формы модели; настоящий вес покажет слайсер.</span></p>
     <div class="fillres" id="fillRes" aria-live="polite"></div>
     <div class="xfoot"><button class="chip xadd" id="fillUse" type="button">Подставить в вес модели</button></div>
-    </div>
+  </section>
+  <section class="panel gseg" data-seg="wt">
+    <h2><span class="n"><img src="icons/weight.png?v=9" alt="" width="44" height="44"></span>Примеры моделей и их вес</h2>
+    <p class="gnote" style="margin-top:0">Вес модели ты берёшь из слайсера, но заранее прикинуть его полезно: по нему считаются пластик, время и доставка. Ниже ориентиры для PLA, сопла 0,4 мм, 2 стенок и заполнения 15%. Это порядок величин, а не обещание: у каждой модели свой объём, поэтому всегда сверяйся со слайсером.</p>
+    <p class="hint est" data-dismiss="est-weights"><span><b>Это прикидки, а не замеры.</b> Веса посчитаны по размеру и форме, а сравнения («как яйцо», «как банан») подобраны на глаз; исходные девять позиций (брелок, магнит, пешка, фигурка, подставка под телефон, ваза, стакан, органайзер, крупная фигура) остались из прежней версии. Точный вес покажет слайсер или весы: взвесь изделие, прежде чем называть вес покупателю.</span></p>
+    <h3 class="gh">Совсем мелкое: до 20 г</h3>
+    <div class="tscroll"><table class="gt wtab"><thead><tr><th>Изделие</th><th>Размер</th><th>Вес</th><th>Как предмет в руке</th></tr></thead><tbody>
+      <tr><td>Заглушка или колпачок</td><td>диаметр 2 см</td><td>1–3 г</td><td>как скрепка (1 г)</td></tr>
+      <tr><td>Жетон или фишка для игры</td><td>диаметр 3 см, толщина 4 мм</td><td>3–5 г</td><td>как чайная ложка сахара (5 г)</td></tr>
+      <tr><td>Бирка или ценник</td><td>6 × 4 см, толщина 2 мм</td><td>3–6 г</td><td>как чайная ложка сахара (5 г)</td></tr>
+      <tr><td>Кулон или подвеска</td><td>4 см, толщина 3 мм</td><td>3–6 г</td><td>как лист бумаги А4 (5 г)</td></tr>
+      <tr><td>Брелок</td><td>4 × 3 см, толщина 4 мм</td><td>4–6 г</td><td>как лист бумаги А4 (5 г)</td></tr>
+      <tr><td>Миниатюрная фигурка</td><td>высота 3 см</td><td>4–8 г</td><td>как кусок рафинада (5 г)</td></tr>
+      <tr><td>Зажим для пакетов</td><td>длина 8 см</td><td>6–10 г</td><td>как ключ от замка (8–10 г)</td></tr>
+      <tr><td>Магнит на холодильник</td><td>5 см, толщина 6 мм</td><td>8–12 г</td><td>как две монеты по 5 ₽ (по 6,5 г)</td></tr>
+      <tr><td>Шестерня простая</td><td>диаметр 5 см, толщина 6 мм</td><td>8–14 г</td><td>как батарейка ААА (11 г)</td></tr>
+      <tr><td>Крючок на стену</td><td>5 × 3 см</td><td>10–18 г</td><td>как две монеты по 10 ₽ (по 5,6 г)</td></tr>
+      <tr><td>Держатель для наушников</td><td>6 × 4 × 3 см</td><td>10–18 г</td><td>как батарейка ААА (11 г)</td></tr>
+      <tr><td>Шахматная пешка</td><td>высота 5 см</td><td>12–20 г</td><td>как батарейка АА (23 г), чуть легче</td></tr>
+      <tr><td>Кольцо для салфетки</td><td>диаметр 4,5 см, высота 4 см</td><td>12–20 г</td><td>как батарейка АА (23 г), чуть легче</td></tr>
+    </tbody></table></div>
+    <h3 class="gh">Бытовое: от 20 до 150 г</h3>
+    <div class="tscroll"><table class="gt wtab"><thead><tr><th>Изделие</th><th>Размер</th><th>Вес</th><th>Как предмет в руке</th></tr></thead><tbody>
+      <tr><td>Футляр для карточки</td><td>9 × 6 × 1,5 см</td><td>15–25 г</td><td>как четыре кубика сахара (по 5 г)</td></tr>
+      <tr><td>Крышка для банки</td><td>диаметр 8 см</td><td>15–25 г</td><td>как четыре кубика сахара (по 5 г)</td></tr>
+      <tr><td>Фигурка</td><td>высота 6 см</td><td>15–30 г</td><td>как пять кубиков сахара (по 5 г)</td></tr>
+      <tr><td>Держатель для зубных щёток</td><td>12 × 8 × 6 см</td><td>35–60 г</td><td>как куриное яйцо (60 г), чуть легче</td></tr>
+      <tr><td>Корпус для платы (две половинки)</td><td>8 × 6 × 3 см</td><td>40–70 г</td><td>как куриное яйцо (60 г)</td></tr>
+      <tr><td>Мыльница</td><td>12 × 8 × 3 см</td><td>40–70 г</td><td>как куриное яйцо (60 г)</td></tr>
+      <tr><td>Кашпо для суккулента</td><td>диаметр 7 см, высота 7 см</td><td>40–70 г</td><td>как куриное яйцо (60 г)</td></tr>
+      <tr><td>Ключница настенная</td><td>20 × 8 см</td><td>40–70 г</td><td>как куриное яйцо (60 г)</td></tr>
+      <tr><td>Подставка под телефон</td><td>10 × 8 × 8 см</td><td>40–70 г</td><td>как куриное яйцо (60 г)</td></tr>
+      <tr><td>Органайзер для стола малый</td><td>10 × 10 × 8 см</td><td>60–100 г</td><td>как шоколадка (100 г)</td></tr>
+      <tr><td>Коробочка с крышкой</td><td>8 × 8 × 5 см</td><td>60–100 г</td><td>как шоколадка (100 г)</td></tr>
+      <tr><td>Ваза в одну стенку</td><td>высота 15 см</td><td>60–120 г</td><td>как шоколадка (100 г)</td></tr>
+      <tr><td>Подставка под горячее</td><td>15 × 15 × 1 см</td><td>70–110 г</td><td>как шоколадка (100 г)</td></tr>
+      <tr><td>Лоток для мелочей</td><td>15 × 10 × 3 см</td><td>70–120 г</td><td>как банан без кожуры (120 г)</td></tr>
+      <tr><td>Подставка для планшета</td><td>15 × 10 × 12 см</td><td>80–140 г</td><td>как банан без кожуры (120 г)</td></tr>
+      <tr><td>Стакан для карандашей</td><td>высота 9 см</td><td>90–130 г</td><td>как банан без кожуры (120 г)</td></tr>
+    </tbody></table></div>
+    <h3 class="gh">Крупное: от 150 до 500 г</h3>
+    <div class="tscroll"><table class="gt wtab"><thead><tr><th>Изделие</th><th>Размер</th><th>Вес</th><th>Как предмет в руке</th></tr></thead><tbody>
+      <tr><td>Органайзер</td><td>20 × 12 × 6 см</td><td>150–250 г</td><td>как яблоко (180 г) или смартфон (190 г)</td></tr>
+      <tr><td>Лоток-органайзер для ящика</td><td>30 × 8 × 5 см</td><td>150–250 г</td><td>как яблоко (180 г)</td></tr>
+      <tr><td>Горшок для цветка</td><td>диаметр 14 см, высота 12 см</td><td>150–260 г</td><td>как смартфон (190 г)</td></tr>
+      <tr><td>Ваза в две стенки</td><td>высота 30 см</td><td>150–300 г</td><td>как пачка масла (180 г)</td></tr>
+      <tr><td>Подставка для книг</td><td>20 × 15 × 12 см</td><td>200–350 г</td><td>как керамическая кружка (300 г)</td></tr>
+      <tr><td>Настенная полка</td><td>25 × 12 × 10 см</td><td>250–400 г</td><td>как банка тушёнки (340 г)</td></tr>
+      <tr><td>Подставка для ноутбука</td><td>25 × 20 × 10 см</td><td>250–450 г</td><td>как банка тушёнки (340 г)</td></tr>
+      <tr><td>Крупная фигура</td><td>высота 25 см</td><td>300–500 г</td><td>как пачка сахара (500 г)</td></tr>
+    </tbody></table></div>
+    <h3 class="gh">Очень крупное: от 500 г</h3>
+    <div class="tscroll"><table class="gt wtab"><thead><tr><th>Изделие</th><th>Размер</th><th>Вес</th><th>Как предмет в руке</th></tr></thead><tbody>
+      <tr><td>Подставка под монитор</td><td>40 × 20 × 8 см</td><td>500–900 г</td><td>как бутылка воды 0,5 л (500 г)</td></tr>
+      <tr><td>Корпус для техники</td><td>25 × 20 × 10 см</td><td>500–900 г</td><td>как бутылка воды 0,5 л (500 г)</td></tr>
+      <tr><td>Шлем или маска для косплея</td><td>в натуральную величину</td><td>500–900 г</td><td>как бутылка воды 0,5 л (500 г)</td></tr>
+      <tr><td>Игрушечный грузовик большой</td><td>30 × 12 × 14 см</td><td>600–1000 г</td><td>как килограммовая пачка крупы (1000 г)</td></tr>
+      <tr><td>Бюст или большая фигура</td><td>высота 35 см</td><td>800–1500 г</td><td>как килограммовая пачка крупы (1000 г)</td></tr>
+    </tbody></table></div>
+    <p class="gnote">Если печатаешь «в вазу» (одна стенка), вес в два–три раза меньше, чем у такой же формы с заполнением. Широкая плоская деталь тяжелее высокой тонкой того же объёма: больше слоёв дна и крыши. Крупные детали часто печатают с заполнением 10% и меньше, а нагруженные с 30% и больше: как это меняет вес, считай в калькуляторе выше.</p>
+  </section>
+  <section class="panel gseg" data-seg="wt">
+    <h2><span class="n"><img src="icons/stack.png?v=9" alt="" width="44" height="44"></span>Какое заполнение выбрать</h2>
     <h3 class="gh">Какие модели печатать с малым заполнением, а какие с большим</h3>
     <div class="tscroll"><table class="gt wide"><thead><tr><th>Заполнение</th><th>Какие модели</th><th>Почему так</th></tr></thead><tbody>
       <tr><td>5–10% или пустотелая ваза</td><td>фигурки и игрушки на полку, вазы и кашпо, декор, макеты, брелки-украшения, лёгкие органайзеры, крышки и подставки без нагрузки</td><td>изделие только стоит и выглядит; прочность даёт оболочка, внутри заполнение почти не работает, а вес и время падают сильно</td></tr>
@@ -1307,7 +1388,7 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
       <tr><td>80–100%</td><td>оси, пальцы шарниров, резьба и втулки, мелкие детали до 5 мм, тонкие стенки до 2 мм, всё, что ломается пополам при нажатии</td><td>у тонкой детали заполнения почти нет, слайсер всё равно закрашивает её целиком, а для нагруженной точки нужна плотность</td></tr>
     </tbody></table></div>
     <p class="gnote">Если сомневаетесь, напечатай изделие дороже по заполнению только в том месте, где нагрузка, или добавь стенок. Вес изделия ты потом проверишь в слайсере и подставишь в калькулятор выше.</p>
-    <h3 class="gh">Какое заполнение выбрать</h3>
+    <h3 class="gh">Заполнение по назначению</h3>
     <div class="tscroll"><table class="gt"><thead><tr><th>Заполнение</th><th>Для чего</th><th>Заметки</th></tr></thead><tbody>
       <tr><td>5–10%</td><td>декор, вазы, фигурки, что стоит на полке</td><td>быстро и дёшево, держит форму, нагрузку почти не выдерживает</td></tr>
       <tr><td>15–20%</td><td>подставки, органайзеры, обычные детали</td><td>рабочая середина, настройка по умолчанию в Bambu Studio</td></tr>
@@ -1562,7 +1643,7 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
     <div class="chint" id="ordMsg" hidden></div>
     </div>
   </div>
-  <footer>Цены в пресетах пластика, принтеров, пряжи и служб доставки примерные, поправь под себя. Средняя мощность у бытовых принтеров обычно 70–150 Вт; точнее всего замерить ваттметром из розетки. <button class="reset" id="reset">Сбросить всё</button></footer>
+  <footer><span data-dismiss="est-presets">Цены в пресетах пластика, принтеров, пряжи и служб доставки примерные, поправь под себя. Средняя мощность у бытовых принтеров обычно 70–150 Вт; точнее всего замерить ваттметром из розетки.</span> <button class="reset" id="reset">Сбросить всё</button></footer>
 </div>
 </div>
 <footer class="pagefoot"><div class="footrow"><div class="schemes" id="schemes" role="group" aria-label="Цветовая схема сайта"></div><div class="syncline" id="syncLine" role="button" tabindex="0" title="Нажми, чтобы синхронизировать сейчас"><i></i><span id="syncTxt"></span></div><button class="reset" id="calmBtn" type="button" aria-pressed="false">Выключить дофамин</button></div></footer>
@@ -2325,7 +2406,7 @@ function pickTitle(){
     let last=""; try{last=localStorage.getItem("p3dtitle")||"";}catch(e){}
     const fresh=pool.filter(t=>t!==last); const raw=(fresh.length?fresh:pool)[Math.floor(Math.random()*(fresh.length?fresh.length:pool.length))];
     try{localStorage.setItem("p3dtitle",raw);}catch(e){}
-    el.innerHTML=esc(raw.replace("{name}",nm).replace("{open}",ctx.open).replace("{month}",ctx.month)).replace(/\*([^*]+)\*/g,"<em>$1</em>");
+    el.innerHTML=esc(raw.replace("{name}",nm).replace("{open}",ctx.open).replace("{month}",ctx.month)).replace(/\*([^*]+)\*/g,"<em>$1</em>"); fitTitle();
   }catch(e){}
 }
 let toastT=null;
@@ -2435,7 +2516,13 @@ function initModals(){
 const LOGO_RU={"yarn": "Клубок", "print": "Принтер", "box": "Коробка", "book": "Книга", "piggy": "Копилка", "shield": "Щит", "clock": "Часы", "truck": "Грузовик", "toys/ball": "Мяч", "toys/balloon_air": "Воздушный шар с корзиной", "toys/balloon": "Шарик", "toys/blocks": "Кубики", "toys/boat": "Кораблик", "toys/bunny": "Зайка", "toys/cactus": "Кактус", "toys/car": "Машинка", "toys/castle": "Замок", "toys/cat": "Котик", "toys/cloud": "Облачко", "toys/crab": "Краб", "toys/crown": "Корона", "toys/cupcake": "Кекс", "toys/dino": "Динозавр", "toys/dog": "Собачка", "toys/duck": "Уточка", "toys/flower": "Цветок", "toys/frog": "Лягушка", "toys/gear": "Шестерёнка", "toys/gift": "Подарок", "toys/heart": "Сердце", "toys/house": "Домик", "toys/key": "Ключ", "toys/kite": "Воздушный змей", "toys/lighthouse": "Маяк", "toys/owl": "Сова", "toys/pawn": "Пешка", "toys/penguin": "Пингвин", "toys/pine": "Ёлочка", "toys/plane": "Самолёт", "toys/robot": "Робот", "toys/rocket": "Ракета", "toys/snowman": "Снеговик", "toys/star": "Звезда", "toys/tank": "Танк", "toys/teddy": "Мишка", "toys/train": "Паровозик", "toys/truck2": "Грузовик", "toys/turtle": "Черепаха", "toys/ufo": "Тарелка", "toys/vase": "Ваза"};
 const LOGOS=["yarn","print","box","book","piggy","shield","clock","truck","toys/ball","toys/balloon","toys/balloon_air","toys/blocks","toys/boat","toys/bunny","toys/cactus","toys/car","toys/castle","toys/cat","toys/cloud","toys/crab","toys/crown","toys/cupcake","toys/dino","toys/dog","toys/duck","toys/flower","toys/frog","toys/gear","toys/gift","toys/heart","toys/house","toys/key","toys/kite","toys/lighthouse","toys/owl","toys/pawn","toys/penguin","toys/pine","toys/plane","toys/robot","toys/rocket","toys/snowman","toys/star","toys/tank","toys/teddy","toys/train","toys/truck2","toys/turtle","toys/ufo","toys/vase"];
 const iconCache={};
-const iconImg=n=>iconCache[n]||(iconCache[n]=new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=`icons/${n}.png?v=9`;}));
+const iconSrc=n=>n.startsWith("line/")?`icons/${n}.svg?v=1`:`icons/${n}.png?v=9`;
+const iconImg=n=>iconCache[n]||(iconCache[n]=new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=iconSrc(n);}));
+/* Линейные значки: монолиния в стиле заголовочного шрифта; цвет подставляется в SVG, поэтому на холсте всегда резкие */
+const LINE_ICONS=[["vase","Ваза"],["gear","Шестерня"],["key","Ключ"],["rocket","Ракета"],["pot","Кашпо"],["organizer","Органайзер"],["hook","Крючок"],["bunny","Зайка"],["yarn","Клубок"],["spool","Катушка"],["printer","Принтер"],["layers","Слои"],["heart","Сердце"],["star","Звезда"],["box","Коробка"],["gift","Подарок"],["tree","Ёлочка"],["cat","Кот"],["house","Домик"],["cup","Чашка"],["lamp","Лампа"],["car","Машинка"]];
+LINE_ICONS.forEach(([n,ru])=>{LOGO_RU["line/"+n]=ru+" (линия)";LOGOS.push("line/"+n);});
+const lineCache={};
+const lineImg=(n,col)=>{const k=n+col;return lineCache[k]||(lineCache[k]=fetch(iconSrc(n)).then(r=>r.text()).then(t=>new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(t.replace(/#1f1c17/g,col).replace('viewBox="0 0 96 96"','viewBox="0 0 96 96" width="640" height="640"'));})).catch(()=>null));};
 let cardOrder=null, cardData=null, cardPrevT=null, cardSaveT=null, cardDraft=null;
 /* Фото изделия для открытки: хранится на этом устройстве, в таблицу не уходит */
 const PHOTO_KEY="p3dphotos";
@@ -2470,10 +2557,10 @@ function tintIcon(img,deg){
 
 /* ---------- Открытка: форматы, шаблоны (сетка слотов), цвет и значок ---------- */
 const PXMM=8.378;                       // ≈212,8 точки на дюйм: A5 книжная 1240×1759
-const FORMATS={a6:{name:"A6",mm:[105,148]},a5:{name:"A5",mm:[148,210]},sq:{name:"Квадрат",mm:[148,148]}};
-const TPLS=[["classic","Классика"],["minimal","Минимал"],["band","Плашка"],["stamp","Штамп"],["stripe","Полоса"]];
+const FORMATS={a6:{name:"A6",mm:[105,148]},a5:{name:"A5",mm:[148,210]},sq:{name:"Квадрат",mm:[148,148]},tag74:{name:"Бирка узкая",mm:[74,148]},tag99:{name:"Бирка 99×210",mm:[99,210]}};
+const TPLS=[["tag","Бирка"],["classic","Классика"],["minimal","Минимал"],["band","Плашка"],["stamp","Штамп"],["stripe","Полоса"]];
 const BRAND="Lucy Make";
-function cardDims(d){const f=FORMATS[d.format]||FORMATS.a5;let [w,h]=f.mm;if(d.format!=="sq"&&d.orient==="land")[w,h]=[h,w];return {w:Math.round(w*PXMM),h:Math.round(h*PXMM),mmW:w,mmH:h};}
+function cardDims(d){const f=FORMATS[d.format]||FORMATS.a5;let [w,h]=f.mm;if(d.format!=="sq"&&!String(d.format).startsWith("tag")&&d.orient==="land")[w,h]=[h,w];return {w:Math.round(w*PXMM),h:Math.round(h*PXMM),mmW:w,mmH:h};}
 /* Печатный охват: максимум насыщенности по оттенку (яркие зелёные и голубые в CMYK не печатаются) */
 const GAMUT=[[0,72],[30,72],[50,66],[75,50],[110,40],[160,40],[185,44],[210,58],[250,56],[285,52],[320,58],[345,66],[360,72]];
 function satMax(h){h=((h%360)+360)%360;for(let i=1;i<GAMUT.length;i++){if(h<=GAMUT[i][0]){const [a,sa]=GAMUT[i-1],[b,sb]=GAMUT[i];return sa+(sb-sa)*(h-a)/(b-a);}}return 60;}
@@ -2491,17 +2578,18 @@ function recolorIcon(img,hex){
 }
 function defaultCard(o){
   const tpl=ls.get("p3dcardtpl",null);
-  const base={format:"a5",orient:"port",tpl:"classic",color:PRINT_SWATCHES[0][1],hue:rgb2hue(...hex2rgb(PRINT_SWATCHES[0][1])),title:"Спасибо за заказ!",greeting:"{customer}, спасибо, что выбрали ручную работу. Изделие «{item}» сделано специально для вас. Надеюсь, оно будет радовать вас каждый день.",signature:"С теплом",brand:BRAND,showBrand:true,logo:(o.parts&&o.parts.knit&&(o.parts.knit[0]||o.parts.knit[1]))?"yarn":"print",showDate:true,showParts:true,showPrice:false,
+  const base={format:"a5",orient:"port",tpl:"tag",color:PRINT_SWATCHES[0][1],hue:rgb2hue(...hex2rgb(PRINT_SWATCHES[0][1])),title:"Спасибо за заказ!",greeting:"{customer}, спасибо, что выбрали ручную работу. Изделие «{item}» сделано специально для вас. Надеюсь, оно будет радовать вас каждый день.",signature:"С теплом",brand:BRAND,showBrand:true,logo:(o.parts&&o.parts.knit&&(o.parts.knit[0]||o.parts.knit[1]))?"line/yarn":"line/printer",showDate:true,showParts:true,showPrice:false,
     fields:[{l:"Как ухаживать",t:"Вязаное стирайте вручную при 30 °C без отжима и отбеливателя, сушите, разложив горизонтально. Пластиковые детали не оставляйте на солнце и рядом с батареей, протирайте влажной тканью."},{l:"Если что-то не так",t:"Напишите мне в течение 14 дней: поправлю или заменю, если изделие пострадало в дороге."}]};
   return Object.assign(base,tpl||{});
 }
 const flowerPath=(x,cx,cy,r,col)=>{x.fillStyle=col;for(let i=0;i<5;i++){const a=i*Math.PI*2/5-Math.PI/2;x.beginPath();x.arc(cx+Math.cos(a)*r*.62,cy+Math.sin(a)*r*.62,r*.42,0,Math.PI*2);x.fill();}x.globalCompositeOperation="destination-out";x.beginPath();x.arc(cx,cy,r*.2,0,Math.PI*2);x.fill();x.globalCompositeOperation="source-over";};
 async function drawCard(cv,o,d,opts){
   opts=opts||{};
+  if(String(d.format).startsWith("tag")&&d.tpl!=="tag")d=Object.assign({},d,{tpl:"tag"});
   try{await Promise.all([document.fonts.load('400 80px Midflite'),document.fonts.load('400 40px Inter'),document.fonts.load('500 30px Inter'),document.fonts.load('600 40px Inter')]);}catch(e){}
   const {w:W,h:H}=cardDims(d),k=opts.px?opts.px/W:1;
   cv.width=Math.round(W*k);cv.height=Math.round(H*k);const x=cv.getContext("2d");x.setTransform(k,0,0,k,0,0);
-  const u=Math.min(W,H)/1240,mode=H>W*1.12?"tall":"wide";
+  const nar=W<H*.62,u=Math.min(W,H)/(nar?860:1240),mode=H>W*1.12?"tall":"wide";
   const cs=getComputedStyle(document.documentElement);
   const site=!!d.siteColor;
   const base=site?(cs.getPropertyValue("--acc").trim()||"#e8552d"):(d.color||PRINT_SWATCHES[0][1]);
@@ -2510,8 +2598,9 @@ async function drawCard(cv,o,d,opts){
   /* Роли цветов (классы элементов под покраску): всё, что красится, берёт цвет отсюда */
   const R={frame:ink,line:soft,page:cream,body,name:ink,title:ink,label:muted,meta:muted,topbar:base,rule:base,fieldLabel:base,signature:base,brand:base,photoRing:base,price:base,band:base};
   const paint=(x0,y0,x1,y1)=>{if(stops){const g=x.createLinearGradient(x0,y0,x1,y1);stops.forEach((c,i)=>g.addColorStop(i/(stops.length-1),c));return g;}return base;};
-  let img=await iconImg(d.logo);
-  img=site?tintIcon(img,parseFloat(cs.getPropertyValue("--icon-hue"))||0):recolorIcon(img,base);
+  let img;
+  if(d.logo&&d.logo.startsWith("line/")){img=await lineImg(d.logo,d.tpl==="tag"?ink:(site?(cs.getPropertyValue("--acc").trim()||"#e8552d"):base));}
+  else{img=await iconImg(d.logo);img=site?tintIcon(img,parseFloat(cs.getPropertyValue("--icon-hue"))||0):recolorIcon(img,base);}
   const photo=d.photo?await photoImg(photoLoad(photoKey())):null;
   const SF='"Inter","Avenir Next",Arial,sans-serif',SG='"Midflite","Inter",sans-serif';
   const fillT=t=>{let r=String(t||"").replace(/\{customer\},\s*/g,o.customer?o.customer+", ":"").replace(/\{customer\}/g,o.customer||"").replace(/\{item\}/g,o.name||"").replace(/\{date\}/g,dfmt(o.date));return r.charAt(0).toUpperCase()+r.slice(1);};
@@ -2528,9 +2617,10 @@ async function drawCard(cv,o,d,opts){
     return lh*lines.length;
   };
   const gap=(v,f)=>v*f*u;
+  const mix=(a,b,t)=>{try{const A=hex2rgb(a),B=hex2rgb(b);return rgb2hex(A.map((v,i)=>Math.round(v+(B[i]-v)*t)));}catch(e){return b;}};
   const head=`ЗАКАЗ № ${String(o.id).slice(-4)}${d.showDate?"   ·   "+dfmt(o.date):""}`.toUpperCase();
   const SL={
-    head:(X,Y,w,al,f,dr,rg)=>para(head,{size:22,weight:500,color:R.label,ls:9,w,al,x:X,y:Y,f,dr,zone:"head"})+gap(44,f),
+    head:(X,Y,w,al,f,dr,rg)=>para(head,{size:22,weight:500,color:R.label,ls:5.5,w,al,x:X,y:Y,f,dr,zone:"head"})+gap(44,f),
     mark:(X,Y,w,al,f,dr,rg)=>{const m=(rg.mark||210)*f*u,cx=al==="center"?X+w/2:X+m/2;
       if(dr){const cy=Y+m/2;
         if(rg.disc){x.fillStyle="#fff";x.beginPath();x.arc(cx,cy,m/2+14*u,0,Math.PI*2);x.fill();}
@@ -2541,20 +2631,40 @@ async function drawCard(cv,o,d,opts){
       return m+gap(rg.rings?96:64,f);},
     title:(X,Y,w,al,f,dr,rg)=>para(fillT(d.title)||"Спасибо за заказ!",{size:rg.titleSize||170,weight:400,family:SG,color:rg.titleColor||R.title,ls:-3,lh:.9,w,al,x:X,y:Y,f,dr,zone:"title"})+gap(40,f),
     rule:(X,Y,w,al,f,dr,rg)=>{const rw=120*f*u;if(dr){x.fillStyle=paint(X,0,X+w,0);x.fillRect(al==="center"?X+w/2-rw/2:X,Y,rw,6*u);}return 6*u+gap(60,f);},
-    greet:(X,Y,w,al,f,dr,rg)=>para(fillT(d.greeting),{size:37,color:R.body,lh:1.58,ls:.3,w:al==="center"?w-60*u:w,x:al==="center"?X+30*u:X,al,y:Y,f,dr,zone:"greeting"})+gap(56,f),
+    greet:(X,Y,w,al,f,dr,rg)=>para(fillT(d.greeting),{size:rg.greetSize||37,color:R.body,lh:1.58,ls:.1,w:al==="center"?w-60*u:w,x:al==="center"?X+30*u:X,al,y:Y,f,dr,zone:"greeting"})+gap(56,f),
     sep:(X,Y,w,al,f,dr,rg)=>{if(dr){x.strokeStyle=R.line;x.lineWidth=2*u;x.beginPath();x.moveTo(X,Y+gap(14,f));x.lineTo(X+w,Y+gap(14,f));x.stroke();}return gap(46,f);},
     order:(X,Y,w,al,f,dr,rg)=>{let y=Y;
-      y+=para("ВАШ ЗАКАЗ",{size:21,weight:500,color:R.label,ls:9,w,al,x:X,y,f,dr})+gap(8,f);
+      y+=para("ВАШ ЗАКАЗ",{size:21,weight:500,color:R.label,ls:5.5,w,al,x:X,y,f,dr})+gap(8,f);
       y+=para(o.name||"",{size:62,weight:600,color:R.name,lh:1.15,ls:-1,w,al,x:X,y,f,dr,zone:"order"});
       const ps=d.showParts?PARTS.filter(([kk])=>o.parts&&o.parts[kk]&&(o.parts[kk][0]||o.parts[kk][1])).map(p=>p[1].toLowerCase()):[];
       if(ps.length)y+=para(ps.join(", "),{size:34,color:R.meta,lh:1.5,w,al,x:X,y,f,dr});
       if(d.showPrice)y+=gap(14,f)+para("Сумма заказа: "+fmt(o.sale)+" ₽",{size:44,weight:600,color:R.price,w,al,x:X,y:y+gap(14,f),f,dr});
       return y-Y+gap(46,f);},
     fields:(X,Y,w,al,f,dr,rg)=>{let y=Y;(d.fields||[]).forEach((fl,i)=>{if(!(fl.t&&fl.t.trim()))return;
-      y+=para((fl.l||"").toUpperCase(),{size:21,weight:600,color:R.fieldLabel,ls:8,w,al:"left",x:X,y,f,dr})+gap(10,f);
-      y+=para(fillT(fl.t),{size:33,color:R.body,lh:1.55,ls:.2,w,al:"left",x:X,y,f,dr,zone:"field"+i})+gap(30,f);});return y-Y;},
+      y+=para((fl.l||"").toUpperCase(),{size:21,weight:600,color:R.fieldLabel,ls:5,w,al:"left",x:X,y,f,dr})+gap(10,f);
+      y+=para(fillT(fl.t),{size:33,color:R.body,lh:1.55,ls:.05,w,al:"left",x:X,y,f,dr,zone:"field"+i})+gap(30,f);});return y-Y;},
     sign:(X,Y,w,al,f,dr,rg)=>para(fillT(d.signature).toUpperCase(),{size:rg.signSize||96,family:SG,color:R.signature,ls:-1,lh:.95,w,al,x:X,y:Y,f,dr,zone:"signature"})+gap(24,f),
-    brand:(X,Y,w,al,f,dr,rg)=>{if(!d.showBrand||!d.brand)return 0;const size=26*f*u;x.font=`500 ${size}px ${SF}`;LS(4*f*u);const tw=x.measureText(d.brand).width,fr=size*.62,tot=tw+fr*2.6;
+    tagbrand:(X,Y,w,al,f,dr,rg)=>{const sz=30*f*u,ruleY=sz+gap(22,f);
+      if(dr){x.textBaseline="alphabetic";x.fillStyle=R.name;x.font=`600 ${sz}px ${SF}`;LS(2.4*f*u);x.textAlign="left";x.fillText((d.showBrand&&d.brand?d.brand:"").toUpperCase(),X,Y+sz);
+        x.font=`500 ${21*f*u}px ${SF}`;LS(2.4*f*u);x.textAlign="right";x.fillText((nar?`№ ${num}`:`№ ${num}${d.showDate?"  ·  "+dfmt(o.date):""}`).toUpperCase(),X+w,Y+sz);
+        x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.moveTo(X,Y+ruleY);x.lineTo(X+w,Y+ruleY);x.stroke();zones.push({id:"brand",x:X,y:Y,w:w/2,h:sz*1.3});}
+      return ruleY+gap(46,f);},
+    tagrow:(X,Y,w,al,f,dr,rg)=>{const NM={print:"Печать",knit:"Вязание",ship:"Упаковка"},items=PARTS.map(p=>[NM[p[0]]||p[1],!!(o.parts&&o.parts[p[0]]&&(o.parts[p[0]][0]||o.parts[p[0]][1]))]);
+      const r=15*f*u,lab=19*f*u,top=gap(30,f),colw=w/items.length;
+      if(dr){x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.moveTo(X,Y);x.lineTo(X+w,Y);x.stroke();
+        items.forEach(([t,on],i)=>{const cx=X+colw*(i+.5),cy=Y+top+r;x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.stroke();
+          if(on){const k=r*.52;x.lineWidth=2.6*u;x.beginPath();x.moveTo(cx-k,cy-k);x.lineTo(cx+k,cy+k);x.moveTo(cx+k,cy-k);x.lineTo(cx-k,cy+k);x.stroke();}
+          x.fillStyle=R.name;x.font=`500 ${lab}px ${SF}`;LS(2*f*u);x.textAlign="center";x.textBaseline="alphabetic";x.fillText(t.toUpperCase(),cx,cy+r+lab*1.9);});}
+      return top+r*2+lab*2.9+gap(18,f);},
+    tagsign:(X,Y,w,al,f,dr,rg)=>{const s=21*f*u,sg=(rg.signSize||58)*f*u;
+      if(dr){x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.moveTo(X,Y);x.lineTo(X+w,Y);x.stroke();x.textBaseline="alphabetic";x.fillStyle=R.name;
+        x.font=`500 ${s}px ${SF}`;LS(2.4*f*u);x.textAlign="left";x.fillText("ОТ МАСТЕРА:",X,Y+gap(32,f)+s);
+        x.font=`400 ${sg}px ${SG}`;LS(0);x.textAlign="right";x.fillText(fillT(d.signature),X+w,Y+gap(30,f)+sg*.82);zones.push({id:"signature",x:X+w*.4,y:Y+gap(18,f),w:w*.6,h:sg*1.3});}
+      return gap(30,f)+sg+gap(20,f);},
+    tagfoot:(X,Y,w,al,f,dr,rg)=>{const s=19*f*u;
+      if(dr){x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.moveTo(X,Y);x.lineTo(X+w,Y);x.stroke();x.textBaseline="alphabetic";x.fillStyle=R.name;x.font=`500 ${s}px ${SF}`;LS(2.4*f*u);x.textAlign="left";x.fillText("ИЗГОТОВЛЕНО ВРУЧНУЮ",X,Y+gap(30,f)+s);}
+      return gap(30,f)+s;},
+    brand:(X,Y,w,al,f,dr,rg)=>{if(!d.showBrand||!d.brand)return 0;const size=26*f*u;x.font=`500 ${size}px ${SF}`;LS(2.4*f*u);const tw=x.measureText(d.brand).width,fr=size*.62,tot=tw+fr*2.6;
       if(dr){const sx=al==="center"?X+w/2-tot/2:X;x.fillStyle=rg.onDark?"#fff":R.brand;x.textAlign="left";x.textBaseline="alphabetic";x.fillText(d.brand,sx,Y+size*.95);
         const layer=x;flowerPath(layer,sx+tw+fr*1.5,Y+size*.55,fr,rg.onDark?"#fff":R.brand);zones.push({id:"brand",x:sx,y:Y,w:tot,h:size*1.2});}
       return size*1.4;}
@@ -2569,6 +2679,10 @@ async function drawCard(cv,o,d,opts){
     const pg=64*u;
     const frame=()=>{x.fillStyle=R.page;x.fillRect(0,0,W,H);};
     const T={
+      tag:()=>{
+        const tint=mix(base,"#fffaf0",.8),hole=(hx,hy)=>{x.fillStyle="#fffaf0";x.beginPath();x.arc(hx,hy,17*u,0,Math.PI*2);x.fill();x.strokeStyle=R.name;x.lineWidth=2*u;x.stroke();};
+        if(mode==="tall")return {bg:()=>{x.fillStyle=tint;x.fillRect(0,0,W,H);hole(W/2,pg*.95);},regions:[{x:pg+54*u,y:pg*.95+64*u,w:W-2*(pg+54*u),h:H-pg*.95-64*u-pg-10*u,slots:(nar&&H<1500)?["tagbrand","mark","title","order"]:W>1100?["tagbrand","mark","title","order","greet","fields"]:["tagbrand","mark","title","order","greet"],foot:["tagrow","tagsign","tagfoot"],al:"center",mark:nar?230:300,titleSize:nar?96:112,signSize:nar?50:58,greetSize:33}]};
+        const cx=W*.46;return {bg:()=>{x.fillStyle=tint;x.fillRect(0,0,W,H);hole(pg*.8,H/2);x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.moveTo(cx,pg+30*u);x.lineTo(cx,H-pg-30*u);x.stroke();},regions:[{x:pg+60*u,y:pg+40*u,w:cx-pg-100*u,h:H-2*pg-70*u,slots:["tagbrand","mark","title"],foot:["tagfoot"],al:"center",mark:230,titleSize:96},{x:cx+44*u,y:pg+40*u,w:W-cx-pg-90*u,h:H-2*pg-70*u,slots:["greet","order","fields"],foot:["tagrow","tagsign"],al:"left",greetSize:33,signSize:52}]};},
       classic:()=>{
         const bg=()=>{frame();x.strokeStyle=R.frame;x.lineWidth=4*u;x.strokeRect(pg,pg,W-2*pg,H-2*pg);x.strokeStyle=R.line;x.lineWidth=2*u;x.strokeRect(pg+22*u,pg+22*u,W-2*pg-44*u,H-2*pg-44*u);x.fillStyle=paint(W/2-60*u,0,W/2+60*u,0);x.fillRect(W/2-60*u,pg-3*u,120*u,10*u);const ci=pg+22*u;[[ci,ci],[W-ci,ci],[ci,H-ci],[W-ci,H-ci]].forEach(([a,b])=>diamond(a,b,9*u,base));};
         if(mode==="tall")return {bg,regions:[{x:pg+86*u,y:pg+110*u,w:W-2*(pg+86*u),h:H-2*pg-160*u,slots:["head","mark","title","rule","greet","sep","order","sep","fields"],foot:["sign","brand"],al:"center"}]};
@@ -2585,7 +2699,7 @@ async function drawCard(cv,o,d,opts){
         if(mode==="tall")return {bg,regions:[{x:pg+90*u,y:pg+90*u,w:W-2*(pg+90*u),h:H-2*pg-140*u,slots:["head","mark","title","greet","sep","order","sep","fields"],foot:["sign","brand"],al:"center",mark:230,rings:true,titleSize:130}]};
         const cx=W*.42;return {bg,regions:[{x:pg+70*u,y:pg+90*u,w:cx-pg-90*u,h:H-2*pg-140*u,slots:["head","mark","title"],foot:["sign","brand"],al:"center",mark:200,rings:true,titleSize:105,signSize:60},{x:cx+30*u,y:pg+90*u,w:W-cx-pg-100*u,h:H-2*pg-140*u,slots:["greet","sep","order","sep","fields"],al:"left"}]};},
       stripe:()=>{
-        const brandTxt=()=>{if(!d.showBrand||!d.brand)return;x.save();x.fillStyle="#fff";x.font=`500 ${26*u}px ${SF}`;LS(5*u);x.textBaseline="middle";
+        const brandTxt=()=>{if(!d.showBrand||!d.brand)return;x.save();x.fillStyle="#fff";x.font=`500 ${26*u}px ${SF}`;LS(3*u);x.textBaseline="middle";
           if(mode==="tall"){x.translate(60*u,H-pg);x.rotate(-Math.PI/2);x.textAlign="left";x.fillText(d.brand+"   ·   "+head,0,0);}else{x.textAlign="left";x.fillText(d.brand+"   ·   "+head,pg,55*u);}x.restore();};
         if(mode==="tall"){const sw=120*u;return {bg:()=>{frame();x.fillStyle=paint(0,0,0,H);x.fillRect(0,0,sw,H);scallopV(sw,0,H,14*u,stops?"#fff":base);brandTxt();},regions:[{x:sw+70*u,y:pg+50*u,w:W-sw-70*u-pg-30*u,h:H-2*pg-90*u,slots:["mark","title","rule","greet","order","sep","fields"],foot:["sign"],al:"left",mark:180,titleSize:135}]};}
         const sh=110*u;return {bg:()=>{frame();x.fillStyle=paint(0,0,W,0);x.fillRect(0,0,W,sh);scallop(0,sh,W,14*u,1,stops?"#fff":base);brandTxt();},regions:[{x:pg+30*u,y:sh+50*u,w:W*.42-pg,h:H-sh-90*u,slots:["mark","title","rule"],foot:["sign"],al:"left",mark:170,titleSize:110,signSize:64},{x:W*.50,y:sh+50*u,w:W*.5-pg-40*u,h:H-sh-90*u,slots:["greet","order","sep","fields"],al:"left"}]};}
@@ -2605,18 +2719,18 @@ async function drawCard(cv,o,d,opts){
 }
 
 /* ---------- Конструктор открытки: три группы (Вид, Содержание, Цвет), крупное превью, связь поле ↔ зона ---------- */
-const LOGO_CATS=[["Рукоделие",["yarn","print","box","book","piggy","shield","clock","truck","toys/gear","toys/key","toys/crown","toys/gift","toys/heart","toys/star","toys/blocks","toys/cupcake"]],
- ["Животные",["toys/bunny","toys/cat","toys/dog","toys/duck","toys/frog","toys/owl","toys/penguin","toys/teddy","toys/turtle","toys/crab","toys/dino"]],
- ["Транспорт",["toys/car","toys/truck2","toys/train","toys/plane","toys/boat","toys/rocket","toys/ufo","toys/tank","toys/balloon_air","toys/kite"]],
- ["Предметы",["toys/cactus","toys/flower","toys/pine","toys/house","toys/castle","toys/lighthouse","toys/cloud","toys/vase","toys/pawn","toys/ball","toys/balloon","toys/snowman"]]];
-let cardTab="look", logoCat="Рукоделие", logoQ="", logoAll=false;
+const LOGO_CATS=[["Линейные",LINE_ICONS.map(([n])=>"line/"+n)],["3D: Рукоделие",["yarn","print","box","book","piggy","shield","clock","truck","toys/gear","toys/key","toys/crown","toys/gift","toys/heart","toys/star","toys/blocks","toys/cupcake"]],
+ ["3D: Животные",["toys/bunny","toys/cat","toys/dog","toys/duck","toys/frog","toys/owl","toys/penguin","toys/teddy","toys/turtle","toys/crab","toys/dino"]],
+ ["3D: Транспорт",["toys/car","toys/truck2","toys/train","toys/plane","toys/boat","toys/rocket","toys/ufo","toys/tank","toys/balloon_air","toys/kite"]],
+ ["3D: Предметы",["toys/cactus","toys/flower","toys/pine","toys/house","toys/castle","toys/lighthouse","toys/cloud","toys/vase","toys/pawn","toys/ball","toys/balloon","toys/snowman"]]];
+let cardTab="look", logoCat="Линейные", logoQ="", logoAll=false;
 const ZONE_INPUT={title:'[data-ck="title"]',greeting:'[data-ck="greeting"]',signature:'[data-ck="signature"]',brand:'[data-ck="brand"]'};
 const inputZone=el=>{if(!el)return null;if(el.dataset.ck)return el.dataset.ck;if(el.dataset.fi!==undefined)return "field"+el.dataset.fi;if(el.dataset.tg==="showDate")return "head";if(el.dataset.tg==="showPrice"||el.dataset.tg==="showParts")return "order";return null;};
 function colorBlockHtml(d){
   const cur=d.siteColor?"":(d.color||"").toLowerCase();
   const sw=PRINT_SWATCHES.map(([n,h])=>`<button type="button" class="csw${cur===h?" on":""}" data-color="${h}" style="--c:${h}" title="${n}" aria-label="${n}" aria-pressed="${cur===h}"></button>`).join("");
   const h=d.hue!=null?d.hue:(d.color?rgb2hue(...hex2rgb(d.color)):0);
-  return `<div class="cgl">Цвет открытки</div><div class="cswrow"><button type="button" class="csw site${d.siteColor?" on":""}" data-color="" title="Как цвет сайта" aria-label="Как цвет сайта" aria-pressed="${!!d.siteColor}">Как на сайте</button>${sw}</div>
+  return `<div class="cswrow"><button type="button" class="csw site${d.siteColor?" on":""}" data-color="" title="Как цвет сайта" aria-label="Как цвет сайта" aria-pressed="${!!d.siteColor}">Как на сайте</button>${sw}</div>
     <details class="cring-d"${!d.siteColor&&d.color&&!PRINT_SWATCHES.some(s=>s[1]===cur)?" open":""}><summary>Свой оттенок</summary><div class="cr-wrap"><div class="cr-wheel" id="crWheel" role="slider" aria-label="Оттенок открытки" aria-valuemin="0" aria-valuemax="359" aria-valuenow="${Math.round(h)}" tabindex="0" style="background:${ringBackground()}"><i class="cr-thumb" id="crThumb"></i></div><div class="cr-sw" id="crSw" style="background:${d.siteColor?"transparent":(d.color||"transparent")}"></div></div></details>
     <div class="hint">Предложены только цвета, которые принтер передаёт без потерь. Слишком яркие зелёные и голубые в печати выходят тусклыми, поэтому их нет.</div>`;
 }
@@ -2624,7 +2738,7 @@ function iconsBlockHtml(d){
   const cats=LOGO_CATS.map(([n])=>`<button type="button" class="lcat${logoCat===n&&!logoQ?" on":""}" data-lcat="${n}">${n}</button>`).join("");
   let list=logoQ?LOGOS.filter(n=>(LOGO_RU[n]||"").toLowerCase().includes(logoQ.toLowerCase())):(LOGO_CATS.find(c=>c[0]===logoCat)||LOGO_CATS[0])[1];
   const total=list.length;if(!logoAll&&!logoQ)list=list.slice(0,8);
-  const btn=list.map(n=>`<button type="button" data-logo="${n}" class="${d.logo===n?"on":""}" aria-label="${LOGO_RU[n]||n}" title="${LOGO_RU[n]||n}"><img src="icons/${n}.png?v=9" alt=""></button>`).join("");
+  const btn=list.map(n=>`<button type="button" data-logo="${n}" class="${d.logo===n?"on":""}" aria-label="${LOGO_RU[n]||n}" title="${LOGO_RU[n]||n}"><img src="${iconSrc(n)}" alt=""></button>`).join("");
   return `<div class="lsearch"><input type="search" id="lgQ" placeholder="Найти значок: зайка, ракета…" value="${esc(logoQ)}" aria-label="Поиск значка"></div><div class="lcats">${cats}</div><div class="logos" id="cdLogos">${btn||'<div class="hint">Ничего не нашлось</div>'}</div>${!logoQ&&total>8?`<button type="button" class="chip" id="lgAll">${logoAll?"Свернуть":"Показать все ("+total+")"}</button>`:""}`;
 }
 function photoBlockHtml(d){
@@ -2637,29 +2751,36 @@ function renderCardForm(){
   const seg=(attr,items,cur)=>items.map(([v,lab,sub])=>`<button type="button" class="sgb${cur===v?" on":""}" ${attr}="${v}" aria-pressed="${cur===v}">${lab}${sub?`<small>${sub}</small>`:""}</button>`).join("");
   const photoMode=!!d.photo;
   f.innerHTML=`
-  <section class="cgs" data-cs="look"${cardTab==="look"?"":" hidden"}>
+  <section class="cgs cblock" data-cs="look">
+    <h3 class="cbh">Вид</h3>
     <div class="cgl">Шаблон</div><div class="tplrow" id="tplRow">${TPLS.map(([id,name])=>`<button type="button" class="tpl${d.tpl===id?" on":""}" data-tpl="${id}" aria-pressed="${d.tpl===id}"><canvas></canvas><span>${name}</span></button>`).join("")}</div>
     <div class="cgl">Размер</div><div class="sgrp" id="fmtSeg">${seg("data-fmt",Object.entries(FORMATS).map(([k,v])=>[k,v.name,v.mm[0]+"×"+v.mm[1]+" мм"]),d.format)}</div>
-    <div id="orientGrp"${d.format==="sq"?" hidden":""}><div class="cgl">Ориентация</div><div class="sgrp">${seg("data-orient",[["port","Книжная"],["land","Альбомная"]],d.orient)}</div></div>
+    <div id="orientGrp"${d.format==="sq"||String(d.format).startsWith("tag")?" hidden":""}><div class="cgl">Ориентация</div><div class="sgrp">${seg("data-orient",[["port","Книжная"],["land","Альбомная"]],d.orient)}</div></div>
   </section>
-  <section class="cgs" data-cs="content"${cardTab==="content"?"":" hidden"}>
-    <div class="cgl">Текст</div>
+  <section class="cgs cblock" data-cs="content">
+    <h3 class="cbh">Текст</h3>
     <div class="cfld"><label for="cdT">Заголовок</label><div class="inp"><input id="cdT" data-ck="title" type="text" value="${esc(d.title)}"></div></div>
     <div class="cfld"><label for="cdG">Благодарность</label><div class="inp ta"><textarea id="cdG" data-ck="greeting" rows="4">${esc(d.greeting)}</textarea></div><div class="hint">Можно использовать {customer}, {item} и {date}: имя покупателя, название изделия и дату заказа.</div></div>
     <div class="cfld"><label for="cdS">Подпись</label><div class="inp"><input id="cdS" data-ck="signature" type="text" value="${esc(d.signature)}"></div></div>
     <div class="cfld"><label for="cdB">Внизу</label><div class="inp"><input id="cdB" data-ck="brand" type="text" value="${esc(d.brand||"")}"></div><label class="toggle"><input type="checkbox" data-tg="showBrand"${d.showBrand?" checked":""}>Показывать эту строку с цветком</label></div>
-    <div class="cgl">Значок</div>
+  </section>
+  <section class="cgs cblock" data-cs="icon">
+    <h3 class="cbh">Значок</h3>
     <div class="sgrp" id="markSeg">${seg("data-mark",[["icon","Значок"],["photo","Фото изделия"]],photoMode?"photo":"icon")}</div>
     <div id="markBody">${photoMode?photoBlockHtml(d):iconsBlockHtml(d)}</div>
-    <div class="cgl">Что показать про заказ</div>
+  </section>
+  <section class="cgs cblock" data-cs="show">
+    <h3 class="cbh">Что показать про заказ</h3>
     <label class="toggle"><input type="checkbox" data-tg="showDate"${d.showDate?" checked":""}>Дата заказа сверху</label>
     <label class="toggle"><input type="checkbox" data-tg="showParts"${d.showParts?" checked":""}>Из чего состоит заказ</label>
     <label class="toggle"><input type="checkbox" data-tg="showPrice"${d.showPrice?" checked":""}>Сумма заказа</label>
-    <div class="cgl">Дополнительная информация</div>
+  </section>
+  <section class="cgs cblock" data-cs="extra">
+    <h3 class="cbh">Дополнительная информация</h3>
     ${d.fields.map((fl,i)=>`<div class="cfield"><div class="top"><div class="inp"><input data-fi="${i}" data-fk="l" type="text" value="${esc(fl.l)}" placeholder="Название поля" aria-label="Название поля"></div><button class="chip ic" type="button" data-rm="${i}" aria-label="Убрать поле">${phSvg("x")}</button></div><div class="inp ta"><textarea data-fi="${i}" data-fk="t" rows="3" placeholder="Текст поля" aria-label="Текст поля">${esc(fl.t)}</textarea></div></div>`).join("")}
     <button class="chip ic" id="cdAdd" type="button">${phSvg("plus")}Добавить поле</button>
   </section>
-  <section class="cgs" data-cs="color"${cardTab==="color"?"":" hidden"}>${colorBlockHtml(d)}</section>`;
+  <section class="cgs cblock" data-cs="color"><h3 class="cbh">Цвет открытки</h3>${colorBlockHtml(d)}</section>`;
   document.querySelectorAll("#cdTabs [data-ct]").forEach(b=>{const on=b.dataset.ct===cardTab;b.classList.toggle("on",on);b.setAttribute("aria-selected",on);});
   initRing(); scheduleThumbs();
 }
@@ -2700,7 +2821,7 @@ function scheduleCard(){
 }
 function openCardModal(o,opener){
   cardOrder=o; cardData=Object.assign(defaultCard(o),JSON.parse(JSON.stringify(o.card||{})));
-  cardTab="look"; logoCat="Рукоделие"; logoQ=""; logoAll=false;
+  cardTab="look"; logoCat="Линейные"; logoQ=""; logoAll=false;
   $("cdTitle").textContent=o.name||"Открытка";
   renderCardForm(); scheduleCard(); openModal("cardModal",opener);
 }
@@ -2820,7 +2941,10 @@ initModals();
 initCard();
 stagger();
 initPulse();
-pickTitle();
+function initDismiss(){let gone={};try{gone=JSON.parse(localStorage.getItem("p3dhints")||"{}")}catch(e){}document.querySelectorAll("[data-dismiss]").forEach(el=>{const id=el.dataset.dismiss;if(gone[id]){el.hidden=true;return;}const b=document.createElement("button");b.type="button";b.className="hintok";b.textContent="Понятно";b.onclick=()=>{gone[id]=1;try{localStorage.setItem("p3dhints",JSON.stringify(gone))}catch(e){}el.classList.add("out");setTimeout(()=>{el.hidden=true},180);};el.appendChild(b);});}
+function fitTitle(){const h=$("pageTitle");if(!h)return;h.style.fontSize="";h.style.whiteSpace="";h.style.height="";h.style.overflow="";const mob=matchMedia("(max-width:600px)").matches;let fs=parseFloat(getComputedStyle(h).fontSize);const H0=h.getBoundingClientRect().height;if(mob)h.style.height=H0+"px";const over=()=>mob?h.scrollHeight>H0+1:h.scrollWidth>h.clientWidth+1;const min=mob?26:30;while(over()&&fs>min){fs-=1;h.style.fontSize=fs+"px";}if(over()){h.style.whiteSpace="normal";h.style.overflow="visible";h.style.height="auto";}}
+pickTitle();initDismiss();
+if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitTitle);let _ft;addEventListener("resize",()=>{clearTimeout(_ft);_ft=setTimeout(fitTitle,120);});
 
 /* ---------- Тема и первый вход ---------- */
 
