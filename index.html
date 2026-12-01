@@ -918,7 +918,10 @@ html[data-scheme="rainbow"]{--gline:linear-gradient(90deg,var(--g1),var(--g2),va
 .zn:hover span,.zn.hl span{display:block}
 .pvguide{position:absolute;border:1.5px dashed var(--accent);pointer-events:none}
 .cdfoot{justify-content:flex-start}.cdfoot .savebtn{width:auto;padding-inline:var(--s-7)}
-@media(max-width:860px){.cgrid{grid-template-columns:1fr}.cprev{position:static;order:-1}.cform{max-height:none}.pvwrap,.pvwrap #cardCanvas{max-height:60vw}}
+.cgrid>*,.cdbox .cpanel,.cdbox .cprev,.cdbox .cform{min-width:0}
+.cform{grid-template-columns:minmax(0,1fr)}.cform>*{min-width:0;max-width:100%}
+.cdfoot .chip,.cdfoot .savebtn{box-sizing:border-box;min-height:48px;padding:var(--s-4) var(--s-6);border-radius:var(--r-md);font-size:var(--t-sm);font-weight:500;justify-content:center}
+@media(max-width:860px){.cgrid{grid-template-columns:minmax(0,1fr)}.cprev{position:static;order:-1}.cform{max-height:none}.pvwrap,.pvwrap #cardCanvas{max-height:60vw}}
 html[data-grad] .inp:focus-within{border-color:transparent}
 
 .cdbox{display:flex;flex-direction:column;max-height:calc(100dvh - 40px);overflow:hidden}
@@ -1414,8 +1417,8 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
 .idwarn.resp{border-color:var(--accent)}
 .idwarn b{font-weight:600}.idwarn p{margin:var(--s-1) 0 0;line-height:1.5;font-size:var(--t-sm)}
 /* Выбор значка: крупные плитки, прокручиваемая сетка, подпись названия, категории в одну строку */
-.lcats{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin;padding-bottom:var(--s-2);-webkit-overflow-scrolling:touch}
-.lcat{flex:none;white-space:nowrap;font-size:var(--t-sm);padding:var(--s-2) var(--s-4)}
+.lcats{flex-wrap:wrap;padding-bottom:var(--s-2)}
+.lcat{white-space:nowrap;font-size:var(--t-sm);padding:var(--s-2) var(--s-4)}
 .lcat span{opacity:.6;margin-left:2px;font-variant-numeric:tabular-nums}
 .lgmeta{display:flex;justify-content:space-between;gap:var(--s-4);margin:0 0 var(--s-2);font-size:var(--t-sm);color:var(--muted)}
 .lgcap{color:var(--ink);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
@@ -2638,7 +2641,7 @@ function rndOpenIdea(i,opener){
   const idx=(window.IDEAS||[]).indexOf(i)+1, r=rndRisk(i);
   $("idMeta").textContent=`Идея №${idx} · ${RND_K[i[0]]} · ${RND_L[i[1]]}`;
   $("idTitle").textContent=i[2];
-  $("idBody").innerHTML=(i[4]?`<span class="rnd-ico md" style="--ico:url(icons/line/${i[4]}.svg?v=3)" aria-hidden="true"></span>`:"")+rndGuideHtml(i);
+  $("idBody").innerHTML=(i[4]?`<span class="rnd-ico md" style="--ico:url(icons/line/${i[4]}.svg?v=4)" aria-hidden="true"></span>`:"")+rndGuideHtml(i);
   $("idFoot").innerHTML=`<button class="savebtn" type="button" id="idShow">Показать в карточке</button><button class="chip" type="button" id="idRm">Убрать из моих идей</button>`;
   RND.openIdea=i; openModal("ideaModal",opener);
 }
@@ -2650,7 +2653,7 @@ function rndFilters(){
   mk($("rndLvl"),[[0,"Любая сложность"],[1,RND_L[1]],[2,RND_L[2]],[3,RND_L[3]]],RND.lvl,v=>RND.lvl=+v);
 }
 function rndCount(){const n=rndPool().length;$("rndCnt").textContent=n?`в подборке ${n} ${plural(n,["идея","идеи","идей"])}`:"по этим условиям идей нет";$("rndBtn").disabled=!n;}
-const rndHtml=i=>`${i[4]?`<span class="rnd-ico" style="--ico:url(icons/line/${i[4]}.svg?v=3)" aria-hidden="true"></span>`:""}<div class="rnd-tags"><span class="rnd-tag k-${i[0]}">${RND_K[i[0]]}</span><span class="rnd-tag l-${i[1]}">${RND_L[i[1]]}</span></div>${rndRisk(i).resp?`<div class="rnd-resp">Ответственная деталь</div>`:""}<div class="rnd-title">${esc(i[2])}</div><div class="rnd-lbl">Что потребуется</div><div class="rnd-needs">${termify(i[3])}</div>${rndRisk(i).resp?`<div class="rnd-warn">Сохрани идею и открой её в «Моих идеях»: там предупреждения и рекомендации.</div>`:""}`;
+const rndHtml=i=>`${i[4]?`<span class="rnd-ico" style="--ico:url(icons/line/${i[4]}.svg?v=4)" aria-hidden="true"></span>`:""}<div class="rnd-tags"><span class="rnd-tag k-${i[0]}">${RND_K[i[0]]}</span><span class="rnd-tag l-${i[1]}">${RND_L[i[1]]}</span></div>${rndRisk(i).resp?`<div class="rnd-resp">Ответственная деталь</div>`:""}<div class="rnd-title">${esc(i[2])}</div><div class="rnd-lbl">Что потребуется</div><div class="rnd-needs">${termify(i[3])}</div>${rndRisk(i).resp?`<div class="rnd-warn">Сохрани идею и открой её в «Моих идеях»: там предупреждения и рекомендации.</div>`:""}`;
 function rndShow(i){
   RND.cur=i;
   $("rndNum").textContent="Идея №"+((window.IDEAS||[]).indexOf(i)+1);
@@ -2679,7 +2682,7 @@ function rndMyRender(){
   const box=$("rndMy"); if(!box)return;
   const items=RND.my.map(t=>(window.IDEAS||[]).find(i=>i[2]===t)).filter(Boolean);
   box.hidden=!items.length; $("rndMyN").textContent=items.length?"· "+items.length:"";
-  $("rndMyList").innerHTML=items.map(i=>`<div class="rndmy-row"><button type="button" class="rndmy-open" data-t="${esc(i[2])}"><span class="rnd-ico sm" style="--ico:url(icons/line/${i[4]}.svg?v=3)" aria-hidden="true"></span><span class="rndmy-t">${esc(i[2])}</span><span class="rndmy-k">${rndRisk(i).resp?"Ответственная деталь":RND_K[i[0]]}</span></button><button type="button" class="rndmy-x" data-x="${esc(i[2])}" aria-label="Убрать из моих идей" title="Убрать">×</button></div>`).join("");
+  $("rndMyList").innerHTML=items.map(i=>`<div class="rndmy-row"><button type="button" class="rndmy-open" data-t="${esc(i[2])}"><span class="rnd-ico sm" style="--ico:url(icons/line/${i[4]}.svg?v=4)" aria-hidden="true"></span><span class="rndmy-t">${esc(i[2])}</span><span class="rndmy-k">${rndRisk(i).resp?"Ответственная деталь":RND_K[i[0]]}</span></button><button type="button" class="rndmy-x" data-x="${esc(i[2])}" aria-label="Убрать из моих идей" title="Убрать">×</button></div>`).join("");
 }
 function rndNext(){
   const pool=rndPool(); if(!pool.length)return;
@@ -3428,7 +3431,7 @@ function initModals(){
 const LOGO_RU={"yarn": "Клубок", "hook": "Крючок и клубок", "chart": "Схема узора", "calc": "Калькулятор", "infill": "Заполнение", "shapes": "Фигуры", "license": "Документ с печатью", "print": "Принтер", "box": "Коробка", "book": "Книга", "piggy": "Копилка", "shield": "Щит", "clock": "Часы", "truck": "Грузовик", "toys/ball": "Мяч", "toys/balloon_air": "Воздушный шар с корзиной", "toys/balloon": "Шарик", "toys/blocks": "Кубики", "toys/boat": "Кораблик", "toys/bunny": "Зайка", "toys/cactus": "Кактус", "toys/car": "Машинка", "toys/castle": "Замок", "toys/cat": "Котик", "toys/cloud": "Облачко", "toys/crab": "Краб", "toys/crown": "Корона", "toys/cupcake": "Кекс", "toys/dino": "Динозавр", "toys/dog": "Собачка", "toys/duck": "Уточка", "toys/flower": "Цветок", "toys/frog": "Лягушка", "toys/gear": "Шестерёнка", "toys/gift": "Подарок", "toys/heart": "Сердце", "toys/house": "Домик", "toys/key": "Ключ", "toys/kite": "Воздушный змей", "toys/lighthouse": "Маяк", "toys/owl": "Сова", "toys/pawn": "Пешка", "toys/penguin": "Пингвин", "toys/pine": "Ёлочка", "toys/plane": "Самолёт", "toys/robot": "Робот", "toys/rocket": "Ракета", "toys/snowman": "Снеговик", "toys/star": "Звезда", "toys/tank": "Танк", "toys/teddy": "Мишка", "toys/train": "Паровозик", "toys/truck2": "Грузовик", "toys/turtle": "Черепаха", "toys/ufo": "Тарелка", "toys/vase": "Ваза"};
 const LOGOS=["hook","chart","calc","infill","shapes","license","yarn","print","box","book","piggy","shield","clock","truck","toys/ball","toys/balloon","toys/balloon_air","toys/blocks","toys/boat","toys/bunny","toys/cactus","toys/car","toys/castle","toys/cat","toys/cloud","toys/crab","toys/crown","toys/cupcake","toys/dino","toys/dog","toys/duck","toys/flower","toys/frog","toys/gear","toys/gift","toys/heart","toys/house","toys/key","toys/kite","toys/lighthouse","toys/owl","toys/pawn","toys/penguin","toys/pine","toys/plane","toys/robot","toys/rocket","toys/snowman","toys/star","toys/tank","toys/teddy","toys/train","toys/truck2","toys/turtle","toys/ufo","toys/vase"];
 const iconCache={};
-const iconSrc=n=>n.startsWith("line/")?`icons/${n}.svg?v=3`:`icons/${n}.png?v=9`;
+const iconSrc=n=>n.startsWith("line/")?`icons/${n}.svg?v=4`:`icons/${n}.png?v=9`;
 const iconImg=n=>iconCache[n]||(iconCache[n]=new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=iconSrc(n);}));
 /* Линейные значки: монолиния в стиле заголовочного шрифта; цвет подставляется в SVG, поэтому на холсте всегда резкие */
 const LINE_ICONS=[["vase","Ваза"],["gear","Шестерня"],["key","Ключ"],["rocket","Ракета"],["pot","Кашпо"],["organizer","Органайзер"],["hook","Крючок"],["bunny","Зайка"],["yarn","Клубок"],["spool","Катушка"],["printer","Принтер"],["layers","Слои"],["heart","Сердце"],["star","Звезда"],["box","Коробка"],["gift","Подарок"],["tree","Ёлочка"],["cat","Кот"],["house","Домик"],["cup","Чашка"],["lamp","Лампа"],["car","Машинка"]];
