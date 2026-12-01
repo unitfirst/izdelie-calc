@@ -49,7 +49,7 @@ assert len(set(x[4] for x in rows))==len(rows)
 open(REPO+'/ideas.js','w',encoding='utf-8').write('window.IDEAS='+json.dumps(rows,ensure_ascii=False,separators=(',',':'))+';\n')
 cats={'p':[],'pk':[],'pe':[]}
 for ic,n,k in names: cats[k].append(ic)
-al={k:' '.join(v)[:400] for k,v in alias.items()}
+al={}
 sn='const IDEA_ALIAS='+json.dumps(al,ensure_ascii=False,separators=(',',':'))+';\nconst IDEA_ICONS='+json.dumps([[a,b] for a,b,_ in names],ensure_ascii=False,separators=(',',':'))+';\nIDEA_ICONS.forEach(([n,ru])=>{LOGO_RU["line/"+n]=ru+" (идея)";LOGOS.push("line/"+n);});\nconst IDEA_CAT_IDS='+json.dumps(cats,separators=(',',':'))+';\n'
 p=REPO+'/index.html'; s=open(p,encoding='utf-8').read()
 a=s.index('const IDEA_ALIAS=') if 'const IDEA_ALIAS=' in s else s.index('const IDEA_ICONS='); b=s.index('const IDEA_CAT_IDS='); b=s.index('\n',b)+1
