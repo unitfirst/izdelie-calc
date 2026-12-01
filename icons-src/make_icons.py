@@ -263,14 +263,25 @@ def m_book():
     rbox((0.2, 0.05, 0.7), (0.62, -0.47, 0.5), D, bevel=0.03)
     return dict(tilt=(0, 0, math.radians(-10)))
 
+def glow(o, core="#ffcf6a", strength=1.5):
+    # Свечение изнутри: эмиссия сильнее в центре шара (где смотрим прямо), к краю гаснет в оранжевый.
+    m = o.data.materials[0]; nt = m.node_tree; nd = nt.nodes; lk = nt.links
+    b = nd["Principled BSDF"]
+    lw = nd.new("ShaderNodeLayerWeight"); lw.inputs["Blend"].default_value = 0.5
+    inv = nd.new("ShaderNodeMath"); inv.operation = "SUBTRACT"; inv.inputs[0].default_value = 1.0
+    pw = nd.new("ShaderNodeMath"); pw.operation = "POWER"; pw.inputs[1].default_value = 5.0
+    mul = nd.new("ShaderNodeMath"); mul.operation = "MULTIPLY"; mul.inputs[1].default_value = strength
+    lk.new(lw.outputs["Fresnel"], inv.inputs[1])
+    lk.new(inv.outputs["Value"], pw.inputs[0]); lk.new(pw.outputs["Value"], mul.inputs[0])
+    b.inputs["Emission Color"].default_value = (*lin(core), 1)
+    lk.new(mul.outputs["Value"], b.inputs["Emission Strength"])
+
 def m_bulb():
-    sph(1.0, (0, 0, 1.55), O)
+    g = sph(1.0, (0, 0, 1.55), O)
+    glow(g)
     cyl(0.62, 0.34, (0, 0, 0.55), D, bevel=0.05)
     cyl(0.5, 0.3, (0, 0, 0.22), D, bevel=0.05)
     cyl(0.18, 0.2, (0, 0, 0.02), D, bevel=0.03)
-    for a in (-60, -30, 0, 30, 60):
-        t = math.radians(a)
-        rbox((0.12, 0.08, 0.34), (1.45 * math.sin(t), 0, 1.85 + 1.2 * math.cos(t) * 0.0 + (0.9 * math.cos(t) - 0.2)), D, rot=(0, -t, 0), bevel=0.03)
     return dict(tilt=(0, 0, math.radians(-8)))
 
 MODELS = dict(bulb=m_bulb, print=m_print, yarn=m_yarn, box=m_box, clip=m_clip, pencil=m_pencil, spool=m_spool, bolt=m_bolt,

@@ -458,7 +458,8 @@ header{animation-delay:0s}.syncline{animation-delay:.05s}#orderBar{animation-del
 .tab .t3d{animation:iconpop .5s cubic-bezier(.3,1.4,.5,1) backwards;animation-delay:var(--td,.24s)}
 .tab.on .t3d{animation:iconpop .5s cubic-bezier(.3,1.4,.5,1) both,iconidle 2.8s ease-in-out infinite;animation-delay:var(--td,.24s),calc(var(--td,.24s) + .8s)}
 /* Всё внутри панелей появляется той же ступенью: порядок задаёт --i (JS), старт берёт у панели (--d) */
-html.enter .seg .chip,html.enter .gt tbody tr,html.enter .fields>div,html.enter .chips .chip,html.enter .pchips .pchip,html.enter .rows .row,html.enter .fbody .crow,html.enter .fbig>div,html.enter .payback .pb,html.enter .tips,html.enter .ofoot .chip,html.enter .xrow,html.enter .fsave{animation:rise .4s ease backwards;animation-delay:calc(var(--d,.2s) + .12s + var(--i,0) * .035s)}
+html.enter .seg .chip,html.enter .gt tbody tr,html.enter .fields>div,html.enter .chips .chip,html.enter .rows .row,html.enter .fbody .crow,html.enter .fbig>div,html.enter .payback .pb,html.enter .tips,html.enter .ofoot .chip,html.enter .xrow,html.enter .fsave{animation:rise .4s ease backwards;animation-delay:calc(var(--d,.2s) + .12s + var(--i,0) * .035s)}
+html.first .pchips .pchip{animation:rise .4s ease backwards;animation-delay:calc(var(--d,.2s) + .12s + var(--i,0) * .035s)}
 .seg{--d:.12s}
 @keyframes rise{from{opacity:0}to{opacity:1}}
 @keyframes pulse{0%{opacity:.35;transform:translateY(3px)}100%{opacity:1;transform:none}}
@@ -596,6 +597,10 @@ img[src*="icons/"]{filter:var(--icon-f)}
 .orderbar{padding-block:var(--s-6)}
 .orderbar h2{margin-bottom:var(--s-5)}
 .orderbar .incl{margin:0}
+.orate{margin-left:auto;width:200px;max-width:100%;flex:none}
+.orderbar .incl>.hint{flex:1 1 150px;min-width:0}
+.orate label{display:block}
+@media(max-width:600px){.orate{margin-left:0;width:100%;max-width:none}}
 /* «Что входит в заказ» и вкладки — одна группа: близко друг к другу, дальше от остального */
 #orderBar.panel{margin-bottom:var(--s-1)}
 .tabsbar{padding-top:var(--s-2);margin-bottom:var(--s-9)}
@@ -937,7 +942,7 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
     <li><b>Что входит в заказ:</b> отметь нужные части. Неотмеченные вкладки скрываются и не входят в итог. Название изделия, покупателя, статус и заметку впиши внизу, рядом с кнопкой «Добавить в заказы».</li>
     <li>Когда всё посчитано, нажми «Добавить в заказы» в итоговом блоке. Если заказ открыт из истории, кнопка обновит его, а не создаст копию.</li>
   </ul></div></div>
-  <div class="incl"><div class="pchips" id="partChips"></div><div class="hint">Неотмеченные вкладки скрываются и не входят в итог.</div></div>
+  <div class="incl"><div class="pchips" id="partChips"></div><div class="hint">Неотмеченные вкладки скрываются и не входят в итог.</div><div class="orate" id="orate"><label for="rate">Ставка часа на всё</label><div class="inp"><input id="rate" type="number" min="0" step="50"><span>₽/ч</span></div></div></div>
 </section>
 
 <div class="tabsbar"><div class="tabswrap"><nav class="tabs"><span class="tabind" id="tabInd" aria-hidden="true"></span>
@@ -1018,13 +1023,12 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
     <div class="tips" id="tip3"><div><ul>
       <li><b>Брак:</b> если из 10 печатей одна уходит в мусор, ставь 10%. Стоимость неудачных печатей раскладывается на удачные.</li>
       <li><b>Подготовка и постобработка</b> — только твоё активное время: слайсинг, снятие с платформы, поддержки, шлифовка, упаковка. Время, пока принтер печатает сам, сюда не входит.</li>
-      <li><b>Ставка часа</b> — сколько хочешь получать за час ручной работы. Для хобби можно поставить 0 или выключить галочку ниже.</li>
+      <li><b>Ставка часа</b> — сколько хочешь получать за час ручной работы. Она одна на печать, вязание и упаковку и стоит вверху, в блоке «Что входит в заказ». Для хобби можно поставить 0 или выключить галочку ниже.</li>
       <li><b>Наценка</b> добавляется сверху себестоимости. Если галочка «моё время» выключена, время всё равно учитывается в цене продажи, но без наценки.</li>
     </ul></div></div>
     <div class="fields">
       <div><label>Доля неудачных печатей</label><div class="inp"><input id="fail" type="number" min="0" max="90" step="1"><span>%</span></div><div class="hint">Перекладывается на удачные</div></div>
       <div class="tp"><label>Подготовка и постобработка</label><div class="tpr"><div class="inp"><input id="laborH" type="number" min="0" step="1"><span>ч</span></div><div class="inp"><input id="labor" type="number" min="0" step="5"><span>мин</span></div></div><div class="hint">Слайсинг, снятие поддержек, шлифовка</div></div>
-      <div><label>Ставка твоего часа</label><div class="inp"><input id="rate" type="number" min="0" step="50"><span>₽/ч</span></div></div>
       <div><label>Наценка для продажи</label><div class="inp"><input id="markup" type="number" min="0" step="5"><span>%</span></div></div>
     </div>
     <label class="toggle"><input type="checkbox" id="incLabor" checked>Включать моё время в себестоимость</label>
@@ -1080,7 +1084,6 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
       <div><label>Время вязания: часы</label><div class="inp"><input id="knitHours" type="number" min="0" step="1"><span>ч</span></div></div>
       <div><label>Время вязания: минуты</label><div class="inp"><input id="knitMins" type="number" min="0" step="5"><span>мин</span></div></div>
       <div class="tp"><label>Сборка и оформление</label><div class="tpr"><div class="inp"><input id="assemblyH" type="number" min="0" step="1"><span>ч</span></div><div class="inp"><input id="assembly" type="number" min="0" step="5"><span>мин</span></div></div><div class="hint">Пришить, набить, собрать с печатью</div></div>
-      <div><label>Ставка часа вязания</label><div class="inp"><input id="knitRate" type="number" min="0" step="50"><span>₽/ч</span></div></div>
       <div><label>Наценка для продажи</label><div class="inp"><input id="itemMarkup" type="number" min="0" step="5"><span>%</span></div></div>
     </div>
   </section>
@@ -1116,7 +1119,6 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
     </div>
     <div class="fields" style="margin-top:var(--s-8)">
       <div><label>Время на упаковку</label><div class="inp"><input id="packMins" type="number" min="0" step="5"><span>мин</span></div></div>
-      <div><label>Ставка часа</label><div class="inp"><input id="packRate" type="number" min="0" step="50"><span>₽/ч</span></div></div>
     </div>
   </section>
 
@@ -1372,7 +1374,7 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
 </div>
 <div id="pane-ideas" hidden>
   <section class="panel">
-    <h2><span class="n"><img src="icons/bulb.png?v=9" alt="" width="44" height="44"></span><span id="ideaTitle">Чего тебе не хватает?</span></h2>
+    <h2><span class="n"><img src="icons/bulb.png?v=11" alt="" width="44" height="44"></span><span id="ideaTitle">Что здесь улучшить?</span></h2>
     <p class="gnote" id="ideaIntro" style="margin:0 0 var(--s-5)">Этот калькулятор делают лично для тебя, поэтому твоё мнение здесь главное. Что неудобно, что раздражает, что хочется поменять или добавить? Пиши как есть и не стесняйся в выражениях: «мне это не нравится», «это странно», «хочу вот так». Самые прямые слова помогают больше всего, а глупых идей здесь не бывает. Всё приходит сразу автору, и он читает каждое сообщение.</p>
     <div class="inp ta"><textarea id="ideaText" placeholder="Пиши всё, что думаешь. Например: «мне неудобно, что…», «хочу, чтобы…», «а можно сделать так…»" aria-label="Твоя идея или замечание"></textarea></div>
     <div class="ofoot"><button class="chip on ic" id="ideaSend" type="button"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M227.32,28.68a16,16,0,0,0-15.66-4.08l-.15,0L19.57,82.84a16,16,0,0,0-2.49,29.8L102,154l41.3,84.87A15.86,15.86,0,0,0,157.74,248q.69,0,1.38-.06a15.88,15.88,0,0,0,14-11.51l58.2-191.94c0-.05,0-.1,0-.15A16,16,0,0,0,227.32,28.68ZM157.83,231.85l-.05.14,0-.07-40.06-82.3,48-48a8,8,0,0,0-11.31-11.31l-48,48L24.08,98.25l-.07,0,.14,0L216,40Z"/></svg>Отправить идею</button></div>
@@ -1517,10 +1519,10 @@ const MATS={PLA:{p:1500,w:1000},PETG:{p:1600,w:1000},ABS:{p:1500,w:1000},TPU:{p:
 const PRNS={"Bambu P1S":{pw:110,pr:70000,l:6000}};
 const YARNS={"Акрил":{p:150,w:100,l:300},"Хлопок":{p:350,w:100,l:170},"Меринос":{p:550,w:50,l:125},"Плюшевая":{p:300,w:100,l:120},"Мохер":{p:450,w:25,l:200}};
 const DEF={spoolPrice:1500,spoolWeight:1000,weight:45,qty:1,hours:3,mins:30,power:110,tariff:8,printerPrice:70000,lifeHours:6000,maint:4,fail:8,labor:15,laborH:0,rate:500,markup:100,licOn:false,licCost:0,licMode:"once",licN:10,taxOn:false,taxIn:false,taxForm:"npd",taxRate:4,taxLimit:2400000,taxCur:"RUB",taxFx:1,dayHours:18,goal:150000,saved:0,goalName:"Bambu X1 Carbon + AMS",buyDate:"2026-12-02",incLabor:true,mat:"PLA",prn:"Bambu P1S",
-  yarnPrice:350,yarnWeight:100,yarnLen:170,yarnUse:120,hook:3.5,fullSkeins:true,yarn:"Хлопок",knitHours:6,knitMins:0,assembly:30,assemblyH:0,knitRate:300,incPrint:true,itemMarkup:80,tab:"print",ver:5,
+  yarnPrice:350,yarnWeight:100,yarnLen:170,yarnUse:120,hook:3.5,fullSkeins:true,yarn:"Хлопок",knitHours:6,knitMins:0,assembly:30,assemblyH:0,incPrint:true,itemMarkup:80,tab:"print",ver:5,
   extras:[{name:"Наполнитель, доля пачки",q:0.2,p:300},{name:"Глазки на безопасном креплении",q:2,p:15},{name:"Светодиод + батарейка CR2032",q:1,p:45}],
   packList:[{name:"Коробка",q:1,p:60},{name:"Пупырчатая плёнка",q:1,p:25},{name:"Скотч",q:1,p:10},{name:"Открытка или визитка",q:1,p:15}],
-  pExtras:[],stickerOn:false,stickerQty:1,stickerPrice:25,packMins:10,packRate:300,packWeight:150,parcelL:25,parcelW:20,parcelH:10,volOn:true,
+  pExtras:[],stickerOn:false,stickerQty:1,stickerPrice:25,packMins:10,packWeight:150,parcelL:25,parcelW:20,parcelH:10,volOn:true,
   carrier:"СДЭК",zone:"По региону",shipBase:450,shipKg:120,insPct:0.75,codPct:0,buyerPays:false,myPrinters:[],zoneOn:false,zoneK:{"По городу":1,"По региону":1,"Соседние регионы":1,"Через всю страну":1},
   parts:{print:true,knit:true,ship:true},ordName:"Зайка с подставкой",ordCustomer:"Аня",ordStatus:"Новый",ordNote:"Пример заказа: розовая пряжа, к пятнице",curOrderId:null};
 const PARTS=[["print","Печать"],["knit","Вязание и материалы"],["ship","Упаковка и доставка"]];
@@ -1692,6 +1694,7 @@ function setTab(t,quiet){
   [["print","pane-print","rcPrint"],["knit","pane-knit","rcItem"],["ship","pane-ship","rcShip"],["orders","pane-orders",null],["guide","pane-guide",null],["ideas","pane-ideas",null]].forEach(([k,p,r])=>{$(p).hidden=state.tab!==k;if(r)$(r).hidden=state.tab!==k;});
   document.querySelector(".grid").classList.toggle("solo",["orders","guide","ideas"].includes(state.tab));
   if(state.tab==="orders")renderOrders();
+  if($("orate"))$("orate").hidden=["orders","guide","ideas"].includes(state.tab);
   dockUI(); moveInd(true);
   const at=document.querySelector(".tab.on"),tb=document.querySelector(".tabs"); if(at&&tb&&tb.scrollWidth>tb.clientWidth+2)tb.scrollTo({left:at.offsetLeft-(tb.clientWidth-at.offsetWidth)/2,behavior:"smooth"});
 }
@@ -1762,7 +1765,7 @@ function item(s,printCost,printSale,qty){
   const meters=skeinUsed*s.yarnLen, per100=s.yarnLen/Math.max(1,s.yarnWeight)*100;
   $("yarnHint").textContent=s.yarnUse?`≈ ${Math.round(meters)} м · ${skeins} ${plural(skeins,["моток","мотка","мотков"])}`:"Сколько грамм уйдёт";
   $("yarnThick").textContent=!s.yarnLen?"Есть на этикетке":`${Math.round(per100)} м / 100 г · ${per100>=280?"тонкая":per100>=140?"средняя":"толстая"}`;
-  const knitH=s.knitHours+s.knitMins/60+(s.assemblyH*60+s.assembly)/60, knit=knitH*s.knitRate;
+  const knitH=s.knitHours+s.knitMins/60+(s.assemblyH*60+s.assembly)/60, knit=knitH*s.rate;
   const extras=listSum("extras");
   $("xsum").textContent=`итого ${fmt(extras)} ₽`;
   const parts=[["Пряжа",yarn,"var(--b2)"],["Вязание и сборка",knit,"var(--b5)"],["Прочие материалы",extras,"var(--b3)"]];
@@ -1804,7 +1807,7 @@ function item(s,printCost,printSale,qty){
   orderUI(); dockUI();
 }
 function ship(s,itemG,declared){
-  const sticker=s.stickerOn?s.stickerQty*s.stickerPrice:0, pack=listSum("packList")+sticker, packLab=s.packMins/60*s.packRate;
+  const sticker=s.stickerOn?s.stickerQty*s.stickerPrice:0, pack=listSum("packList")+sticker, packLab=s.packMins/60*s.rate;
   $("stickerFields").hidden=!s.stickerOn; $("stickerHint").textContent=`Наклейки: ${fmt(sticker)} ₽ входят в упаковку`;
   $("packSum").textContent=`итого ${fmt(pack)} ₽`+(sticker?` (с наклейкой)`:"");
   const realKg=(itemG+s.packWeight)/1000, volKg=s.parcelL*s.parcelW*s.parcelH/5000;
@@ -2241,7 +2244,7 @@ function toast(msg){const t=$("toast");if(!t)return;t.textContent=msg;t.hidden=f
 let ideas=ls.get("p3dideas",[]);
 const saveIdeas=()=>ls.set("p3dideas",ideas);
 function firstName(){return (userName||"").trim().split(/\s+/)[0].replace(/[^\p{L}\p{N}-]/gu,"");}
-function ideaTexts(){const n=firstName(),t=$("ideaTitle");if(t)t.textContent=n?`${n}, чего тебе не хватает?`:"Чего тебе не хватает?";}
+function ideaTexts(){const n=firstName(),t=$("ideaTitle");if(t)t.textContent=n?`${n}, что здесь улучшить?`:"Что здесь улучшить?";}
 function renderIdeas(){
   ideaTexts();
   const el=$("ideaList"); if(!el)return;
@@ -2732,7 +2735,7 @@ pickTitle();
 /* ---------- Тема и первый вход ---------- */
 
 /* html.enter: порядок появления только при загрузке и смене вкладки */
-(function(){const h=document.documentElement;h.classList.add("enter");let t;window.enterPulse=()=>{h.classList.add("enter");clearTimeout(t);t=setTimeout(()=>h.classList.remove("enter"),1400);};enterPulse();})();
+(function(){const h=document.documentElement;h.classList.add("enter","first");setTimeout(()=>h.classList.remove("first"),1600);let t;window.enterPulse=()=>{h.classList.add("enter");clearTimeout(t);t=setTimeout(()=>h.classList.remove("enter"),1400);};enterPulse();})();
 document.addEventListener("input",e=>{const i=e.target;if(!i||!i.matches||!i.matches(".inp input[type=number]"))return;const w=i.closest(".inp");w.classList.remove("bump");void w.offsetWidth;w.classList.add("bump");clearTimeout(w._b);w._b=setTimeout(()=>w.classList.remove("bump"),420);});
 
 $("ideasBtn").onclick=()=>{setTab("ideas");window.scrollTo({top:0,behavior:"smooth"});};
