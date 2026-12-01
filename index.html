@@ -1183,6 +1183,10 @@ header{animation-delay:0s}.syncline{animation-delay:.03s}#orderBar{animation-del
 @media(max-width:600px){:root{--rh:var(--s-5)}.colmain .panel{padding:var(--s-6) var(--s-5)}}
 .inp{cursor:text}
 .inp select,.inp button{cursor:pointer}
+/* Состояния поля: ховер по всей строке, фокус по всей строке */
+.inp{transition:border-color .15s,background-color .15s,box-shadow .15s}
+.inp:hover:not(:focus-within){border-bottom-color:var(--ink);background-color:color-mix(in srgb,var(--ink) 5%,transparent)}
+.inp:focus-within{background-color:color-mix(in srgb,var(--accent) 7%,transparent)}
 /* ===== Оформление «Первая версия» (html[data-ui="v1"]): сериф для заголовка и крупных цифр, моно для подписей, полей, чипов и вкладок,
    жёсткие чёрные границы и смещённые тени, один чёрный чек. Включается ?ui=v1 или кнопкой в подвале. Простой режим («без дофамина») не трогает. ===== */
 html[data-ui="v1"]:not([data-mode="calm"]){
@@ -3605,8 +3609,8 @@ initSync();
   window.placeBar=place;place();mq.addEventListener("change",place);
 })();
 /* Поле активируется по клику в любое место строки поля, а не только по цифрам (число сжато по ширине, единица и пустое место не принадлежали вводу) */
-document.addEventListener("click",e=>{const w=e.target.closest(".inp");if(!w||e.target.closest("button,input,select,textarea,a,label"))return;
-  const i=w.querySelector("input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea");if(i&&!i.disabled&&!i.readOnly){i.focus();}});
+document.addEventListener("mousedown",e=>{if(e.button!==0)return;const w=e.target.closest(".inp");if(!w||e.target.closest("button,input,select,textarea,a,label"))return;
+  const i=w.querySelector("input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea");if(i&&!i.disabled&&!i.readOnly){e.preventDefault();i.focus();}});
 /* Клик по подписи поля тоже активирует поле (у подписей нет for) */
 document.addEventListener("click",e=>{const l=e.target.closest(".fields>div>label");if(!l||l.htmlFor||l.querySelector("input"))return;const i=l.parentElement.querySelector(".inp input:not([type=checkbox]),.inp select,.inp textarea");if(i&&!i.disabled)i.focus();});
 /* Чек справа: на краю своей прокрутки колесо уходит странице */
