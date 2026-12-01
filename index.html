@@ -1437,14 +1437,35 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
 .gloss dd{line-height:1.55;font-size:var(--t-md);max-width:70ch}
 .gloss .gnote{grid-column:1/-1;padding:var(--s-4) 0}
 @media(max-width:600px){.gloss{grid-template-columns:minmax(0,1fr)}.gloss dt{padding:var(--s-4) 0 var(--s-1);border-bottom:0;max-width:none}.gloss dd{padding:0 0 var(--s-4)}}
-.term{display:inline;padding:0;margin:0;border:0;background:none;color:inherit;font:inherit;text-align:inherit;cursor:help;border-bottom:1px dotted var(--muted)}
-.term i{display:inline-flex;align-items:center;justify-content:center;width:1.15em;height:1.15em;margin:0 .1em 0 .25em;border:1px solid var(--muted);border-radius:50%;font:600 .7em/1 var(--ui);font-style:normal;color:var(--muted);vertical-align:.08em}
+.term{display:inline;padding:0;margin:0;border:0;background:none;color:inherit;font:inherit;text-align:inherit;cursor:help;white-space:nowrap}
+.term .tw{text-decoration:underline dotted var(--muted);text-decoration-thickness:1px;text-underline-offset:.22em}
+.term i{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;width:.8em;height:.8em;margin-left:.1em;border:1px solid var(--muted);border-radius:50%;font-style:normal;color:var(--muted);vertical-align:.02em}
+.term i::before{content:"?";font:600 .5em/1 var(--ui);transform:translateY(.02em)}
 .term:hover i,.term:focus-visible i,.term[aria-expanded="true"] i{background:var(--ink);border-color:var(--ink);color:var(--card)}
-.term:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+.term:focus-visible{outline:2px solid var(--accent);outline-offset:3px;border-radius:2px}
 #termPop{position:fixed;z-index:300;display:none;width:min(320px,calc(100vw - 24px));padding:var(--s-4) var(--s-5);background:var(--ink);color:var(--card);border-radius:var(--r-md);box-shadow:0 18px 44px -12px rgb(20 16 10 / .55),0 3px 10px rgb(20 16 10 / .25);font-size:var(--t-sm);line-height:1.5;text-align:left;font-weight:400;font-family:var(--ui)}
 #termPop.on{display:block}
 #termPop b{display:block;margin:0 0 var(--s-1);font-weight:600}
 #termPop a{color:var(--card);text-decoration:underline;display:inline-block;margin-top:var(--s-2)}
+.ohead{display:flex;align-items:center;gap:var(--s-4);min-width:0}.otxt{min-width:0}
+.oav{flex:none;width:56px;height:56px;display:grid;place-items:center;border:1px solid var(--bd2);border-radius:var(--r-md);background:var(--tint);color:var(--muted);overflow:hidden}
+.oav img{width:100%;height:100%;object-fit:cover;display:block}.oav .ph{width:22px;height:22px}
+.oav.sm{width:28px;height:28px;border-radius:var(--r-sm,6px)}
+.omphoto{display:flex;align-items:center;gap:var(--s-5);flex-wrap:wrap;margin:0 0 var(--s-6)}
+.omph-prev{width:96px;height:96px;display:grid;place-items:center;padding:0;border:1px solid var(--bd2);border-radius:var(--r-md);background:var(--tint);color:var(--muted);overflow:hidden;cursor:default}
+.omph-prev img{width:100%;height:100%;object-fit:cover;display:block}.omph-prev .ph{width:30px;height:30px}
+.omphoto .chip{min-height:44px;box-sizing:border-box}
+.omph-btns{display:flex;gap:var(--s-3);flex-wrap:wrap}.omphoto .gnote{flex-basis:100%;margin:0}
+@media(max-width:600px){.oav{width:48px;height:48px}.omph-prev{width:80px;height:80px}}
+.termsfoot{margin-top:var(--s-5);font-size:var(--t-xs);color:var(--muted)}
+.termsfoot summary{cursor:pointer;list-style:none;display:flex;gap:var(--s-2);align-items:center;padding:var(--s-2) 0}
+.termsfoot summary::-webkit-details-marker{display:none}
+.termsfoot summary::after{content:"+";margin-left:auto;font-size:var(--t-md)}
+.termsfoot[open] summary::after{content:"–"}
+.termsfoot .glq{margin:var(--s-2) 0}.termsfoot .glq input{height:36px;font-size:var(--t-sm)}
+.termsfoot .gloss dt,.termsfoot .gloss dd{padding:var(--s-2) 0;font-size:var(--t-xs);line-height:1.5}
+.termsfoot .gloss dt{color:var(--ink)}.termsfoot .gloss dd{color:var(--muted)}
+.tfnote{margin:var(--s-3) 0 0;font-size:var(--t-xs)}
 .glq{margin:var(--s-3) 0}.glq input{width:100%;height:40px;padding:0 var(--s-4);border:1px solid var(--bd2);border-radius:var(--r-md);background:var(--card);color:var(--ink);font:var(--t-md) var(--ui)}
 </style>
 </head>
@@ -1796,10 +1817,6 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
     <div class="rndwrap"><span class="rndn" id="rndNum"></span><span class="rndcnt" id="rndCnt"></span><div class="rndcard" id="rndCard" aria-live="polite"><div class="rnd-empty">Нажми «Придумать идею», чтобы получить первую.</div></div></div>
     <div class="rndact"><button type="button" class="savebtn ic" id="rndBtn">Придумать идею</button><button type="button" class="chip" id="rndSave" disabled>Добавить в мои идеи</button></div>
     <div class="rndmy" id="rndMy" hidden><h3 class="gh">Мои идеи <span id="rndMyN"></span></h3><div class="rndmy-list" id="rndMyList"></div><p class="gnote">Список хранится только в этом браузере на этом устройстве.</p></div>
-    <h3 class="gh" id="rndGlossH">Термины из идей</h3>
-    <p class="gnote">В описаниях идей непонятные слова отмечены значком «?»: наведи на него или нажми, и появится пояснение. Здесь все термины списком.</p>
-    <div class="glq"><input type="search" id="glQ" placeholder="Найти термин: посадка, заполнение, PETG, ESP32…" aria-label="Поиск по терминам"></div>
-    <dl class="gloss" id="rndGloss"></dl>
   </section>
   <section class="panel gseg" data-seg="mat">
     <h2><span class="n"><img src="icons/spool.png?v=9" alt="" width="44" height="44"></span>Материалы: что, зачем, плюсы и минусы</h2>
@@ -2292,7 +2309,7 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
 <footer class="presetnote"><span data-dismiss="est-presets">Цены в пресетах пластика, принтеров, пряжи и служб доставки примерные, поправь под себя. Средняя мощность у бытовых принтеров обычно 70–150 Вт; точнее всего замерить ваттметром из розетки.</span> <button class="reset" id="reset">Сбросить всё</button></footer>
 </div>
 </div>
-<footer class="pagefoot"><div class="footrow"><div class="schemes" id="schemes" role="group" aria-label="Цветовая схема сайта"></div><div class="syncline" id="syncLine" role="button" tabindex="0" title="Нажми, чтобы синхронизировать сейчас"><i></i><span id="syncTxt"></span></div><div class="stylemenu" id="styleMenu"><button class="stylebtn" id="styleBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="styleList"><span>Оформление</span><b id="styleCur">Как сейчас</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><div class="stylelist" id="styleList" role="menu" aria-label="Оформление сайта" hidden><button type="button" role="menuitemradio" data-style="now"><i></i>Как сейчас</button><button type="button" role="menuitemradio" data-style="v1"><i></i>Первая версия</button><button type="button" role="menuitemradio" data-style="calm"><i></i>Простое, без дофамина</button></div></div></div></footer>
+<footer class="pagefoot"><div class="footrow"><div class="schemes" id="schemes" role="group" aria-label="Цветовая схема сайта"></div><div class="syncline" id="syncLine" role="button" tabindex="0" title="Нажми, чтобы синхронизировать сейчас"><i></i><span id="syncTxt"></span></div><div class="stylemenu" id="styleMenu"><button class="stylebtn" id="styleBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="styleList"><span>Оформление</span><b id="styleCur">Как сейчас</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><div class="stylelist" id="styleList" role="menu" aria-label="Оформление сайта" hidden><button type="button" role="menuitemradio" data-style="now"><i></i>Как сейчас</button><button type="button" role="menuitemradio" data-style="v1"><i></i>Первая версия</button><button type="button" role="menuitemradio" data-style="calm"><i></i>Простое, без дофамина</button></div></div></div><details class="termsfoot" id="termsFoot"><summary>Термины: что значат слова из идей и расчётов <span id="termsN"></span></summary><div class="glq"><input type="search" id="glQ" placeholder="Найти: посадка, заполнение, PETG, ESP32…" aria-label="Поиск по терминам"></div><dl class="gloss" id="rndGloss"></dl><p class="tfnote">Справочные данные (температуры, допуски, размеры). Проверено 1 декабря 2026, сверяются раз в неделю.</p></details></footer>
 </div>
 
 
@@ -2556,6 +2573,9 @@ function rndGlossRender(q){
   const list=RND_GLOSS.filter(([t,d])=>!q||(t+" "+d).toLowerCase().includes(q));
   box.innerHTML=list.length?list.map(([t,d],k)=>`<dt id="gl-${RND_GLOSS.findIndex(x=>x[0]===t)}">${esc(t)}</dt><dd>${esc(d)}</dd>`).join(""):'<p class="gnote">Такого термина нет. Попробуй другое слово.</p>';
 }
+(function(){const d=$("termsFoot");if(!d)return;let ok=0;
+  d.addEventListener("toggle",()=>{if(d.open&&!ok){ok=1;rndGlossRender("");$("glQ").addEventListener("input",e=>rndGlossRender(e.target.value));}});
+  $("termsN").textContent="· "+RND_GLOSS.length;})();
 const RND_TERMS=[
 [/посадк\p{L}*/iu,"Посадка"],[/зазор\p{L}*|допуск\p{L}*/iu,"Зазор и допуск"],[/пробн\p{L}*\s+(?:кусоч\p{L}*|печат\p{L}*)/iu,"Пробная печать"],
 [/штангенциркул\p{L}*/iu,"Штангенциркуль"],[/STL|3MF/u,"Модель, STL, 3MF"],[/слайсер\p{L}*/iu,"Слайсер"],
@@ -2578,7 +2598,7 @@ function termify(txt,seen){
   RND_TERM_IDX.forEach(([re,gi])=>{if(seen.has(gi))return;const m=re.exec(txt);if(m)hits.push([m.index,m.index+m[0].length,gi]);});
   hits.sort((a,b)=>a[0]-b[0]||b[1]-a[1]);
   let out="",pos=0;
-  hits.forEach(([a,b,gi])=>{if(a<pos||seen.has(gi))return;seen.add(gi);out+=esc(txt.slice(pos,a))+`<button type="button" class="term" data-gi="${gi}" aria-expanded="false" aria-label="${esc(txt.slice(a,b))}: что это">${esc(txt.slice(a,b))}<i aria-hidden="true">?</i></button>`;pos=b;});
+  hits.forEach(([a,b,gi])=>{if(a<pos||seen.has(gi))return;seen.add(gi);out+=esc(txt.slice(pos,a))+`<button type="button" class="term" data-gi="${gi}" aria-expanded="false" aria-label="${esc(txt.slice(a,b))}: что это"><span class="tw">${esc(txt.slice(a,b))}</span><i aria-hidden="true"></i></button>`;pos=b;});
   return out+esc(txt.slice(pos));
 }
 (function(){
@@ -2695,7 +2715,6 @@ function rndInit(){
   const go=()=>{rndPrep();rndFilters();rndCount();rndMyRender();rndSaveBtn();rndFit();};
   if(window.IDEAS){go();}else{const sc=document.createElement("script");sc.src="ideas.js?v=8";sc.onload=go;sc.onerror=()=>{$("rndCard").innerHTML='<div class="rnd-empty">Не удалось загрузить идеи. Проверь соединение и обнови страницу.</div>';RND.ready=false;};document.head.appendChild(sc);}
   $("rndBtn").onclick=rndNext;
-  rndGlossRender("");$("glQ").addEventListener("input",e=>rndGlossRender(e.target.value));
   $("rndSave").onclick=()=>{const c=RND.cur;if(!c)return;const k=RND.my.indexOf(c[2]);if(k>=0)RND.my.splice(k,1);else RND.my.unshift(c[2]);rndMySave();rndSaveBtn();rndMyRender();};
   $("rndMy").addEventListener("click",e=>{
     const x=e.target.closest("[data-x]"); if(x){const k=RND.my.indexOf(x.dataset.x);if(k>=0){RND.my.splice(k,1);rndMySave();rndMyRender();rndSaveBtn();}return;}
@@ -3123,8 +3142,8 @@ function renderOrders(){
   const q=oQuery.trim().toLowerCase();
   const list=orders.filter(o=>(oFilter==="Все"||o.status===oFilter)&&(!q||[o.name,o.customer,o.note].join(" ").toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date));
   $("orderList").innerHTML=list.length?list.map(o=>{const pf=Math.round((o.sale-o.cost-(o.tax||0))*100)/100;return `<div class="orow${o.id===lastAdded?" fresh":""}" data-row="${o.id}" tabindex="0" role="button" aria-label="Открыть карточку заказа: ${esc(o.name||"Без названия")}">
-      <div><div class="oname">${esc(o.name||"Без названия")}${o.demo?" <span class=\"otag\">пример</span>":""}</div>
-      <div class="ometa">${[dfmt(o.date),o.customer,o.note].filter(Boolean).map(esc).join(" · ")}</div></div>
+      <div class="ohead"><span class="oav${photoLoad(o.id)?" has":""}">${avatarHtml(o.id)}</span><div class="otxt"><div class="oname">${esc(o.name||"Без названия")}${o.demo?" <span class=\"otag\">пример</span>":""}</div>
+      <div class="ometa">${[dfmt(o.date),o.customer,o.note].filter(Boolean).map(esc).join(" · ")}</div></div></div>
       <div class="omoney"><b>${fmt(o.sale)} ₽</b><span class="pf">прибыль ${fmt(pf)} ₽</span><span>себестоимость ${fmt(o.cost)} ₽</span>${o.tax?`<span>налог ${fmt(o.tax)} ₽</span>`:""}</div>
       <div class="oact">
         <select data-id="${o.id}" class="${stCls(o.status)}" aria-label="Статус заказа">${STATUSES.map(s=>`<option${s===o.status?" selected":""}>${s}</option>`).join("")}</select>
@@ -3163,8 +3182,8 @@ $("ordSave").onclick=()=>{
     cost:Math.round(lastTot.cost*100)/100,sale:lastTot.sale,tax:lastTot.tax,parts:{print:lastTot.print,knit:lastTot.knit,ship:lastTot.ship},buyerDelivery:lastTot.buyerDelivery,snap};
   const o=curOrder();
   if(o){Object.assign(o,data);touch(o);}
-  else{const id=String(Date.now());const n=Object.assign({id,date:new Date().toISOString()},data);if(cardDraft){n.card=cardDraft;cardDraft=null;}orders.push(n);state.curOrderId=id;touch(n);}
-  saveOrders(); calc(); syncSoon(); lastAdded=(curOrder()||{}).id||lastAdded;
+  else{const id=String(Date.now());const n=Object.assign({id,date:new Date().toISOString()},data);if(cardDraft){n.card=cardDraft;cardDraft=null;}photoMove("draft",id);orders.push(n);state.curOrderId=id;touch(n);}
+  saveOrders(); calc(); syncSoon(); lastAdded=(curOrder()||{}).id||lastAdded; if(window.paintOrdPhoto)window.paintOrdPhoto();
   const where=!syncUrl?" Таблица не подключена: заказ только на этом устройстве.":navigator.onLine?" Отправляю в таблицу.":" Нет сети: уйдёт в таблицу, когда она появится.";
   $("ordMsg").hidden=false; $("ordMsg").textContent=`${o?"Обновлено":"Добавлено в заказы"}: «${name}» за ${fmt(lastTot.sale)} ₽. Смотри во вкладке «Заказы».${where}`;
   if(state.tab==="orders")renderOrders();
@@ -3378,6 +3397,7 @@ function closeModal(m){m.hidden=true;if(![...document.querySelectorAll(".modal")
 const PNAME={print:"Печать",knit:"Вязание и материалы",ship:"Упаковка и доставка"};
 let omId=null;
 const orderById=id=>orders.find(o=>String(o.id)===String(id));
+const omPhotoHtml=id=>{const has=!!photoLoad(id);return `<div class="omphoto" id="omPhoto"><button type="button" class="omph-prev${has?" has":""}" id="omPhPrev" aria-label="${has?"Показать фото":"Фото заказа"}">${has?`<img src="${photoLoad(id)}" alt="Фото заказа">`:phSvg("camera")}</button><div class="omph-btns"><label class="chip ic cdfile">${phSvg("image")}${has?"Заменить фото":"Добавить фото"}<input id="omPhotoFile" type="file" accept="image/*" hidden></label>${has?`<button class="chip ic" id="omPhotoDel" type="button">${ic("del")}Удалить фото</button>`:""}</div><p class="gnote">Фото хранится на этом устройстве и подставляется в открытку вместо значка.</p></div>`;};
 function openOrderModal(o,opener){
   omId=o.id;
   const sn=o.snap||{}, pf=Math.round((o.sale-o.cost-(o.tax||0))*100)/100;
@@ -3388,7 +3408,7 @@ function openOrderModal(o,opener){
   if(o.parts&&o.parts.print&&(o.parts.print[0]||o.parts.print[1]))det.push(["Печать",`${fmt(sn.weight||0)} г пластика, ${sn.hours|0} ч ${sn.mins|0} мин`]);
   if(o.parts&&o.parts.knit&&(o.parts.knit[0]||o.parts.knit[1]))det.push(["Вязание",`${esc(sn.yarn||"пряжа")}, ${fmt(sn.yarnUse||0)} г, работа ${sn.knitHours|0} ч ${sn.knitMins|0} мин`]);
   if(o.parts&&o.parts.ship&&(o.parts.ship[0]||o.parts.ship[1]))det.push(["Доставка",`${esc(sn.carrier||"служба")}, ${esc(sn.zone||"")}`]);
-  $("omBody").innerHTML=`<div class="omfacts">
+  $("omBody").innerHTML=`${omPhotoHtml(o.id)}<div class="omfacts">
       <div><div class="lbl">Покупатель</div><div class="v">${esc(o.customer||"не указан")}</div></div>
       <div><div class="lbl">Статус</div><div class="inp"><select id="omStatus">${STATUSES.map(s=>`<option${s===o.status?" selected":""}>${s}</option>`).join("")}</select></div></div>
       ${o.paidAt?`<div><div class="lbl">Оплачен</div><div class="v">${dfmt(o.paidAt)}</div></div>`:""}
@@ -3418,14 +3438,18 @@ function initModals(){
       state=Object.assign(fresh(),o.snap,{...keepTax,myPrinters:keep,goals:keepG,goalIdx:keepGi,tab:"print",curOrderId:o.id,ordName:o.name,ordCustomer:o.customer||"",ordStatus:o.status,ordNote:o.note||""});
       $("ordMsg").hidden=true; closeModal($("ordModal")); load(); calc(); window.scrollTo({top:0,behavior:"smooth"});
     }
+    if(e.target.closest("#omPhotoDel")){photoSave(o.id,null);const b=$("omPhoto");if(b)b.outerHTML=omPhotoHtml(o.id);renderOrders();return;}
     if(e.target.closest("#omCard")){const op=modalOpener;closeModal($("ordModal"));openCardModal(o,op);}
     if(e.target.closest("#omDel")){
       if(!confirm(`Удалить заказ «${o.name}»?`))return;
       orders=orders.filter(x=>x!==o); if(!o.demo)tombstone(o); if(state.curOrderId===o.id)state.curOrderId=null;
-      saveOrders(); calc(); renderOrders(); syncSoon(); closeModal($("ordModal"));
+      photoSave(o.id,null); saveOrders(); calc(); renderOrders(); syncSoon(); closeModal($("ordModal"));
     }
   });
 }
+
+$("omBody").addEventListener("change",async e=>{const f=e.target.closest("#omPhotoFile");if(!f||!f.files[0])return;const o=orders.find(x=>x.id===omId);if(!o)return;
+  try{if(await photoSetFromFile(o.id,f.files[0])){const b=$("omPhoto");if(b)b.outerHTML=omPhotoHtml(o.id);renderOrders();toast("Фото добавлено к заказу");}}catch(err){toast("Не удалось прочитать фото");}});
 
 /* ---------- Открытка A5 ---------- */
 const LOGO_RU={"yarn": "Клубок", "hook": "Крючок и клубок", "chart": "Схема узора", "calc": "Калькулятор", "infill": "Заполнение", "shapes": "Фигуры", "license": "Документ с печатью", "print": "Принтер", "box": "Коробка", "book": "Книга", "piggy": "Копилка", "shield": "Щит", "clock": "Часы", "truck": "Грузовик", "toys/ball": "Мяч", "toys/balloon_air": "Воздушный шар с корзиной", "toys/balloon": "Шарик", "toys/blocks": "Кубики", "toys/boat": "Кораблик", "toys/bunny": "Зайка", "toys/cactus": "Кактус", "toys/car": "Машинка", "toys/castle": "Замок", "toys/cat": "Котик", "toys/cloud": "Облачко", "toys/crab": "Краб", "toys/crown": "Корона", "toys/cupcake": "Кекс", "toys/dino": "Динозавр", "toys/dog": "Собачка", "toys/duck": "Уточка", "toys/flower": "Цветок", "toys/frog": "Лягушка", "toys/gear": "Шестерёнка", "toys/gift": "Подарок", "toys/heart": "Сердце", "toys/house": "Домик", "toys/key": "Ключ", "toys/kite": "Воздушный змей", "toys/lighthouse": "Маяк", "toys/owl": "Сова", "toys/pawn": "Пешка", "toys/penguin": "Пингвин", "toys/pine": "Ёлочка", "toys/plane": "Самолёт", "toys/robot": "Робот", "toys/rocket": "Ракета", "toys/snowman": "Снеговик", "toys/star": "Звезда", "toys/tank": "Танк", "toys/teddy": "Мишка", "toys/train": "Паровозик", "toys/truck2": "Грузовик", "toys/turtle": "Черепаха", "toys/ufo": "Тарелка", "toys/vase": "Ваза"};
@@ -3446,10 +3470,16 @@ const padCache=new WeakMap();const padL=im=>{if(padCache.has(im))return padCache
 const lineImg=(n,col)=>{const k=n+col;return lineCache[k]||(lineCache[k]=fetch(iconSrc(n)).then(r=>r.text()).then(t=>new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(t.replace(/#1f1c17/g,col).replace('viewBox="0 0 96 96"','viewBox="0 0 96 96" width="640" height="640"'));})).catch(()=>null));};
 let cardOrder=null, cardData=null, cardPrevT=null, cardSaveT=null, cardDraft=null;
 /* Фото изделия для открытки: хранится на этом устройстве, в таблицу не уходит */
-const PHOTO_KEY="p3dphotos";
+const PHOTO_KEY="p3dphotos", THUMB_KEY="p3dthumbs";
 const photoKey=()=>cardOrder&&cardOrder.id?String(cardOrder.id):"draft";
 const photoLoad=id=>{try{return (JSON.parse(localStorage.getItem(PHOTO_KEY)||"{}"))[id]||null;}catch(e){return null;}};
-function photoSave(id,data){try{const all=JSON.parse(localStorage.getItem(PHOTO_KEY)||"{}");if(data)all[id]=data;else delete all[id];localStorage.setItem(PHOTO_KEY,JSON.stringify(all));return true;}catch(e){return false;}}
+function photoSave(id,data,thumb){try{const all=JSON.parse(localStorage.getItem(PHOTO_KEY)||"{}"),th=JSON.parse(localStorage.getItem(THUMB_KEY)||"{}");if(data){all[id]=data;if(thumb)th[id]=thumb;}else{delete all[id];delete th[id];}localStorage.setItem(PHOTO_KEY,JSON.stringify(all));localStorage.setItem(THUMB_KEY,JSON.stringify(th));return true;}catch(e){return false;}}
+const photoThumb=id=>{try{return (JSON.parse(localStorage.getItem(THUMB_KEY)||"{}"))[id]||null;}catch(e){return null;}};
+async function photoMakeThumb(data){const i=await photoImg(data);if(!i)return null;const S=120,c=document.createElement("canvas");c.width=c.height=S;const g=c.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(i,0,0,S,S);return c.toDataURL("image/jpeg",.8);}
+/* Загрузить файл как фото заказа (id заказа или "draft"); true, если сохранилось */
+async function photoSetFromFile(id,file){const data=await photoFromFile(file);const ok=photoSave(id,data,await photoMakeThumb(data));if(!ok)toast("Не хватило места для фото на этом устройстве");return ok;}
+function photoMove(from,to){const d=photoLoad(from);if(!d)return;photoSave(to,d,photoThumb(from));photoSave(from,null);}
+const avatarHtml=id=>{const t=photoThumb(id)||photoLoad(id);return t?`<img src="${t}" alt="">`:phSvg("camera");};
 const photoImg=src=>new Promise(res=>{if(!src)return res(null);const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=src;});
 async function photoFromFile(file){
   const bmp=await createImageBitmap(file,{imageOrientation:"from-image"});
@@ -3797,6 +3827,7 @@ function scheduleCard(){
 }
 function openCardModal(o,opener){
   cardOrder=o; cardData=Object.assign(defaultCard(o),JSON.parse(JSON.stringify(o.card||{}))); if(cardData.brand==="Lucy Make")cardData.brand=BRAND;
+  if(photoLoad(String(o.id||"draft"))&&!(o.card&&"photo" in o.card))cardData.photo=true;
   cardTab="look"; logoCat="Линейные"; logoQ=""; logoAll=false;
   $("cdTitle").textContent=o.name||"Открытка";
   renderCardForm(); scheduleCard(); openModal("cardModal",opener);
@@ -3858,7 +3889,7 @@ function initCard(){
   f.addEventListener("change",async e=>{
     const t=e.target;if(t.dataset&&t.dataset.tg){cardData[t.dataset.tg]=t.checked;scheduleCard();return;}
     if(t.id!=="cdPhotoFile"&&t.id!=="cdPhotoCam")return;const file=t.files&&t.files[0];if(!file)return;
-    try{const data=await photoFromFile(file);if(!photoSave(photoKey(),data)){toast("Не хватило места для фото на этом устройстве");return;}cardData.photo=true;renderCardForm();scheduleCard();toast("Фото добавлено в открытку");}
+    try{if(!await photoSetFromFile(photoKey(),file))return;cardData.photo=true;renderCardForm();scheduleCard();renderOrders();toast("Фото добавлено в открытку");}
     catch(err){toast("Не удалось открыть это фото, попробуй другое");}
     t.value="";
   });
@@ -3873,7 +3904,7 @@ function initCard(){
     const lc=T.closest("[data-lcat]");if(lc){logoCat=lc.dataset.lcat;logoQ="";logoAll=false;$("markBody").innerHTML=iconsBlockHtml(cardData);return;}
         const cl=T.closest("[data-color]");if(cl){const c=cl.dataset.color;if(c){cardData.color=c;cardData.hue=rgb2hue(...hex2rgb(c));delete cardData.siteColor;}else{cardData.siteColor=true;}renderCardForm();scheduleCard();return;}
     const lg=T.closest("[data-logo]"); if(lg){cardData.logo=lg.dataset.logo;{const c=$("lgCap");if(c){c.dataset.sel=(LOGO_RU[lg.dataset.logo]||"").replace(/ \((идея|линия)\)$/,"");c.textContent="Выбран: "+c.dataset.sel;}}f.querySelectorAll("[data-logo]").forEach(b=>b.classList.toggle("on",b===lg));scheduleCard();return;}
-    if(T.closest("#cdPhotoDel")){photoSave(photoKey(),null);cardData.photo=false;renderCardForm();scheduleCard();return;}
+    if(T.closest("#cdPhotoDel")){photoSave(photoKey(),null);cardData.photo=false;renderOrders();renderCardForm();scheduleCard();return;}
     const rm=T.closest("[data-rm]"); if(rm){cardData.fields.splice(+rm.dataset.rm,1);renderCardForm();scheduleCard();return;}
     if(T.closest("#cdAdd")){cardData.fields.push({l:"",t:""});renderCardForm();scheduleCard();const ins=f.querySelectorAll('[data-fk="l"]');if(ins.length)ins[ins.length-1].focus();}
   });
@@ -3896,12 +3927,20 @@ function initCard(){
 
 /* Открытка прямо из расчёта, без захода в историю */
 (function(){const box=$("ordCardBox");if(!box)return;
-  box.innerHTML=`<button class="chip ic" id="ordCard" type="button">${phSvg("envelope-simple")}Открытка для покупателя</button>`;
-  $("ordCard").onclick=()=>{calc();
+  const phKey=()=>(curOrder()||{}).id||"draft";
+  const paint=()=>{box.innerHTML=`<button class="chip ic" id="ordCard" type="button">${phSvg("envelope-simple")}Открытка для покупателя</button><label class="chip ic cdfile" id="ordPhotoBtn">${photoLoad(phKey())?`<span class="oav sm has">${avatarHtml(phKey())}</span>Заменить фото изделия`:`${phSvg("camera")}Фото изделия`}<input id="ordPhotoFile" type="file" accept="image/*" hidden></label>`;
+    $("ordCard").onclick=openCardFromCalc;
+    $("ordPhotoFile").onchange=async e=>{const f=e.target.files[0];if(!f)return;try{if(await photoSetFromFile(phKey(),f)){paint();renderOrders();toast("Фото сохранено");}}catch(err){toast("Не удалось прочитать фото");}};};
+  window.paintOrdPhoto=paint;
+  const openCardFromCalc=()=>{
+    calc();
     const cur=curOrder(), n=(state.ordName||"").trim();
     const draft=Object.assign({},cur||{},{id:cur?cur.id:"draft",name:n||(cur&&cur.name)||"Новый заказ",customer:(state.ordCustomer||"").trim(),date:cur?cur.date:new Date().toISOString(),sale:lastTot.sale,cost:lastTot.cost,parts:{print:lastTot.print,knit:lastTot.knit,ship:lastTot.ship}});
     if(!cur&&cardDraft)draft.card=cardDraft;
     openCardModal(draft,$("ordCard"));};
+  let sig="";const chk=()=>{const k=phKey()+"|"+!!photoLoad(phKey());if(k!==sig){sig=k;paint();}};
+  const _calc=calc;calc=function(){const r=_calc.apply(this,arguments);try{chk();}catch(e){}return r;};
+  chk();
 })();
 let saveVisible=false;
 function dockUI(){
