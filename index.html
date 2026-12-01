@@ -677,7 +677,7 @@ html[data-grad] img[src*="icons/"]{filter:url(#icGrad)}
 @media(max-width:600px){.hact{width:100%}.hact .newbtn{flex:1 1 auto;min-width:0}}
 
 /* Правая колонка с чеком липнет верхом (итог всегда виден); если чек выше окна, он листается внутри; левая колонка едет со страницей */
-@media(min-width:901px){.grid:not(.solo)>.side{position:sticky;top:72px;align-self:start;max-height:calc(100dvh - 72px - 28px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--bd2) transparent;padding:24px 10px 44px 4px;margin:-24px -10px -44px -4px;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 20px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to bottom,transparent,#000 20px,#000 calc(100% - 36px),transparent)}
+@media(min-width:901px){.grid:not(.solo)>.side{position:sticky;top:72px;align-self:start;max-height:calc(100dvh - 72px - 28px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--bd2) transparent;padding:24px 22px 72px 22px;margin:-24px -22px -72px -22px;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 20px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to bottom,transparent,#000 20px,#000 calc(100% - 36px),transparent)}
 .grid:not(.solo)>.side::-webkit-scrollbar{width:6px}
 .grid:not(.solo)>.side::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:3px}}
 
@@ -1054,6 +1054,7 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
 .stylelist button i{width:14px;height:14px;flex:none;border:1.5px solid var(--ink);border-radius:50%;display:inline-block}
 .stylelist button.on i{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 2.5px var(--card)}
 
+.rcard .combo .osum-line{border-top:0;padding-top:0;margin-top:0}
 /* Десктоп: нижней панели с итогом нет (чек справа закреплён), поэтому чек делаем компактным, чтобы итог и кнопка сохранения были на первом экране */
 @media(min-width:901px){
   .dock{display:none}
@@ -1065,7 +1066,6 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
   .rcard>.receipt{padding-top:var(--s-6);padding-bottom:var(--s-4)}
   .rcard .combo .fband{padding-top:var(--s-5)}
   .rcard .combo .fsave{padding-top:var(--s-4)}
-  .rcard .combo .osum-line{border-top:0;padding-top:0;margin-top:0}
 }
 /* ===== Единая система (проход по консистентности) ===== */
 /* Иконки: у 3D-значков разный охват холста (от 128 до 164 из 192), поэтому в интерфейсе выравниваем оптический размер масштабом; в открытке значки не трогаем */
@@ -1146,6 +1146,37 @@ header{animation-delay:0s}.syncline{animation-delay:.03s}#orderBar{animation-del
 #orderBar h2 .n img{animation-delay:.12s}
 .tab:nth-child(1){--td:.12s}.tab:nth-child(2){--td:.15s}.tab:nth-child(3){--td:.18s}.tab:nth-child(4){--td:.21s}.tab:nth-child(5){--td:.24s}.tab:nth-child(6){--td:.27s}
 @media(prefers-reduced-motion:reduce){.rcw,header,.tabs,.grid .panel{animation:none}}
+/* Строка «Что входит в заказ»: заголовок отделён от чипов на 12, чипы между собой на 8 (внутри группы теснее, чем между группами) */
+#orderBar{row-gap:var(--s-3)}
+#orderBar .pchips{gap:var(--s-2)}
+#orderBar .tips{margin-top:calc(-1 * var(--s-3))}
+#orderBar .tips.open{margin:var(--s-1) 0 0}
+/* Десктоп: строка заказа и вкладки в одной линии (JS переносит #orderBar в .tabsbar) */
+@media(min-width:821px){
+  .tabsbar{display:flex;align-items:center;flex-wrap:wrap;gap:var(--s-3) var(--s-6)}
+  .tabswrap{flex:0 1 auto;min-width:0}
+  .tabs{padding:6px}
+  .tab{flex:0 0 auto;padding:var(--s-2) var(--s-5)}
+  .tabsbar #orderBar.panel{flex:0 1 auto;display:flex;flex-wrap:nowrap;align-items:center;gap:var(--s-4);margin:0 0 0 auto;padding:0}
+  .tabsbar #orderBar .incl{flex:0 0 auto}
+  .tabsbar #orderBar .pchips{flex-wrap:nowrap}
+  .tabsbar #orderBar h2{white-space:nowrap}
+}
+/* Вертикальный ритм панелей расчёта. Одна шкала: --rh (24) между частями панели, 12 между подряд идущими переключателями, 8 между заголовком таблицы и её строками,
+   16 перед итогом таблицы. Поля панели 40, снизу лишнего нет. Заголовок отделён от первой части тем же шагом, что части друг от друга. */
+:root{--rh:var(--s-6)}
+.colmain .panel{padding:var(--s-8);margin-bottom:var(--rh)}
+:is(#pane-print,#pane-knit,#pane-ship) .panel>*,#ordPanel>*{margin-top:0;margin-bottom:0}
+:is(#pane-print,#pane-knit,#pane-ship) .panel>*+*,#ordPanel>*+*{margin-top:var(--rh)}
+:is(#pane-print,#pane-knit,#pane-ship) .panel>.tips{margin:0}
+:is(#pane-print,#pane-knit,#pane-ship) .panel>.tips.open{margin:var(--rh) 0 0}
+:is(#pane-print,#pane-knit,#pane-ship) .panel>.toggle+.toggle{margin-top:var(--s-3)}
+:is(#pane-print,#pane-knit,#pane-ship) .panel>.xhead+*{margin-top:var(--s-2)}
+:is(#pane-print,#pane-knit,#pane-ship) .panel>.xfoot{margin-top:var(--s-4)}
+:is(#pane-print,#pane-knit,#pane-ship) .panel .fields{row-gap:var(--rh)}
+:is(#pane-print,#pane-knit,#pane-ship) .panel>#zoneBox>*+*{margin-top:var(--rh)}
+:is(#pane-print,#pane-knit,#pane-ship) .panel .fields .hint,#ordPanel .hint{margin-top:6px}
+@media(max-width:600px){:root{--rh:var(--s-5)}.colmain .panel{padding:var(--s-6) var(--s-5)}}
 /* ===== Оформление «Первая версия» (html[data-ui="v1"]): сериф для заголовка и крупных цифр, моно для подписей, полей, чипов и вкладок,
    жёсткие чёрные границы и смещённые тени, один чёрный чек. Включается ?ui=v1 или кнопкой в подвале. Простой режим («без дофамина») не трогает. ===== */
 html[data-ui="v1"]:not([data-mode="calm"]){
@@ -1186,6 +1217,8 @@ html[data-ui="v1"]:not([data-mode="calm"]) .themebtn{border-radius:50%}
 html[data-ui="v1"]:not([data-mode="calm"]) .tabsbar{padding:var(--s-3) var(--s-3) 0;margin-bottom:var(--s-7)}
 html[data-ui="v1"]:not([data-mode="calm"]) .tabs{background:none;border:0;border-bottom:1.5px solid var(--ink);border-radius:0;box-shadow:none;padding:0;gap:var(--s-1);align-items:flex-end}
 html[data-ui="v1"]:not([data-mode="calm"]) .tabind{display:none}
+html[data-ui="v1"]:not([data-mode="calm"]) .tabswrap{flex:1 1 100%}
+@media(max-width:820px){html[data-ui="v1"]:not([data-mode="calm"]) .tab{letter-spacing:.03em;font-size:12px;padding:var(--s-3) var(--s-2)}}
 html[data-ui="v1"]:not([data-mode="calm"]) .tab{flex:0 1 auto;padding:var(--s-3) var(--s-5);border:1.5px solid var(--ink);border-bottom:0;border-radius:var(--r-md) var(--r-md) 0 0;background:color-mix(in srgb,var(--ink) 9%,var(--card));color:var(--muted);font-family:var(--mono);font-size:13px;letter-spacing:.1em;text-transform:uppercase;margin-bottom:-1.5px}
 html[data-ui="v1"]:not([data-mode="calm"]) .tab .t3d{display:none}
 html[data-ui="v1"]:not([data-mode="calm"]) .tab.on{background:var(--card);color:var(--ink);padding-bottom:calc(var(--s-3) + 1.5px)}
@@ -1394,12 +1427,12 @@ html[data-ui="v1"]:not([data-mode="calm"]) .dock{border-radius:var(--r-md);font-
     <div class="xhead"><span>Что</span><span>Кол‑во</span><span>₽ за шт</span><span></span></div>
     <div id="packList"></div>
     <div class="xfoot"><button class="chip xadd" id="packAdd">+ добавить упаковку</button><span id="packSum"></span></div>
-    <label class="toggle" style="margin-top:var(--s-6)"><input type="checkbox" id="stickerOn">Наклейка на упаковку</label>
+    <label class="toggle"><input type="checkbox" id="stickerOn">Наклейка на упаковку</label>
     <div class="fields" id="stickerFields" hidden>
       <div><label>Наклеек на посылку</label><div class="inp"><input id="stickerQty" type="number" min="0" step="1"><span>шт</span></div></div>
       <div><label>Цена одной наклейки</label><div class="inp"><input id="stickerPrice" type="number" min="0" step="5"><span>₽</span></div><div class="hint" id="stickerHint"></div></div>
     </div>
-    <div class="fields" style="margin-top:var(--s-8)">
+    <div class="fields">
       <div><label>Время на упаковку и отправку</label><div class="inp"><input id="packMins" type="number" min="0" step="5"><span>мин</span></div></div>
       <div><label>Ставка твоего часа</label><div class="inp"><input data-rate type="number" min="0" step="50"><span>₽/ч</span></div><div class="hint">Общая для печати, вязания и упаковки</div></div>
     </div>
@@ -1432,10 +1465,10 @@ html[data-ui="v1"]:not([data-mode="calm"]) .dock{border-radius:var(--r-md);font-
     </ul></div></div>
     <p class="hint est" data-dismiss="est-ship"><span><b>Это прикидка.</b> Тарифы служб примерные: точную цену покажет калькулятор самой службы доставки.</span></p>
     <div class="chips" id="carrierChips"></div>
-    <label class="toggle" style="margin:0 0 var(--s-5)"><input type="checkbox" id="zoneOn">Учитывать направление доставки</label>
+    <label class="toggle"><input type="checkbox" id="zoneOn">Учитывать направление доставки</label>
     <div id="zoneBox" hidden>
       <div class="chips" id="zoneChips"></div>
-      <div class="fields" style="margin-bottom:var(--s-8)"><div><label id="zoneMultLbl">Множитель тарифа</label><div class="inp"><input id="zoneMult" type="number" min="0.1" step="0.1"><span>×</span></div><div class="hint">Цена в это направление ÷ цена «по региону»</div></div></div>
+      <div class="fields"><div><label id="zoneMultLbl">Множитель тарифа</label><div class="inp"><input id="zoneMult" type="number" min="0.1" step="0.1"><span>×</span></div><div class="hint">Цена в это направление ÷ цена «по региону»</div></div></div>
     </div>
     <div class="fields">
       <div><label>Тариф до 1 кг</label><div class="inp"><input id="shipBase" type="number" min="0" step="10"><span>₽</span></div></div>
@@ -3488,7 +3521,7 @@ schemeUI();
 function calmUI(){requestAnimationFrame(()=>moveInd(false));}
 function curStyle(){const h=document.documentElement;return h.getAttribute("data-mode")==="calm"?"calm":h.getAttribute("data-ui")==="v1"?"v1":"now";}
 function styleUI(){const cur=curStyle(),names={now:"Как сейчас",v1:"Первая версия",calm:"Простое"};$("styleCur").textContent=names[cur];document.querySelectorAll("#styleList [data-style]").forEach(b=>{const on=b.dataset.style===cur;b.classList.toggle("on",on);b.setAttribute("aria-checked",on);});calmUI();}
-function setStyle(v){const h=document.documentElement;swapGuard(()=>{h.removeAttribute("data-ui");h.removeAttribute("data-mode");if(v==="v1")h.setAttribute("data-ui","v1");if(v==="calm")h.setAttribute("data-mode","calm");ls.set("p3dui",v==="v1"?"v1":"now");ls.set("p3dcalm",v==="calm");styleUI();});}
+function setStyle(v){const h=document.documentElement;swapGuard(()=>{h.removeAttribute("data-ui");h.removeAttribute("data-mode");if(v==="v1")h.setAttribute("data-ui","v1");if(v==="calm")h.setAttribute("data-mode","calm");ls.set("p3dui",v==="v1"?"v1":"now");ls.set("p3dcalm",v==="calm");if(window.placeBar)window.placeBar();styleUI();});}
 (function(){const btn=$("styleBtn"),list=$("styleList");
   const close=(focus)=>{list.hidden=true;btn.setAttribute("aria-expanded","false");if(focus)btn.focus();};
   const open=()=>{list.hidden=false;btn.setAttribute("aria-expanded","true");const on=list.querySelector(".on")||list.firstElementChild;on.focus();};
@@ -3524,6 +3557,11 @@ initSync();
   document.addEventListener("click",e=>{const b=e.target.closest("[data-more]");if(!b)return;const on=b.getAttribute("aria-expanded")!=="true";document.querySelectorAll('[data-more="'+b.dataset.more+'"]').forEach(x=>apply(x,on));st[b.dataset.more]=on?1:0;try{localStorage.setItem("p3dmore",JSON.stringify(st))}catch(_){}});
 })();
 
+/* Десктоп: #orderBar живёт внутри панели вкладок, на мобильном снова отдельной строкой над ней */
+(function(){const mq=matchMedia("(min-width:821px)"),bar=$("orderBar"),tips=$("tipOB"),tb=document.querySelector(".tabsbar");if(!bar||!tips||!tb)return;
+  const place=()=>{if(mq.matches&&document.documentElement.getAttribute("data-ui")!=="v1"){if(bar.parentElement!==tb){tb.appendChild(bar);tb.after(tips);}}else if(bar.parentElement===tb){tb.before(bar);bar.insertBefore(tips,bar.querySelector(".incl"));}requestAnimationFrame(()=>{try{moveInd(false)}catch(e){}});};
+  window.placeBar=place;place();mq.addEventListener("change",place);
+})();
 /* Чек справа: на краю своей прокрутки колесо уходит странице */
 (function(){
   const wide=matchMedia("(min-width:901px)");
