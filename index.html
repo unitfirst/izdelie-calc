@@ -52,7 +52,7 @@
 button,input,select,textarea{font-family:inherit}
 html{font-size:14px}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--text);font-size:1rem;font-optical-sizing:auto;font-variant-numeric:tabular-nums lining-nums;font-feature-settings:"zero" 1,"tnum" 1,"lnum" 1;-webkit-text-size-adjust:100%;
-  }
+  background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:18px 18px;}
 .wrap{max-width:1560px;margin:0 auto;padding:var(--s-9) var(--s-7) 110px}
 header{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:var(--s-6);margin-bottom:var(--s-8)}
 h1{font-family:var(--display);font-weight:400;font-size:clamp(34px,4.6vw,56px);line-height:1.2;margin:0;letter-spacing:0;white-space:nowrap;overflow:hidden;text-overflow:clip;min-height:1.2em;padding-bottom:var(--s-1)}
@@ -635,6 +635,14 @@ img[src*="icons/"]{filter:var(--icon-f)}
 .obfields{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s-5) var(--s-4);margin-bottom:var(--s-5)}
 .obfields .of-name,.obfields .of-note{grid-column:1/-1}
 .fsave .oname-line{display:none}
+.grid.solo>#ordPanel{display:none}
+#orderBar{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3) var(--s-7);padding-top:var(--s-5);padding-bottom:var(--s-5)}
+#orderBar h2{margin:0;flex:none}
+#orderBar .tips{flex-basis:100%;order:3}
+#orderBar .incl{margin:0;padding:0;border:0;flex:1 1 auto}
+#orderBar .incl>.hint{display:none}
+#ordPanel .obfields{margin-bottom:0}
+#ordPanel h2 .otag{margin-left:var(--s-3)}
 .orderbar{padding-block:var(--s-6)}
 .orderbar h2{margin-bottom:var(--s-5)}
 .orderbar .incl{margin:0}
@@ -662,10 +670,8 @@ html[data-grad] img[src*="icons/"]{filter:url(#icGrad)}
 .themebtn.on svg{stroke:currentColor}
 @media(max-width:600px){.hact{width:100%}.hact .newbtn{flex:1 1 auto;min-width:0}}
 
-/* Две независимые колонки: обе sticky, у каждой своя прокрутка; страница едет, только когда колонка упёрлась в край */
-@media(min-width:901px){.grid:not(.solo)>.side,.grid:not(.solo)>.colmain{position:sticky;top:112px;align-self:start;max-height:calc(100dvh - 112px - 8px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--bd2) transparent;padding:4px 10px 96px 4px;margin:-4px -10px -96px -4px}
-.grid:not(.solo)>.side::-webkit-scrollbar,.grid:not(.solo)>.colmain::-webkit-scrollbar{width:6px}
-.grid:not(.solo)>.side::-webkit-scrollbar-thumb,.grid:not(.solo)>.colmain::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:3px}}
+/* Колонки: обычный нативный скролл страницы; каждая колонка липнет краем (top задаёт JS: у высокой нижний край встаёт у низа окна, у короткой верхний у шапки) */
+@media(min-width:901px){.grid:not(.solo)>.side,.grid:not(.solo)>.colmain{position:sticky;top:112px;align-self:start}}
 
 /* Открытка: фото и кольцо цвета */
 .cdphoto{display:flex;align-items:center;gap:var(--s-4);flex-wrap:wrap}
@@ -999,7 +1005,7 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
   <h2><span class="n"><img src="icons/pencil.png?v=9" alt="" width="44" height="44"></span>Что входит в заказ<button class="q" aria-expanded="false" aria-controls="tipOB" title="Подсказка">?</button></h2>
   <div class="tips" id="tipOB"><div><ul>
     <li>Сейчас здесь пример заказа, чтобы было видно, как всё считается. <b>«Новый заказ»</b> справа от заголовка очистит данные конкретного заказа: вес и время печати, пряжу, время вязания, материалы и поля этого блока. Настройки останутся: принтер, пластик, тарифы, ставки, наценки, упаковка и доставка.</li>
-    <li><b>Что входит в заказ:</b> отметь нужные части. Неотмеченные вкладки скрываются и не входят в итог. Название изделия, покупателя, статус и заметку впиши внизу, рядом с кнопкой «Добавить в заказы».</li>
+    <li><b>Что входит в заказ:</b> отметь нужные части. Неотмеченные вкладки скрываются и не входят в итог. Название изделия, покупателя, статус и заметку впиши в блоке «Заказ» в конце этой колонки.</li>
     <li>Когда всё посчитано, нажми «Добавить в заказы» в итоговом блоке. Если заказ открыт из истории, кнопка обновит его, а не создаст копию.</li>
   </ul></div></div>
   <div class="incl"><div class="pchips" id="partChips"></div><div class="hint" data-dismiss="parts">Неотмеченные вкладки скрываются и не входят в итог.</div></div>
@@ -1686,6 +1692,16 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
     <div id="ideaList"></div>
   </section>
 </div>
+<section class="panel" id="ordPanel">
+  <h2><span class="n"><img src="icons/clip.png?v=9" alt="" width="44" height="44"></span>Заказ<span class="otag" id="ordTag"></span></h2>
+  <div class="obfields">
+      <div class="of-name"><label for="ordName">Что за изделие</label><div class="inp"><input id="ordName" type="text" placeholder="Например, зайка с подставкой"></div></div>
+      <div><label for="ordCustomer">Покупатель</label><div class="inp"><input id="ordCustomer" type="text" placeholder="Имя или ник"></div></div>
+      <div><label for="ordStatus">Статус</label><div class="inp"><select id="ordStatus"></select></div></div>
+      <div class="of-note"><label for="ordNote">Заметка</label><div class="inp"><input id="ordNote" type="text" placeholder="Цвет, срок, адрес…"></div></div>
+    
+  </div>
+</section>
 </div>
 
 <div class="side">
@@ -1761,13 +1777,6 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
     <div class="chint" id="cbBuyer" hidden></div>
     </div>
     <div class="fsave" id="saveBox">
-    <div class="obhead"><span class="obt">Заказ</span><span class="otag" id="ordTag"></span></div>
-    <div class="obfields">
-      <div class="of-name"><label for="ordName">Что за изделие</label><div class="inp"><input id="ordName" type="text" placeholder="Например, зайка с подставкой"></div></div>
-      <div><label for="ordCustomer">Покупатель</label><div class="inp"><input id="ordCustomer" type="text" placeholder="Имя или ник"></div></div>
-      <div><label for="ordStatus">Статус</label><div class="inp"><select id="ordStatus"></select></div></div>
-      <div class="of-note"><label for="ordNote">Заметка</label><div class="inp"><input id="ordNote" type="text" placeholder="Цвет, срок, адрес…"></div></div>
-    </div>
     <div class="oname-line" id="ordLine"></div>
     <div class="osum-line" id="ordSum"></div>
     <button class="savebtn ic" id="ordSave" type="button"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M219.31,72,184,36.69A15.86,15.86,0,0,0,172.69,32H48A16,16,0,0,0,32,48V208a16,16,0,0,0,16,16H208a16,16,0,0,0,16-16V83.31A15.86,15.86,0,0,0,219.31,72ZM168,208H88V152h80Zm40,0H184V152a16,16,0,0,0-16-16H88a16,16,0,0,0-16,16v56H48V48H172.69L208,83.31ZM160,72a8,8,0,0,1-8,8H96a8,8,0,0,1,0-16h56A8,8,0,0,1,160,72Z"/></svg>Добавить в заказы</button>
@@ -2370,12 +2379,12 @@ $("newOrder").onclick=()=>{
   if(!confirm("Начать новый заказ?\n\nОчистятся вес и время печати, пряжа, время вязания, материалы и данные заказа. Настройки принтера, тарифы, ставки, наценки, упаковка и доставка останутся."))return;
   Object.assign(state,JSON.parse(JSON.stringify(ORDER_FIELDS)),{parts:{print:true,knit:true,ship:true},tab:"print"});
   $("ordMsg").hidden=true; load(); calc();
-  window.scrollTo({top:0,behavior:"smooth"}); setTimeout(()=>$("ordName").focus(),300);
+  $("ordPanel").scrollIntoView({behavior:"smooth",block:"center"}); setTimeout(()=>$("ordName").focus({preventScroll:true}),350);
 };
 $("ordSave").onclick=()=>{
   calc();
   const name=state.ordName.trim();
-  if(!name){$("saveBox").scrollIntoView({behavior:"smooth",block:"center"});fieldErr($("ordName"),"Впиши, что за изделие");setTimeout(()=>$("ordName").focus({preventScroll:true}),350);return;}
+  if(!name){$("ordPanel").scrollIntoView({behavior:"smooth",block:"center"});fieldErr($("ordName"),"Впиши, что за изделие");setTimeout(()=>$("ordName").focus({preventScroll:true}),350);return;}
   const snap=JSON.parse(JSON.stringify(state)); delete snap.tab; delete snap.myPrinters; TAXK.forEach(k=>delete snap[k]);
   const data={name,customer:state.ordCustomer.trim(),status:state.ordStatus,note:state.ordNote.trim(),
     cost:Math.round(lastTot.cost*100)/100,sale:lastTot.sale,tax:lastTot.tax,parts:{print:lastTot.print,knit:lastTot.knit,ship:lastTot.ship},buyerDelivery:lastTot.buyerDelivery,snap};
@@ -3141,7 +3150,7 @@ initModals();
 initCard();
 stagger();
 initPulse();
-function initDismiss(){let gone={};try{gone=JSON.parse(localStorage.getItem("p3dhints")||"{}")}catch(e){}document.querySelectorAll("[data-dismiss]").forEach(el=>{const id=el.dataset.dismiss;if(gone[id]){el.hidden=true;return;}const b=document.createElement("button");b.type="button";b.className="hintok";b.textContent="Понятно";b.onclick=()=>{gone[id]=1;try{localStorage.setItem("p3dhints",JSON.stringify(gone))}catch(e){}el.classList.add("out");setTimeout(()=>{el.hidden=true},180);};el.appendChild(b);});}
+function initDismiss(){let gone={};try{gone=JSON.parse(localStorage.getItem("p3dhints")||"{}")}catch(e){}document.querySelectorAll("[data-dismiss]").forEach(el=>{const id=el.dataset.dismiss;if(el.closest("#pane-guide,footer")){el.hidden=false;return;}if(gone[id]){el.hidden=true;return;}const b=document.createElement("button");b.type="button";b.className="hintok";b.textContent="Понятно";b.onclick=()=>{gone[id]=1;try{localStorage.setItem("p3dhints",JSON.stringify(gone))}catch(e){}el.classList.add("out");setTimeout(()=>{el.hidden=true},180);};el.appendChild(b);});}
 function fitTitle(){const h=$("pageTitle");if(!h)return;h.style.fontSize="";h.style.whiteSpace="";h.style.height="";h.style.overflow="";const mob=matchMedia("(max-width:600px)").matches;let fs=parseFloat(getComputedStyle(h).fontSize);const H0=h.getBoundingClientRect().height;if(mob)h.style.height=H0+"px";const over=()=>mob?h.scrollHeight>H0+1:h.scrollWidth>h.clientWidth+1;const min=mob?26:30;while(over()&&fs>min){fs-=1;h.style.fontSize=fs+"px";}if(over()){h.style.whiteSpace="normal";h.style.overflow="visible";h.style.height="auto";}}
 pickTitle();initDismiss();
 if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitTitle);let _ft;addEventListener("resize",()=>{clearTimeout(_ft);_ft=setTimeout(fitTitle,120);});
@@ -3255,19 +3264,14 @@ intro();
 initTax();
 initSync();
 
-/* Колонки: на краю своей прокрутки колесо уходит странице (не зависит от цепочки скролла браузера и инерции трекпада) */
+/* Колонки: sticky-top = min(112, окно − высота колонки − 16): высокая колонка едет со страницей и встаёт нижним краем, короткая липнет сверху */
 (function(){
   const wide=matchMedia("(min-width:901px)");
-  const px=e=>e.deltaMode===1?e.deltaY*16:e.deltaMode===2?e.deltaY*innerHeight:e.deltaY;
-  const bind=el=>{ if(!el||el._edge)return; el._edge=1;
-    el.addEventListener("wheel",e=>{
-      if(!wide.matches||e.ctrlKey||!e.deltaY||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
-      const d=px(e), top=el.scrollTop<=0, end=el.scrollTop+el.clientHeight>=el.scrollHeight-1;
-      if((d>0&&end)||(d<0&&top)){ window.scrollBy(0,d); e.preventDefault(); }
-    },{passive:false});
-  };
-  const init=()=>{document.querySelectorAll(".grid:not(.solo)>.colmain,.grid:not(.solo)>.side").forEach(bind);};
-  init(); addEventListener("load",init);
+  const els=()=>document.querySelectorAll(".grid:not(.solo)>.colmain,.grid:not(.solo)>.side");
+  const fit=()=>els().forEach(el=>{el.style.top=wide.matches?Math.min(112,Math.round(innerHeight-el.offsetHeight-16))+"px":"";});
+  const ro=window.ResizeObserver?new ResizeObserver(fit):null;
+  const init=()=>{els().forEach(el=>ro&&ro.observe(el));fit();};
+  init(); addEventListener("load",init); addEventListener("resize",fit);
 })();
 
 
