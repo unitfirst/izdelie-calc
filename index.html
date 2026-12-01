@@ -2774,6 +2774,20 @@ async function drawCard(cv,o,d,opts){
     sign:(X,Y,w,al,f,dr,rg)=>para(fillT(d.signature).toUpperCase(),{size:rg.signSize||96,family:SG,color:R.signature,ls:-1,lh:.95,w,al,x:X,y:Y,f,dr,zone:"signature"})+gap(24,f),
     tagsp1:(X,Y,w,al,f,dr,rg)=>(rg.slack||0)*.382,
     tagsp2:(X,Y,w,al,f,dr,rg)=>(rg.slack||0)*.618,
+    tagspec:(X,Y,w,al,f,dr,rg)=>{
+      /* блок «метка слева, значение справа» между тонкими линиями, как в спецификациях на референсах */
+      const ps=d.showParts?PARTS.filter(([kk])=>o.parts&&o.parts[kk]&&(o.parts[kk][0]||o.parts[kk][1])).map(p=>p[1].toLowerCase()).join(", "):"";
+      const rows=[];if(o.customer)rows.push(["Для",o.customer]);rows.push(["Изделие",o.name||""]);if(ps)rows.push(["Состав",ps]);if(d.showPrice)rows.push(["Сумма",fmt(o.sale)+" ₽"]);
+      const lab=(nar?23:21)*f*u,tx=(nar?36:34)*f*u,lw=w*(nar?.34:.3),pad=gap(22,f);let y=Y;
+      const hair=yy=>{x.strokeStyle=R.name;x.lineWidth=1.5*u;x.beginPath();x.moveTo(X,yy);x.lineTo(X+w,yy);x.stroke();};
+      if(dr)hair(y);
+      rows.forEach(([l,v],i)=>{
+        const h=para(v,{size:34*(nar?1.06:1),weight:400,color:R.name,lh:1.3,w:w-lw,x:X+lw,y:y+pad,al:"left",f,dr,zone:l==="Изделие"?"order":undefined});
+        if(dr){x.fillStyle=R.name;x.font=`500 ${lab}px ${SF}`;LS(2.4*f*u);x.textAlign="left";x.textBaseline="alphabetic";x.fillText(l.toUpperCase(),X,y+pad+34*(nar?1.06:1)*f*u*1.008);}
+        y+=pad*2+Math.max(h,lab*1.5);
+        if(dr&&i<rows.length-1)hair(y);
+      });
+      return y-Y+gap(4,f);},
     tagbrand:(X,Y,w,al,f,dr,rg)=>{const sz=(nar?23:21)*f*u,ruleY=sz+gap(22,f);
       if(dr){x.textBaseline="alphabetic";x.fillStyle=R.name;x.font=`500 ${sz}px ${SF}`;LS(2.4*f*u);x.textAlign="left";x.fillText((d.showBrand&&d.brand?d.brand:"").toUpperCase(),X,Y+sz);
         x.font=`500 ${sz}px ${SF}`;LS(2.4*f*u);x.textAlign="right";x.fillText((nar?`№ ${num}`:`№ ${num}${d.showDate?"  ·  "+dfmt(o.date):""}`).toUpperCase(),X+w,Y+sz);
@@ -2812,15 +2826,15 @@ async function drawCard(cv,o,d,opts){
       tag:()=>{
         /* Три стиля текста: display (Midflite), текст (Inter 400), метка (Inter 500, капс). Всё по левому краю, один отступ слева. */
         R.fieldLabel=R.name;R.price=R.name;R.meta=muted;
-        const back=d.side==="back",tint=mix(base,"#fffaf0",.8),paintBg=()=>{x.fillStyle=tint;x.fillRect(0,0,W,H);};
+        const back=d.side==="back",tint=d.tagBg===false?cream:mix(base,"#fffaf0",.8),paintBg=()=>{x.fillStyle=tint;x.fillRect(0,0,W,H);if(d.tagBg===false){x.strokeStyle=R.line;x.lineWidth=2*u;x.strokeRect(1*u,1*u,W-2*u,H-2*u);}};
         if(mode==="tall"){
           const ix=pg+30*u,reg={x:ix,y:pg*.8,w:W-2*ix,h:H-pg*.8-pg*.9},bg=paintBg;
-          if(!back)return {bg,regions:[Object.assign({},reg,{golden:true,slots:["tagbrand","tagsp1","mark","title","order","tagsp2"],foot:["tagrow","tagsign","tagfoot"],al:"left",mark:Math.round(reg.w/u*.3),titleSize:nar?92:104,signSize:nar?50:56})]};
+          if(!back)return {bg,regions:[Object.assign({},reg,{golden:true,slots:["tagbrand","tagsp1","mark","title","tagsp2","tagspec"],foot:["tagrow","tagsign","tagfoot"],al:"left",mark:Math.round(reg.w/u*.3),titleSize:nar?92:104,signSize:nar?50:56})]};
           return {bg,regions:[Object.assign({},reg,{slots:["tagbrand","tagsp1","greet","sep","fields"],golden:true,foot:["tagfoot"],al:"left",greetSize:nar?38:42})]};
         }
         const cx=W*.46,bgw=()=>{paintBg();x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.moveTo(cx,pg+30*u);x.lineTo(cx,H-pg-30*u);x.stroke();};
         const lx=pg+50*u,L={x:lx,y:pg+30*u,w:cx-lx-40*u,h:H-2*pg-50*u},Rr={x:cx+44*u,y:pg+30*u,w:W-cx-pg-80*u,h:H-2*pg-50*u};
-        if(!back)return {bg:bgw,regions:[Object.assign({},L,{golden:true,slots:["tagbrand","tagsp1","mark","title","tagsp2"],foot:["tagfoot"],al:"left",mark:Math.round(L.w/u*.32),titleSize:92}),Object.assign({},Rr,{golden:true,slots:["tagsp1","order","tagsp2"],foot:["tagrow","tagsign"],al:"left",signSize:50})]};
+        if(!back)return {bg:bgw,regions:[Object.assign({},L,{golden:true,slots:["tagbrand","tagsp1","mark","title","tagsp2"],foot:["tagfoot"],al:"left",mark:Math.round(L.w/u*.32),titleSize:92}),Object.assign({},Rr,{golden:true,slots:["tagsp1","tagspec","tagsp2"],foot:["tagrow","tagsign"],al:"left",signSize:50})]};
         return {bg:bgw,regions:[Object.assign({},L,{slots:["tagbrand","greet"],foot:["tagfoot"],al:"left",greetSize:40}),Object.assign({},Rr,{slots:["fields"],al:"left"})]};
       },
       classic:()=>{
@@ -2844,6 +2858,8 @@ async function drawCard(cv,o,d,opts){
         if(mode==="tall"){const sw=120*u;return {bg:()=>{frame();x.fillStyle=paint(0,0,0,H);x.fillRect(0,0,sw,H);scallopV(sw,0,H,14*u,stops?"#fff":base);brandTxt();},regions:[{x:sw+70*u,y:pg+50*u,w:W-sw-70*u-pg-30*u,h:H-2*pg-90*u,slots:["mark","title","rule","greet","order","sep","fields"],foot:["sign"],al:"left",mark:180,titleSize:135}]};}
         const sh=110*u;return {bg:()=>{frame();x.fillStyle=paint(0,0,W,0);x.fillRect(0,0,W,sh);scallop(0,sh,W,14*u,1,stops?"#fff":base);brandTxt();},regions:[{x:pg+30*u,y:sh+50*u,w:W*.42-pg,h:H-sh-90*u,slots:["mark","title","rule"],foot:["sign"],al:"left",mark:170,titleSize:110,signSize:64},{x:W*.50,y:sh+50*u,w:W*.5-pg-40*u,h:H-sh-90*u,slots:["greet","order","sep","fields"],al:"left"}]};}
     };
+    const tagFmt=String(d.format).startsWith("tag");
+    if(d.side==="back"&&(d.tpl==="tag"||tagFmt))return T.tag();
     return (T[d.tpl]||T.classic)();
   })();
   if(d.tpl==="tag")lay.regions.forEach(rg=>{rg.tagType=true;});
@@ -2871,7 +2887,8 @@ function colorBlockHtml(d){
   const cur=d.siteColor?"":(d.color||"").toLowerCase();
   const sw=PRINT_SWATCHES.map(([n,h])=>`<button type="button" class="csw${cur===h?" on":""}" data-color="${h}" style="--c:${h}" title="${n}" aria-label="${n}" aria-pressed="${cur===h}"></button>`).join("");
   const h=d.hue!=null?d.hue:(d.color?rgb2hue(...hex2rgb(d.color)):0);
-  return `<div class="cswrow"><button type="button" class="csw site${d.siteColor?" on":""}" data-color="" title="Как цвет сайта" aria-label="Как цвет сайта" aria-pressed="${!!d.siteColor}">Как на сайте</button>${sw}</div>
+  const tagBgHtml=d.tpl==="tag"?`<div class="cgl">Фон бирки</div><div class="sgrp" id="tagBgSeg"><button type="button" class="sgb${d.tagBg!==false?" on":""}" data-tagbg="1" aria-pressed="${d.tagBg!==false}">С фоном</button><button type="button" class="sgb${d.tagBg===false?" on":""}" data-tagbg="0" aria-pressed="${d.tagBg===false}">Без фона</button></div><div class="cgl">Цвет</div>`:"";
+  return `${tagBgHtml}<div class="cswrow"><button type="button" class="csw site${d.siteColor?" on":""}" data-color="" title="Как цвет сайта" aria-label="Как цвет сайта" aria-pressed="${!!d.siteColor}">Как на сайте</button>${sw}</div>
     <details class="cring-d"${!d.siteColor&&d.color&&!PRINT_SWATCHES.some(s=>s[1]===cur)?" open":""}><summary>Свой оттенок</summary><div class="cr-wrap"><div class="cr-wheel" id="crWheel" role="slider" aria-label="Оттенок открытки" aria-valuemin="0" aria-valuemax="359" aria-valuenow="${Math.round(h)}" tabindex="0" style="background:${ringBackground()}"><i class="cr-thumb" id="crThumb"></i></div><div class="cr-sw" id="crSw" style="background:${d.siteColor?"transparent":(d.color||"transparent")}"></div></div></details>
     <div class="hint">Предложены только цвета, которые принтер передаёт без потерь. Слишком яркие зелёные и голубые в печати выходят тусклыми, поэтому их нет.</div>`;
 }
@@ -2951,7 +2968,7 @@ function fitPreview(r){
   cv.style.width=Math.floor(Math.min(availW,availH*r.W/r.H))+"px";cv.style.height="auto";
 }
 window.addEventListener("resize",()=>{if(cardData&&!$("cardModal").hidden)scheduleCard();});
-function syncSides(){const w=$("pvSides");if(!w)return;const tag=cardData.tpl==="tag";w.hidden=!tag;if(!tag&&cardData.side==="back")cardData.side="front";w.querySelectorAll("[data-side]").forEach(b=>{const on=b.dataset.side===(cardData.side||"front");b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});}
+function syncSides(){const w=$("pvSides");if(!w)return;const tag=cardData.tpl==="tag"||String(cardData.format).startsWith("tag");w.hidden=!tag;if(!tag&&cardData.side==="back")cardData.side="front";w.querySelectorAll("[data-side]").forEach(b=>{const on=b.dataset.side===(cardData.side||"front");b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});}
 function scheduleCard(){
   clearTimeout(cardPrevT); cardPrevT=setTimeout(async()=>{
     const r=await drawCard($("cardCanvas"),cardOrder,cardData);
@@ -2984,13 +3001,13 @@ function pdfFromJpeg(jpg,w,h,mmW,mmH){
 }
 const slug=t=>String(t||"заказ").toLowerCase().replace(/[^a-zа-яё0-9]+/gi,"-").replace(/^-+|-+$/g,"").slice(0,40)||"заказ";
 async function exportCard(kind){
-  const isTag=cardData.tpl==="tag";
+  const isTag=cardData.tpl==="tag"||String(cardData.format).startsWith("tag");
   let cv=$("cardCanvas"),dm=cardDims(cardData);
   const nm=`открытка-${slug(cardOrder.name)}-${(FORMATS[cardData.format]||FORMATS.a5).name.toLowerCase()}`;
   if(isTag){
     /* бирка двусторонняя: лицо и оборот рядом на одном листе, между ними линия сгиба */
     const A=document.createElement("canvas"),B=document.createElement("canvas");
-    await drawCard(A,cardOrder,Object.assign({},cardData,{tpl:"tag",side:"front"}));await drawCard(B,cardOrder,Object.assign({},cardData,{tpl:"tag",side:"back"}));
+    await drawCard(A,cardOrder,Object.assign({},cardData,{side:"front"}));await drawCard(B,cardOrder,Object.assign({},cardData,{side:"back"}));
     const gap=Math.round(6*PXMM),c=document.createElement("canvas");c.width=A.width+gap+B.width;c.height=A.height;const g=c.getContext("2d");g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(A,0,0);g.drawImage(B,A.width+gap,0);
     g.strokeStyle="#bbb";g.setLineDash([12,10]);g.lineWidth=2;g.beginPath();g.moveTo(A.width+gap/2,0);g.lineTo(A.width+gap/2,c.height);g.stroke();
     cv=c;dm={w:c.width,h:c.height,mmW:dm.mmW*2+6,mmH:dm.mmH};
@@ -3019,6 +3036,7 @@ function initCard(){
   });
   f.addEventListener("click",e=>{
     const T=e.target;
+    const tbg=T.closest("[data-tagbg]");if(tbg){cardData.tagBg=tbg.dataset.tagbg==="1";renderCardForm();scheduleCard();return;}
     const tp=T.closest("[data-tpl]");if(tp){cardData.tpl=tp.dataset.tpl;renderCardForm();scheduleCard();return;}
     const fm=T.closest("[data-fmt]");if(fm){cardData.format=fm.dataset.fmt;if(String(cardData.format).startsWith("tag"))cardData.tpl="tag";renderCardForm();scheduleCard();return;}
     const orr=T.closest("[data-orient]");if(orr){cardData.orient=orr.dataset.orient;renderCardForm();scheduleCard();return;}
