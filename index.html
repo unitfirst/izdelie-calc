@@ -677,7 +677,7 @@ html[data-grad] img[src*="icons/"]{filter:url(#icGrad)}
 @media(max-width:600px){.hact{width:100%}.hact .newbtn{flex:1 1 auto;min-width:0}}
 
 /* Правая колонка с чеком липнет верхом (итог всегда виден); если чек выше окна, он листается внутри; левая колонка едет со страницей */
-@media(min-width:901px){.grid:not(.solo)>.side{position:sticky;top:72px;align-self:start;max-height:calc(100dvh - 72px - 28px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--bd2) transparent;padding:24px 22px 72px 22px;margin:-24px -22px -72px -22px;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 20px,#000 calc(100% - 36px),transparent);mask-image:linear-gradient(to bottom,transparent,#000 20px,#000 calc(100% - 36px),transparent)}
+@media(min-width:901px){.grid:not(.solo)>.side{position:sticky;top:72px;align-self:start;max-height:calc(100dvh - 72px - 28px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--bd2) transparent;padding:24px 22px 28px 22px;margin:-24px -22px 0 -22px;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 20px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(to bottom,transparent,#000 20px,#000 calc(100% - 22px),transparent)}
 .grid:not(.solo)>.side::-webkit-scrollbar{width:6px}
 .grid:not(.solo)>.side::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:3px}}
 
@@ -1187,6 +1187,12 @@ header{animation-delay:0s}.syncline{animation-delay:.03s}#orderBar{animation-del
 .inp{transition:border-color .15s,background-color .15s,box-shadow .15s}
 .inp:hover:not(:focus-within){border-bottom-color:var(--ink);background-color:color-mix(in srgb,var(--ink) 5%,transparent)}
 .inp:focus-within{background-color:color-mix(in srgb,var(--accent) 7%,transparent)}
+/* Низ страницы: у правой колонки свой запас снизу (до линии подвала), у подвала на десктопе без места под нижнюю панель (её там нет) */
+.grid{margin-bottom:0}
+@media(min-width:901px){.wrap{padding-bottom:var(--s-8)}}
+/* Пояснение про примерные цены: под правой колонкой, вне её прокрутки, со своим отступом до подвала */
+.presetnote{margin:var(--s-5) 0 0}
+@media(min-width:901px){.presetnote{width:clamp(390px,26vw,470px);margin:var(--s-4) 0 0 auto}}
 /* ===== Оформление «Первая версия» (html[data-ui="v1"]): сериф для заголовка и крупных цифр, моно для подписей, полей, чипов и вкладок,
    жёсткие чёрные границы и смещённые тени, один чёрный чек. Включается ?ui=v1 или кнопкой в подвале. Простой режим («без дофамина») не трогает. ===== */
 html[data-ui="v1"]:not([data-mode="calm"]){
@@ -2078,9 +2084,9 @@ html[data-mode="calm"] .stylebtn{border:1px solid var(--bd)}
     </div>
   </div>
 </div></div>
-  <footer><span data-dismiss="est-presets">Цены в пресетах пластика, принтеров, пряжи и служб доставки примерные, поправь под себя. Средняя мощность у бытовых принтеров обычно 70–150 Вт; точнее всего замерить ваттметром из розетки.</span> <button class="reset" id="reset">Сбросить всё</button></footer>
 </div>
 </div>
+<footer class="presetnote"><span data-dismiss="est-presets">Цены в пресетах пластика, принтеров, пряжи и служб доставки примерные, поправь под себя. Средняя мощность у бытовых принтеров обычно 70–150 Вт; точнее всего замерить ваттметром из розетки.</span> <button class="reset" id="reset">Сбросить всё</button></footer>
 <footer class="pagefoot"><div class="footrow"><div class="schemes" id="schemes" role="group" aria-label="Цветовая схема сайта"></div><div class="syncline" id="syncLine" role="button" tabindex="0" title="Нажми, чтобы синхронизировать сейчас"><i></i><span id="syncTxt"></span></div><div class="stylemenu" id="styleMenu"><button class="stylebtn" id="styleBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="styleList"><span>Оформление</span><b id="styleCur">Как сейчас</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><div class="stylelist" id="styleList" role="menu" aria-label="Оформление сайта" hidden><button type="button" role="menuitemradio" data-style="now"><i></i>Как сейчас</button><button type="button" role="menuitemradio" data-style="v1"><i></i>Первая версия</button><button type="button" role="menuitemradio" data-style="calm"><i></i>Простое, без дофамина</button></div></div></div></footer>
 </div>
 
