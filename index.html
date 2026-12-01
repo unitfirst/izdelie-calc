@@ -2690,7 +2690,7 @@ function tintIcon(img,deg){
 const PXMM=8.378;                       // ≈212,8 точки на дюйм: A5 книжная 1240×1759
 const FORMATS={a6:{name:"A6",mm:[105,148]},a5:{name:"A5",mm:[148,210]},sq:{name:"Квадрат",mm:[148,148]},tag74:{name:"Бирка узкая",mm:[74,148]},tag99:{name:"Бирка 99×210",mm:[99,210]}};
 const TPLS=[["tag","Бирка"],["classic","Классика"],["minimal","Минимал"],["band","Плашка"],["stamp","Штамп"],["stripe","Полоса"]];
-const BRAND="Lucy Make";
+const BRAND="Lucy makes";
 function cardDims(d){const f=FORMATS[d.format]||FORMATS.a5;let [w,h]=f.mm;if(d.format!=="sq"&&!String(d.format).startsWith("tag")&&d.orient==="land")[w,h]=[h,w];return {w:Math.round(w*PXMM),h:Math.round(h*PXMM),mmW:w,mmH:h};}
 /* Печатный охват: максимум насыщенности по оттенку (яркие зелёные и голубые в CMYK не печатаются) */
 const GAMUT=[[0,72],[30,72],[50,66],[75,50],[110,40],[160,40],[185,44],[210,58],[250,56],[285,52],[320,58],[345,66],[360,72]];
@@ -2994,7 +2994,7 @@ function scheduleCard(){
   clearTimeout(cardSaveT); cardSaveT=setTimeout(()=>{const real=orders.find(x=>x.id===cardOrder.id);if(real){real.card=JSON.parse(JSON.stringify(cardData));touch(real);saveOrders();syncSoon();}else cardDraft=JSON.parse(JSON.stringify(cardData));},800);
 }
 function openCardModal(o,opener){
-  cardOrder=o; cardData=Object.assign(defaultCard(o),JSON.parse(JSON.stringify(o.card||{})));
+  cardOrder=o; cardData=Object.assign(defaultCard(o),JSON.parse(JSON.stringify(o.card||{}))); if(cardData.brand==="Lucy Make")cardData.brand=BRAND;
   cardTab="look"; logoCat="Линейные"; logoQ=""; logoAll=false;
   $("cdTitle").textContent=o.name||"Открытка";
   renderCardForm(); scheduleCard(); openModal("cardModal",opener);
@@ -3242,7 +3242,7 @@ function intro(){
   if(!force&&(navigator.webdriver||ls.get("p3dintro",false)||matchMedia("(prefers-reduced-motion:reduce)").matches))return;
   ls.set("p3dintro",true);
   const el=document.createElement("div"); el.className="intro"; el.setAttribute("role","presentation");
-  const word="Lucy Make";
+  const word="Lucy makes";
   el.innerHTML='<div class="ib"><svg class="iflower" viewBox="-50 -50 100 100" width="132" height="132" aria-hidden="true"><g>'+[0,1,2,3,4].map(i=>{const a=i*Math.PI*2/5-Math.PI/2;return `<circle cx="${(Math.cos(a)*21).toFixed(1)}" cy="${(Math.sin(a)*21).toFixed(1)}" r="14.5" style="--p:${i}"/>`;}).join("")+'</g><circle r="7.5" class="ic0"/></svg><h2>'+[...word].map((c,k)=>'<i style="--k:'+k+'">'+(c===" "?"&nbsp;":c)+'</i>').join("")+'</h2><div class="il"></div><p>Печать, вязание, доставка. Всё посчитаем честно.</p></div><div class="skip">Нажми в любом месте, чтобы продолжить</div>';
   document.body.appendChild(el);
   let done=false; const end=()=>{if(done)return;done=true;el.classList.add("out");setTimeout(()=>el.remove(),1100);};
