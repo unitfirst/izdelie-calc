@@ -885,6 +885,7 @@ html[data-grad] .inp:focus-within{border-color:transparent}
 .cfield{border:0;border-bottom:1px solid var(--line);border-radius:0;padding:0 0 var(--s-5);margin:0 0 var(--s-5)}
 .cfield:last-of-type{margin-bottom:var(--s-4)}
 .pvsides{display:inline-flex;gap:var(--s-2);margin-left:var(--s-2)}
+.cdexp{flex:1 1 220px;margin:0 0 0 var(--s-2);align-self:center}
 .cblock .cbh+.cgl{margin-top:0}
 #cdTabs,.ctabs{display:none}
 .cform,.logos,.cprev,.mbox{scrollbar-width:none}
@@ -1797,12 +1798,13 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
         <div class="cform" id="cdForm"></div>
       </div>
       <div class="cprev">
-        <div class="pvbar"><button type="button" class="chip" id="pvReal" aria-pressed="false">Натуральная величина</button><button type="button" class="chip" id="pvSafe" aria-pressed="false">Поля печати</button><span class="pvsides" id="pvSides" hidden><button type="button" class="chip on" data-side="front" aria-pressed="true">Лицо</button><button type="button" class="chip" data-side="back" aria-pressed="false">Оборот</button></span></div>
+        <div class="pvbar"><button type="button" class="chip" id="pvReal" aria-pressed="false">Натуральная величина</button><button type="button" class="chip" id="pvSafe" aria-pressed="false">Вылеты 3 мм</button><span class="pvsides" id="pvSides" hidden><button type="button" class="chip on" data-side="front" aria-pressed="true">Лицо</button><button type="button" class="chip" data-side="back" aria-pressed="false">Оборот</button></span></div>
         <div class="pvwrap" id="pvWrap"><canvas id="cardCanvas" aria-label="Предпросмотр открытки"></canvas><div class="pvov" id="pvOv"></div><div class="pvguide" id="pvGuide" hidden></div></div>
         <p class="gnote" id="cdWarn" hidden></p>
+        <p class="gnote" id="pvBleedNote" hidden>В файл добавятся вылеты 3 мм (фон продолжается за край) и метки обрезки. Печатай на листе больше макета и режь по меткам, тогда цветные полосы дойдут до края без белой каймы.</p>
       </div>
     </div>
-    <div class="mfoot cdfoot"><button class="savebtn ic" id="cdPdf" type="button">Скачать PDF</button><button class="chip ic" id="cdPng" type="button">Картинкой</button><button class="chip" id="cdTpl" type="button">Сохранить как шаблон</button></div>
+    <div class="mfoot cdfoot"><button class="savebtn ic" id="cdPdf" type="button">Скачать PDF</button><button class="chip ic" id="cdPng" type="button">Картинкой</button><button class="chip" id="cdTpl" type="button">Сохранить как шаблон</button><span class="hint cdexp" id="cdExp"></span></div>
   </div>
 </div>
 
@@ -2645,7 +2647,7 @@ function initModals(){
 const LOGO_RU={"yarn": "Клубок", "hook": "Крючок и клубок", "chart": "Схема узора", "calc": "Калькулятор", "infill": "Заполнение", "shapes": "Фигуры", "license": "Документ с печатью", "print": "Принтер", "box": "Коробка", "book": "Книга", "piggy": "Копилка", "shield": "Щит", "clock": "Часы", "truck": "Грузовик", "toys/ball": "Мяч", "toys/balloon_air": "Воздушный шар с корзиной", "toys/balloon": "Шарик", "toys/blocks": "Кубики", "toys/boat": "Кораблик", "toys/bunny": "Зайка", "toys/cactus": "Кактус", "toys/car": "Машинка", "toys/castle": "Замок", "toys/cat": "Котик", "toys/cloud": "Облачко", "toys/crab": "Краб", "toys/crown": "Корона", "toys/cupcake": "Кекс", "toys/dino": "Динозавр", "toys/dog": "Собачка", "toys/duck": "Уточка", "toys/flower": "Цветок", "toys/frog": "Лягушка", "toys/gear": "Шестерёнка", "toys/gift": "Подарок", "toys/heart": "Сердце", "toys/house": "Домик", "toys/key": "Ключ", "toys/kite": "Воздушный змей", "toys/lighthouse": "Маяк", "toys/owl": "Сова", "toys/pawn": "Пешка", "toys/penguin": "Пингвин", "toys/pine": "Ёлочка", "toys/plane": "Самолёт", "toys/robot": "Робот", "toys/rocket": "Ракета", "toys/snowman": "Снеговик", "toys/star": "Звезда", "toys/tank": "Танк", "toys/teddy": "Мишка", "toys/train": "Паровозик", "toys/truck2": "Грузовик", "toys/turtle": "Черепаха", "toys/ufo": "Тарелка", "toys/vase": "Ваза"};
 const LOGOS=["hook","chart","calc","infill","shapes","license","yarn","print","box","book","piggy","shield","clock","truck","toys/ball","toys/balloon","toys/balloon_air","toys/blocks","toys/boat","toys/bunny","toys/cactus","toys/car","toys/castle","toys/cat","toys/cloud","toys/crab","toys/crown","toys/cupcake","toys/dino","toys/dog","toys/duck","toys/flower","toys/frog","toys/gear","toys/gift","toys/heart","toys/house","toys/key","toys/kite","toys/lighthouse","toys/owl","toys/pawn","toys/penguin","toys/pine","toys/plane","toys/robot","toys/rocket","toys/snowman","toys/star","toys/tank","toys/teddy","toys/train","toys/truck2","toys/turtle","toys/ufo","toys/vase"];
 const iconCache={};
-const iconSrc=n=>n.startsWith("line/")?`icons/${n}.svg?v=1`:`icons/${n}.png?v=9`;
+const iconSrc=n=>n.startsWith("line/")?`icons/${n}.svg?v=2`:`icons/${n}.png?v=9`;
 const iconImg=n=>iconCache[n]||(iconCache[n]=new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=iconSrc(n);}));
 /* Линейные значки: монолиния в стиле заголовочного шрифта; цвет подставляется в SVG, поэтому на холсте всегда резкие */
 const LINE_ICONS=[["vase","Ваза"],["gear","Шестерня"],["key","Ключ"],["rocket","Ракета"],["pot","Кашпо"],["organizer","Органайзер"],["hook","Крючок"],["bunny","Зайка"],["yarn","Клубок"],["spool","Катушка"],["printer","Принтер"],["layers","Слои"],["heart","Сердце"],["star","Звезда"],["box","Коробка"],["gift","Подарок"],["tree","Ёлочка"],["cat","Кот"],["house","Домик"],["cup","Чашка"],["lamp","Лампа"],["car","Машинка"]];
@@ -2716,6 +2718,8 @@ function defaultCard(o){
 const flowerPath=(x,cx,cy,r,col)=>{x.fillStyle=col;for(let i=0;i<5;i++){const a=i*Math.PI*2/5-Math.PI/2;x.beginPath();x.arc(cx+Math.cos(a)*r*.62,cy+Math.sin(a)*r*.62,r*.42,0,Math.PI*2);x.fill();}x.globalCompositeOperation="destination-out";x.beginPath();x.arc(cx,cy,r*.2,0,Math.PI*2);x.fill();x.globalCompositeOperation="source-over";};
 async function drawCard(cv,o,d,opts){
   opts=opts||{};
+  const tagLike=d.tpl==="tag"||String(d.format).startsWith("tag"),two=tagLike&&d.sides!==1;
+  if(!two&&d.side==="back")d=Object.assign({},d,{side:"front"});
   try{await Promise.all([document.fonts.load('400 80px Midflite','Аб№Ab'),document.fonts.load('400 40px Inter','Аб№Ab₽0'),document.fonts.load('500 30px Inter','Аб№Ab₽0'),document.fonts.load('600 40px Inter','Аб№Ab₽0')]);}catch(e){}
   const {w:W,h:H}=cardDims(d),k=opts.px?opts.px/W:1;
   cv.width=Math.round(W*k);cv.height=Math.round(H*k);const x=cv.getContext("2d");x.setTransform(k,0,0,k,0,0);
@@ -2735,10 +2739,12 @@ async function drawCard(cv,o,d,opts){
   const SF='"Inter","Avenir Next",Arial,sans-serif',SG='"Midflite","Inter",sans-serif';
   const fillT=t=>{let r=String(t||"").replace(/\{customer\},\s*/g,o.customer?o.customer+", ":"").replace(/\{customer\}/g,o.customer||"").replace(/\{item\}/g,o.name||"").replace(/\{date\}/g,dfmt(o.date));return r.charAt(0).toUpperCase()+r.slice(1);};
   const LS=px=>{if("letterSpacing" in x)x.letterSpacing=px+"px";};
+  /* шкала размеров карточки: шаг ≈1,25, любой кегль притягивается к ближайшей ступени */
+  const TSC=[22,28,35,44,55,70,90,115,145,185,230],snapTs=v=>TSC.reduce((a,c)=>Math.abs(Math.log(c/v))<Math.abs(Math.log(a/v))?c:a);
   const zones=[];
   /* абзац: возвращает высоту; рисует, если dr */
   const para=(txt,p)=>{
-    const size=p.size*p.f*u;x.font=`${p.weight||400} ${size}px ${p.family||SF}`;LS((p.ls||0)*p.f*u);
+    const size=snapTs(p.size)*p.f*u;x.font=`${p.weight||400} ${size}px ${p.family||SF}`;LS((p.ls||0)*p.f*u);
     const words=String(txt).split("\n").flatMap((par,i,a)=>par.split(/\s+/).filter(Boolean).concat(i<a.length-1?["\n"]:[]));
     const lines=[];let line="";words.forEach(w=>{if(w==="\n"){lines.push(line);line="";return;}const t=line?line+" "+w:w;if(x.measureText(t).width>p.w&&line){lines.push(line);line=w;}else line=t;});lines.push(line);
     const lh=size*(p.lh||1.5);
@@ -2747,6 +2753,7 @@ async function drawCard(cv,o,d,opts){
     return lh*lines.length;
   };
   const gap=(v,f)=>v*f*u;
+  const flowerMark=(cx,cy,r,col,hole)=>{x.fillStyle=col;for(let i=0;i<5;i++){const a=i*Math.PI*2/5-Math.PI/2;x.beginPath();x.arc(cx+Math.cos(a)*r*.62,cy+Math.sin(a)*r*.62,r*.42,0,Math.PI*2);x.fill();}x.fillStyle=hole;x.beginPath();x.arc(cx,cy,r*.2,0,Math.PI*2);x.fill();};
   const mix=(a,b,t)=>{try{const A=hex2rgb(a),B=hex2rgb(b);return rgb2hex(A.map((v,i)=>Math.round(v+(B[i]-v)*t)));}catch(e){return b;}};
   const head=`ЗАКАЗ № ${String(o.id).slice(-4)}${d.showDate?"   ·   "+dfmt(o.date):""}`.toUpperCase();
   const SL={
@@ -2765,13 +2772,13 @@ async function drawCard(cv,o,d,opts){
     sep:(X,Y,w,al,f,dr,rg)=>{if(dr){x.strokeStyle=R.line;x.lineWidth=2*u;x.beginPath();x.moveTo(X,Y+gap(14,f));x.lineTo(X+w,Y+gap(14,f));x.stroke();}return gap(46,f);},
     order:(X,Y,w,al,f,dr,rg)=>{let y=Y;
       y+=para("ВАШ ЗАКАЗ",{size:rg.tagType&&nar?23:21,weight:500,color:R.label,ls:rg.tagType?2.4:5.5,w,al,x:X,y,f,dr})+gap(8,f);
-      y+=para(o.name||"",{size:rg.tagType?40:62,weight:rg.tagType?400:600,color:R.name,lh:1.25,ls:rg.tagType?0:-1,w,al,x:X,y,f,dr,zone:"order"});
+      y+=para(o.name||"",{size:rg.tagType?40:62,weight:rg.tagType?400:500,color:R.name,lh:1.25,ls:rg.tagType?0:-1,w,al,x:X,y,f,dr,zone:"order"});
       const ps=d.showParts?PARTS.filter(([kk])=>o.parts&&o.parts[kk]&&(o.parts[kk][0]||o.parts[kk][1])).map(p=>p[1].toLowerCase()):[];
       if(ps.length)y+=para(ps.join(", "),{size:rg.tagType?30:34,weight:400,color:R.meta,lh:1.5,w,al,x:X,y,f,dr});
-      if(d.showPrice)y+=gap(14,f)+para("Сумма заказа: "+fmt(o.sale)+" ₽",{size:rg.tagType?30:44,weight:rg.tagType?500:600,color:R.price,w,al,x:X,y:y+gap(14,f),f,dr});
+      if(d.showPrice)y+=gap(14,f)+para("Сумма заказа: "+fmt(o.sale)+" ₽",{size:rg.tagType?30:44,weight:500,color:R.price,w,al,x:X,y:y+gap(14,f),f,dr});
       return y-Y+gap(46,f);},
     fields:(X,Y,w,al,f,dr,rg)=>{let y=Y;(d.fields||[]).forEach((fl,i)=>{if(!(fl.t&&fl.t.trim()))return;
-      y+=para((fl.l||"").toUpperCase(),{size:21,weight:rg.tagType?500:600,color:R.fieldLabel,ls:rg.tagType?2.4:5,w,al:"left",x:X,y,f,dr})+gap(10,f);
+      y+=para((fl.l||"").toUpperCase(),{size:21,weight:500,color:R.fieldLabel,ls:rg.tagType?2.4:5,w,al:"left",x:X,y,f,dr})+gap(10,f);
       y+=para(fillT(fl.t),{size:33,color:R.body,lh:1.55,ls:.05,w,al:"left",x:X,y,f,dr,zone:"field"+i})+gap(30,f);});return y-Y;},
     sign:(X,Y,w,al,f,dr,rg)=>para(fillT(d.signature).toUpperCase(),{size:rg.signSize||96,family:SG,color:R.signature,ls:-1,lh:.95,w,al,x:X,y:Y,f,dr,zone:"signature"})+gap(24,f),
     tagsp1:(X,Y,w,al,f,dr,rg)=>(rg.slack||0)*.382,
@@ -2780,37 +2787,39 @@ async function drawCard(cv,o,d,opts){
       /* блок «метка слева, значение справа» между тонкими линиями, как в спецификациях на референсах */
       const ps=d.showParts?PARTS.filter(([kk])=>o.parts&&o.parts[kk]&&(o.parts[kk][0]||o.parts[kk][1])).map(p=>p[1].toLowerCase()).join(", "):"";
       const rows=[];if(o.customer)rows.push(["Для",o.customer]);rows.push(["Изделие",o.name||""]);if(ps)rows.push(["Состав",ps]);if(d.showPrice)rows.push(["Сумма",fmt(o.sale)+" ₽"]);
-      const lab=(nar?23:21)*f*u,tx=(nar?36:34)*f*u,lw=w*(nar?.34:.3),pad=gap(22,f);let y=Y;
+      const lab=22*f*u,tx=(nar?36:34)*f*u,lw=w*(nar?.34:.3),pad=gap(22,f);let y=Y;
       const hair=yy=>{x.strokeStyle=R.name;x.lineWidth=1.5*u;x.beginPath();x.moveTo(X,yy);x.lineTo(X+w,yy);x.stroke();};
       if(dr)hair(y);
       rows.forEach(([l,v],i)=>{
-        const h=para(v,{size:34*(nar?1.06:1),weight:400,color:R.name,lh:1.3,w:w-lw,x:X+lw,y:y+pad,al:"left",f,dr,zone:l==="Изделие"?"order":undefined});
-        if(dr){x.fillStyle=R.name;x.font=`500 ${lab}px ${SF}`;LS(2.4*f*u);x.textAlign="left";x.textBaseline="alphabetic";x.fillText(l.toUpperCase(),X,y+pad+34*(nar?1.06:1)*f*u*1.008);}
+        const h=para(v,{size:35,weight:400,color:R.name,lh:1.3,w:w-lw,x:X+lw,y:y+pad,al:"left",f,dr,zone:l==="Изделие"?"order":undefined});
+        if(dr){x.fillStyle=R.name;x.font=`500 ${lab}px ${SF}`;LS(2.4*f*u);x.textAlign="left";x.textBaseline="alphabetic";x.fillText(l.toUpperCase(),X,y+pad+35*f*u*1.008);}
         y+=pad*2+Math.max(h,lab*1.5);
         if(dr&&i<rows.length-1)hair(y);
       });
       return y-Y+gap(4,f);},
-    tagbrand:(X,Y,w,al,f,dr,rg)=>{const sz=(nar?23:21)*f*u,ruleY=sz+gap(22,f);
-      if(dr){x.textBaseline="alphabetic";x.fillStyle=R.name;x.font=`500 ${sz}px ${SF}`;LS(2.4*f*u);x.textAlign="left";x.fillText((d.showBrand&&d.brand?d.brand:"").toUpperCase(),X,Y+sz);
-        x.font=`500 ${sz}px ${SF}`;LS(2.4*f*u);x.textAlign="right";x.fillText((nar?`№ ${num}`:`№ ${num}${d.showDate?"  ·  "+dfmt(o.date):""}`).toUpperCase(),X+w,Y+sz);
+    tagbrand:(X,Y,w,al,f,dr,rg)=>{const sz=22*f*u,ruleY=sz+gap(22,f);
+      if(dr){const bg=d.tagBg===false?cream:mix(base,"#fffaf0",.8),txt=(d.showBrand&&d.brand?d.brand:"").toUpperCase();
+        x.textBaseline="alphabetic";x.fillStyle=R.name;x.font=`400 ${sz}px ${SG}`;LS(.6*f*u);x.textAlign="left";x.fillText(txt,X,Y+sz);
+        if(txt){const tw=x.measureText(txt).width,fr=sz*.58;flowerMark(X+tw+fr*1.5,Y+sz*.55,fr,R.name,bg);}
+        x.fillStyle=R.name;x.font=`500 ${sz}px ${SF}`;LS(2.4*f*u);x.textAlign="right";x.fillText((nar?`№ ${num}`:`№ ${num}${d.showDate?"  ·  "+dfmt(o.date):""}`).toUpperCase(),X+w,Y+sz);
         x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.moveTo(X,Y+ruleY);x.lineTo(X+w,Y+ruleY);x.stroke();zones.push({id:"brand",x:X,y:Y,w:w/2,h:sz*1.3});}
       return ruleY+gap(46,f);},
     tagrow:(X,Y,w,al,f,dr,rg)=>{const NM={print:"Печать",knit:"Вязание",ship:"Упаковка"},items=PARTS.map(p=>[NM[p[0]]||p[1],!!(o.parts&&o.parts[p[0]]&&(o.parts[p[0]][0]||o.parts[p[0]][1]))]);
-      const r=15*f*u,lab=(nar?23:21)*f*u,top=gap(40,f),colw=w/items.length;
+      const r=15*f*u,lab=22*f*u,top=gap(40,f),colw=w/items.length;
       if(dr){x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.moveTo(X,Y);x.lineTo(X+w,Y);x.stroke();
         items.forEach(([t,on],i)=>{const cx=X+r+colw*i,cy=Y+top+r;x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.stroke();
           if(on){const k=r*.52;x.lineWidth=2.6*u;x.beginPath();x.moveTo(cx-k,cy-k);x.lineTo(cx+k,cy+k);x.moveTo(cx+k,cy-k);x.lineTo(cx-k,cy+k);x.stroke();}
           x.fillStyle=R.name;x.font=`500 ${lab}px ${SF}`;LS(2.4*f*u);x.textAlign="left";x.textBaseline="alphabetic";x.fillText(t.toUpperCase(),cx-r,cy+r+lab*1.9);});}
       return top+r*2+lab*2.9+gap(26,f);},
-    tagsign:(X,Y,w,al,f,dr,rg)=>{const s=(nar?23:21)*f*u,sg=(rg.signSize||58)*f*u;
+    tagsign:(X,Y,w,al,f,dr,rg)=>{const s=22*f*u,sg=(rg.signSize||58)*f*u;
       if(dr){x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.moveTo(X,Y);x.lineTo(X+w,Y);x.stroke();x.textBaseline="alphabetic";x.fillStyle=R.name;
         x.font=`500 ${s}px ${SF}`;LS(2.4*f*u);x.textAlign="left";x.fillText("ОТ МАСТЕРА:",X,Y+gap(40,f)+s);
         x.font=`400 ${sg}px ${SG}`;LS(0);x.textAlign="right";x.fillText(fillT(d.signature),X+w,Y+gap(38,f)+sg*.82);zones.push({id:"signature",x:X+w*.4,y:Y+gap(18,f),w:w*.6,h:sg*1.3});}
       return gap(38,f)+sg+gap(28,f);},
-    tagfoot:(X,Y,w,al,f,dr,rg)=>{const s=(nar?23:21)*f*u;
+    tagfoot:(X,Y,w,al,f,dr,rg)=>{const s=22*f*u;
       if(dr){x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.moveTo(X,Y);x.lineTo(X+w,Y);x.stroke();x.textBaseline="alphabetic";x.fillStyle=R.name;x.font=`500 ${s}px ${SF}`;LS(2.4*f*u);x.textAlign="left";x.fillText("ИЗГОТОВЛЕНО ВРУЧНУЮ",X,Y+gap(38,f)+s);}
       return gap(38,f)+s;},
-    brand:(X,Y,w,al,f,dr,rg)=>{if(!d.showBrand||!d.brand)return 0;const size=26*f*u;x.font=`500 ${size}px ${SF}`;LS(2.4*f*u);const tw=x.measureText(d.brand).width,fr=size*.62,tot=tw+fr*2.6;
+    brand:(X,Y,w,al,f,dr,rg)=>{if(!d.showBrand||!d.brand)return 0;const size=26*f*u;x.font=`400 ${size}px ${SG}`;LS(.6*f*u);const tw=x.measureText(d.brand).width,fr=size*.62,tot=tw+fr*2.6;
       if(dr){const sx=al==="center"?X+w/2-tot/2:X;x.fillStyle=rg.onDark?"#fff":R.brand;x.textAlign="left";x.textBaseline="alphabetic";x.fillText(d.brand,sx,Y+size*.95);
         const layer=x;flowerPath(layer,sx+tw+fr*1.5,Y+size*.55,fr,rg.onDark?"#fff":R.brand);zones.push({id:"brand",x:sx,y:Y,w:tot,h:size*1.2});}
       return size*1.4;}
@@ -2831,12 +2840,12 @@ async function drawCard(cv,o,d,opts){
         const back=d.side==="back",tint=d.tagBg===false?cream:mix(base,"#fffaf0",.8),paintBg=()=>{x.fillStyle=tint;x.fillRect(0,0,W,H);if(d.tagBg===false){x.strokeStyle=R.line;x.lineWidth=2*u;x.strokeRect(1*u,1*u,W-2*u,H-2*u);}};
         if(mode==="tall"){
           const ix=pg+30*u,reg={x:ix,y:pg*.8,w:W-2*ix,h:H-pg*.8-pg*.9},bg=paintBg;
-          if(!back)return {bg,regions:[Object.assign({},reg,{golden:true,slots:["tagbrand","tagsp1","mark","title","tagsp2","tagspec"],foot:["tagrow","tagsign","tagfoot"],al:"left",mark:Math.round(reg.w/u*.3),titleSize:nar?92:104,signSize:nar?50:56})]};
+          if(!back)return {bg,regions:[Object.assign({},reg,{golden:true,slots:two?["tagbrand","tagsp1","mark","title","tagsp2","tagspec"]:["tagbrand","tagsp1","mark","title","greet","fields","tagsp2","tagspec"],foot:["tagrow","tagsign","tagfoot"],al:"left",mark:Math.round(reg.w/u*.3),titleSize:nar?92:104,signSize:nar?50:56})]};
           return {bg,regions:[Object.assign({},reg,{slots:["tagbrand","tagsp1","greet","sep","fields"],golden:true,foot:["tagfoot"],al:"left",greetSize:nar?38:42})]};
         }
         const cx=W*.46,bgw=()=>{paintBg();x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.moveTo(cx,pg+30*u);x.lineTo(cx,H-pg-30*u);x.stroke();};
         const lx=pg+50*u,L={x:lx,y:pg+30*u,w:cx-lx-40*u,h:H-2*pg-50*u},Rr={x:cx+44*u,y:pg+30*u,w:W-cx-pg-80*u,h:H-2*pg-50*u};
-        if(!back)return {bg:bgw,regions:[Object.assign({},L,{golden:true,slots:["tagbrand","tagsp1","mark","title","tagsp2"],foot:["tagfoot"],al:"left",mark:Math.round(L.w/u*.32),titleSize:92}),Object.assign({},Rr,{golden:true,slots:["tagsp1","tagspec","tagsp2"],foot:["tagrow","tagsign"],al:"left",signSize:50})]};
+        if(!back)return {bg:bgw,regions:[Object.assign({},L,{golden:true,slots:["tagbrand","tagsp1","mark","title","tagsp2"],foot:["tagfoot"],al:"left",mark:Math.round(L.w/u*.32),titleSize:92}),Object.assign({},Rr,{golden:true,slots:two?["tagsp1","tagspec","tagsp2"]:["greet","fields","tagsp1","tagspec"],foot:["tagrow","tagsign"],al:"left",signSize:50})]};
         return {bg:bgw,regions:[Object.assign({},L,{slots:["tagbrand","greet"],foot:["tagfoot"],al:"left",greetSize:40}),Object.assign({},Rr,{slots:["fields"],al:"left"})]};
       },
       classic:()=>{
@@ -2855,16 +2864,19 @@ async function drawCard(cv,o,d,opts){
         if(mode==="tall")return {bg,regions:[{x:pg+90*u,y:pg+90*u,w:W-2*(pg+90*u),h:H-2*pg-140*u,slots:["head","mark","title","greet","sep","order","sep","fields"],foot:["sign","brand"],al:"center",mark:230,rings:true,titleSize:130}]};
         const cx=W*.42;return {bg,regions:[{x:pg+70*u,y:pg+90*u,w:cx-pg-90*u,h:H-2*pg-140*u,slots:["head","mark","title"],foot:["sign","brand"],al:"center",mark:200,rings:true,titleSize:105,signSize:60},{x:cx+30*u,y:pg+90*u,w:W-cx-pg-100*u,h:H-2*pg-140*u,slots:["greet","sep","order","sep","fields"],al:"left"}]};},
       stripe:()=>{
-        const brandTxt=()=>{if(!d.showBrand||!d.brand)return;x.save();x.fillStyle="#fff";x.font=`500 ${26*u}px ${SF}`;LS(3*u);x.textBaseline="middle";
-          if(mode==="tall"){x.translate(60*u,H-pg);x.rotate(-Math.PI/2);x.textAlign="left";x.fillText(d.brand+"   ·   "+head,0,0);}else{x.textAlign="left";x.fillText(d.brand+"   ·   "+head,pg,55*u);}x.restore();};
+        const brandTxt=()=>{if(!d.showBrand||!d.brand)return;x.save();x.textBaseline="middle";x.textAlign="left";
+          /* знак: название шрифтом заголовка, цветок, затем номер заказа и дата */
+          const at=(px,py)=>{x.fillStyle="#fff";x.font=`400 ${26*u}px ${SG}`;LS(.6*u);x.fillText(d.brand,px,py);const tw=x.measureText(d.brand).width,fr=26*u*.58;flowerMark(px+tw+fr*1.5,py,fr,"#fff",base);
+            x.fillStyle="#fff";x.font=`500 ${26*u}px ${SF}`;LS(3*u);x.fillText("   ·   "+head,px+tw+fr*3.1,py);};
+          if(mode==="tall"){x.translate(60*u,H-pg);x.rotate(-Math.PI/2);at(0,0);}else at(pg,55*u);x.restore();};
         if(mode==="tall"){const sw=120*u;return {bg:()=>{frame();x.fillStyle=paint(0,0,0,H);x.fillRect(0,0,sw,H);scallopV(sw,0,H,14*u,stops?"#fff":base);brandTxt();},regions:[{x:sw+70*u,y:pg+50*u,w:W-sw-70*u-pg-30*u,h:H-2*pg-90*u,slots:["mark","title","rule","greet","order","sep","fields"],foot:["sign"],al:"left",mark:180,titleSize:135}]};}
         const sh=110*u;return {bg:()=>{frame();x.fillStyle=paint(0,0,W,0);x.fillRect(0,0,W,sh);scallop(0,sh,W,14*u,1,stops?"#fff":base);brandTxt();},regions:[{x:pg+30*u,y:sh+50*u,w:W*.42-pg,h:H-sh-90*u,slots:["mark","title","rule"],foot:["sign"],al:"left",mark:170,titleSize:110,signSize:64},{x:W*.50,y:sh+50*u,w:W*.5-pg-40*u,h:H-sh-90*u,slots:["greet","order","sep","fields"],al:"left"}]};}
     };
-    const tagFmt=String(d.format).startsWith("tag");
-    if(d.side==="back"&&(d.tpl==="tag"||tagFmt))return T.tag();
+    if(d.side==="back"&&two)return T.tag();
     return (T[d.tpl]||T.classic)();
   })();
   if(d.tpl==="tag")lay.regions.forEach(rg=>{rg.tagType=true;});
+  if(two&&d.tpl!=="tag"&&d.side!=="back")lay.regions.forEach(rg=>{let a=(rg.slots||[]).filter(k=>k!=="greet"&&k!=="fields"),o2=[];a.forEach(k=>{if(k==="sep"&&(!o2.length||o2[o2.length-1]==="sep"))return;o2.push(k);});while(o2.length&&o2[o2.length-1]==="sep")o2.pop();rg.slots=o2;});
   /* подбор кегля: самый крупный, при котором всё помещается; нижний порог .45 */
   const used=(rg,f,dr,y0)=>{let y=y0;const al=rg.al;
     (rg.slots||[]).forEach(s=>{y+=SL[s](rg.x,y,rg.w,al,f,dr,rg);});return y-y0;};
@@ -2914,6 +2926,7 @@ function renderCardForm(){
   <section class="cgs cblock" data-cs="look">
     <h3 class="cbh">Вид</h3>
     <div class="cgl">Шаблон</div><div class="tplrow" id="tplRow">${TPLS.map(([id,name])=>`<button type="button" class="tpl${d.tpl===id?" on":""}" data-tpl="${id}" aria-pressed="${d.tpl===id}"><canvas></canvas><span>${name}</span></button>`).join("")}</div>
+    <div id="sidesGrp"${(d.tpl==="tag"||String(d.format).startsWith("tag"))?"":" hidden"}><div class="cgl">Стороны</div><div class="sgrp">${seg("data-sides",[["2","Две стороны"],["1","Одна сторона"]],d.sides===1?"1":"2")}</div></div>
     <div class="cgl">Размер</div><div class="sgrp" id="fmtSeg">${seg("data-fmt",Object.entries(FORMATS).map(([k,v])=>[k,v.name,v.mm[0]+"×"+v.mm[1]+" мм"]),d.format)}</div>
     <div id="orientGrp"${d.format==="sq"||String(d.format).startsWith("tag")?" hidden":""}><div class="cgl">Ориентация</div><div class="sgrp">${seg("data-orient",[["port","Книжная"],["land","Альбомная"]],d.orient)}</div></div>
   </section>
@@ -2970,7 +2983,7 @@ function fitPreview(r){
   cv.style.width=Math.floor(Math.min(availW,availH*r.W/r.H))+"px";cv.style.height="auto";
 }
 window.addEventListener("resize",()=>{if(cardData&&!$("cardModal").hidden)scheduleCard();});
-function syncSides(){const w=$("pvSides");if(!w)return;const tag=cardData.tpl==="tag"||String(cardData.format).startsWith("tag");w.hidden=!tag;if(!tag&&cardData.side==="back")cardData.side="front";w.querySelectorAll("[data-side]").forEach(b=>{const on=b.dataset.side===(cardData.side||"front");b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});}
+function syncSides(){const ex=$("cdExp");if(ex){const two=(cardData.tpl==="tag"||String(cardData.format).startsWith("tag"))&&cardData.sides!==1;ex.textContent="В файле: "+(two?"лицо и оборот рядом":"одна сторона")+(cardData.bleed?", с вылетами 3 мм и метками обрезки":", без вылетов (кнопка «Вылеты 3 мм»)");}const bl=$("pvSafe");if(bl){bl.setAttribute("aria-pressed",!!cardData.bleed);const nt=$("pvBleedNote");if(nt)nt.hidden=!cardData.bleed;}const w=$("pvSides");if(!w)return;const tag=(cardData.tpl==="tag"||String(cardData.format).startsWith("tag"))&&cardData.sides!==1;w.hidden=!tag;if(!tag&&cardData.side==="back")cardData.side="front";w.querySelectorAll("[data-side]").forEach(b=>{const on=b.dataset.side===(cardData.side||"front");b.classList.toggle("on",on);b.setAttribute("aria-pressed",on);});}
 function scheduleCard(){
   clearTimeout(cardPrevT); cardPrevT=setTimeout(async()=>{
     const r=await drawCard($("cardCanvas"),cardOrder,cardData);
@@ -3002,8 +3015,18 @@ function pdfFromJpeg(jpg,w,h,mmW,mmH){
   return new Blob(parts,{type:"application/pdf"});
 }
 const slug=t=>String(t||"заказ").toLowerCase().replace(/[^a-zа-яё0-9]+/gi,"-").replace(/^-+|-+$/g,"").slice(0,40)||"заказ";
+function addBleed(src,dm){
+  /* вылеты 3 мм: край макета продолжается наружу, вокруг белое поле с метками обрезки */
+  const b=Math.round(3*PXMM),m=Math.round(7*PXMM),w=src.width,h=src.height,c=document.createElement("canvas");c.width=w+2*m;c.height=h+2*m;const g=c.getContext("2d");
+  g.fillStyle="#fff";g.fillRect(0,0,c.width,c.height);g.drawImage(src,m,m);
+  g.drawImage(src,0,0,1,h,m-b,m,b,h);g.drawImage(src,w-1,0,1,h,m+w,m,b,h);g.drawImage(src,0,0,w,1,m,m-b,w,b);g.drawImage(src,0,h-1,w,1,m,m+h,w,b);
+  g.drawImage(src,0,0,1,1,m-b,m-b,b,b);g.drawImage(src,w-1,0,1,1,m+w,m-b,b,b);g.drawImage(src,0,h-1,1,1,m-b,m+h,b,b);g.drawImage(src,w-1,h-1,1,1,m+w,m+h,b,b);
+  g.strokeStyle="#000";g.lineWidth=Math.max(1,PXMM*.12);const e=Math.round(.6*PXMM),L=Math.round(3*PXMM);
+  [[m,m,-1,-1],[m+w,m,1,-1],[m,m+h,-1,1],[m+w,m+h,1,1]].forEach(([x0,y0,sx,sy])=>{g.beginPath();g.moveTo(x0+sx*(b+e),y0);g.lineTo(x0+sx*(b+e+L),y0);g.moveTo(x0,y0+sy*(b+e));g.lineTo(x0,y0+sy*(b+e+L));g.stroke();});
+  return {cv:c,dm:{w:c.width,h:c.height,mmW:dm.mmW+14,mmH:dm.mmH+14}};
+}
 async function exportCard(kind){
-  const isTag=cardData.tpl==="tag"||String(cardData.format).startsWith("tag");
+  const isTag=(cardData.tpl==="tag"||String(cardData.format).startsWith("tag"))&&cardData.sides!==1;
   let cv=$("cardCanvas"),dm=cardDims(cardData);
   const nm=`открытка-${slug(cardOrder.name)}-${(FORMATS[cardData.format]||FORMATS.a5).name.toLowerCase()}`;
   if(isTag){
@@ -3014,8 +3037,9 @@ async function exportCard(kind){
     g.strokeStyle="#bbb";g.setLineDash([12,10]);g.lineWidth=2;g.beginPath();g.moveTo(A.width+gap/2,0);g.lineTo(A.width+gap/2,c.height);g.stroke();
     cv=c;dm={w:c.width,h:c.height,mmW:dm.mmW*2+6,mmH:dm.mmH};
   }else{await drawCard(cv,cardOrder,cardData);}
-  if(kind==="png"){cv.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=nm+(isTag?"-обе-стороны":"")+".png";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);},"image/png");return;}
-  cv.toBlob(async b=>{const jpg=new Uint8Array(await b.arrayBuffer());const blob=pdfFromJpeg(jpg,dm.w,dm.h,dm.mmW,dm.mmH);const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=nm+(isTag?"-обе-стороны":"")+".pdf";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);},"image/jpeg",.92);
+  if(cardData.bleed){const r=addBleed(cv,dm);cv=r.cv;dm=r.dm;}
+  if(kind==="png"){cv.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=nm+(isTag?"-обе-стороны":"")+(cardData.bleed?"-с-вылетами":"")+".png";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);},"image/png");return;}
+  cv.toBlob(async b=>{const jpg=new Uint8Array(await b.arrayBuffer());const blob=pdfFromJpeg(jpg,dm.w,dm.h,dm.mmW,dm.mmH);const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=nm+(isTag?"-обе-стороны":"")+(cardData.bleed?"-с-вылетами":"")+".pdf";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);},"image/jpeg",.92);
 }
 function initCard(){
   const f=$("cdForm");
@@ -3038,6 +3062,7 @@ function initCard(){
   });
   f.addEventListener("click",e=>{
     const T=e.target;
+    const sd=T.closest("[data-sides]");if(sd){cardData.sides=sd.dataset.sides==="1"?1:2;if(cardData.sides===1)cardData.side="front";renderCardForm();scheduleCard();return;}
     const tbg=T.closest("[data-tagbg]");if(tbg){cardData.tagBg=tbg.dataset.tagbg==="1";renderCardForm();scheduleCard();return;}
     const tp=T.closest("[data-tpl]");if(tp){cardData.tpl=tp.dataset.tpl;renderCardForm();scheduleCard();return;}
     const fm=T.closest("[data-fmt]");if(fm){cardData.format=fm.dataset.fmt;if(String(cardData.format).startsWith("tag"))cardData.tpl="tag";renderCardForm();scheduleCard();return;}
@@ -3060,7 +3085,7 @@ function initCard(){
     if(el){el.focus();el.scrollIntoView({block:"center",behavior:"smooth"});}});
   $("pvSides").onclick=e=>{const b=e.target.closest("[data-side]");if(!b)return;cardData.side=b.dataset.side;scheduleCard();};
   $("pvReal").onclick=()=>{const on=$("pvReal").getAttribute("aria-pressed")!=="true";$("pvReal").setAttribute("aria-pressed",on);const d=cardDims(cardData);$("pvWrap").style.width=on?`${Math.round(d.mmW/25.4*96)}px`:"";$("pvWrap").classList.toggle("real",on);};
-  $("pvSafe").onclick=()=>{const on=$("pvSafe").getAttribute("aria-pressed")!=="true";$("pvSafe").setAttribute("aria-pressed",on);$("pvGuide").hidden=!on;};
+  $("pvSafe").onclick=()=>{cardData.bleed=!cardData.bleed;syncSides();scheduleCard();};
   $("cdPdf").onclick=()=>exportCard("pdf");
   $("cdPng").onclick=()=>exportCard("png");
   $("cdTpl").onclick=()=>{const {title,greeting,signature,brand,showBrand,fields,tpl,format,orient,color,hue,siteColor}=cardData;ls.set("p3dcardtpl",{title,greeting,signature,brand,showBrand,fields,tpl,format,orient,color,hue,siteColor});const b=$("cdTpl");const old=b.textContent;b.textContent="Шаблон сохранён";setTimeout(()=>b.textContent=old,1800);};
