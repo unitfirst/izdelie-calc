@@ -80,9 +80,9 @@ h1 em{background:var(--grad);-webkit-background-clip:text;background-clip:text;c
 .newprn{display:flex;flex-wrap:wrap;gap:var(--s-3);align-items:center;margin:-10px 0 var(--s-7);padding:var(--s-5);background:var(--tint);border-left:3px solid var(--accent)}
 .newprn .inp{flex:1 1 220px}
 .newprn .hint{flex-basis:100%;margin:0}
-.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:var(--s-8) var(--s-8)}
+.fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:var(--s-8) var(--s-8);--fcol:var(--s-8)}
 label{display:block;font-size:var(--t-xs);font-weight:500;letter-spacing:var(--ls-small);color:var(--muted);margin-bottom:var(--s-1);line-height:1.3}
-.tp{grid-column:1/-1}.tpr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-5)}
+.tp{grid-column:1/-1}.tpr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-5) var(--fcol,var(--s-5))}
 .toggle,.cinc{white-space:normal;overflow:visible}
 .inp{font-family:var(--ui);font-size:var(--t-xl);font-weight:400;display:flex;align-items:center;min-height:40px;border-bottom:1.5px solid var(--ink)}
 .fields>div{min-width:0}
@@ -267,12 +267,13 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .xhead{font-size:var(--t-xs);color:var(--muted);padding-bottom:var(--s-2)}
 .xrow{padding:var(--s-4) 0;border-bottom:1px dashed var(--line)}
 .xrow .inp input{font-size:var(--t-lg)}
+.xn input{text-overflow:ellipsis}
 .xdel{border:0;background:none;color:var(--muted);font-size:var(--t-xl);line-height:1;cursor:pointer;padding:0 0 var(--s-2)}
 .xdel:hover{color:var(--accent)}
 .xfoot{display:flex;justify-content:space-between;align-items:center;margin-top:var(--s-5);font-family:var(--ui);font-size:var(--t-sm)}
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr);gap:0}.side{position:static}.itemsum{width:100%;text-align:left;order:-1;padding:0 0 var(--s-3)}}
 .xm{display:none}
-@media(max-width:600px){.wrap{padding-left:var(--s-4);padding-right:var(--s-4)}.panel{padding:var(--s-6) var(--s-5) var(--s-7)}.fields{gap:var(--s-7)}.xhead{display:none}.xrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 24px;grid-template-areas:"n n d" "q p .";row-gap:var(--s-3);column-gap:var(--s-4);padding:var(--s-4) 0}.xn{grid-area:n}.xq{grid-area:q}.xp{grid-area:p}.xrow .xdel{grid-area:d;align-self:end}.xrow .inp input{font-size:var(--t-lg)}.xm{display:inline}.xd{display:none}.xfoot{flex-wrap:wrap;gap:var(--s-3)}}
+@media(max-width:600px){.wrap{padding-left:var(--s-4);padding-right:var(--s-4)}.panel{padding:var(--s-6) var(--s-5) var(--s-7)}.fields{gap:var(--s-7);--fcol:var(--s-7)}.xhead{display:none}.xrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 24px;grid-template-areas:"n n d" "q p .";row-gap:var(--s-3);column-gap:var(--s-4);padding:var(--s-4) 0}.xn{grid-area:n}.xq{grid-area:q}.xp{grid-area:p}.xrow .xdel{grid-area:d;align-self:end}.xrow .inp input{font-size:var(--t-lg)}.xm{display:inline}.xd{display:none}.xfoot{flex-wrap:wrap;gap:var(--s-3)}}
 @media(min-width:901px) and (max-width:1160px){.xhead{display:none}.xrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 24px;grid-template-areas:"n n d" "q p .";row-gap:var(--s-3);column-gap:var(--s-4);padding:var(--s-4) 0}.xn{grid-area:n}.xq{grid-area:q}.xp{grid-area:p}.xrow .xdel{grid-area:d;align-self:end}.xm{display:inline}.xd{display:none}.xfoot{flex-wrap:wrap;gap:var(--s-3)}}
 .syncline{height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;display:flex;align-items:center;gap:var(--s-2);margin:0;font-family:var(--ui);font-size:var(--t-xs);color:var(--muted);cursor:pointer;-webkit-tap-highlight-color:transparent;width:fit-content}
 .syncline i{width:9px;height:9px;border-radius:50%;background:var(--muted);flex:none}
@@ -288,6 +289,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .tx-head label{margin:0}
 .tx-head .inp{width:140px;margin:0}
 #taxPanel .ostats{margin-bottom:var(--s-5)}
+@media(max-width:600px){.ostats>div:last-child:nth-child(odd){grid-column:1/-1}}
 #taxProg.warn div{background:var(--c2)}
 #taxProg.over div{background:var(--accent)}
 .syncset .inp input{font-size:var(--t-md)}
@@ -511,7 +513,7 @@ html.first .pchips .pchip{animation:rise .4s ease backwards;animation-delay:calc
 /* Воздух и второстепенный текст при базовом шрифте 14px */
 label{font-size:var(--t-sm);font-weight:400;margin-bottom:var(--s-2)}
 .hint{font-size:var(--t-xs);font-weight:400;margin-top:var(--s-3);line-height:1.45}
-.fields{gap:var(--s-9) var(--s-8)}
+.fields{gap:var(--s-9) var(--s-8);--fcol:var(--s-8)}
 .panel{padding:calc(var(--s-8) + var(--s-2));margin-bottom:var(--s-9)}
 .panel h2{margin-bottom:var(--s-8)}
 .chips{gap:var(--s-3);margin-bottom:var(--s-8)}
@@ -526,13 +528,13 @@ header h1{font-size:40px;height:2.4em}
 .panel{padding:var(--s-6) var(--s-5) var(--s-7);margin-bottom:var(--s-7)}
 .grid{gap:var(--s-7)}
 .receipt{padding:var(--s-6) var(--s-5) var(--s-7)}
-.fields{gap:var(--s-8)}
+.fields{gap:var(--s-8);--fcol:var(--s-8)}
 .panel h2{margin-bottom:var(--s-6)}
 .tabsbar{margin-bottom:var(--s-4)}
 .dk-sum{min-width:0}
 .dk-btn{flex:none}
 .dk-btn svg,.dk-btn .ph{display:none}
-.panel h2{flex-wrap:wrap;row-gap:var(--s-2)}
+.panel h2{flex-wrap:nowrap}
 }
 html.swap :not(.themebtn):not(.themebtn *),html.swap :not(.themebtn):not(.themebtn *)::before,html.swap :not(.themebtn):not(.themebtn *)::after{animation-duration:0s!important;animation-delay:0s!important;transition:none!important}
 /* Спокойный вид: тонкие рамки и мягкая тень вместо жёстких смещённых теней */
@@ -860,7 +862,7 @@ html[data-mode="calm"] .orderbar .incl{padding:0;margin:0;border:0}
 html[data-mode="calm"] .orderbar{padding-block:var(--s-5)}
 html[data-mode="calm"] .orderbar h2{margin-bottom:var(--s-3)}
 html[data-mode="calm"] .chips{margin-bottom:var(--s-5)}
-html[data-mode="calm"] .fields{gap:var(--s-6) var(--s-7)}
+html[data-mode="calm"] .fields{gap:var(--s-6) var(--s-7);--fcol:var(--s-7)}
 html[data-mode="calm"] .pchip{padding:var(--s-2) var(--s-4) var(--s-2) var(--s-3);border-radius:var(--r-md);font-size:var(--t-sm)}
 html[data-mode="calm"] .chip{padding:var(--s-2) var(--s-3)}
 html[data-mode="calm"] .hint{margin-top:var(--s-2)}
