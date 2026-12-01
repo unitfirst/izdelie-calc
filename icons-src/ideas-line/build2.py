@@ -10,6 +10,10 @@ import b6; I.update(b6.J)
 N={}
 for m in os.environ.get('NMODS','b7').split(','):
     N.update(importlib.import_module(m).N)
+import u1,u2,u3,u4
+UOV={}
+for _m in (u1,u2,u3,u4): UOV.update(_m.U)
+NEED={i for i,*_ in json.load(open('../shared.json',encoding='utf-8'))}
 rows=json.load(open('base400.json',encoding='utf-8'))
 rows=[r[:5] for r in rows]
 src=[]   # (idx,motifKey) для новых
@@ -39,6 +43,7 @@ for r in rounds:
         else:
             body=I[int(ic)]; first=False
             alias.setdefault('idea-%03d'%(int(ic)+1),[]).append(t)
+        if idx in NEED and idx in UOV: body=UOV[idx]; first=True
         slug='idea-%03d'%(idx+1)
         open(f'{REPO}/icons/line/{slug}.svg','w',encoding='utf-8').write(svg(body))
         rows.append([k,int(lv),t,n,slug])
