@@ -1428,13 +1428,20 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
 .idlinks{display:flex;flex-wrap:wrap;gap:var(--s-2);margin:var(--s-3) 0}
 .idlink{display:inline-flex;align-items:center;padding:var(--s-3) var(--s-5);border:1.5px solid var(--ink);border-radius:var(--r-pill);color:var(--ink);text-decoration:none;font-size:var(--t-sm);font-weight:500}
 .idlink:hover{background:var(--ink);color:var(--card)}
-.gloss{margin:var(--s-3) 0 0;display:grid;gap:var(--s-2)}
-.gloss details{border:1px solid var(--bd2);border-radius:var(--r-md);background:var(--card);padding:0 var(--s-4)}
-.gloss summary{cursor:pointer;padding:var(--s-3) 0;font-weight:600;list-style:none;display:flex;justify-content:space-between;gap:var(--s-3)}
-.gloss summary::-webkit-details-marker{display:none}
-.gloss summary::after{content:"+";color:var(--muted);font-weight:400}
-.gloss details[open] summary::after{content:"–"}
-.gloss details p{margin:0 0 var(--s-3);line-height:1.55;font-size:var(--t-md)}
+.gloss{margin:var(--s-3) 0 0;display:grid;grid-template-columns:minmax(150px,max-content) minmax(0,1fr);column-gap:var(--s-7);border-top:1px solid var(--bd2)}
+.gloss dt,.gloss dd{margin:0;padding:var(--s-4) 0;border-bottom:1px solid var(--bd2)}
+.gloss dt{font-weight:600;max-width:24ch}
+.gloss dd{line-height:1.55;font-size:var(--t-md);max-width:70ch}
+.gloss .gnote{grid-column:1/-1;padding:var(--s-4) 0}
+@media(max-width:600px){.gloss{grid-template-columns:minmax(0,1fr)}.gloss dt{padding:var(--s-4) 0 var(--s-1);border-bottom:0;max-width:none}.gloss dd{padding:0 0 var(--s-4)}}
+.term{display:inline;padding:0;margin:0;border:0;background:none;color:inherit;font:inherit;text-align:inherit;cursor:help;border-bottom:1px dotted var(--muted)}
+.term i{display:inline-flex;align-items:center;justify-content:center;width:1.15em;height:1.15em;margin:0 .1em 0 .25em;border:1px solid var(--muted);border-radius:50%;font:600 .7em/1 var(--ui);font-style:normal;color:var(--muted);vertical-align:.08em}
+.term:hover i,.term:focus-visible i,.term[aria-expanded="true"] i{background:var(--ink);border-color:var(--ink);color:var(--card)}
+.term:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:2px}
+#termPop{position:fixed;z-index:300;display:none;width:min(320px,calc(100vw - 24px));padding:var(--s-4) var(--s-5);background:var(--ink);color:var(--card);border-radius:var(--r-md);box-shadow:0 18px 44px -12px rgb(20 16 10 / .55),0 3px 10px rgb(20 16 10 / .25);font-size:var(--t-sm);line-height:1.5;text-align:left;font-weight:400;font-family:var(--ui)}
+#termPop.on{display:block}
+#termPop b{display:block;margin:0 0 var(--s-1);font-weight:600}
+#termPop a{color:var(--card);text-decoration:underline;display:inline-block;margin-top:var(--s-2)}
 .glq{margin:var(--s-3) 0}.glq input{width:100%;height:40px;padding:0 var(--s-4);border:1px solid var(--bd2);border-radius:var(--r-md);background:var(--card);color:var(--ink);font:var(--t-md) var(--ui)}
 </style>
 </head>
@@ -1787,9 +1794,9 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
     <div class="rndact"><button type="button" class="savebtn ic" id="rndBtn">Придумать идею</button><button type="button" class="chip" id="rndSave" disabled>Добавить в мои идеи</button></div>
     <div class="rndmy" id="rndMy" hidden><h3 class="gh">Мои идеи <span id="rndMyN"></span></h3><div class="rndmy-list" id="rndMyList"></div><p class="gnote">Список хранится только в этом браузере на этом устройстве.</p></div>
     <h3 class="gh" id="rndGlossH">Термины из идей</h3>
-    <p class="gnote">Если в описании идеи встретилось непонятное слово, ищи его здесь.</p>
+    <p class="gnote">В описаниях идей непонятные слова отмечены значком «?»: наведи на него или нажми, и появится пояснение. Здесь все термины списком.</p>
     <div class="glq"><input type="search" id="glQ" placeholder="Найти термин: посадка, заполнение, PETG, ESP32…" aria-label="Поиск по терминам"></div>
-    <div class="gloss" id="rndGloss"></div>
+    <dl class="gloss" id="rndGloss"></dl>
   </section>
   <section class="panel gseg" data-seg="mat">
     <h2><span class="n"><img src="icons/spool.png?v=9" alt="" width="44" height="44"></span>Материалы: что, зачем, плюсы и минусы</h2>
@@ -2544,8 +2551,54 @@ const RND_GLOSS=[
 function rndGlossRender(q){
   const box=$("rndGloss"); if(!box)return; q=(q||"").trim().toLowerCase();
   const list=RND_GLOSS.filter(([t,d])=>!q||(t+" "+d).toLowerCase().includes(q));
-  box.innerHTML=list.length?list.map(([t,d])=>`<details${q&&list.length<4?" open":""}><summary>${esc(t)}</summary><p>${esc(d)}</p></details>`).join(""):'<p class="gnote">Такого термина нет. Попробуй другое слово.</p>';
+  box.innerHTML=list.length?list.map(([t,d],k)=>`<dt id="gl-${RND_GLOSS.findIndex(x=>x[0]===t)}">${esc(t)}</dt><dd>${esc(d)}</dd>`).join(""):'<p class="gnote">Такого термина нет. Попробуй другое слово.</p>';
 }
+const RND_TERMS=[
+[/посадк\p{L}*/iu,"Посадка"],[/зазор\p{L}*|допуск\p{L}*/iu,"Зазор и допуск"],[/пробн\p{L}*\s+(?:кусоч\p{L}*|печат\p{L}*)/iu,"Пробная печать"],
+[/штангенциркул\p{L}*/iu,"Штангенциркуль"],[/STL|3MF/u,"Модель, STL, 3MF"],[/слайсер\p{L}*/iu,"Слайсер"],
+[/заполнени\p{L}*/iu,"Заполнение (infill)"],[/(?:стенк|стенок|стенки)\p{L}*|периметр\p{L}*/iu,"Стенки (периметры)"],[/высот\p{L}*\s+слоя/iu,"Высота слоя"],
+[/поддерж\p{L}*/iu,"Поддержки"],[/шлифовк\p{L}*|надфил\p{L}*/iu,"Обработка и шлифовка"],
+[/(?<![\p{L}\p{N}])PLA(?![\p{L}\p{N}])/u,"PLA"],[/(?<![\p{L}\p{N}])PETG(?![\p{L}\p{N}])/u,"PETG"],[/(?<![\p{L}\p{N}])(?:ASA|ABS)(?![\p{L}\p{N}])/u,"ASA и ABS"],
+[/(?<![\p{L}\p{N}])TPU(?![\p{L}\p{N}])/u,"TPU"],[/нейлон\p{L}*/iu,"Нейлон (PA)"],[/(?:flexi|print-in-place)/iu,"Flexi и print-in-place"],
+[/литофан\p{L}*/iu,"Литофан"],[/диффузор\p{L}*/iu,"Диффузор"],[/WS2812\p{L}*|NeoPixel|светодиодн\p{L}*\s+лент\p{L}*/iu,"Светодиодная лента и WS2812 (NeoPixel)"],
+[/18650/u,"Плата защиты и 18650"],[/(?<![\p{L}\p{N}])(?:Arduino|ESP32|ESP8266|RP2040|Raspberry Pi)(?![\p{L}\p{N}])/u,"Микроконтроллер: Arduino, ESP32, RP2040, Raspberry Pi"],
+[/сервопривод\p{L}*|серво(?![\p{L}])|мотор-редуктор\p{L}*/iu,"Серво и мотор-редуктор"],[/(?<![\p{L}\p{N}])(?:PIR|DHT22|BME280)(?![\p{L}\p{N}])|геркон\p{L}*/u,"Датчики: PIR, геркон, DHT22, BME280"],
+[/реле(?![\p{L}])/iu,"Реле"],[/(?<![\p{L}\p{N}])Qi(?![\p{L}\p{N}])/u,"Qi"],[/hot-swap|кейкап\p{L}*/iu,"Hot-swap, переключатели, кейкапы"],
+[/пайк\p{L}*|паять|припо\p{L}*/iu,"Пайка"],[/(?<![\p{L}\p{N}])M[346](?![\p{L}\p{N}])/u,"Резьба M3, M4, M6"],[/подшипник\p{L}*/iu,"Подшипник 608"],
+[/дюбел\p{L}*|шуруп\p{L}*/iu,"Дюбель и шуруп"],[/gridfinity|гридфинити/iu,"Гридфинити (Gridfinity)"],[/герметик\p{L}*|влагозащит\p{L}*/iu,"Герметик и влагозащита"],
+[/амигуруми/iu,"Амигуруми"],[/макраме/iu,"Макраме"],[/усадк\p{L}*|коробление/iu,"Усадка и коробление"]
+];
+const RND_TERM_IDX=RND_TERMS.map(([re,t])=>[re,RND_GLOSS.findIndex(x=>x[0]===t)]).filter(x=>x[1]>=0);
+function termify(txt,seen){
+  txt=String(txt); seen=seen||new Set();
+  const hits=[];
+  RND_TERM_IDX.forEach(([re,gi])=>{if(seen.has(gi))return;const m=re.exec(txt);if(m)hits.push([m.index,m.index+m[0].length,gi]);});
+  hits.sort((a,b)=>a[0]-b[0]||b[1]-a[1]);
+  let out="",pos=0;
+  hits.forEach(([a,b,gi])=>{if(a<pos||seen.has(gi))return;seen.add(gi);out+=esc(txt.slice(pos,a))+`<button type="button" class="term" data-gi="${gi}" aria-expanded="false" aria-label="${esc(txt.slice(a,b))}: что это">${esc(txt.slice(a,b))}<i aria-hidden="true">?</i></button>`;pos=b;});
+  return out+esc(txt.slice(pos));
+}
+(function(){
+  let pop=null,cur=null;
+  const hover=()=>matchMedia("(hover:hover)").matches;
+  function get(){if(!pop){pop=document.createElement("div");pop.id="termPop";pop.setAttribute("role","tooltip");document.body.appendChild(pop);}return pop;}
+  function hide(){if(pop)pop.classList.remove("on");if(cur){cur.setAttribute("aria-expanded","false");cur.removeAttribute("aria-describedby");}cur=null;}
+  function show(b){
+    if(cur===b)return; hide(); cur=b;
+    const g=RND_GLOSS[+b.dataset.gi], p=get();
+    p.innerHTML=`<b>${esc(g[0])}</b>${esc(g[1])}`;
+    p.classList.add("on"); b.setAttribute("aria-expanded","true"); b.setAttribute("aria-describedby","termPop");
+    const r=b.getBoundingClientRect(), w=p.offsetWidth, h=p.offsetHeight;
+    let x=Math.min(Math.max(12,r.left+r.width/2-w/2),innerWidth-w-12);
+    let y=r.bottom+8; if(y+h>innerHeight-12&&r.top-h-8>12)y=r.top-h-8;
+    p.style.left=x+"px"; p.style.top=y+"px";
+  }
+  document.addEventListener("mouseover",e=>{const b=e.target.closest&&e.target.closest(".term");if(b&&hover())show(b);else if(cur&&hover()&&!(e.target.closest&&e.target.closest("#termPop")))hide();});
+  document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest(".term");if(b){e.preventDefault();e.stopPropagation();cur===b&&!hover()?hide():show(b);}else if(!(e.target.closest&&e.target.closest("#termPop")))hide();},true);
+  document.addEventListener("focusin",e=>{const b=e.target.closest&&e.target.closest(".term");if(b){if(b.matches(":focus-visible"))show(b);}else hide();});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&cur){e.stopPropagation();const b=cur;hide();b.focus();}},true);
+  addEventListener("scroll",hide,true);addEventListener("resize",hide);
+})();
 const rndRiskCache=new Map();
 function rndRisk(i){
   if(rndRiskCache.has(i))return rndRiskCache.get(i);
@@ -2571,10 +2624,10 @@ function rndGuideHtml(i){
   tips.push(r.resp?"Печатай с запасом: 4–5 стенок, заполнение 50–60 %, высота слоя 0,2 мм, слои вдоль нагрузки.":(i[1]>=2?"Ориентир: 3 стенки, заполнение 20–30 %, высота слоя 0,2 мм.":"Ориентир: 2–3 стенки, заполнение 10–20 %, высота слоя 0,2 мм."));
   tips.push("Точные параметры подбери в разделе «Настройки печати» вкладки «Полезное» для своего пластика и принтера.");
   if(gm){const a=+gm[1],b=+(gm[2]||gm[1]);tips.push(`Расход пластика около ${a===b?a:a+"–"+b} г, это примерно ${fmt(a*per)}${a===b?"":"–"+fmt(b*per)} ₽ по ценам катушки из калькулятора.`);}
-  const li=a=>a.map(x=>`<li>${esc(x)}</li>`).join("");
+  const seen=new Set(), li=a=>a.map(x=>`<li>${termify(x,seen)}</li>`).join("");
   const warn=r.tags.map(x=>`<div class="idwarn${x.resp?" resp":""}"><b>${esc(x.t)}</b><p>${esc(x.d)}</p></div>`).join("");
   return `${r.resp?`<div class="idresp"><b>Ответственная деталь.</b> Сложность «С опытом». Печать не металл: деталь может внезапно сломаться, поэтому читай предупреждения ниже и проверяй её перед использованием.</div>`:""}
-  <h4 class="idh">Что потребуется</h4><p class="idp">${esc(n)}</p>
+  <h4 class="idh">Что потребуется</h4><p class="idp">${termify(n,seen)}</p>
   <h4 class="idh">Где искать модель (по-английски)</h4><p class="idp">Запрос: <b>${esc(rndQuery(i))}</b></p><div class="idlinks">${rndLinks(rndQuery(i))}</div><p class="gnote">Если ничего не нашлось, попробуй убрать лишнее слово или добавить «3d print». Названия на русском на этих сайтах почти не работают.</p>
   <h4 class="idh">Как делать</h4><ol class="idl">${li(steps)}</ol>
   <h4 class="idh">Рекомендации по печати</h4><ul class="idl">${li(tips)}</ul>
@@ -2597,7 +2650,7 @@ function rndFilters(){
   mk($("rndLvl"),[[0,"Любая сложность"],[1,RND_L[1]],[2,RND_L[2]],[3,RND_L[3]]],RND.lvl,v=>RND.lvl=+v);
 }
 function rndCount(){const n=rndPool().length;$("rndCnt").textContent=n?`в подборке ${n} ${plural(n,["идея","идеи","идей"])}`:"по этим условиям идей нет";$("rndBtn").disabled=!n;}
-const rndHtml=i=>`${i[4]?`<span class="rnd-ico" style="--ico:url(icons/line/${i[4]}.svg?v=3)" aria-hidden="true"></span>`:""}<div class="rnd-tags"><span class="rnd-tag k-${i[0]}">${RND_K[i[0]]}</span><span class="rnd-tag l-${i[1]}">${RND_L[i[1]]}</span></div>${rndRisk(i).resp?`<div class="rnd-resp">Ответственная деталь</div>`:""}<div class="rnd-title">${esc(i[2])}</div><div class="rnd-lbl">Что потребуется</div><div class="rnd-needs">${esc(i[3])}</div>${rndRisk(i).resp?`<div class="rnd-warn">Сохрани идею и открой её в «Моих идеях»: там предупреждения и рекомендации.</div>`:""}`;
+const rndHtml=i=>`${i[4]?`<span class="rnd-ico" style="--ico:url(icons/line/${i[4]}.svg?v=3)" aria-hidden="true"></span>`:""}<div class="rnd-tags"><span class="rnd-tag k-${i[0]}">${RND_K[i[0]]}</span><span class="rnd-tag l-${i[1]}">${RND_L[i[1]]}</span></div>${rndRisk(i).resp?`<div class="rnd-resp">Ответственная деталь</div>`:""}<div class="rnd-title">${esc(i[2])}</div><div class="rnd-lbl">Что потребуется</div><div class="rnd-needs">${termify(i[3])}</div>${rndRisk(i).resp?`<div class="rnd-warn">Сохрани идею и открой её в «Моих идеях»: там предупреждения и рекомендации.</div>`:""}`;
 function rndShow(i){
   RND.cur=i;
   $("rndNum").textContent="Идея №"+((window.IDEAS||[]).indexOf(i)+1);
