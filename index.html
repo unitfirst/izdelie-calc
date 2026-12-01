@@ -1282,6 +1282,12 @@ html[data-mode="calm"] .stylebtn{border:1px solid var(--bd)}
 /* Мобайл: заголовок «Что входит» отделён от чипов, чипы теснее; +/− не касаются линии поля */
 @media(max-width:600px){#orderBar,.tabsbar #orderBar.panel{row-gap:var(--s-4)}#orderBar h2{margin-bottom:var(--s-2)}#orderBar .pchips{gap:6px}#orderBar .tips{margin-top:calc(-1 * var(--s-4))}.inp .st{margin-block:var(--s-1) var(--s-2);align-self:flex-start}.inp:has(.st){align-items:flex-start;min-height:52px}.inp:has(.st) input,.inp:has(.st)>span:not(.st){align-self:center}}
 @media(pointer:coarse){.inp .st{margin-block:var(--s-1) var(--s-2)}}
+/* Подсказки: тёмная плашка, чтобы не сливалась со страницей; блок «Окупаемость» без чёрной линии над карточками */
+:root,html[data-ui="v1"]:not([data-mode="calm"]),html[data-mode="calm"]{--pop-bg:var(--ink);--pop-bd:0;--pop-sh:0 18px 44px -12px rgb(20 16 10 / .55),0 3px 10px rgb(20 16 10 / .25)}
+.tips ul,.receipt .tips ul,html:not([data-mode="calm"]) .receipt .tips ul,html[data-mode="calm"] .tips ul{background:var(--ink);color:var(--card);border:0}
+.tips ul b,.tips ul li,.receipt .tips ul b,.receipt .tips ul li,html:not([data-mode="calm"]) .receipt .tips ul b,html:not([data-mode="calm"]) .receipt .tips ul li{color:var(--card)}
+.tips ul li::marker{color:var(--accent)}
+#pbPanel .payback{border-top:0;padding-top:0;margin-top:var(--s-7)}
 </style>
 </head>
 <body>
@@ -1409,16 +1415,15 @@ html[data-mode="calm"] .stylebtn{border:1px solid var(--bd)}
       <li><b>Полная загрузка</b> значит, что принтер печатает эту деталь без остановок, а всё напечатанное продаётся по цене из блока «Одна печать». Это верхняя граница: в реальности часть времени уходит на простой, смену катушек и поиск покупателей.</li>
       <li><b>В копилку</b> идёт то, что остаётся от цены продажи после пластика, электричества, расходников, брака и оплаты твоего времени. Износ принтера сюда не вычитается: это и есть деньги на его окупаемость или замену.</li>
       <li><b>Часов в день:</b> 24 — жёсткий максимум. Реалистично 14–20 с учётом снятия деталей, ночей без присмотра и обслуживания.</li>
-      <li>Название и сумму цели можно поменять на что угодно: второй принтер, AMS, сушилку, отпуск.</li>
+      <li><b>Цели:</b> название и сумму можно поменять на что угодно: второй принтер, AMS, сушилку, отпуск. Кружок «+» рядом с кнопками добавляет ещё одну цель, крестик на кнопке удаляет её. У каждой цели свои сумма и накопления, срок считается для каждой отдельно.</li>
     </ul></div></div>
     <p class="hint est" data-dismiss="est-payback"><span><b>Это прикидка.</b> Срок считается по среднему числу печатей в день и не учитывает простои, брак и колебания спроса.</span></p>
-    <div class="fields">
-      <div><label>Печатает в день</label><div class="inp"><input id="dayHours" type="number" min="1" max="24" step="1"><span>ч</span></div></div>
-    </div>
+    <div class="chips" id="goalChips"></div>
     <div class="fields">
       <div><label>На что копим</label><div class="inp"><input id="goalName" type="text"></div></div>
       <div><label>Сумма цели</label><div class="inp"><input id="goal" type="number" min="0" step="1000"><span>₽</span></div></div>
       <div><label>Уже накоплено</label><div class="inp"><input id="saved" type="number" min="0" step="1000"><span>₽</span></div></div>
+      <div><label>Печатает в день</label><div class="inp"><input id="dayHours" type="number" min="1" max="24" step="1"><span>ч</span></div></div>
     </div>
     <div class="payback" id="payback"></div>
   </section>
@@ -2165,13 +2170,13 @@ const DEF={spoolPrice:1500,spoolWeight:1000,weight:45,qty:1,hours:3,mins:30,powe
   packList:[{name:"Коробка",q:1,p:60},{name:"Пупырчатая плёнка",q:1,p:25},{name:"Скотч",q:1,p:10},{name:"Открытка или визитка",q:1,p:15}],
   pExtras:[],stickerOn:false,stickerQty:1,stickerPrice:25,packMins:10,packWeight:150,parcelL:25,parcelW:20,parcelH:10,volOn:true,
   carrier:"СДЭК",zone:"По региону",shipBase:450,shipKg:120,insPct:0.75,codPct:0,buyerPays:false,myPrinters:[],zoneOn:false,zoneK:{"По городу":1,"По региону":1,"Соседние регионы":1,"Через всю страну":1},
-  parts:{print:true,knit:true,ship:true},ordName:"Зайка с подставкой",ordCustomer:"Аня",ordStatus:"Новый",ordNote:"Пример заказа: розовая пряжа, к пятнице",curOrderId:null};
+  goals:null,goalIdx:0,parts:{print:true,knit:true,ship:true},ordName:"Зайка с подставкой",ordCustomer:"Аня",ordStatus:"Новый",ordNote:"Пример заказа: розовая пряжа, к пятнице",curOrderId:null};
 const PARTS=[["print","Печать"],["knit","Вязание и материалы"],["ship","Упаковка и доставка"]];
 const ORDER_FIELDS={licOn:false,licCost:0,weight:0,qty:1,hours:0,mins:0,labor:0,laborH:0,yarnUse:0,knitHours:0,knitMins:0,assembly:0,assemblyH:0,extras:[],pExtras:[],ordName:"",ordCustomer:"",ordStatus:"Новый",ordNote:"",curOrderId:null};
 const zk=()=>(state.zoneK&&state.zoneK[state.zone])||1;
 const CARRIERS={"Почта России":{b:350,k:60,ins:4,v:false},"СДЭК":{b:450,k:120,ins:0.75,v:true},"Яндекс Доставка":{b:300,k:80,ins:0,v:true},"Boxberry":{b:330,k:90,ins:0.5,v:true}};
 const ZONES={"По городу":1,"По региону":1,"Соседние регионы":1,"Через всю страну":1};
-const NONNUM=["mat","prn","incLabor","goalName","buyDate","yarn","fullSkeins","tab","extras","ver","incPrint","packList","pExtras","stickerOn","volOn","carrier","zone","buyerPays","myPrinters","zoneOn","zoneK","parts","ordName","ordCustomer","ordStatus","ordNote","curOrderId","licOn","licMode","taxOn","taxIn","taxForm","taxCur"];
+const NONNUM=["mat","prn","incLabor","goalName","buyDate","yarn","fullSkeins","tab","extras","ver","incPrint","packList","pExtras","stickerOn","volOn","carrier","zone","buyerPays","myPrinters","goals","goalIdx","zoneOn","zoneK","parts","ordName","ordCustomer","ordStatus","ordNote","curOrderId","licOn","licMode","taxOn","taxIn","taxForm","taxCur"];
 const LISTS={extras:"xsum",packList:"packSum",pExtras:"pxsum"};
 const ids=Object.keys(DEF).filter(k=>!NONNUM.includes(k));
 const $=id=>document.getElementById(id);
@@ -2201,6 +2206,23 @@ function printerChips(){
   add.onclick=()=>{$("newPrn").hidden=false;$("newPrnName").focus();};
   el.appendChild(add);
 }
+function goalChips(){
+  const el=$("goalChips"); if(!el)return; el.innerHTML="";
+  state.goals.forEach((g,i)=>{
+    const b=document.createElement("button"); b.type="button";
+    b.className="chip mine"+(i===state.goalIdx?" on":""); b.textContent=g.name.trim()||"Без названия";
+    b.onclick=()=>{state.goalIdx=i;load();calc();};
+    if(state.goals.length>1){
+      const x=document.createElement("span"); x.className="cx"; x.textContent="×"; x.title="Удалить цель";
+      x.onclick=e=>{e.stopPropagation();state.goals.splice(i,1);state.goalIdx=Math.min(state.goalIdx>i?state.goalIdx-1:state.goalIdx,state.goals.length-1);load();calc();};
+      b.appendChild(x);
+    }
+    el.appendChild(b);
+  });
+  const add=document.createElement("button"); add.type="button"; add.className="chip addp"; add.innerHTML=ICO[1]; add.title="Добавить цель"; add.setAttribute("aria-label","Добавить цель");
+  add.onclick=()=>{state.goals.push({name:"Новая цель",goal:0,saved:0});state.goalIdx=state.goals.length-1;load();calc();const n=$("goalName");n.focus();n.select();};
+  el.appendChild(add);
+}
 function chips(el,obj,key,apply){
   el.innerHTML="";
   Object.keys(obj).forEach(n=>{
@@ -2215,7 +2237,11 @@ function load(){
   $("incLabor").checked=state.incLabor;
   $("licOn").checked=state.licOn; $("licMode").value=state.licMode;
   $("taxOn").checked=state.taxOn; $("taxIn").checked=state.taxIn; $("taxForm").value=state.taxForm; $("taxCur").value=state.taxCur;
+  if(!Array.isArray(state.goals)||!state.goals.length)state.goals=[{name:state.goalName||DEF.goalName,goal:state.goal,saved:state.saved}];
+  if(!(state.goalIdx>=0&&state.goalIdx<state.goals.length))state.goalIdx=0;
+  {const g=state.goals[state.goalIdx];state.goalName=g.name;state.goal=g.goal;state.saved=g.saved;$("goal").value=g.goal;$("saved").value=g.saved;}
   $("goalName").value=state.goalName;
+  goalChips();
   $("buyDate").value=state.buyDate;
   $("fullSkeins").checked=state.fullSkeins;
   $("volOn").checked=state.volOn; $("stickerOn").checked=state.stickerOn;
@@ -2348,6 +2374,7 @@ function calc(){
   state.licOn=$("licOn").checked; state.licMode=$("licMode").value;
   state.taxOn=$("taxOn").checked; state.taxIn=$("taxIn").checked; state.taxForm=$("taxForm").value; state.taxCur=$("taxCur").value;
   state.goalName=$("goalName").value;
+  if(Array.isArray(state.goals)&&state.goals[state.goalIdx]){const g=state.goals[state.goalIdx];g.name=state.goalName;g.goal=state.goal;g.saved=state.saved;}
   state.buyDate=$("buyDate").value;
   state.fullSkeins=$("fullSkeins").checked;
   state.volOn=$("volOn").checked; state.stickerOn=$("stickerOn").checked;
@@ -2499,20 +2526,20 @@ function payback(s,{t,qty,salePrint,cash}){
     return;
   }
   const pbDays=s.printerPrice/dayInc;
-  const left=Math.max(0,s.goal-s.saved), pct=s.goal?Math.min(100,s.saved/s.goal*100):0;
-  const gDays=left/dayInc, gPrints=Math.ceil(left/margin);
-  const name=s.goalName.trim()||"цель";
   const bd=buyDays(s), pbLeft=bd===null||bd<0?null:pbDays-bd;
   const since=pbLeft===null?"":pbLeft<=0
     ?`<br>с покупки <b>${new Date(s.buyDate).toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"})}</b> уже бы окупился`
     :`<br>с покупки прошло ${age(bd)} · окупится к <b>${dateIn(pbLeft)}</b>`;
-  el.innerHTML=`
-  <div class="pb goal">
+  const goalCard=g=>{
+    const left=Math.max(0,g.goal-g.saved), pct=g.goal?Math.min(100,g.saved/g.goal*100):0;
+    const gDays=left/dayInc, gPrints=Math.ceil(left/margin), name=(g.name||"").trim()||"цель";
+    return `<div class="pb goal">
     <div class="lbl">${esc(name)}</div>
     <div class="v">${left?dur(gDays):"Готово!"}</div>
     <div class="prog"><div style="width:${pct}%"></div></div>
-    <div class="m">${left?`осталось <b>${fmt(left)} ₽</b> из ${fmt(s.goal)} ₽ · ${Math.round(pct)}%<br>≈ ${gPrints} ${plural(gPrints,["печать","печати","печатей"])} · к ${dateIn(gDays)}`:`накоплено ${fmt(s.saved)} ₽ из ${fmt(s.goal)} ₽, можно покупать`}</div>
-  </div>
+    <div class="m">${left?`осталось <b>${fmt(left)} ₽</b> из ${fmt(g.goal)} ₽ · ${Math.round(pct)}%<br>≈ ${gPrints} ${plural(gPrints,["печать","печати","печатей"])} · к ${dateIn(gDays)}`:`накоплено ${fmt(g.saved)} ₽ из ${fmt(g.goal)} ₽, можно покупать`}</div>
+  </div>`;};
+  el.innerHTML=(s.goals||[{name:s.goalName,goal:s.goal,saved:s.saved}]).map(goalCard).join("")+`
   <div class="pb">
     <div class="lbl">Текущий принтер окупится за</div>
     <div class="v">${dur(pbDays)}</div>
@@ -2725,7 +2752,7 @@ $("ordSave").onclick=()=>{
   calc();
   const name=state.ordName.trim();
   if(!name){$("ordPanel").scrollIntoView({behavior:"smooth",block:"center"});fieldErr($("ordName"),"Впиши, что за изделие");setTimeout(()=>$("ordName").focus({preventScroll:true}),350);return;}
-  const snap=JSON.parse(JSON.stringify(state)); delete snap.tab; delete snap.myPrinters; TAXK.forEach(k=>delete snap[k]);
+  const snap=JSON.parse(JSON.stringify(state)); delete snap.tab; delete snap.myPrinters; delete snap.goals; delete snap.goalIdx; TAXK.forEach(k=>delete snap[k]);
   const data={name,customer:state.ordCustomer.trim(),status:state.ordStatus,note:state.ordNote.trim(),
     cost:Math.round(lastTot.cost*100)/100,sale:lastTot.sale,tax:lastTot.tax,parts:{print:lastTot.print,knit:lastTot.knit,ship:lastTot.ship},buyerDelivery:lastTot.buyerDelivery,snap};
   const o=curOrder();
@@ -2744,7 +2771,7 @@ $("orderList").addEventListener("click",e=>{
   const op=e.target.closest("[data-open]"), dl=e.target.closest("[data-del]");
   if(e.target.closest("[data-go]")){setTab("print");calc();window.scrollTo({top:0,behavior:"smooth"});return;}
   if(op){const o=orders.find(x=>x.id===op.dataset.open);if(!o||!confirm(`Открыть расчёт «${o.name}»? Текущие значения полей заменятся.`))return;
-    const keep=state.myPrinters; const keepTax=Object.fromEntries(TAXK.map(k=>[k,state[k]])); state=Object.assign(fresh(),o.snap,{...keepTax,myPrinters:keep,tab:"print",curOrderId:o.id,ordName:o.name,ordCustomer:o.customer||"",ordStatus:o.status,ordNote:o.note||""}); $("ordMsg").hidden=true; load(); calc(); window.scrollTo({top:0,behavior:"smooth"});}
+    const keep=state.myPrinters,keepG=state.goals,keepGi=state.goalIdx; const keepTax=Object.fromEntries(TAXK.map(k=>[k,state[k]])); state=Object.assign(fresh(),o.snap,{...keepTax,myPrinters:keep,goals:keepG,goalIdx:keepGi,tab:"print",curOrderId:o.id,ordName:o.name,ordCustomer:o.customer||"",ordStatus:o.status,ordNote:o.note||""}); $("ordMsg").hidden=true; load(); calc(); window.scrollTo({top:0,behavior:"smooth"});}
   if(dl){const o=orders.find(x=>x.id===dl.dataset.del);if(!o||!confirm(`Удалить заказ «${o.name}»?`))return;orders=orders.filter(x=>x!==o);if(!o.demo)tombstone(o);if(state.curOrderId===o.id)state.curOrderId=null;saveOrders();calc();renderOrders();syncSoon();}
 });
 function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
@@ -2932,7 +2959,7 @@ function initIdeas(){
 /* ---------- Пример заказа ---------- */
 function addDemoOrder(){
   if(orders.some(o=>o.demo))return false;
-  const snap=JSON.parse(JSON.stringify(state)); delete snap.tab; delete snap.myPrinters; TAXK.forEach(k=>delete snap[k]);
+  const snap=JSON.parse(JSON.stringify(state)); delete snap.tab; delete snap.myPrinters; delete snap.goals; delete snap.goalIdx; TAXK.forEach(k=>delete snap[k]);
   orders.push({id:"demo-"+Date.now(),demo:true,date:new Date().toISOString(),name:"Пример: зайка с подставкой",customer:"Аня",status:"В работе",note:"Это пример заказа. Нажми на строку, чтобы открыть карточку. Его можно удалить.",cost:Math.round(lastTot.cost*100)/100,sale:lastTot.sale,tax:lastTot.tax,parts:{print:lastTot.print,knit:lastTot.knit,ship:lastTot.ship},buyerDelivery:lastTot.buyerDelivery,snap});
   saveOrders(); return true;
 }
@@ -2981,8 +3008,8 @@ function initModals(){
     const o=orderById(omId); if(!o)return;
     if(e.target.closest("#omOpen")){
       if(!confirm(`Открыть расчёт «${o.name}»? Текущие значения полей заменятся.`))return;
-      const keepTax=Object.fromEntries(TAXK.map(k=>[k,state[k]])), keep=state.myPrinters;
-      state=Object.assign(fresh(),o.snap,{...keepTax,myPrinters:keep,tab:"print",curOrderId:o.id,ordName:o.name,ordCustomer:o.customer||"",ordStatus:o.status,ordNote:o.note||""});
+      const keepTax=Object.fromEntries(TAXK.map(k=>[k,state[k]])), keep=state.myPrinters,keepG=state.goals,keepGi=state.goalIdx;
+      state=Object.assign(fresh(),o.snap,{...keepTax,myPrinters:keep,goals:keepG,goalIdx:keepGi,tab:"print",curOrderId:o.id,ordName:o.name,ordCustomer:o.customer||"",ordStatus:o.status,ordNote:o.note||""});
       $("ordMsg").hidden=true; closeModal($("ordModal")); load(); calc(); window.scrollTo({top:0,behavior:"smooth"});
     }
     if(e.target.closest("#omCard")){const op=modalOpener;closeModal($("ordModal"));openCardModal(o,op);}
