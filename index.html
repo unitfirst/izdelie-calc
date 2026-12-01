@@ -252,7 +252,7 @@ footer{font-size:var(--t-sm);color:var(--muted);margin-top:var(--s-3);max-width:
 .fbig .fsale .fv small{color:#bfb5a3}
 .fbody{padding:var(--s-5) var(--s-6) var(--s-6)}
 .chint{font-family:var(--text);font-size:var(--t-micro);color:var(--muted);line-height:1.4;margin-top:var(--s-3)}
-.xhead,.xrow{display:grid;grid-template-columns:minmax(0,1fr) 148px 176px 24px;gap:var(--s-5) var(--s-7);align-items:end}
+.xhead,.xrow{display:grid;grid-template-columns:minmax(0,1fr) 116px 136px 24px;gap:var(--s-5);align-items:end}
 input[type=number]{-moz-appearance:textfield;appearance:textfield}
 input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-spin-button{-webkit-appearance:none;margin:0}
 .st{display:inline-flex;gap:var(--s-1);margin-left:auto;padding-left:var(--s-2);flex:none;padding-bottom:0}
@@ -273,6 +273,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 @media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr);gap:0}.side{position:static}.itemsum{width:100%;text-align:left;order:-1;padding:0 0 var(--s-3)}}
 .xm{display:none}
 @media(max-width:600px){.wrap{padding-left:var(--s-4);padding-right:var(--s-4)}.panel{padding:var(--s-6) var(--s-5) var(--s-7)}.fields{gap:var(--s-7)}.xhead{display:none}.xrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 24px;grid-template-areas:"n n d" "q p .";row-gap:var(--s-3);column-gap:var(--s-4);padding:var(--s-4) 0}.xn{grid-area:n}.xq{grid-area:q}.xp{grid-area:p}.xrow .xdel{grid-area:d;align-self:end}.xrow .inp input{font-size:var(--t-lg)}.xm{display:inline}.xd{display:none}.xfoot{flex-wrap:wrap;gap:var(--s-3)}}
+@media(min-width:901px) and (max-width:1160px){.xhead{display:none}.xrow{grid-template-columns:minmax(0,1fr) minmax(0,1fr) 24px;grid-template-areas:"n n d" "q p .";row-gap:var(--s-3);column-gap:var(--s-4);padding:var(--s-4) 0}.xn{grid-area:n}.xq{grid-area:q}.xp{grid-area:p}.xrow .xdel{grid-area:d;align-self:end}.xm{display:inline}.xd{display:none}.xfoot{flex-wrap:wrap;gap:var(--s-3)}}
 .syncline{height:20px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%;display:flex;align-items:center;gap:var(--s-2);margin:0;font-family:var(--ui);font-size:var(--t-xs);color:var(--muted);cursor:pointer;-webkit-tap-highlight-color:transparent;width:fit-content}
 .syncline i{width:9px;height:9px;border-radius:50%;background:var(--muted);flex:none}
 .syncline.ok i{background:var(--c3)}
@@ -597,10 +598,6 @@ img[src*="icons/"]{filter:var(--icon-f)}
 .orderbar{padding-block:var(--s-6)}
 .orderbar h2{margin-bottom:var(--s-5)}
 .orderbar .incl{margin:0}
-.orate{margin-left:auto;width:200px;max-width:100%;flex:none}
-.orderbar .incl>.hint{flex:1 1 150px;min-width:0}
-.orate label{display:block}
-@media(max-width:600px){.orate{margin-left:0;width:100%;max-width:none}}
 /* «Что входит в заказ» и вкладки — одна группа: близко друг к другу, дальше от остального */
 #orderBar.panel{margin-bottom:var(--s-1)}
 .tabsbar{padding-top:var(--s-2);margin-bottom:var(--s-9)}
@@ -942,7 +939,7 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
     <li><b>Что входит в заказ:</b> отметь нужные части. Неотмеченные вкладки скрываются и не входят в итог. Название изделия, покупателя, статус и заметку впиши внизу, рядом с кнопкой «Добавить в заказы».</li>
     <li>Когда всё посчитано, нажми «Добавить в заказы» в итоговом блоке. Если заказ открыт из истории, кнопка обновит его, а не создаст копию.</li>
   </ul></div></div>
-  <div class="incl"><div class="pchips" id="partChips"></div><div class="hint">Неотмеченные вкладки скрываются и не входят в итог.</div><div class="orate" id="orate"><label for="rate">Ставка часа на всё</label><div class="inp"><input id="rate" type="number" min="0" step="50"><span>₽/ч</span></div></div></div>
+  <div class="incl"><div class="pchips" id="partChips"></div><div class="hint">Неотмеченные вкладки скрываются и не входят в итог.</div></div>
 </section>
 
 <div class="tabsbar"><div class="tabswrap"><nav class="tabs"><span class="tabind" id="tabInd" aria-hidden="true"></span>
@@ -1023,12 +1020,13 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
     <div class="tips" id="tip3"><div><ul>
       <li><b>Брак:</b> если из 10 печатей одна уходит в мусор, ставь 10%. Стоимость неудачных печатей раскладывается на удачные.</li>
       <li><b>Подготовка и постобработка</b> — только твоё активное время: слайсинг, снятие с платформы, поддержки, шлифовка, упаковка. Время, пока принтер печатает сам, сюда не входит.</li>
-      <li><b>Ставка часа</b> — сколько хочешь получать за час ручной работы. Она одна на печать, вязание и упаковку и стоит вверху, в блоке «Что входит в заказ». Для хобби можно поставить 0 или выключить галочку ниже.</li>
+      <li><b>Ставка часа</b> — сколько хочешь получать за час ручной работы. Она одна на печать, вязание и упаковку: поле есть и на вкладках «Вязание» и «Упаковка», значения связаны. Для хобби можно поставить 0 или выключить галочку ниже.</li>
       <li><b>Наценка</b> добавляется сверху себестоимости. Если галочка «моё время» выключена, время всё равно учитывается в цене продажи, но без наценки.</li>
     </ul></div></div>
     <div class="fields">
       <div><label>Доля неудачных печатей</label><div class="inp"><input id="fail" type="number" min="0" max="90" step="1"><span>%</span></div><div class="hint">Перекладывается на удачные</div></div>
       <div class="tp"><label>Подготовка и постобработка</label><div class="tpr"><div class="inp"><input id="laborH" type="number" min="0" step="1"><span>ч</span></div><div class="inp"><input id="labor" type="number" min="0" step="5"><span>мин</span></div></div><div class="hint">Слайсинг, снятие поддержек, шлифовка</div></div>
+      <div><label>Ставка твоего часа</label><div class="inp"><input id="rate" data-rate type="number" min="0" step="50"><span>₽/ч</span></div><div class="hint">Общая для печати, вязания и упаковки</div></div>
       <div><label>Наценка для продажи</label><div class="inp"><input id="markup" type="number" min="0" step="5"><span>%</span></div></div>
     </div>
     <label class="toggle"><input type="checkbox" id="incLabor" checked>Включать моё время в себестоимость</label>
@@ -1084,6 +1082,7 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
       <div><label>Время вязания: часы</label><div class="inp"><input id="knitHours" type="number" min="0" step="1"><span>ч</span></div></div>
       <div><label>Время вязания: минуты</label><div class="inp"><input id="knitMins" type="number" min="0" step="5"><span>мин</span></div></div>
       <div class="tp"><label>Сборка и оформление</label><div class="tpr"><div class="inp"><input id="assemblyH" type="number" min="0" step="1"><span>ч</span></div><div class="inp"><input id="assembly" type="number" min="0" step="5"><span>мин</span></div></div><div class="hint">Пришить, набить, собрать с печатью</div></div>
+      <div><label>Ставка твоего часа</label><div class="inp"><input data-rate type="number" min="0" step="50"><span>₽/ч</span></div><div class="hint">Общая для печати, вязания и упаковки</div></div>
       <div><label>Наценка для продажи</label><div class="inp"><input id="itemMarkup" type="number" min="0" step="5"><span>%</span></div></div>
     </div>
   </section>
@@ -1119,6 +1118,7 @@ html[data-mode="calm"] .bdsw button.on{background:var(--tint)}
     </div>
     <div class="fields" style="margin-top:var(--s-8)">
       <div><label>Время на упаковку</label><div class="inp"><input id="packMins" type="number" min="0" step="5"><span>мин</span></div></div>
+      <div><label>Ставка твоего часа</label><div class="inp"><input data-rate type="number" min="0" step="50"><span>₽/ч</span></div><div class="hint">Общая для печати, вязания и упаковки</div></div>
     </div>
   </section>
 
@@ -1570,7 +1570,7 @@ function chips(el,obj,key,apply){
 }
 function load(){
   if(!MATS[state.mat])state.mat="PLA"; if(!YARNS[state.yarn])state.yarn="Хлопок";
-  ids.forEach(k=>$(k).value=state[k]);
+  ids.forEach(k=>$(k).value=state[k]); document.querySelectorAll("[data-rate]").forEach(x=>x.value=state.rate);
   $("incLabor").checked=state.incLabor;
   $("licOn").checked=state.licOn; $("licMode").value=state.licMode;
   $("taxOn").checked=state.taxOn; $("taxIn").checked=state.taxIn; $("taxForm").value=state.taxForm; $("taxCur").value=state.taxCur;
@@ -1694,7 +1694,6 @@ function setTab(t,quiet){
   [["print","pane-print","rcPrint"],["knit","pane-knit","rcItem"],["ship","pane-ship","rcShip"],["orders","pane-orders",null],["guide","pane-guide",null],["ideas","pane-ideas",null]].forEach(([k,p,r])=>{$(p).hidden=state.tab!==k;if(r)$(r).hidden=state.tab!==k;});
   document.querySelector(".grid").classList.toggle("solo",["orders","guide","ideas"].includes(state.tab));
   if(state.tab==="orders")renderOrders();
-  if($("orate"))$("orate").hidden=["orders","guide","ideas"].includes(state.tab);
   dockUI(); moveInd(true);
   const at=document.querySelector(".tab.on"),tb=document.querySelector(".tabs"); if(at&&tb&&tb.scrollWidth>tb.clientWidth+2)tb.scrollTo({left:at.offsetLeft-(tb.clientWidth-at.offsetWidth)/2,behavior:"smooth"});
 }
@@ -1879,6 +1878,7 @@ function payback(s,{t,qty,salePrint,cash}){
     <div class="m">${fmt(perDay)} печатей в день · <b>${fmt(dayInc)} ₽</b> в день<br>≈ ${fmt(dayInc*30.44)} ₽ в месяц · ${Math.ceil(s.printerPrice/margin)} печатей<br>в копилку с печати: ${fmt(margin)} ₽${qty>1?` (${fmt(margin/qty)} ₽ / шт)`:""}${since}</div>
   </div>`;
 }
+document.addEventListener("input",e=>{const i=e.target;if(!i||!i.matches||!i.matches("[data-rate]"))return;document.querySelectorAll("[data-rate]").forEach(x=>{if(x!==i){x.value=i.value;fitNums(x.parentElement);}});},true);
 document.addEventListener("input",e=>{
   const i=e.target; clearErr(i); if(i.matches&&i.matches(".inp input[type=number]"))fitNums(i.parentElement);
   if(i.dataset.k){const x=state[i.dataset.l][+i.dataset.i];x[i.dataset.k]=i.dataset.k==="name"?i.value:parseFloat(i.value)||0;}
