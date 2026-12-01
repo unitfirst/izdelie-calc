@@ -2225,6 +2225,7 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
     <div class="sale"><div class="lbl">Цена для продажи</div><div class="price" id="itSale"></div></div>
   </div>
   <div class="meta" id="itMeta"></div>
+  <div class="per" id="itPiece"></div>
   <button class="moretgl" type="button" data-more="it" aria-expanded="false"><span>Подробнее</span><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button>
   <div class="more" id="more-it"><div>
   <div class="lbl" style="margin-top:var(--s-7)">Из чего складывается себестоимость</div>
@@ -2877,6 +2878,7 @@ function item(s,printCost,printSale,qty){
   $("itRows").innerHTML=parts.map(p=>`<div class="row"><span class="dot" style="background:${p[2]};color:${p[2]==="var(--b2)"?"var(--ink)":"#fff"}">${rowIc(p[0])}</span><span class="name">${p[0]}</span><span class="pct">${cost?Math.round(p[1]/cost*100):0}%</span><span class="val">${fmt(p[1])} ₽</span></div>`).join("");
   setCloud("itRows","itBar",parts);
   const hh=Math.floor(knitH), mm=Math.round((knitH-hh)*60);
+  $("itPiece").textContent=`${fmt(s.fullSkeins?skeins*s.yarnWeight:s.yarnUse)} г пряжи · ${hh} ч ${mm} мин`;
   $("itNote").textContent=`Ручной работы ${hh} ч ${mm} мин. Пряжа ${s.fullSkeins?`целыми мотками: ${skeins} шт`:`по факту: ${fmt(s.yarnUse)} г`}. Цена округлена вверх до 10 ₽.`;
   const P=s.parts;
   const pc=P.print?printCost:0, ps=P.print?printSale:0;
@@ -3355,7 +3357,7 @@ function initTax(){
   renderTax();
 }
 
-const PULSE=["total","sale","cbBigC","cbBigS","itTotal","itSale","shTotal","shSale","dkSale","dkCost","perPiece"];
+const PULSE=["total","sale","cbBigC","cbBigS","itTotal","itSale","shTotal","shSale","dkSale","dkCost","perPiece","itPiece"];
 function initPulse(){
   const mo=new MutationObserver(ms=>ms.forEach(m=>{const el=m.target.nodeType===1?m.target:m.target.parentElement;const host=PULSE.map($).find(h=>h&&h.contains(el));
     if(!host)return; const t=host.textContent; if(host._last===t)return; const first=host._last===undefined; host._last=t; if(first)return;
