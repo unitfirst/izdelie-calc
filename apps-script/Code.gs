@@ -8,6 +8,9 @@
  * Колонка by — кто последним менял заказ (имя из листа users).
  * Лист "suggest": id | date | name | text. Сюда приходят предложения из вкладки «Что улучшить».
  *
+ * Настройки (принтеры, тарифы, ставки, налог, цели): лист "settings" (key | updated | by | json), одна строка 'main'.
+ * Побеждает запись с более поздним updated, поэтому на всех устройствах одни и те же настройки.
+ *
  * Фото заказов: лист "photos" (id | updated | deleted | fileId | thumb) и папка в Google Диске
  * «Lucy makes — фото заказов» (создаётся сама при первом фото, id хранится в свойствах скрипта).
  * Файл на диск кладёт браузер уже сжатым (JPEG, квадрат до 720 px, не больше ~90 КБ), миниатюра 120 px лежит в таблице.
@@ -19,6 +22,8 @@
  * Отключить человека: в колонке active написать "нет". Один раз запустите функцию setup, чтобы создать лист users.
  */
 var SHEET = 'orders';
+var SETTINGS_SHEET = 'settings';
+var SETTINGS_MAX = 45000; // лимит ячейки Google Таблицы 50 000 символов
 var PHOTO_SHEET = 'photos';
 var PHOTO_HEAD = ['id', 'updated', 'deleted', 'fileId', 'thumb'];
 var PHOTO_FOLDER = 'Lucy makes — фото заказов';
@@ -36,6 +41,20 @@ function sheet_() {
     sh.getRange(1, 13).setValue('by');
   }
   return sh;
+}
+
+function settingsSheet_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName(SETTINGS_SHEET);
+  if (!sh) { sh = ss.insertSheet(SETTINGS_SHEET); sh.appendRow(['key', 'updated', 'by', 'json']); sh.setFrozenRows(1); }
+  return sh;
+}
+
+function settingsRead_() {
+  var sh = settingsSheet_();
+  if (sh.getLastRow() < 2) return null;
+  var v = sh.getRange(2, 1, 1, 4).getValues()[0];
+  return { updated: String(v[1]), json: String(v[3] || '') };
 }
 
 function photoSheet_() {
@@ -94,6 +113,7 @@ function photoPut_(ph, userName) {
 function setup() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
   photoSheet_();
+  settingsSheet_();
   photoFolder_();
   if (!ss.getSheetByName('suggest')) {
     var g = ss.insertSheet('suggest');
@@ -130,6 +150,7 @@ function doGet(e) {
   var user = auth_(e && e.parameter && e.parameter.k);
   if (!user) return out_({ ok: false, error: 'forbidden' });
   var q = (e && e.parameter) || {};
+  if (q.set) return out_({ ok: true, settings: true, doc: settingsRead_() });
   if (q.ph) { // список фото без самих картинок
     var ps = photoSheet_(), rows = photoRows_(ps), plist = [];
     Object.keys(rows).forEach(function (k) { plist.push({ id: k, updated: rows[k].upd, deleted: rows[k].del }); });
@@ -163,6 +184,15 @@ function doPost(e) {
     var body = JSON.parse(e.postData.contents);
     var user = auth_(body.k);
     if (!user) return out_({ ok: false, error: 'forbidden' });
+    if (body.settings) {
+      var st = body.settings, js = String(st.json || ''), upd = String(st.updated || '');
+      if (!js || js.length > SETTINGS_MAX) return out_({ ok: false, error: 'bad_settings' });
+      var ssh = settingsSheet_(), cur = settingsRead_();
+      if (cur && cur.updated > upd) return out_({ ok: true, settings: true, kept: true });
+      var row = ['main', upd, user.name, js];
+      if (cur) ssh.getRange(2, 1, 1, 4).setValues([row]); else ssh.appendRow(row);
+      return out_({ ok: true, settings: true });
+    }
     if (body.photo) return out_(photoPut_(body.photo, user.name));
     if (body.suggest) {
       var ss = SpreadsheetApp.getActiveSpreadsheet();

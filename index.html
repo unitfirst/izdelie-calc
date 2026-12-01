@@ -2816,7 +2816,7 @@ function calc(){
   state.zoneOn=$("zoneOn").checked;
   ["ordName","ordCustomer","ordNote"].forEach(k=>state[k]=$(k).value);
   state.ordStatus=$("ordStatus").value;
-  localStorage.setItem("p3dcalc",JSON.stringify(state));
+  localStorage.setItem("p3dcalc",JSON.stringify(state)); settingsWatch();
   const s=state, t=s.hours+s.mins/60, qty=Math.max(1,s.qty);
   const failK=1/(1-Math.min(s.fail,90)/100);
   const mat=s.spoolPrice/Math.max(1,s.spoolWeight)*s.weight;
@@ -3043,6 +3043,13 @@ const ls={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.
 let queue=new Set(ls.get("p3dqueue",[]));
 let tomb=ls.get("p3dtomb",{});
 const saveQueue=()=>{ls.set("p3dqueue",[...queue]);ls.set("p3dtomb",tomb);};
+/* Настройки (принтеры, тарифы, ставки, налог, цели) синхронизируются одним документом, побеждает более новый */
+const SET_KEYS=["myPrinters","prn","power","printerPrice","lifeHours","maint","buyDate","tariff","spoolPrice","spoolWeight","fail","markup","rate","yarnPrice","yarnWeight","yarnLen","itemMarkup","packList","stickerPrice","packMins","packWeight","parcelL","parcelW","parcelH","volOn","carrier","zone","shipBase","shipKg","insPct","codPct","buyerPays","zoneOn","zoneK","goals","goalIdx","taxOn","taxIn","taxForm","taxRate","taxLimit","taxCur","taxFx"];
+let setStamp=ls.get("p3dsetst",""), setQ=ls.get("p3dsetq",false), setSig=null, setCapable=null, setErr=false;
+const setPick=()=>{const o={};SET_KEYS.forEach(k=>{if(k in state&&state[k]!==undefined)o[k]=state[k];});return o;};
+const setMeta=()=>{ls.set("p3dsetst",setStamp);ls.set("p3dsetq",setQ);};
+/* вызывается после каждого расчёта: изменились настройки, значит помечаем и отправляем */
+function settingsWatch(){const sig=JSON.stringify(setPick());if(setSig===null){setSig=sig;return;}if(sig===setSig)return;setSig=sig;setStamp=new Date().toISOString();setQ=true;setMeta();if(typeof syncUrl!=="undefined"&&syncUrl&&typeof syncSoon==="function")syncSoon();}
 /* Фото заказов в Drive: очередь отправки, отметки времени, признак, что скрипт в Таблице умеет фото */
 let phQ=new Set(ls.get("p3dphq",[])), phStamps=ls.get("p3dphst",{}), phCapable=null;
 const phSaveMeta=()=>{ls.set("p3dphq",[...phQ]);ls.set("p3dphst",phStamps);};
@@ -3068,7 +3075,7 @@ function syncUI(){
   else if(n){cls="busy";txt=`Ждут отправки: ${n}`;}
   else{cls="ok";txt=lastSync?`Синхронизировано в ${new Date(lastSync).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})}`:"Подключено";}
   if($("syncNowBtn")){$("syncSaveBtn").disabled=syncing;$("syncSaveBtn").setAttribute("aria-busy",syncing);$("syncNowBtn").setAttribute("aria-busy",syncing);$("syncNowBtn").disabled=syncing;$("syncNowBtn").lastChild.textContent=syncing?"Синхронизация…":"Синхронизировать сейчас";}
-  if(cls==="ok"&&phQ.size&&(phCapable===false||phErr))txt+=" · фото ждут обновления скрипта в Таблице";
+  if(cls==="ok"&&((phQ.size&&(phCapable===false||phErr))||(setQ&&setCapable===false)))txt+=" · фото и настройки ждут обновления скрипта в Таблице";
   el.className="syncline "+cls; $("syncTxt").textContent=(userName&&syncUrl?userName+" · ":"")+txt;
   if($("syncInfo"))$("syncInfo").textContent=syncUrl?"Связь настроена.":"Связь не настроена.";
 }
@@ -3128,6 +3135,22 @@ async function pushPhotos(){
   }
   phSaveMeta();
 }
+async function syncSettings(){
+  const j=await api(null,"&set=1");
+  if(!j.settings){setCapable=false;return;}
+  setCapable=true; const r=j.doc; let applied=false;
+  if(r&&r.json&&(!setQ||r.updated>setStamp)&&r.updated>setStamp){
+    try{Object.assign(state,JSON.parse(r.json));setSig=JSON.stringify(setPick());setStamp=r.updated;setQ=false;applied=true;}catch(e){}
+  }
+  if(!r&&!setQ){setStamp=setStamp||new Date().toISOString();setQ=true;}   // первое подключение: отправляем свои настройки
+  if(r&&!setQ&&!applied&&r.updated<setStamp)setQ=true;
+  if(setQ){
+    const k=await api({settings:{updated:setStamp,json:JSON.stringify(setPick())}});
+    if(!k.settings){setCapable=false;} else if(!k.kept)setQ=false;
+  }
+  setMeta();
+  if(applied){localStorage.setItem("p3dcalc",JSON.stringify(state));load();calc();}
+}
 async function syncPhotos(){
   try{const ch=await pullPhotos();await pushPhotos();if(ch&&state.tab==="orders")renderOrders();if(ch&&window.paintOrdPhoto)window.paintOrdPhoto();}
   catch(e){phErr=true;}
@@ -3137,7 +3160,7 @@ async function sync(){
   syncing=true; syncUI();
   try{
     const j=await api(); userName=j.user||""; ls.set("p3duser",userName); ideaTexts(); const changed=mergeRemote(j.orders||[]);
-    await pushQueue(); sendIdeas(); phErr=false; await syncPhotos();
+    await pushQueue(); sendIdeas(); phErr=false; try{await syncSettings();}catch(e){setErr=true;} await syncPhotos();
     lastSync=new Date().toISOString(); ls.set("p3dlast",lastSync); syncErr="";
     localStorage.setItem("p3dorders",JSON.stringify(orders)); saveQueue(); badge();
     if(changed){calc(); if(state.tab==="orders")renderOrders();}
