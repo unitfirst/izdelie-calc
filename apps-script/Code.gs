@@ -8,11 +8,21 @@
  * Колонка by — кто последним менял заказ (имя из листа users).
  * Лист "suggest": id | date | name | text. Сюда приходят предложения из вкладки «Что улучшить».
  *
+ * Фото заказов: лист "photos" (id | updated | deleted | fileId | thumb) и папка в Google Диске
+ * «Lucy makes — фото заказов» (создаётся сама при первом фото, id хранится в свойствах скрипта).
+ * Файл на диск кладёт браузер уже сжатым (JPEG, квадрат до 720 px, не больше ~90 КБ), миниатюра 120 px лежит в таблице.
+ * Один файл на заказ: при замене старый уходит в корзину Диска. После вставки этого файла один раз выполните
+ * функцию setup и подтвердите доступ к Диску, затем «Новая версия» развёртывания.
+ *
  * Доступ только по ключам. Лист "users": name | key | active. Если листа нет или в нём нет строк с ключом,
  * скрипт отвечает "forbidden" всем (закрыто по умолчанию). Не удаляйте строки: отключайте словом "нет" в active.
  * Отключить человека: в колонке active написать "нет". Один раз запустите функцию setup, чтобы создать лист users.
  */
 var SHEET = 'orders';
+var PHOTO_SHEET = 'photos';
+var PHOTO_HEAD = ['id', 'updated', 'deleted', 'fileId', 'thumb'];
+var PHOTO_FOLDER = 'Lucy makes — фото заказов';
+var PHOTO_MAX_B64 = 260000; // ~190 КБ в base64: защита от случайно огромных файлов
 var HEAD = ['id', 'updated', 'deleted', 'date', 'name', 'customer', 'status', 'cost', 'sale', 'profit', 'note', 'json', 'by'];
 
 function sheet_() {
@@ -28,9 +38,63 @@ function sheet_() {
   return sh;
 }
 
-// Запустить один раз вручную: создаёт листы users и suggest.
+function photoSheet_() {
+  var ss = SpreadsheetApp.getActiveSpreadsheet();
+  var sh = ss.getSheetByName(PHOTO_SHEET);
+  if (!sh) { sh = ss.insertSheet(PHOTO_SHEET); sh.appendRow(PHOTO_HEAD); sh.setFrozenRows(1); }
+  return sh;
+}
+
+function photoFolder_() {
+  var props = PropertiesService.getScriptProperties();
+  var id = props.getProperty('PHOTO_FOLDER');
+  if (id) { try { return DriveApp.getFolderById(id); } catch (e) {} }
+  var f = DriveApp.createFolder(PHOTO_FOLDER);
+  props.setProperty('PHOTO_FOLDER', f.getId());
+  return f;
+}
+
+// Строки листа photos: {id: {row, upd, del, fileId}}
+function photoRows_(sh) {
+  var n = sh.getLastRow(), map = {};
+  if (n > 1) {
+    var v = sh.getRange(2, 1, n - 1, 4).getValues();
+    for (var i = 0; i < v.length; i++) map[String(v[i][0])] = { row: i + 2, upd: String(v[i][1]), del: v[i][2] === 'yes', fileId: String(v[i][3] || '') };
+  }
+  return map;
+}
+
+function trashFile_(fileId) {
+  if (!fileId) return;
+  try { DriveApp.getFileById(fileId).setTrashed(true); } catch (e) {}
+}
+
+// Принять фото заказа. ph: {id, updated, data(base64 JPEG), thumb(base64 JPEG) | deleted:true}
+function photoPut_(ph, userName) {
+  var id = String(ph.id || ''), upd = String(ph.updated || '');
+  if (!id) return { ok: false, error: 'no_id' };
+  var sh = photoSheet_(), rows = photoRows_(sh), ex = rows[id];
+  if (ex && ex.upd > upd) return { ok: true, photo: true, kept: true }; // на сервере новее
+  if (ph.deleted) {
+    if (ex) { trashFile_(ex.fileId); sh.getRange(ex.row, 1, 1, 5).setValues([[id, upd, 'yes', '', '']]); }
+    else sh.appendRow([id, upd, 'yes', '', '']);
+    return { ok: true, photo: true };
+  }
+  var data = String(ph.data || '');
+  if (!data || data.length > PHOTO_MAX_B64) return { ok: false, error: 'bad_photo' };
+  var blob = Utilities.newBlob(Utilities.base64Decode(data), 'image/jpeg', id + '.jpg');
+  var file = photoFolder_().createFile(blob);
+  if (ex) trashFile_(ex.fileId);
+  var line = [id, upd, '', file.getId(), String(ph.thumb || '').slice(0, 40000)];
+  if (ex) sh.getRange(ex.row, 1, 1, 5).setValues([line]); else sh.appendRow(line);
+  return { ok: true, photo: true };
+}
+
+// Запустить один раз вручную: создаёт листы users, suggest, photos и папку фото на Диске.
 function setup() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
+  photoSheet_();
+  photoFolder_();
   if (!ss.getSheetByName('suggest')) {
     var g = ss.insertSheet('suggest');
     g.appendRow(['id', 'date', 'name', 'text']);
@@ -65,6 +129,20 @@ function out_(obj) {
 function doGet(e) {
   var user = auth_(e && e.parameter && e.parameter.k);
   if (!user) return out_({ ok: false, error: 'forbidden' });
+  var q = (e && e.parameter) || {};
+  if (q.ph) { // список фото без самих картинок
+    var ps = photoSheet_(), rows = photoRows_(ps), plist = [];
+    Object.keys(rows).forEach(function (k) { plist.push({ id: k, updated: rows[k].upd, deleted: rows[k].del }); });
+    return out_({ ok: true, photos: true, list: plist });
+  }
+  if (q.photo) { // одна картинка: миниатюра из таблицы + полный файл с Диска
+    var ps2 = photoSheet_(), r2 = photoRows_(ps2)[String(q.photo)];
+    if (!r2 || r2.del || !r2.fileId) return out_({ ok: false, error: 'no_photo' });
+    var thumb = String(ps2.getRange(r2.row, 5).getValue() || '');
+    var full = '';
+    try { full = Utilities.base64Encode(DriveApp.getFileById(r2.fileId).getBlob().getBytes()); } catch (err) { return out_({ ok: false, error: 'no_file' }); }
+    return out_({ ok: true, photos: true, id: String(q.photo), updated: r2.upd, data: full, thumb: thumb });
+  }
   var sh = sheet_();
   var n = sh.getLastRow();
   var list = [];
@@ -85,6 +163,7 @@ function doPost(e) {
     var body = JSON.parse(e.postData.contents);
     var user = auth_(body.k);
     if (!user) return out_({ ok: false, error: 'forbidden' });
+    if (body.photo) return out_(photoPut_(body.photo, user.name));
     if (body.suggest) {
       var ss = SpreadsheetApp.getActiveSpreadsheet();
       var g = ss.getSheetByName('suggest');
