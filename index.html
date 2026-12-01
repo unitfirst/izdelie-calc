@@ -1173,7 +1173,11 @@ header{animation-delay:0s}.syncline{animation-delay:.03s}#orderBar{animation-del
 :is(#pane-print,#pane-knit,#pane-ship) .panel>.toggle+.toggle{margin-top:var(--s-3)}
 :is(#pane-print,#pane-knit,#pane-ship) .panel>.xhead+*{margin-top:var(--s-2)}
 :is(#pane-print,#pane-knit,#pane-ship) .panel>.xfoot{margin-top:var(--s-4)}
-:is(#pane-print,#pane-knit,#pane-ship) .panel .fields{row-gap:var(--rh)}
+:is(#pane-print,#pane-knit,#pane-ship) .panel .fields{row-gap:calc(var(--rh) + var(--s-3))}
+.fields>div>label{margin-bottom:0}
+:is(#pane-print,#pane-knit,#pane-ship) .panel>.fields+.toggle{margin-top:calc(var(--rh) + var(--s-3))}
+.fields .inp{min-height:36px}
+.fields .inp input,.fields .inp select{padding-block:var(--s-1)}
 :is(#pane-print,#pane-knit,#pane-ship) .panel>#zoneBox>*+*{margin-top:var(--rh)}
 :is(#pane-print,#pane-knit,#pane-ship) .panel .fields .hint,#ordPanel .hint{margin-top:6px}
 @media(max-width:600px){:root{--rh:var(--s-5)}.colmain .panel{padding:var(--s-6) var(--s-5)}}
@@ -1242,6 +1246,24 @@ html[data-ui="v1"]:not([data-mode="calm"]) .dock{border-radius:var(--r-md);font-
   html[data-ui="v1"]:not([data-mode="calm"]) .tabs{border-bottom:0}
   html[data-ui="v1"]:not([data-mode="calm"]) .tabsbar #orderBar.panel{margin-bottom:var(--s-2)}
 }
+
+/* Всплывающие окна: подсказки «?» и список оформления. Вид задают переменные --pop-*, они меняются вместе с оформлением (как сейчас / первая версия / простое) */
+:root{--pop-bd:1px solid var(--bd2);--pop-r:12px;--pop-sh:0 14px 34px -14px rgb(31 28 23 / .4),0 2px 6px rgb(31 28 23 / .1);--pop-bg:var(--card)}
+.tips{display:none;position:fixed;z-index:60;width:min(440px,calc(100vw - 24px));max-height:min(70vh,560px);overflow:auto;margin:0;grid-template-rows:none;transition:none}
+.tips.open{display:block;margin:0;grid-template-rows:none}
+.tips>div{overflow:visible}
+.tips ul,.receipt .tips ul,html:not([data-mode="calm"]) .receipt .tips ul{margin:0;padding:var(--s-4) var(--s-5) var(--s-4) var(--s-8);background:var(--pop-bg);border:var(--pop-bd);border-radius:var(--pop-r);box-shadow:var(--pop-sh);font-size:var(--t-sm);line-height:1.55;color:var(--ink);max-width:none}
+.tips ul b,.receipt .tips ul b,.receipt .tips ul li,html:not([data-mode="calm"]) .receipt .tips ul b,html:not([data-mode="calm"]) .receipt .tips ul li{color:var(--ink)}
+.stylelist{border:var(--pop-bd);border-radius:var(--pop-r);box-shadow:var(--pop-sh);background:var(--pop-bg)}
+.stylebtn{border-radius:var(--pop-r)}
+.stylelist button{border-radius:calc(var(--pop-r) - 4px)}
+html[data-ui="v1"]:not([data-mode="calm"]){--pop-bd:1.5px solid var(--ink);--pop-r:4px;--pop-sh:4px 4px 0 var(--ink)}
+html[data-ui="v1"]:not([data-mode="calm"]) .stylebtn,html[data-ui="v1"]:not([data-mode="calm"]) .stylelist button{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
+html[data-ui="v1"]:not([data-mode="calm"]) .stylebtn{border:1.5px solid var(--ink)}
+html[data-ui="v1"]:not([data-mode="calm"]) .tips ul{border-left-width:1.5px}
+html[data-mode="calm"]{--pop-bd:1px solid var(--bd);--pop-r:10px;--pop-sh:0 10px 28px -10px rgb(20 20 18 / .22);--pop-bg:#fff}
+html[data-mode="calm"] .stylebtn{border:1px solid var(--bd)}
+@media print{.tips{display:none}}
 </style>
 </head>
 <body>
@@ -1345,7 +1367,8 @@ html[data-ui="v1"]:not([data-mode="calm"]) .dock{border-radius:var(--r-md);font-
     </ul></div></div>
     <div class="fields">
       <div><label>Доля неудачных печатей</label><div class="inp"><input id="fail" type="number" min="0" max="90" step="1"><span>%</span></div><div class="hint">Перекладывается на удачные</div></div>
-      <div class="tp"><label>Подготовка и постобработка</label><div class="tpr"><div class="inp"><input id="laborH" type="number" min="0" step="1"><span>ч</span></div><div class="inp"><input id="labor" type="number" min="0" step="5"><span>мин</span></div></div><div class="hint">Слайсинг, снятие поддержек, шлифовка</div></div>
+      <div><label>Подготовка: часы</label><div class="inp"><input id="laborH" type="number" min="0" step="1"><span>ч</span></div><div class="hint">Слайсинг, снятие поддержек, шлифовка</div></div>
+      <div><label>Подготовка: минуты</label><div class="inp"><input id="labor" type="number" min="0" step="5"><span>мин</span></div></div>
       <div><label>Ставка твоего часа</label><div class="inp"><input id="rate" data-rate type="number" min="0" step="50"><span>₽/ч</span></div><div class="hint">Общая для печати, вязания и упаковки</div></div>
       <div><label>Наценка для продажи</label><div class="inp"><input id="markup" type="number" min="0" step="5"><span>%</span></div></div>
     </div>
@@ -2486,11 +2509,23 @@ document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
   if(window.scrollY>top)window.scrollTo({top,behavior:"smooth"});
 });
 $("reset").onclick=()=>{const t=state.tab;state=fresh();state.tab=t;localStorage.removeItem("p3dcalc");load();calc();};
-document.querySelectorAll(".q").forEach(b=>b.onclick=()=>{
-  const open=b.getAttribute("aria-expanded")!=="true";
-  b.setAttribute("aria-expanded",open);
-  $(b.getAttribute("aria-controls")).classList.toggle("open",open);
-});
+/* Подсказки «?»: всплывающее окошко рядом с кнопкой, поверх страницы, вёрстку не раздвигает */
+(function(){
+  let cur=null;
+  const place=(b,tip)=>{const r=b.getBoundingClientRect(),w=tip.offsetWidth,h=tip.offsetHeight,m=12;
+    let left=Math.min(Math.max(m,r.right-w),innerWidth-w-m),top=r.bottom+8;
+    if(top+h>innerHeight-m&&r.top-8-h>m)top=r.top-8-h;
+    tip.style.left=left+"px";tip.style.top=Math.max(m,top)+"px";};
+  const close=()=>{if(!cur)return;const {b,tip}=cur;tip.classList.remove("open");b.setAttribute("aria-expanded","false");if(tip._home&&tip._home.isConnected){tip._home.insertBefore(tip,tip._next&&tip._next.parentNode===tip._home?tip._next:null);}cur=null;};
+  document.querySelectorAll(".q[aria-controls]").forEach(b=>{b.onclick=e=>{e.stopPropagation();const tip=$(b.getAttribute("aria-controls"));if(!tip)return;
+    if(cur&&cur.tip===tip){close();return;}close();
+    if(tip.parentNode!==document.body){tip._home=tip.parentNode;tip._next=tip.nextSibling;document.body.appendChild(tip);}
+    tip.classList.add("open");b.setAttribute("aria-expanded","true");cur={b,tip};place(b,tip);};});
+  document.addEventListener("click",e=>{if(cur&&!e.target.closest(".tips"))close();});
+  document.addEventListener("keydown",e=>{if(e.key==="Escape"&&cur){const b=cur.b;close();b.focus();}});
+  document.addEventListener("scroll",e=>{if(cur&&!(e.target.nodeType===1&&cur.tip.contains(e.target)))close();},true);
+  addEventListener("resize",close);
+})();
 /* ---------- Заказы ---------- */
 const STATUSES=["Новый","В работе","Отправлен","Оплачен","Отменён"];
 let lastTot={cost:0,sale:0,tax:0,print:[0,0],knit:[0,0],ship:[0,0],buyerDelivery:0};
