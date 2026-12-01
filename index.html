@@ -1279,6 +1279,9 @@ html[data-ui="v1"]:not([data-mode="calm"]) .tips ul{border-left-width:1.5px}
 html[data-mode="calm"]{--pop-bd:1px solid var(--bd);--pop-r:10px;--pop-sh:0 10px 28px -10px rgb(20 20 18 / .22);--pop-bg:#fff}
 html[data-mode="calm"] .stylebtn{border:1px solid var(--bd)}
 @media print{.tips{display:none}}
+/* Мобайл: заголовок «Что входит» отделён от чипов, чипы теснее; +/− не касаются линии поля */
+@media(max-width:600px){#orderBar,.tabsbar #orderBar.panel{row-gap:var(--s-4)}#orderBar h2{margin-bottom:var(--s-2)}#orderBar .pchips{gap:6px}#orderBar .tips{margin-top:calc(-1 * var(--s-4))}.inp .st{margin-block:var(--s-1) var(--s-2);align-self:flex-start}.inp:has(.st){align-items:flex-start;min-height:52px}.inp:has(.st) input,.inp:has(.st)>span:not(.st){align-self:center}}
+@media(pointer:coarse){.inp .st{margin-block:var(--s-1) var(--s-2)}}
 </style>
 </head>
 <body>
