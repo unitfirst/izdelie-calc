@@ -2769,25 +2769,25 @@ async function drawCard(cv,o,d,opts){
       return m+gap(rg.rings?96:64,f);},
     title:(X,Y,w,al,f,dr,rg)=>para(fillT(d.title)||"Спасибо за заказ!",{size:(()=>{let sz=rg.titleSize||170;x.font=`400 ${sz*f}px ${SG}`;LS(-3);const mw=Math.max(...String(fillT(d.title)||"Спасибо").split(/\s+/).map(t=>x.measureText(t).width),1);return mw>w*.9?sz*w*.9/mw:sz;})(),weight:400,family:SG,color:rg.titleColor||R.title,ls:-3,lh:.9,w,al,x:X,y:Y,f,dr,zone:"title"})+gap(40,f),
     rule:(X,Y,w,al,f,dr,rg)=>{const rw=120*f*u;if(dr){x.fillStyle=paint(X,0,X+w,0);x.fillRect(al==="center"?X+w/2-rw/2:X,Y,rw,6*u);}return 6*u+gap(60,f);},
-    greet:(X,Y,w,al,f,dr,rg)=>para(fillT(d.greeting),{size:rg.greetSize||37,color:R.body,lh:1.58,ls:.1,w:al==="center"?w-60*u:w,x:al==="center"?X+30*u:X,al,y:Y,f,dr,zone:"greeting"})+gap(56,f),
+    greet:(X,Y,w,al,f,dr,rg)=>para(fillT(d.greeting),{size:36,color:R.body,lh:1.58,ls:.1,w:al==="center"?w-60*u:w,x:al==="center"?X+30*u:X,al,y:Y,f,dr,zone:"greeting"})+gap(56,f),
     sep:(X,Y,w,al,f,dr,rg)=>{if(dr){x.strokeStyle=R.line;x.lineWidth=2*u;x.beginPath();x.moveTo(X,Y+gap(14,f));x.lineTo(X+w,Y+gap(14,f));x.stroke();}return gap(46,f);},
     order:(X,Y,w,al,f,dr,rg)=>{let y=Y;
-      y+=para("ВАШ ЗАКАЗ",{size:rg.tagType&&nar?23:21,weight:500,color:R.label,ls:rg.tagType?2.4:5.5,w,al,x:X,y,f,dr})+gap(8,f);
-      y+=para(o.name||"",{size:rg.tagType?40:62,weight:rg.tagType?400:500,color:R.name,lh:1.25,ls:rg.tagType?0:-1,w,al,x:X,y,f,dr,zone:"order"});
-      const ps=d.showParts?PARTS.filter(([kk])=>o.parts&&o.parts[kk]&&(o.parts[kk][0]||o.parts[kk][1])).map(p=>p[1].toLowerCase()):[];
-      if(ps.length)y+=para(ps.join(", "),{size:rg.tagType?30:34,weight:400,color:R.meta,lh:1.5,w,al,x:X,y,f,dr});
-      if(d.showPrice)y+=gap(14,f)+para("Сумма заказа: "+fmt(o.sale)+" ₽",{size:rg.tagType?30:44,weight:500,color:R.price,w,al,x:X,y:y+gap(14,f),f,dr});
+      y+=para("ВАШ ЗАКАЗ",{size:rg.tagType&&nar?23:22,weight:500,color:R.label,ls:rg.tagType?2.4:5.5,w,al,x:X,y,f,dr})+gap(8,f);
+      y+=para(o.name||"",{size:rg.tagType?40:36,weight:rg.tagType?400:500,color:R.name,lh:1.25,ls:rg.tagType?0:-1,w,al,x:X,y,f,dr,zone:"order"});
+      const ps=d.showParts?PARTS.filter(([kk])=>kk!=="ship"&&o.parts&&o.parts[kk]&&(o.parts[kk][0]||o.parts[kk][1])).map(p=>p[1].toLowerCase()):[];
+      if(ps.length)y+=para(ps.join(", "),{size:rg.tagType?30:36,weight:400,color:R.meta,lh:1.5,w,al,x:X,y,f,dr});
+      if(d.showPrice)y+=gap(14,f)+para("Сумма заказа: "+fmt(o.sale)+" ₽",{size:rg.tagType?30:36,weight:500,color:R.price,w,al,x:X,y:y+gap(14,f),f,dr});
       return y-Y+gap(46,f);},
     fields:(X,Y,w,al,f,dr,rg)=>{let y=Y;(d.fields||[]).forEach((fl,i)=>{if(!(fl.t&&fl.t.trim()))return;
-      y+=para((fl.l||"").toUpperCase(),{size:21,weight:500,color:R.fieldLabel,ls:rg.tagType?2.4:5,w,al:"left",x:X,y,f,dr})+gap(10,f);
-      y+=para(fillT(fl.t),{size:33,color:R.body,lh:1.55,ls:.05,w,al:"left",x:X,y,f,dr,zone:"field"+i})+gap(30,f);});return y-Y;},
-    sign:(X,Y,w,al,f,dr,rg)=>para(fillT(d.signature).toUpperCase(),{size:rg.signSize||96,family:SG,color:R.signature,ls:-1,lh:.95,w,al,x:X,y:Y,f,dr,zone:"signature"})+gap(24,f),
+      y+=para((fl.l||"").toUpperCase(),{size:22,weight:500,color:R.fieldLabel,ls:rg.tagType?2.4:5,w,al:"left",x:X,y,f,dr})+gap(10,f);
+      y+=para(fillT(fl.t),{size:36,color:R.body,lh:1.55,ls:.05,w,al:"left",x:X,y,f,dr,zone:"field"+i})+gap(30,f);});return y-Y;},
+    sign:(X,Y,w,al,f,dr,rg)=>para(fillT(d.signature).toUpperCase(),{size:64,family:SG,color:R.signature,ls:-1,lh:.95,w,al,x:X,y:Y,f,dr,zone:"signature"})+gap(24,f),
     tagsp1:(X,Y,w,al,f,dr,rg)=>(rg.slack||0)*.382,
     tagsp2:(X,Y,w,al,f,dr,rg)=>(rg.slack||0)*.618,
     tagspec:(X,Y,w,al,f,dr,rg)=>{
       /* блок «метка слева, значение справа» между тонкими линиями, как в спецификациях на референсах */
-      const ps=d.showParts?PARTS.filter(([kk])=>o.parts&&o.parts[kk]&&(o.parts[kk][0]||o.parts[kk][1])).map(p=>p[1].toLowerCase()).join(", "):"";
-      const rows=[];if(o.customer)rows.push(["Для",o.customer]);rows.push(["Изделие",o.name||""]);if(ps)rows.push(["Состав",ps]);if(d.showPrice)rows.push(["Сумма",fmt(o.sale)+" ₽"]);
+      const ps=d.showParts?PARTS.filter(([kk])=>kk!=="ship"&&o.parts&&o.parts[kk]&&(o.parts[kk][0]||o.parts[kk][1])).map(p=>p[1].toLowerCase()).join(", "):"";
+      const rows=[];if(o.customer)rows.push(["Для",o.customer]);rows.push(["Изделие",o.name||""]);if(d.showPrice)rows.push(["Сумма",fmt(o.sale)+" ₽"]);
       const lab=22*f*u,tx=(nar?36:34)*f*u,lw=w*(nar?.34:.3),pad=gap(22,f);let y=Y;
       const hair=yy=>{x.strokeStyle=R.name;x.lineWidth=1.5*u;x.beginPath();x.moveTo(X,yy);x.lineTo(X+w,yy);x.stroke();};
       if(dr)hair(y);
@@ -2805,7 +2805,7 @@ async function drawCard(cv,o,d,opts){
         x.fillStyle=R.name;x.font=`500 ${sz}px ${SF}`;LS(2.4*f*u);x.textAlign="right";x.fillText((nar?`№ ${num}`:`№ ${num}${d.showDate?"  ·  "+dfmt(o.date):""}`).toUpperCase(),X+w,Y+sz);
         x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.moveTo(X,Y+ruleY);x.lineTo(X+w,Y+ruleY);x.stroke();zones.push({id:"brand",x:X,y:Y,w:w/2,h:sz*1.3});}
       return ruleY+gap(46,f);},
-    tagrow:(X,Y,w,al,f,dr,rg)=>{const NM={print:"Печать",knit:"Вязание",ship:"Упаковка"},items=PARTS.map(p=>[NM[p[0]]||p[1],!!(o.parts&&o.parts[p[0]]&&(o.parts[p[0]][0]||o.parts[p[0]][1]))]);
+    tagrow:(X,Y,w,al,f,dr,rg)=>{const NM={print:"Печать",knit:"Вязание",ship:"Упаковка"},items=PARTS.filter(p=>p[0]!=="ship").map(p=>[NM[p[0]]||p[1],!!(o.parts&&o.parts[p[0]]&&(o.parts[p[0]][0]||o.parts[p[0]][1]))]);
       const r=15*f*u,lab=22*f*u,top=gap(40,f),colw=w/items.length;
       if(dr){x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.moveTo(X,Y);x.lineTo(X+w,Y);x.stroke();
         items.forEach(([t,on],i)=>{const cx=X+r+colw*i,cy=Y+top+r;x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.stroke();
@@ -2854,14 +2854,14 @@ async function drawCard(cv,o,d,opts){
         if(mode==="tall")return {bg,regions:[{x:pg+86*u,y:pg+110*u,w:W-2*(pg+86*u),h:H-2*pg-160*u,slots:["head","mark","title","rule","greet","sep","order","sep","fields"],foot:["sign","brand"],al:"center"}]};
         const cx=W*.43;return {bg:()=>{bg();x.strokeStyle=R.line;x.lineWidth=2*u;x.beginPath();x.moveTo(cx,pg+60*u);x.lineTo(cx,H-pg-60*u);x.stroke();},regions:[{x:pg+70*u,y:pg+90*u,w:cx-pg-110*u,h:H-2*pg-140*u,slots:["head","mark","title","rule"],foot:["sign","brand"],al:"center",titleSize:120,signSize:64},{x:cx+50*u,y:pg+90*u,w:W-cx-pg-120*u,h:H-2*pg-140*u,slots:["greet","sep","order","sep","fields"],al:"left"}]};},
       minimal:()=>{
-        const bg=()=>{frame();x.fillStyle=R.frame;x.fillRect(pg,pg,W-2*pg,8*u);x.fillStyle=paint(pg,0,pg+300*u,0);x.fillRect(pg,pg+8*u+14*u,300*u,6*u);x.fillStyle=R.line;x.fillRect(pg,H-pg-H*.125,W-2*pg,2*u);};
-        if(mode==="tall")return {bg,regions:[{x:pg+60*u,y:pg+50*u,w:W-2*pg-120*u,h:H-2*pg-90*u,slots:["head","mark","title","rule","greet","order","sep","fields"],foot:["sign","brand"],al:"left",mark:150,titleSize:210}]};
-        return {bg,regions:[{x:pg+60*u,y:pg+50*u,w:W*.52-pg,h:H-2*pg-90*u,slots:["head","title","rule","greet"],foot:["sign","brand"],al:"left",titleSize:170,signSize:64},{x:W*.62,y:pg+50*u,w:W*.38-pg-50*u,h:H-2*pg-90*u,slots:["mark","order","sep","fields"],al:"left",mark:150}]};},
+        const ry=H-pg-H*.125,bg=()=>{frame();x.fillStyle=R.line;x.fillRect(pg,ry,W-2*pg,2*u);},mh=ry-14*u-pg-50*u,fr={x:pg+60*u,y:ry+14*u,w:W*.52-pg,h:H-pg-ry-14*u-10*u,slots:[],foot:["sign","brand"],al:"left",signSize:64};
+        if(mode==="tall")return {bg,regions:[{x:pg+60*u,y:pg+50*u,w:W-2*pg-120*u,h:mh,slots:["head","mark","title","rule","greet","order","sep","fields"],al:"left",mark:150,titleSize:210},Object.assign({},fr,{w:W-2*pg-120*u})]};
+        return {bg,regions:[{x:pg+60*u,y:pg+50*u,w:W*.52-pg,h:mh,slots:["head","title","rule","greet"],al:"left",titleSize:170,signSize:64},fr,{x:W*.62,y:pg+50*u,w:W*.38-pg-50*u,h:H-2*pg-90*u,slots:["mark","order","sep","fields"],al:"left",mark:150}]};},
       band:()=>{
         if(mode==="tall"){const bh=H*.37;return {bg:()=>{frame();x.fillStyle=paint(0,0,W,bh);x.fillRect(0,0,W,bh);ghost("№ "+num,W-pg,bh-30*u,300*u,"#fff","right");scallop(0,bh,W,16*u,1,stops?"#fff":base);x.fillStyle=R.page;x.fillRect(0,bh-1,W,0);},regions:[{x:pg+40*u,y:48*u,w:W-2*(pg+40*u),h:bh-70*u,slots:["mark","title"],al:"center",titleColor:"#fff",disc:true,mark:170,titleSize:118},{x:pg+86*u,y:bh+56*u,w:W-2*(pg+86*u),h:H-bh-56*u-pg,slots:["greet","order","sep","fields"],foot:["sign","brand"],al:"center"}]};}
         const bw=W*.38;return {bg:()=>{frame();x.fillStyle=paint(0,0,bw,H);x.fillRect(0,0,bw,H);ghost(num,bw-30*u,H-90*u,320*u,"#fff","right");scallopV(bw,0,H,16*u,stops?"#fff":base);},regions:[{x:50*u,y:60*u,w:bw-100*u,h:H-120*u,slots:["mark","title"],foot:["brand"],al:"center",titleColor:"#fff",disc:true,mark:170,titleSize:105,onDark:true},{x:bw+56*u,y:pg+40*u,w:W-bw-56*u-pg-30*u,h:H-2*pg-40*u,slots:["greet","order","sep","fields"],foot:["sign"],al:"left",signSize:64}]};},
       stamp:()=>{
-        const bg=()=>{frame();x.setLineDash([22*u,14*u]);x.strokeStyle=R.topbar;x.lineWidth=5*u;x.strokeRect(pg,pg,W-2*pg,H-2*pg);x.setLineDash([]);x.strokeStyle=R.line;x.lineWidth=2*u;x.strokeRect(pg+26*u,pg+26*u,W-2*pg-52*u,H-2*pg-52*u);[[pg,pg],[W-pg,pg],[pg,H-pg],[W-pg,H-pg]].forEach(([a,b])=>{x.fillStyle=R.page;x.fillRect(a-22*u,b-22*u,44*u,44*u);diamond(a,b,14*u,base);});};
+        const bg=()=>{frame();x.setLineDash([22*u,14*u]);x.strokeStyle=R.topbar;x.lineWidth=5*u;x.strokeRect(pg,pg,W-2*pg,H-2*pg);x.setLineDash([]);[[pg,pg],[W-pg,pg],[pg,H-pg],[W-pg,H-pg]].forEach(([a,b])=>{x.fillStyle=R.page;x.fillRect(a-22*u,b-22*u,44*u,44*u);diamond(a,b,14*u,base);});};
         if(mode==="tall")return {bg,regions:[{x:pg+90*u,y:pg+90*u,w:W-2*(pg+90*u),h:H-2*pg-140*u,slots:["head","mark","title","greet","sep","order","sep","fields"],foot:["sign","brand"],al:"center",mark:230,rings:true,titleSize:130}]};
         const cx=W*.42;return {bg,regions:[{x:pg+70*u,y:pg+90*u,w:cx-pg-90*u,h:H-2*pg-140*u,slots:["head","mark","title"],foot:["sign","brand"],al:"center",mark:200,rings:true,titleSize:105,signSize:60},{x:cx+30*u,y:pg+90*u,w:W-cx-pg-100*u,h:H-2*pg-140*u,slots:["greet","sep","order","sep","fields"],al:"left"}]};},
       stripe:()=>{
