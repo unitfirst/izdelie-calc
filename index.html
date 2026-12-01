@@ -1174,13 +1174,15 @@ header{animation-delay:0s}.syncline{animation-delay:.03s}#orderBar{animation-del
 :is(#pane-print,#pane-knit,#pane-ship) .panel>.xhead+*{margin-top:var(--s-2)}
 :is(#pane-print,#pane-knit,#pane-ship) .panel>.xfoot{margin-top:var(--s-4)}
 :is(#pane-print,#pane-knit,#pane-ship) .panel .fields{row-gap:calc(var(--rh) + var(--s-3))}
-.fields>div>label{margin-bottom:0}
+.fields>div>label{margin-bottom:0;cursor:text}
 :is(#pane-print,#pane-knit,#pane-ship) .panel>.fields+.toggle{margin-top:calc(var(--rh) + var(--s-3))}
 .fields .inp{min-height:36px}
 .fields .inp input,.fields .inp select{padding-block:var(--s-1)}
 :is(#pane-print,#pane-knit,#pane-ship) .panel>#zoneBox>*+*{margin-top:var(--rh)}
 :is(#pane-print,#pane-knit,#pane-ship) .panel .fields .hint,#ordPanel .hint{margin-top:6px}
 @media(max-width:600px){:root{--rh:var(--s-5)}.colmain .panel{padding:var(--s-6) var(--s-5)}}
+.inp{cursor:text}
+.inp select,.inp button{cursor:pointer}
 /* ===== Оформление «Первая версия» (html[data-ui="v1"]): сериф для заголовка и крупных цифр, моно для подписей, полей, чипов и вкладок,
    жёсткие чёрные границы и смещённые тени, один чёрный чек. Включается ?ui=v1 или кнопкой в подвале. Простой режим («без дофамина») не трогает. ===== */
 html[data-ui="v1"]:not([data-mode="calm"]){
@@ -3602,6 +3604,11 @@ initSync();
   const place=()=>{if(mq.matches){if(bar.parentElement!==tb){tb.appendChild(bar);tb.after(tips);}}else if(bar.parentElement===tb){tb.before(bar);bar.insertBefore(tips,bar.querySelector(".incl"));}requestAnimationFrame(()=>{try{moveInd(false)}catch(e){}});};
   window.placeBar=place;place();mq.addEventListener("change",place);
 })();
+/* Поле активируется по клику в любое место строки поля, а не только по цифрам (число сжато по ширине, единица и пустое место не принадлежали вводу) */
+document.addEventListener("click",e=>{const w=e.target.closest(".inp");if(!w||e.target.closest("button,input,select,textarea,a,label"))return;
+  const i=w.querySelector("input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea");if(i&&!i.disabled&&!i.readOnly){i.focus();}});
+/* Клик по подписи поля тоже активирует поле (у подписей нет for) */
+document.addEventListener("click",e=>{const l=e.target.closest(".fields>div>label");if(!l||l.htmlFor||l.querySelector("input"))return;const i=l.parentElement.querySelector(".inp input:not([type=checkbox]),.inp select,.inp textarea");if(i&&!i.disabled)i.focus();});
 /* Чек справа: на краю своей прокрутки колесо уходит странице */
 (function(){
   const wide=matchMedia("(min-width:901px)");
