@@ -384,13 +384,18 @@ button[aria-busy="true"]{cursor:progress;animation:blink 1s ease-in-out infinite
 .gsgrp{display:flex;flex-direction:column;gap:var(--s-2);min-width:0}
 .gsglbl{font-size:var(--t-xs);color:var(--muted);padding-left:var(--s-1)}
 .gsbtns{display:flex;flex-wrap:wrap;gap:var(--s-2)}
-/* навигация «Полезного» строками: название группы слева, её кнопки справа; вязание отделено линией от 3D-печати */
+/* навигация «Полезного»: на десктопе 4 колонки (3D-печать / Электрика / Вязание / Идеи), подгруппы внутри колонки;
+   на мобайле колонки растворяются в горизонтальную ленту групп */
+.gscolh{display:none}
+@media(max-width:600px){.gscol{display:contents}}
 @media(min-width:601px){
-.segg{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:var(--s-3) 0}
-.segg .gsgrp{display:contents}
-.segg .gsglbl{padding:0 var(--s-6) 0 0;font-size:var(--t-sm)}
-.segg .gssep>.gsglbl,.segg .gssep>.gsbtns{border-top:1px solid var(--bd);padding-top:var(--s-4);margin-top:var(--s-2);align-self:stretch;display:flex;align-items:center}
+.segg{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:var(--s-5) var(--s-7);align-items:start}
+.gscol{display:flex;flex-direction:column;gap:var(--s-4);min-width:0;padding-left:var(--s-5);border-left:1px solid var(--bd)}
+.gscol:first-child{padding-left:0;border-left:0}
+.gscolh{display:block;font-size:var(--t-sm);color:var(--ink)}
+.gscol.solo .gsglbl,.gsgrp.nolbl .gsglbl{display:none}
 }
+@media(min-width:601px) and (max-width:860px){.segg{grid-template-columns:repeat(2,minmax(0,1fr))}.gscol:nth-child(3){padding-left:0;border-left:0}}
 @media(max-width:600px){.segg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:var(--s-6);margin:0 calc(-1 * var(--s-4)) var(--s-5);padding:0 var(--s-4) var(--s-2)}.segg::-webkit-scrollbar{display:none}.gsbtns{flex-wrap:nowrap}.gsgrp{flex:none}.segg .chip{flex:none}}
 .tgs{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-2)}
 .tgs .tg{margin:0}
@@ -627,7 +632,7 @@ footer.pagefoot{max-width:none;margin-top:var(--s-9)}
 footer .footrow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--s-4) var(--s-6);margin-top:var(--s-6);padding-top:var(--s-5);border-top:1px dashed var(--bd)}
 /* Простой режим («выключить дофамин»): без эффектов, без 3D-иконок, обычный шрифт, плоские поверхности */
 
-/* Цветовые схемы: 7 лёгких акцентов; 3D-иконки перекрашиваются фильтром (--icon-hue), открытка тоже */
+/* Цветовые схемы: 7 лёгких акцентов и 5 градиентов; 3D-значки перекрашиваются картой градиента (iconFilter, paintIcon) */
 html[data-scheme="sage"]{--acc:#4f8561;--icon-hue:126}
 html[data-scheme="sky"]{--acc:#3f7fc0;--icon-hue:196}
 html[data-scheme="lavender"]{--acc:#7c64b8;--icon-hue:244}
@@ -639,7 +644,8 @@ html[data-scheme="aurora"]{--g1:#00c9a7;--g2:#2f86ff;--g3:#9156ff;--acc:#2f86ff;
 html[data-scheme="peach"]{--g1:#ffa23a;--g2:#ff5a5f;--g3:#ff2f92;--acc:#ff5a5f;--grad:linear-gradient(100deg,#ffa23a,#ff5a5f,#ff2f92);--icon-hue:352;}
 html[data-scheme="rainbow"]{--g1:#ff4d6d;--g2:#ff9f1c;--g3:#2ec27e;--g4:#2f86ff;--g5:#9156ff;--acc:#ef5b7e;--grad:linear-gradient(100deg,#ff4d6d,#ff9f1c,#2ec27e,#2f86ff,#9156ff);--icon-hue:352;--b1:#ff4d6d;--b2:#ff9f1c;--b3:#e6c229;--b4:#2ec27e;--b5:#2f86ff;--b6:#9156ff;--b7:#d946a8;}
 html[data-scheme="iridescent"]{--g1:#00c9a7;--g2:#8a5cff;--g3:#ff3d8b;--acc:#8a5cff;--grad:linear-gradient(100deg,#00c9a7,#8a5cff,#ff3d8b);--icon-hue:244;--b1:#00c9a7;--b2:#25b3c9;--b3:#4f95f0;--b4:#8a5cff;--b5:#c04ee0;--b6:#ff3d8b;--b7:#ff7ab0;}
-img[src*="icons/"]{filter:var(--icon-f)}
+/* 3D-значки нейтральные: цвет темы и тёмная тема кладутся SVG-фильтром #icTheme (iconFilter) */
+img[src*="icons/"]{filter:url(#icTheme)}
 .schemes{display:flex;align-items:center;gap:var(--s-3);flex-wrap:wrap;font-size:var(--t-xs);color:var(--muted)}
 .schemes .sw{width:24px;height:24px;border-radius:50%;border:2px solid var(--card);background:var(--c);box-shadow:0 0 0 1px var(--bd2);padding:0;cursor:pointer;transition:transform .15s,box-shadow .15s}
 .schemes .sw:hover{transform:scale(1.12)}
@@ -684,7 +690,6 @@ img[src*="icons/"]{filter:var(--icon-f)}
 ::view-transition-old(root),::view-transition-new(root){animation-duration:.55s;animation-timing-function:cubic-bezier(.4,0,.2,1)}
 html.swap *{animation-duration:0s!important}
 /* Простой режим без цвета: акцент чернильный, всё серое */
-html[data-grad] img[src*="icons/"]{filter:url(#icGrad)}
 
 /* Микроанимация смены значений: поля и итоги */
 @keyframes bump{0%{transform:translateY(-3px);color:var(--accent)}100%{transform:none}}
@@ -1503,7 +1508,7 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
 </header>
 
 <section class="panel orderbar" id="orderBar">
-  <h2><span class="n"><img src="icons/pencil.png?v=9" alt="" width="44" height="44"></span>Что входит в заказ<button class="q" aria-expanded="false" aria-controls="tipOB" title="Подсказка">?</button></h2>
+  <h2><span class="n"><img src="icons/pencil.png?v=10" alt="" width="44" height="44"></span>Что входит в заказ<button class="q" aria-expanded="false" aria-controls="tipOB" title="Подсказка">?</button></h2>
   <div class="tips" id="tipOB"><div><ul>
     <li>Сейчас здесь пример заказа, чтобы было видно, как всё считается. <b>«Новый заказ»</b> справа от заголовка очистит данные конкретного заказа: вес и время печати, пряжу, время вязания, материалы и поля этого блока. Настройки останутся: принтер, пластик, тарифы, ставки, наценки, упаковка и доставка.</li>
     <li><b>Что входит в заказ:</b> отметь нужные части. Неотмеченные вкладки скрываются и не входят в итог. Название изделия, покупателя, статус и заметку впиши в блоке «Заказ» в конце этой колонки.</li>
@@ -1513,18 +1518,18 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
 </section>
 
 <div class="tabsbar"><div class="tabswrap"><nav class="tabs"><span class="tabind" id="tabInd" aria-hidden="true"></span>
-  <button class="tab" data-tab="print"><img class="t3d" src="icons/print.png?v=9" alt="" width="32" height="32"><span class="tl">Печать</span><span class="ts">Печать</span></button>
-  <button class="tab" data-tab="knit"><img class="t3d" src="icons/yarn.png?v=9" alt="" width="32" height="32"><span class="tl">Вязание</span><span class="ts">Вязание</span></button>
-  <button class="tab" data-tab="ship"><img class="t3d" src="icons/box.png?v=9" alt="" width="32" height="32"><span class="tl">Доставка</span><span class="ts">Доставка</span></button>
-  <button class="tab" data-tab="orders"><img class="t3d" src="icons/clip.png?v=9" alt="" width="32" height="32"><span class="tl">Заказы</span><span class="ts">Заказы</span><span class="tbadge" id="oBadge" hidden></span></button>
-  <button class="tab" data-tab="guide"><img class="t3d" src="icons/book.png?v=9" alt="" width="32" height="32"><span class="tl">Полезное</span><span class="ts">Полезное</span></button>
+  <button class="tab" data-tab="print"><img class="t3d" src="icons/print.png?v=10" alt="" width="32" height="32"><span class="tl">Печать</span><span class="ts">Печать</span></button>
+  <button class="tab" data-tab="knit"><img class="t3d" src="icons/yarn.png?v=10" alt="" width="32" height="32"><span class="tl">Вязание</span><span class="ts">Вязание</span></button>
+  <button class="tab" data-tab="ship"><img class="t3d" src="icons/box.png?v=10" alt="" width="32" height="32"><span class="tl">Доставка</span><span class="ts">Доставка</span></button>
+  <button class="tab" data-tab="orders"><img class="t3d" src="icons/clip.png?v=10" alt="" width="32" height="32"><span class="tl">Заказы</span><span class="ts">Заказы</span><span class="tbadge" id="oBadge" hidden></span></button>
+  <button class="tab" data-tab="guide"><img class="t3d" src="icons/book.png?v=10" alt="" width="32" height="32"><span class="tl">Полезное</span><span class="ts">Полезное</span></button>
 </nav></div></div>
 
 <div class="grid">
 <div class="colmain">
 <div id="pane-print">
   <section class="panel">
-    <h2><span class="n"><img src="icons/spool.png?v=9" alt="" width="44" height="44"></span>Материал<button class="q" aria-expanded="false" aria-controls="tip1" title="Подсказка">?</button></h2>
+    <h2><span class="n"><img src="icons/spool.png?v=10" alt="" width="44" height="44"></span>Материал<button class="q" aria-expanded="false" aria-controls="tip1" title="Подсказка">?</button></h2>
     <div class="tips" id="tip1"><div><ul>
       <li><b>Вес модели</b> бери из слайсера после нарезки: там уже учтены поддержки, юбка и башня очистки. Расчёт на глаз почти всегда занижает расход.</li>
       <li><b>Цену катушки</b> указывай с доставкой. Если покупаешь оптом или по акции, дели итоговую сумму на количество катушек.</li>
@@ -1551,7 +1556,7 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
   </section>
 
   <section class="panel">
-    <h2><span class="n"><img src="icons/bolt.png?v=9" alt="" width="44" height="44"></span>Принтер и электричество<button class="q" aria-expanded="false" aria-controls="tip2" title="Подсказка">?</button></h2>
+    <h2><span class="n"><img src="icons/bolt.png?v=10" alt="" width="44" height="44"></span>Принтер и электричество<button class="q" aria-expanded="false" aria-controls="tip2" title="Подсказка">?</button></h2>
     <div class="tips" id="tip2"><div><ul>
       <li><b>Время печати</b> бери из слайсера. Реальное обычно на 5–15% дольше из‑за прогрева и калибровки.</li>
       <li><b>Мощность</b> лучше замерить ваттметром в розетке за всю печать: среднее заметно ниже паспортного максимума. Корпусные принтеры и ABS едят больше из‑за горячего стола.</li>
@@ -1582,7 +1587,7 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
   </section>
 
   <section class="panel">
-    <h2><span class="n"><img src="icons/stack.png?v=9" alt="" width="44" height="44"></span>Дополнительные материалы<button class="q" aria-expanded="false" aria-controls="tipP5" title="Подсказка">?</button></h2>
+    <h2><span class="n"><img src="icons/stack.png?v=10" alt="" width="44" height="44"></span>Дополнительные материалы<button class="q" aria-expanded="false" aria-controls="tipP5" title="Подсказка">?</button></h2>
     <div class="tips" id="tipP5"><div><ul>
       <li>Всё, что вставляешь в саму печать и что не входит в вес пластика: грузики и дробь для устойчивости, магниты, гайки и вставки, светодиоды, платы, батарейки, провода, клей, краска. Коробки, плёнку и наклейки на упаковку сюда не пиши: они считаются на вкладке «Доставка», в блоке «Упаковка».</li>
       <li><b>Цена за штуку:</b> если покупаешь упаковкой, дели цену упаковки на количество. Сыпучее удобно считать долей: 0,1 шт упаковки за 200 ₽.</li>
@@ -1614,7 +1619,7 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
   </section>
 
   <section class="panel" id="pbPanel">
-    <h2><span class="n"><img src="icons/piggy.png?v=9" alt="" width="44" height="44"></span>Окупаемость и копилка<button class="q" aria-expanded="false" aria-controls="tip5" title="Подсказка">?</button></h2>
+    <h2><span class="n"><img src="icons/piggy.png?v=10" alt="" width="44" height="44"></span>Окупаемость и копилка<button class="q" aria-expanded="false" aria-controls="tip5" title="Подсказка">?</button></h2>
     <div class="tips" id="tip5"><div><ul>
       <li><b>Полная загрузка</b> значит, что принтер печатает эту деталь без остановок, а всё напечатанное продаётся по цене из блока «Одна печать». Это верхняя граница: в реальности часть времени уходит на простой, смену катушек и поиск покупателей.</li>
       <li><b>В копилку</b> идёт то, что остаётся от цены продажи после пластика, электричества, расходников, брака и оплаты твоего времени. Износ принтера сюда не вычитается: это и есть деньги на его окупаемость или замену.</li>
@@ -1635,7 +1640,7 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
 
 <div id="pane-knit" hidden>
   <section class="panel">
-    <h2><span class="n"><img src="icons/yarn.png?v=9" alt="" width="44" height="44"></span>Пряжа<button class="q" aria-expanded="false" aria-controls="tipK1" title="Подсказка">?</button></h2>
+    <h2><span class="n"><img src="icons/yarn.png?v=10" alt="" width="44" height="44"></span>Пряжа<button class="q" aria-expanded="false" aria-controls="tipK1" title="Подсказка">?</button></h2>
     <div class="tips" id="tipK1"><div><ul>
       <li><b>Цена, вес и длина мотка</b> есть на этикетке. По длине на 100 г видна толщина: 300+ м тонкая, 150–200 м средняя, меньше 120 м толстая или плюшевая.</li>
       <li><b>Расход</b> проще всего узнать, взвесив готовое изделие или образец. Для первой вещи бери с запасом 10–15%.</li>
@@ -1656,7 +1661,7 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
   </section>
 
   <section class="panel">
-    <h2><span class="n"><img src="icons/clock.png?v=9" alt="" width="44" height="44"></span>Работа и наценка<button class="q" aria-expanded="false" aria-controls="tipK2" title="Подсказка">?</button></h2>
+    <h2><span class="n"><img src="icons/clock.png?v=10" alt="" width="44" height="44"></span>Работа и наценка<button class="q" aria-expanded="false" aria-controls="tipK2" title="Подсказка">?</button></h2>
     <div class="tips" id="tipK2"><div><ul>
       <li><b>Время вязания</b> засеки на первом изделии. Для повторов обычно уходит на 20–30% меньше.</li>
       <li><b>Сборка и оформление:</b> пришивание деталей, набивка, вклеивание печатных частей, упаковка.</li>
@@ -1675,7 +1680,7 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
   </section>
 
   <section class="panel">
-    <h2><span class="n"><img src="icons/stack.png?v=9" alt="" width="44" height="44"></span>Прочие материалы<button class="q" aria-expanded="false" aria-controls="tipK3" title="Подсказка">?</button></h2>
+    <h2><span class="n"><img src="icons/stack.png?v=10" alt="" width="44" height="44"></span>Прочие материалы<button class="q" aria-expanded="false" aria-controls="tipK3" title="Подсказка">?</button></h2>
     <div class="tips" id="tipK3"><div><ul>
       <li>Всё, что не пластик и не пряжа: электрика (светодиоды, батарейки, провода, выключатели), наполнитель, глазки, фурнитура, магниты, клей, бирки. Упаковка и наклейки на неё считаются на вкладке «Доставка».</li>
       <li><b>Цена за штуку:</b> если покупаешь упаковкой, дели цену упаковки на количество. Для наполнителя удобно считать долю пачки: 0,2 шт пачки за 300 ₽.</li>
@@ -1689,7 +1694,7 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
 
 <div id="pane-ship" hidden>
   <section class="panel">
-    <h2><span class="n"><img src="icons/box.png?v=9" alt="" width="44" height="44"></span>Упаковка<button class="q" aria-expanded="false" aria-controls="tipS1" title="Подсказка">?</button></h2>
+    <h2><span class="n"><img src="icons/box.png?v=10" alt="" width="44" height="44"></span>Упаковка<button class="q" aria-expanded="false" aria-controls="tipS1" title="Подсказка">?</button></h2>
     <div class="tips" id="tipS1"><div><ul>
       <li>Всё, во что заворачиваешь и кладёшь изделие: коробка или пакет, пупырчатая плёнка, бумага, скотч, наклейка, открытка, визитка.</li>
       <li><b>Цена за штуку:</b> если коробки покупаешь пачкой, дели цену пачки на количество.</li>
@@ -1710,7 +1715,7 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
   </section>
 
   <section class="panel">
-    <h2><span class="n"><img src="icons/weight.png?v=9" alt="" width="44" height="44"></span>Посылка<button class="q" aria-expanded="false" aria-controls="tipS2" title="Подсказка">?</button></h2>
+    <h2><span class="n"><img src="icons/weight.png?v=10" alt="" width="44" height="44"></span>Посылка<button class="q" aria-expanded="false" aria-controls="tipS2" title="Подсказка">?</button></h2>
     <div class="tips" id="tipS2"><div><ul>
       <li><b>Вес изделия</b> подставляется сам: вес печати плюс расход пряжи. Сверху добавляется вес упаковки.</li>
       <li><b>Габариты</b> — размеры коробки снаружи. По ним считается объёмный вес: длина × ширина × высота в см, делённые на 5000. Многие службы берут деньги за больший из двух весов, реальный или объёмный.</li>
@@ -1728,7 +1733,7 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
   </section>
 
   <section class="panel">
-    <h2><span class="n"><img src="icons/truck.png?v=9" alt="" width="44" height="44"></span>Доставка по стране<button class="q" aria-expanded="false" aria-controls="tipS3" title="Подсказка">?</button></h2>
+    <h2><span class="n"><img src="icons/truck.png?v=10" alt="" width="44" height="44"></span>Доставка по стране<button class="q" aria-expanded="false" aria-controls="tipS3" title="Подсказка">?</button></h2>
     <div class="tips" id="tipS3"><div><ul>
       <li><b>Служба</b> подставляет примерные тарифы, страховку и правило объёмного веса. Точную цену лучше один раз посчитать на сайте службы для типичной посылки и вписать сюда.</li>
       <li><b>Направление</b> по умолчанию выключено: тариф берётся как есть. Если отправляешь в разные места, включи галочку и задай множитель для каждого направления по своим реальным отправкам. Например, если посылка через всю страну стоила 900 ₽, а по региону 450 ₽, множитель «через всю страну» 2. Изначально у всех направлений стоит 1, готовых цифр я не подставлял.</li>
@@ -1757,7 +1762,7 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
 
 <div id="pane-orders" hidden>
   <section class="panel">
-    <h2><span class="n"><img src="icons/clip.png?v=9" alt="" width="44" height="44"></span>История заказов<button class="q" aria-expanded="false" aria-controls="tipO1" title="Подсказка">?</button></h2>
+    <h2><span class="n"><img src="icons/clip.png?v=10" alt="" width="44" height="44"></span>История заказов<button class="q" aria-expanded="false" aria-controls="tipO1" title="Подсказка">?</button></h2>
     <div class="tips" id="tipO1"><div><ul>
       <li><b>Как добавить заказ:</b> посчитай изделие на вкладках «Печать», «Вязание» и «Доставка», заполни «Текущий заказ» сверху и нажми «Добавить в заказы» в блоке «Заказ» под итогом. Если заказ открыт из истории, кнопка обновит его.</li>
       <li>В заказ сохраняются итоговые цифры и все значения полей. Кнопка «Открыть» вернёт их в калькулятор, чтобы пересчитать или повторить заказ.</li>
@@ -1796,7 +1801,7 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
     </details>
   </section>
   <section class="panel" id="taxPanel">
-    <h2><span class="n"><img src="icons/angry.png?v=9" alt="" width="44" height="44"></span>Налоги и отчётность<button class="q" aria-expanded="false" aria-controls="tipTax" title="Подсказка">?</button></h2>
+    <h2><span class="n"><img src="icons/angry.png?v=10" alt="" width="44" height="44"></span>Налоги и отчётность<button class="q" aria-expanded="false" aria-controls="tipTax" title="Подсказка">?</button></h2>
     <div class="tips" id="tipTax"><div><ul>
       <li><b>Доход</b> считается по заказам со статусом «Оплачен», по дате, когда статус стал «Оплачен». Отменённые и неоплаченные в доход не входят.</li>
       <li><b>Учитывать налог:</b> из прибыли заказа вычитается налог по твоей ставке. <b>Закладывать в цену</b> добавляет налог сверху: цена = цена без налога ÷ (1 − ставка), округление вверх до 10 ₽. Тогда после уплаты налога у тебя остаётся прежняя сумма.</li>
@@ -1827,16 +1832,24 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
 </div>
 <div id="pane-guide" hidden>
   <div class="segg" id="guideSeg" role="tablist">
-    <div class="gsgrp"><span class="gsglbl">Пластик</span><div class="gsbtns"><button type="button" class="chip on" data-seg="mat" role="tab">Материалы</button><button type="button" class="chip" data-seg="add" role="tab">Добавки</button><button type="button" class="chip" data-seg="dry" role="tab">Сушка</button></div></div>
-    <div class="gsgrp"><span class="gsglbl">Печать</span><div class="gsbtns"><button type="button" class="chip" data-seg="set" role="tab">Настройки</button><button type="button" class="chip" data-seg="first" role="tab">Первая печать</button><button type="button" class="chip" data-seg="wt" role="tab">Вес и заполнение</button><button type="button" class="chip" data-seg="pre" role="tab">Как избежать брака</button><button type="button" class="chip" data-seg="prob" role="tab">Проблемы</button></div></div>
-    <div class="gsgrp"><span class="gsglbl">Принтер</span><div class="gsbtns"><button type="button" class="chip" data-seg="prn" role="tab">Принтеры</button><button type="button" class="chip" data-seg="serv" role="tab">Обслуживание</button></div></div>
-    <div class="gsgrp"><span class="gsglbl">Электрика</span><div class="gsbtns"><button type="button" class="chip" data-seg="epw" role="tab">Питание</button><button type="button" class="chip" data-seg="eled" role="tab">Свет</button><button type="button" class="chip" data-seg="ectl" role="tab">Платы и моторы</button><button type="button" class="chip" data-seg="ebox" role="tab">Корпус и сборка</button></div></div>
-    <div class="gsgrp"><span class="gsglbl">Модели</span><div class="gsbtns"><button type="button" class="chip" data-seg="mod" role="tab">Модели и лицензии</button><button type="button" class="chip" data-seg="cad" role="tab">Моделирование и ИИ</button></div></div>
-    <div class="gsgrp"><span class="gsglbl">Идеи</span><div class="gsbtns"><button type="button" class="chip" data-seg="rnd" role="tab">Что напечатать</button><button type="button" class="chip" data-seg="terms" role="tab">Термины</button></div></div>
-    <div class="gsgrp gssep"><span class="gsglbl">Вязание</span><div class="gsbtns"><button type="button" class="chip" data-seg="kny" role="tab">Пряжа</button><button type="button" class="chip" data-seg="knt" role="tab">Крючки и приёмы</button><button type="button" class="chip" data-seg="knc" role="tab">Расход и время</button><button type="button" class="chip" data-seg="knq" role="tab">Брак и уход</button><button type="button" class="chip" data-seg="knp" role="tab">Схемы</button></div></div>
+    <div class="gscol"><span class="gscolh">3D-печать</span>
+      <div class="gsgrp"><span class="gsglbl">Пластик</span><div class="gsbtns"><button type="button" class="chip on" data-seg="mat" role="tab">Материалы</button><button type="button" class="chip" data-seg="add" role="tab">Добавки</button><button type="button" class="chip" data-seg="dry" role="tab">Сушка</button></div></div>
+      <div class="gsgrp"><span class="gsglbl">Печать</span><div class="gsbtns"><button type="button" class="chip" data-seg="set" role="tab">Настройки</button><button type="button" class="chip" data-seg="first" role="tab">Первая печать</button><button type="button" class="chip" data-seg="wt" role="tab">Вес и заполнение</button><button type="button" class="chip" data-seg="pre" role="tab">Как избежать брака</button><button type="button" class="chip" data-seg="prob" role="tab">Проблемы</button></div></div>
+      <div class="gsgrp"><span class="gsglbl">Принтер</span><div class="gsbtns"><button type="button" class="chip" data-seg="prn" role="tab">Принтеры</button><button type="button" class="chip" data-seg="serv" role="tab">Обслуживание</button></div></div>
+    </div>
+    <div class="gscol solo"><span class="gscolh">Электрика</span>
+      <div class="gsgrp"><span class="gsglbl">Электрика</span><div class="gsbtns"><button type="button" class="chip" data-seg="epw" role="tab">Питание</button><button type="button" class="chip" data-seg="eled" role="tab">Свет</button><button type="button" class="chip" data-seg="ectl" role="tab">Платы и моторы</button><button type="button" class="chip" data-seg="ebox" role="tab">Корпус и сборка</button></div></div>
+    </div>
+    <div class="gscol solo"><span class="gscolh">Вязание</span>
+      <div class="gsgrp"><span class="gsglbl">Вязание</span><div class="gsbtns"><button type="button" class="chip" data-seg="kny" role="tab">Пряжа</button><button type="button" class="chip" data-seg="knt" role="tab">Крючки и приёмы</button><button type="button" class="chip" data-seg="knc" role="tab">Расход и время</button><button type="button" class="chip" data-seg="knq" role="tab">Брак и уход</button><button type="button" class="chip" data-seg="knp" role="tab">Схемы</button></div></div>
+    </div>
+    <div class="gscol"><span class="gscolh">Идеи</span>
+      <div class="gsgrp nolbl"><span class="gsglbl">Идеи</span><div class="gsbtns"><button type="button" class="chip" data-seg="rnd" role="tab">Что напечатать</button><button type="button" class="chip" data-seg="terms" role="tab">Термины</button></div></div>
+      <div class="gsgrp"><span class="gsglbl">Модели</span><div class="gsbtns"><button type="button" class="chip" data-seg="mod" role="tab">Модели и лицензии</button><button type="button" class="chip" data-seg="cad" role="tab">Моделирование и ИИ</button></div></div>
+    </div>
   </div>
   <section class="panel gseg" data-seg="rnd">
-    <h2><span class="n"><img src="icons/bulb.png?v=9" alt="" width="44" height="44"></span>Что напечатать: идея для старта</h2>
+    <h2><span class="n"><img src="icons/bulb.png?v=10" alt="" width="44" height="44"></span>Что напечатать: идея для старта</h2>
     <p class="gnote">Нажми кнопку, и калькулятор подскажет, что можно напечатать, и что для этого понадобится. Все идеи выполнимы на домашнем принтере вроде P1S; к каждой идее указано, чем она сложна. Готовую модель ищи на MakerWorld, Printables или Thangs по английскому запросу (в окне сохранённой идеи он подсказан) и проверяй лицензию (раздел «Модели и лицензии»). Если нужно электричество, берём готовые модули и безопасное питание 5 В от USB, без самодельной проводки от розетки. Идеи с отметкой «Ответственная деталь» (нагрузка, вода, транспорт, аккумуляторы, 220 В) получают сложность «С опытом»: печать не металл, такие детали делай с запасом прочности и читай предупреждения в «Моих идеях».</p>
     <div class="rndflt" id="rndKind" role="group" aria-label="Тип идеи"></div>
     <div class="rndflt" id="rndLvl" role="group" aria-label="Сложность"></div>
@@ -1846,13 +1859,13 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
     <div class="rndmy" id="rndMy" hidden><h3 class="gh">Мои идеи <span id="rndMyN"></span></h3><div class="rndmy-list" id="rndMyList"></div><p class="gnote">Список хранится только в этом браузере на этом устройстве.</p></div>
   </section>
   <section class="panel gseg" data-seg="terms">
-    <h2><span class="n"><img src="icons/spool.png?v=9" alt="" width="44" height="44"></span>Термины: что значат слова из идей</h2>
+    <h2><span class="n"><img src="icons/spool.png?v=10" alt="" width="44" height="44"></span>Термины: что значат слова из идей</h2>
     <p class="gnote">Все слова, у которых в идеях стоит значок «?», собраны здесь. Найди нужное по слову.</p>
     <div class="glq"><input type="search" id="glQ" placeholder="Найти термин: посадка, заполнение, PETG, ESP32…" aria-label="Поиск по терминам"></div>
     <dl class="gloss" id="rndGloss"></dl>
   </section>
   <section class="panel gseg" data-seg="mat">
-    <h2><span class="n"><img src="icons/spool.png?v=9" alt="" width="44" height="44"></span>Материалы: что, зачем, плюсы и минусы</h2>
+    <h2><span class="n"><img src="icons/spool.png?v=10" alt="" width="44" height="44"></span>Материалы: что, зачем, плюсы и минусы</h2>
     <div class="tscroll"><table class="gt wide"><thead><tr><th>Пластик</th><th>Для чего (примеры)</th><th>Плюсы</th><th>Минусы</th><th>Свойства</th></tr></thead><tbody><tr><td>PLA</td><td>фигурки, подставки, органайзеры, макеты, декор, учебные модели</td><td>самый простой, почти не коробится, не пахнет, дёшев, огромный выбор цветов</td><td>хрупкий, боится жары (размягчается около 50–60 °C), на солнце стареет</td><td>прочность на разрыв ≈ 57 МПа, эксплуатация −20…+40 °C, усадка 0,4–0,7 % <span class="tg a">среднее</span></td></tr><tr><td>PLA Tough (PLA-S)</td><td>защёлки, крепления, детали с лёгкой нагрузкой</td><td>прочнее обычного PLA на 20–30 %, так же прост</td><td>дороже, температура печати выше</td><td>данные сообщества Bambu <span class="tg c">сообщество</span></td></tr><tr><td>PETG</td><td>ёмкости, защёлки, крепёж, уличные мелочи, чехлы, корпуса</td><td>прочный и вязкий, держит удар, влагостойкий, химически стойкий</td><td>нити при влаге, липнет к гладкой пластине, царапается</td><td>≈ 55 МПа, удлинение до 40 %, размягчение ≈ 80 °C, эксплуатация −40…+70 °C, усадка 0,2 % <span class="tg a">среднее</span></td></tr><tr><td>ABS</td><td>корпуса электроники, детали в тепле, то, что склеивают и шлифуют ацетоном</td><td>ударопрочный, термостойкий, обрабатывается ацетоном</td><td>усадка и коробление, запах, нужен закрытый корпус</td><td>≈ 22 МПа, размягчение ≈ 100 °C, эксплуатация −40…+80 °C, усадка 0,8 % <span class="tg a">среднее</span></td></tr><tr><td>ASA</td><td>улица: кронштейны, садовые и автомобильные детали, вывески</td><td>как ABS, но стоек к ультрафиолету и погоде</td><td>усадка и запах, закрытая камера, вентиляция</td><td>эксплуатация до ≈ 90–100 °C <span class="tg a">среднее</span></td></tr><tr><td>TPU (Flex)</td><td>чехлы, ножки, уплотнители, амортизаторы, браслеты, шины для моделей</td><td>резиноподобный, упругий, износостойкий</td><td>медленная печать, сложен в AMS, мало ретракта</td><td>плавление 220–240 °C, твёрдость 95A у стандартной марки <span class="tg c">сообщество</span></td></tr><tr><td>PA (нейлон)</td><td>шестерни, втулки, петли, нагруженные узлы</td><td>самый износостойкий и прочный среди массовых, скользит</td><td>очень гигроскопичен (сушить), усадка, закрытая камера</td><td>прочность на разрыв 70–85 МПа, до ≈ 120 °C <span class="tg a">среднее</span></td></tr><tr><td>PC</td><td>прочные термостойкие детали, прозрачные крышки</td><td>максимальная прочность и теплостойкость из перечисленных</td><td>очень горячий стол и камера, на P1S только с ограничениями</td><td>до ≈ 110 °C <span class="tg a">среднее</span></td></tr><tr><td>PP</td><td>контейнеры, упаковка, живые петли</td><td>лёгкий, химически стойкий, влагостойкий, нетоксичный</td><td>плохо липнет к столу и между слоями, усадка</td><td>плавление 220–250 °C <span class="tg a">среднее</span></td></tr><tr><td>HIPS</td><td>растворимые в лимонене поддержки для ABS, макеты</td><td>лёгкий, электроизоляционный, хорошо шлифуется</td><td>нужна закрытая камера, запах</td><td>сопло ≈ 230–250 °C <span class="tg a">среднее</span></td></tr><tr><td>PVA, BVOH</td><td>растворимые поддержки к PLA и PETG</td><td>растворяются в воде, сложные внутренние полости</td><td>боятся влаги, дорогие, не со всем сочетаются</td><td>сопло 190–210 °C <span class="tg c">сообщество</span></td></tr><tr><td>PLA с наполнителем (Wood, Ceramo)</td><td>декор: фактура дерева или керамики</td><td>красивая фактура, лёгкая постобработка</td><td>часто нужно сопло крупнее, хрупче обычного PLA</td><td>условия зависят от марки <span class="tg a">среднее</span></td></tr></tbody></table></div>
     <p class="gnote"><span class="tg s">строго</span> опубликовано производителем, <span class="tg c">сообщество</span> из открытых справочников сообщества Bambu, <span class="tg a">среднее</span> типовое значение из общих справочников (3D Скилл, 3DTool, inner.su), зависит от марки. Числа свойств даны для ориентира: у разных производителей они отличаются.</p>
     <h3 class="gh">Быстрый выбор по задаче</h3>
@@ -1860,19 +1873,19 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
     <ul class="gtips"><li>Если сомневаетесь, начни с PLA: он прощает ошибки настройки.</li><li>Деталь будет греться (машина, лампа, окно на юг): бери ASA, ABS, PETG или PC, а не PLA.</li><li>Если важна точность посадки, бери PLA или PETG: у ABS и ASA усадка до 0,8 %.</li><li>Для первой гибкой детали возьми TPU 95A и печатай медленно.</li></ul>
   </section>
   <section class="panel gseg" data-seg="set">
-    <h2><span class="n"><img src="icons/bolt.png?v=9" alt="" width="44" height="44"></span>Настройки печати (Bambu Lab P1S)</h2>
+    <h2><span class="n"><img src="icons/bolt.png?v=10" alt="" width="44" height="44"></span>Настройки печати (Bambu Lab P1S)</h2>
     <div class="tscroll"><table class="gt wide"><thead><tr><th>Пластик</th><th>Сопло, °C</th><th>Стол, °C</th><th>Пластина</th><th>Обдув</th><th>Условия на P1S</th><th>Данные</th></tr></thead><tbody><tr><td>PLA Basic</td><td>190–230 (Bambu: тест 220)</td><td>45–60 (сообщество 35–45)</td><td>Cool: отлично. Textured PEI и Engineering: хорошо. High Temp: не стоит. Клей не нужен</td><td>100 %</td><td>Верхнюю стеклянную крышку лучше снять или держать дверцу открытой в тёплой комнате: перегрев головки даёт засор</td><td><span class="tg s">строго</span></td></tr><tr><td>PLA Matte</td><td>≈ 220</td><td>≈ 35–45</td><td>как PLA</td><td>100 %</td><td>матовая поверхность скрывает слои</td><td><span class="tg c">сообщество</span></td></tr><tr><td>PLA Silk</td><td>210–240 (Bambu: 235; сообщество: 230)</td><td>45–55</td><td>Cool: отлично, остальные хорошо</td><td>80 %</td><td>медленнее обычного PLA: блеск и натяжение нитей</td><td><span class="tg s">строго</span> <span class="tg c">сообщество</span></td></tr><tr><td>PLA Tough (PLA-S)</td><td>220–230</td><td>35–55</td><td>как PLA</td><td>100 %</td><td>прочнее обычного PLA на 20–30 % по данным сообщества</td><td><span class="tg c">сообщество</span></td></tr><tr><td>PETG, PETG HF</td><td>230–260 (обычный 240–250, HF 240–260)</td><td>60–80 (сообщество 70–80)</td><td>Engineering: отлично. Textured PEI: хорошо. Cool: плохо без клея, клей служит разделителем, иначе PETG может оторвать покрытие</td><td>50–70 %</td><td>Если стол выше 60 °C, сними верхнюю стеклянную крышку: PETG размягчается при 60–80 °C. HF печатается до ≈ 300 мм/с</td><td><span class="tg s">строго</span> <span class="tg c">сообщество</span></td></tr><tr><td>ABS</td><td>240–270</td><td>90–110 (Bambu: 90–100)</td><td>Engineering: отлично. High Temp: хорошо. Cool не стоит. Нужен клей</td><td>20–40 %</td><td>Закрытый корпус, дверцу и крышку закрыть. Первые слои не обдувать, на крупных деталях кайма (brim). Проветривать помещение</td><td><span class="tg c">сообщество</span></td></tr><tr><td>ASA</td><td>240–260</td><td>90–110 (Bambu: 90–100)</td><td>как ABS, клей нужен</td><td>30–50 %</td><td>как ABS</td><td><span class="tg c">сообщество</span></td></tr><tr><td>TPU 95A</td><td>210–240</td><td>30–50</td><td>Textured PEI: отлично. Остальные хорошо. Клей не нужен</td><td>50–80 %</td><td>Скорость 50–70 % от обычной, ретракт минимальный. Верхнюю крышку снять. Лучше с внешней катушки, чем из AMS</td><td><span class="tg c">сообщество</span></td></tr><tr><td>PA6, PA12</td><td>≈ 270–290 для PA-CF; для чистого PA в источниках нет</td><td>≈ 90–100</td><td>Engineering: отлично. Textured PEI: плохо. Клей обязателен</td><td>0–20 %</td><td>Закрытая камера обязательна, сушить до и во время печати. На P1S PA-CF в таблице совместимости сообщества отмечен как «нет», чистый PA «с ограничениями»</td><td><span class="tg c">сообщество</span> <span class="tg a">среднее</span></td></tr><tr><td>PC</td><td>260–280</td><td>100–120</td><td>High Temp: отлично. Нужен клей</td><td>0–20 %</td><td>Камера 50–60 °C обязательна. P1S греет её пассивно примерно до 50 °C, поэтому «с ограничениями»</td><td><span class="tg c">сообщество</span></td></tr><tr><td>PVA</td><td>190–210</td><td>45–60</td><td>Cool, Engineering, Textured PEI: хорошо. Клей не нужен</td><td>—</td><td>Печатать вместе с PLA или PETG, хранить сухим, растворять в воде</td><td><span class="tg c">сообщество</span></td></tr></tbody></table></div>
     <p class="gnote">Профиль пластика в Bambu Studio подставит точные цифры для марок Bambu; у чужих пластиков бери диапазон с катушки и стартуй с середины.</p>
     <ul class="gtips"><li>Температура сопла: ниже диапазона слои хуже склеиваются, выше появляются нити и подтёки.</li><li>Температура стола: выше уже липнет лучше, но PLA и PETG при перегреве забивают головку.</li><li>Обдув: PLA любит максимум, ABS и ASA почти без обдува, иначе трескаются и расслаиваются.</li><li>Скорость: на P1S заявлено до 500 мм/с, но качественные детали получаются на умеренных скоростях, гибкий пластик печатай в разы медленнее.</li><li>Меняй один параметр за раз и печатай маленький тестовый образец.</li></ul>
   </section>
   <section class="panel gseg" data-seg="add">
-    <h2><span class="n"><img src="icons/stack.png?v=9" alt="" width="44" height="44"></span>Добавки и варианты</h2>
+    <h2><span class="n"><img src="icons/stack.png?v=10" alt="" width="44" height="44"></span>Добавки и варианты</h2>
     <div class="tscroll"><table class="gt "><thead><tr><th>Добавка</th><th>Что делает</th><th>Что требует</th></tr></thead><tbody><tr><td>CF (углеволокно)</td><td>жёсткость и точность размеров, матовая фактура, меньше усадка</td><td>закалённое сопло (латунь и нержавейка стачиваются), цена выше</td></tr><tr><td>GF (стекловолокно)</td><td>прочность и жёсткость, дешевле CF</td><td>тоже закалённое сопло</td></tr><tr><td>HF (высокий поток)</td><td>печать быстрее и крупнее</td><td>только профиль под такой пластик; не вся серия</td></tr><tr><td>Silk</td><td>глянец и металлический блеск</td><td>медленнее печатать, чувствителен к влаге</td></tr><tr><td>Matte</td><td>матовая поверхность скрывает слои</td><td>обычный режим PLA</td></tr><tr><td>Tough (PLA-S)</td><td>на 20–30 % прочнее обычного PLA</td><td>температура чуть выше</td></tr><tr><td>Sparkle, Marble, Galaxy</td><td>декор: блёстки, мрамор, градиент</td><td>режим как у PLA</td></tr><tr><td>Wood, Ceramo</td><td>фактура дерева или керамики</td><td>часто сопло крупнее, хрупче PLA</td></tr><tr><td>Glow, флуоресцент</td><td>светятся в темноте</td><td>абразивны: быстро стачивают латунь и нержавеющую сталь</td></tr></tbody></table></div>
     <p class="gnote">Строки про Wood, Ceramo и Glow из общих справочников: условия зависят от марки, смотри этикетку катушки.</p>
     <ul class="gtips"><li>Любой «абразивный» пластик (CF, GF, glow) печатай закалённым соплом.</li><li>На катушке всегда указаны диапазон сопла и стола: он важнее общих таблиц.</li><li>Один и тот же PETG или PLA разных марок ведёт себя по-разному: после смены марки печатай пробный образец.</li></ul>
   </section>
   <section class="panel gseg" data-seg="wt">
-    <h2><span class="n"><img src="icons/calc.png?v=9" alt="" width="44" height="44"></span>Калькулятор заполнения</h2>
+    <h2><span class="n"><img src="icons/calc.png?v=10" alt="" width="44" height="44"></span>Калькулятор заполнения</h2>
     <p class="gnote" style="margin-top:0">Слайсер показывает вес при одном заполнении. Здесь можно прикинуть, сколько будет весить деталь при другом, и сколько пластика сэкономишь. Стенки, дно и крыша от заполнения не зависят, поэтому вес падает не пропорционально.</p>
     <div class="fields" id="fillCalc">
       <div><label>Вес в слайсере</label><div class="inp"><input id="fillW" type="number" min="0" step="1" value="45"><span>г</span></div></div>
@@ -1886,7 +1899,7 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
     <div class="xfoot"><button class="chip xadd" id="fillUse" type="button">Подставить в вес модели</button></div>
   </section>
   <section class="panel gseg" data-seg="wt">
-    <h2><span class="n"><img src="icons/weight.png?v=9" alt="" width="44" height="44"></span>Примеры моделей и их вес</h2>
+    <h2><span class="n"><img src="icons/weight.png?v=10" alt="" width="44" height="44"></span>Примеры моделей и их вес</h2>
     <p class="gnote" style="margin-top:0">Вес модели ты берёшь из слайсера, но заранее прикинуть его полезно: по нему считаются пластик, время и доставка. Ниже ориентиры для PLA, сопла 0,4 мм, 2 стенок и заполнения 15%. Это порядок величин, а не обещание: у каждой модели свой объём, поэтому всегда сверяйся со слайсером.</p>
     <p class="hint est" data-dismiss="est-weights"><span><b>Это прикидки, а не замеры.</b> Веса посчитаны по размеру и форме, а сравнения («как яйцо», «как банан») подобраны на глаз; исходные девять позиций (брелок, магнит, пешка, фигурка, подставка под телефон, ваза, стакан, органайзер, крупная фигура) остались из прежней версии. Точный вес покажет слайсер или весы: взвесь изделие, прежде чем называть вес покупателю.</span></p>
     <h3 class="gh">Совсем мелкое: до 20 г</h3>
@@ -1946,7 +1959,7 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
     <p class="gnote">Если печатаешь «в вазу» (одна стенка), вес в два–три раза меньше, чем у такой же формы с заполнением. Широкая плоская деталь тяжелее высокой тонкой того же объёма: больше слоёв дна и крыши. Крупные детали часто печатают с заполнением 10% и меньше, а нагруженные с 30% и больше: как это меняет вес, считай в калькуляторе выше.</p>
   </section>
   <section class="panel gseg" data-seg="wt">
-    <h2><span class="n"><img src="icons/infill.png?v=9" alt="" width="44" height="44"></span>Какое заполнение выбрать</h2>
+    <h2><span class="n"><img src="icons/infill.png?v=10" alt="" width="44" height="44"></span>Какое заполнение выбрать</h2>
     <h3 class="gh">Какие модели печатать с малым заполнением, а какие с большим</h3>
     <div class="tscroll"><table class="gt wide"><thead><tr><th>Заполнение</th><th>Какие модели</th><th>Почему так</th></tr></thead><tbody>
       <tr><td>5–10% или пустотелая ваза</td><td>фигурки и игрушки на полку, вазы и кашпо, декор, макеты, брелки-украшения, лёгкие органайзеры, крышки и подставки без нагрузки</td><td>изделие только стоит и выглядит; прочность даёт оболочка, внутри заполнение почти не работает, а вес и время падают сильно</td></tr>
@@ -1964,12 +1977,12 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
     </tbody></table></div>
   </section>
   <section class="panel gseg" data-seg="dry">
-    <h2><span class="n"><img src="icons/clock.png?v=9" alt="" width="44" height="44"></span>Сушка и хранение</h2>
+    <h2><span class="n"><img src="icons/clock.png?v=10" alt="" width="44" height="44"></span>Сушка и хранение</h2>
     <div class="tscroll"><table class="gt "><thead><tr><th>Пластик</th><th>Температура, °C</th><th>Время</th><th>Данные</th></tr></thead><tbody><tr><td>PLA, PLA-CF</td><td>65–75 по таблице Bambu (для катушек с пластиковым ободом ниже, чтобы не повело)</td><td>12 ч, катушку переворачивать каждые 6 ч</td><td><span class="tg s">строго</span></td></tr><tr><td>PETG</td><td>≈ 60–70</td><td>≈ 8 ч</td><td><span class="tg c">сообщество</span></td></tr><tr><td>ABS, ASA</td><td>≈ 75–85</td><td>≈ 8 ч</td><td><span class="tg c">сообщество</span></td></tr><tr><td>TPU</td><td>≈ 65–75</td><td>≈ 8 ч</td><td><span class="tg c">сообщество</span></td></tr><tr><td>PC, PA, PAHT</td><td>≈ 75–85</td><td>8–12 ч</td><td><span class="tg c">сообщество</span></td></tr></tbody></table></div>
     <ul class="gtips"><li>Признаки влажного пластика: шипение и пузырьки, тонкие нити, шершавая поверхность, хрупкость.</li><li>Храни катушки в герметичных пакетах или коробках с силикагелем.</li><li>Сушить можно в сушилке для филамента; на P1S допускается сушка на столе под крышкой, но только с контролем температуры.</li><li>Нейлон и PVA суши до печати и по возможности печатай из сухого бокса.</li></ul>
   </section>
   <section class="panel gseg" data-seg="first">
-    <h2><span class="n"><img src="icons/clip.png?v=9" alt="" width="44" height="44"></span>Первая печать: чек-лист</h2>
+    <h2><span class="n"><img src="icons/clip.png?v=10" alt="" width="44" height="44"></span>Первая печать: чек-лист</h2>
     <ol class="gl">
       <li><b>Вымой пластину.</b> Жир с рук главная причина плохого первого слоя. Bambu советует мыть пластину средством для посуды и горячей водой, пальцами рабочую поверхность не трогать.</li>
       <li><b>Возьми пластину под пластик.</b> У Bambu четыре: Cool Plate (гладкий PEI), Engineering Plate, High Temp Plate и Textured PEI. Какая к чему, смотри в сегменте «Настройки» и в профиле Bambu Studio.</li>
@@ -1981,7 +1994,7 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
     <ul class="gtips"><li>Для первой пробы возьми небольшую плоскую деталь на 15–20 минут.</li><li>Если сомневаетесь в первом слое, останови печать сразу: потерянные пять минут дешевле испорченных десяти часов.</li></ul>
   </section>
   <section class="panel gseg" data-seg="mod">
-    <h2><span class="n"><img src="icons/license.png?v=9" alt="" width="44" height="44"></span>Модели и лицензии</h2>
+    <h2><span class="n"><img src="icons/license.png?v=10" alt="" width="44" height="44"></span>Модели и лицензии</h2>
     <p class="gnote" style="margin-top:0">Права задаются на каждую модель отдельно. Перед печатью на продажу открой страницу модели и прочитай лицензию: бесплатный файл не значит, что печати можно продавать.</p>
     <h3 class="gh">Где брать модели</h3>
     <div class="tscroll"><table class="gt "><thead><tr><th>Площадка</th><th>Что там</th><th>Можно ли продавать печати</th><th>Данные</th></tr></thead><tbody>
@@ -2016,7 +2029,7 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
     <p class="gnote">Проверено 01.12.2026 по блогу Bambu Lab о Commercial License Membership, справке Thangs и обзорам площадок. «строго» — страница самой площадки, «сообщество» — форумы и обзоры, «среднее» — формулировки расходятся или не проверены. Условия площадок меняются, а лицензия на странице модели главнее этой таблицы.</p>
   </section>
   <section class="panel gseg" data-seg="cad">
-    <h2><span class="n"><img src="icons/shapes.png?v=9" alt="" width="44" height="44"></span>Моделирование и ИИ</h2>
+    <h2><span class="n"><img src="icons/shapes.png?v=10" alt="" width="44" height="44"></span>Моделирование и ИИ</h2>
     <h3 class="gh">Чем моделировать</h3>
     <div class="tscroll"><table class="gt "><thead><tr><th>Программа</th><th>Для чего</th><th>Цена и условия</th><th>Данные</th></tr></thead><tbody>
       <tr><td>Tinkercad</td><td>простые детали из готовых форм, работает в браузере, подходит начать за вечер</td><td>бесплатно</td><td><span class="tg c">сообщество</span></td></tr>
@@ -2082,7 +2095,7 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
     </ol>
   </section>
   <section class="panel gseg" data-seg="prob">
-    <h2><span class="n"><img src="icons/angry.png?v=9" alt="" width="44" height="44"></span>Если пошло не так</h2>
+    <h2><span class="n"><img src="icons/angry.png?v=10" alt="" width="44" height="44"></span>Если пошло не так</h2>
     <div class="tscroll"><table class="gt "><thead><tr><th>Проблема</th><th>Частые причины</th><th>Что сделать</th></tr></thead><tbody><tr><td>Первый слой не липнет</td><td>жир на пластине, не та пластина, быстрый первый слой</td><td>Вымыть пластину, подобрать пластину под пластик, снизить скорость первого слоя, при необходимости клей</td></tr><tr><td>Нити между деталями (stringing)</td><td>влажный пластик, слишком горячее сопло</td><td>Высушить пластик, снизить температуру сопла на 5–10 °C</td></tr><tr><td>Углы отрываются от стола (warping)</td><td>сквозняк, большая площадь, ABS или ASA, холодная камера на старте</td><td>Закрыть дверцу и крышку, добавить «юбку» или кайму (brim), убрать сквозняк. Для ASA и ABS прогреть закрытую камеру перед печатью и не обдувать первые слои <span class="tg c">сообщество</span></td></tr><tr><td>Щёлкает или не подаёт пластик</td><td>засор из-за перегрева головки (горячий стол и закрытая крышка), влажный пластик, изношенное сопло</td><td>Для PLA и TPU снять верхнюю стеклянную крышку, высушить пластик, проверить и при необходимости заменить сопло</td></tr><tr><td>Слои плохо склеены</td><td>низкая температура, сквозняк, влажность</td><td>Поднять температуру на 5–10 °C, закрыть камеру, высушить пластик</td></tr><tr><td>Шипение, пузырьки, шероховатость</td><td>влага в пластике</td><td>Сушить по таблице в сегменте «Сушка»</td></tr><tr><td>«Слоновья нога» (низ расплющен)</td><td>слишком горячий стол или низкая высота первого слоя</td><td>Снизить температуру стола на 5–10 °C, включить компенсацию слоновьей ноги в слайсере <span class="tg a">среднее</span></td></tr><tr><td>Дырки в стенках, пустоты (недоэкструзия)</td><td>влага, засор, слишком низкая температура или слишком высокая скорость</td><td>Высушить пластик, поднять температуру на 5 °C, снизить скорость <span class="tg a">среднее</span></td></tr><tr><td>Комок пластика на сопле («комок смерти»)</td><td>деталь оторвалась в первых слоях и прилипла к соплу, а печать шла дальше: жирная пластина, не та пластина или температура стола, влажный пластик</td><td>Сразу останови печать. Как убрать, смотри по шагам под таблицей. Не тяни за провода нагревателя и датчика температуры <span class="tg a">среднее</span></td></tr><tr><td>«Спагетти»: вместо детали клубок нитей</td><td>деталь оторвалась от стола посреди печати, мало площади касания, нет каймы (brim)</td><td>Остановить печать, проверить сопло на комок, вымыть пластину, добавить кайму или клей, для высоких тонких деталей поставить деталь шире или добавить опору</td></tr><tr><td>Сдвиг слоёв</td><td>удар или столкновение головки, слабый ремень, слишком быстрые перемещения</td><td>Проверить ремни и направляющие, снизить скорость и ускорения <span class="tg a">среднее</span></td></tr></tbody></table></div>
     <p class="gnote">Это общие рекомендации по FDM-печати. Подробные разборы и фото ищите в разделе проблем качества печати на вики Bambu Lab.</p>
     <h3 class="gh">Если на сопле комок: по шагам</h3>
@@ -2102,7 +2115,7 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
     <ul class="gtips"><li>Раз в месяц протри стол и направляющие от пыли, это дольше всего сохраняет точность.</li><li>Печатаешь абразивным пластиком (CF, GF): проверяй сопло чаще.</li></ul>
   </section>
   <section class="panel gseg" data-seg="epw">
-    <h2><span class="n"><img src="icons/bolt.png?v=9" alt="" width="44" height="44"></span>Питание: от чего работает изделие</h2>
+    <h2><span class="n"><img src="icons/bolt.png?v=10" alt="" width="44" height="44"></span>Питание: от чего работает изделие</h2>
     <div class="tscroll"><table class="gt "><thead><tr><th>Источник</th><th>Напряжение и запас</th><th>Для чего</th><th>Что важно</th></tr></thead><tbody>
       <tr><td>USB (кабель и блок)</td><td>5 В. Порт компьютера даёт около 0,5 А, блок USB-C до 3 А <span class="tg s">строго</span></td><td>лампы и ленты на 5 В, платы ESP32 и Arduino</td><td>Смотри, сколько ампер написано на блоке. Слабый блок даёт мигание и перезагрузки платы</td></tr>
       <tr><td>Батарейка-таблетка CR2032</td><td>3 В, около 220–250 мА·ч, рабочий ток до 3 мА <span class="tg s">строго</span></td><td>брелоки, открытки и ночники с одним светодиодом</td><td>Тянет только слабую нагрузку: один светодиод на 3 мА работает около трёх суток. В детских изделиях только отсек на винте (раздел «Корпус и сборка»)</td></tr>
@@ -2114,7 +2127,7 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
     <ul class="gtips"><li>Считай ток заранее: сложи потребление всех светодиодов, плат и моторов и возьми источник с запасом.</li><li>Выключатель или разъём ставь так, чтобы до него можно было дотянуться без разборки.</li></ul>
   </section>
   <section class="panel gseg" data-seg="eled">
-    <h2><span class="n"><img src="icons/bulb.png?v=9" alt="" width="44" height="44"></span>Свет: светодиоды и ленты</h2>
+    <h2><span class="n"><img src="icons/bulb.png?v=10" alt="" width="44" height="44"></span>Свет: светодиоды и ленты</h2>
     <div class="tscroll"><table class="gt "><thead><tr><th>Что</th><th>Как подключить</th><th>Что важно</th></tr></thead><tbody>
       <tr><td>Обычный светодиод</td><td>Через резистор: R = (напряжение питания − напряжение светодиода) ÷ ток. Ток обычно 0,02 А (20 мА)</td><td>У каждого светодиода свой резистор. Берётся ближайший больший номинал из продающихся</td></tr>
       <tr><td>Красный, жёлтый от 5 В</td><td>около 2 В на светодиоде, резистор 150–180 Ом <span class="tg a">среднее</span></td><td>Точное напряжение смотри в описании светодиода</td></tr>
@@ -2126,7 +2139,7 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
     <ul class="gtips"><li>Плафон из белого PLA рассеивает свет лучше прозрачного: светодиоды не видны точками.</li><li>Питание длинной ленты подводи с двух концов, иначе дальний конец желтеет.</li></ul>
   </section>
   <section class="panel gseg" data-seg="ectl">
-    <h2><span class="n"><img src="icons/calc.png?v=9" alt="" width="44" height="44"></span>Платы, датчики и моторы</h2>
+    <h2><span class="n"><img src="icons/calc.png?v=10" alt="" width="44" height="44"></span>Платы, датчики и моторы</h2>
     <div class="tscroll"><table class="gt "><thead><tr><th>Что</th><th>Для чего</th><th>Что важно</th></tr></thead><tbody>
       <tr><td>ESP32</td><td>Wi-Fi и Bluetooth: управление с телефона, лампы с прошивкой WLED, умные мелочи</td><td>Выводы работают на 3,3 В. 5 В на них не подавать, плату можно сжечь <span class="tg s">строго</span></td></tr>
       <tr><td>Arduino (Uno, Nano)</td><td>простые проекты без интернета, кнопки, датчики, моргание</td><td>Выводы на 5 В. Для первых проектов проще всего, примеров больше всего</td></tr>
@@ -2138,7 +2151,7 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
     <ul class="gtips"><li>Сначала собери схему на макетной плате без пайки и проверь, потом печатай корпус под готовые размеры.</li><li>Для ламп на адресной ленте есть готовая прошивка WLED: программировать не нужно, настройка с телефона.</li></ul>
   </section>
   <section class="panel gseg" data-seg="ebox">
-    <h2><span class="n"><img src="icons/box.png?v=9" alt="" width="44" height="44"></span>Корпус и сборка</h2>
+    <h2><span class="n"><img src="icons/box.png?v=10" alt="" width="44" height="44"></span>Корпус и сборка</h2>
     <div class="tscroll"><table class="gt "><thead><tr><th>Вопрос</th><th>Как сделать</th></tr></thead><tbody>
       <tr><td>Какой пластик для корпуса</td><td>PLA мягчеет уже около 50–55 °C, PETG около 65–75 °C, ASA около 85–100 °C <span class="tg a">среднее</span>. Плата, стабилизатор, мощные светодиоды греются: для них PETG или ASA. Через час работы потрогай корпус: тёплый можно, горячий нельзя</td></tr>
       <tr><td>Вентиляция</td><td>Щели снизу и сверху корпуса, если внутри блок питания, мощные светодиоды или моторы</td></tr>
@@ -2151,14 +2164,14 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
     <ul class="gtips"><li>Перед печатью корпуса измерь плату штангенциркулем и добавь зазор 0,2–0,3 мм на сторону.</li><li>Тестовый кусок с одним отверстием и одной вставкой печатается за 10 минут и экономит целый корпус.</li></ul>
   </section>
   <section class="panel gseg" data-seg="prn">
-    <h2><span class="n"><img src="icons/print.png?v=9" alt="" width="44" height="44"></span>Принтеры</h2>
+    <h2><span class="n"><img src="icons/print.png?v=10" alt="" width="44" height="44"></span>Принтеры</h2>
     <h3 class="gh">Bambu Lab P1S</h3>
     <div class="tscroll"><table class="gt "><thead><tr><th>Параметр</th><th>Значение</th></tr></thead><tbody><tr><td>Область печати</td><td>256 × 256 × 256 мм</td></tr><tr><td>Корпус</td><td>закрытый, пластик и стекло. Камера активно не подогревается: тепло дают стол и сопло</td></tr><tr><td>Сопло из коробки</td><td>0,4 мм, до 300 °C</td></tr><tr><td>Стол</td><td>до 100 °C</td></tr><tr><td>Скорость и ускорение</td><td>до 500 мм/с и 20 000 мм/с² на инструментальной головке</td></tr><tr><td>Камера</td><td>встроенная: смотреть печать и снимать таймлапс в Bambu Studio или Handy</td></tr><tr><td>Несколько цветов</td><td>через AMS</td></tr></tbody></table></div>
     <p class="gnote">Данные с официальной страницы P1S и из вики Bambu Lab, 30.11.2026. Углепластики и стеклопластики (CF, GF) сильно стачивают сопло: для них нужно закалённое.</p>
     <p class="gnote">Другие принтеры появятся здесь отдельными карточками: у каждого свои область печати, температуры и совместимость пластиков.</p>
   </section>
   <section class="panel gseg" data-seg="kny">
-    <h2><span class="n"><img src="icons/yarn.png?v=9" alt="" width="44" height="44"></span>Пряжа: что выбрать</h2>
+    <h2><span class="n"><img src="icons/yarn.png?v=10" alt="" width="44" height="44"></span>Пряжа: что выбрать</h2>
     <p class="gnote" style="margin-top:0">Пряжу выбирай под изделие: игрушкам нужна форма, вещам на тело мягкость и тепло. Названия ниже совпадают с пресетами в калькуляторе на вкладке «Вязание».</p>
     <div class="tscroll"><table class="gt"><thead><tr><th>Пряжа</th><th>Для чего</th><th>Плюсы</th><th>Минусы</th><th>Данные</th></tr></thead><tbody>
       <tr><td>Хлопок</td><td>игрушки, корзинки, салфетки, летние вещи</td><td>держит форму, петли ровные, хорошо стирается</td><td>не тянется, рука устаёт; тяжелеет от воды; нить может расслаиваться</td><td><span class="tg a">среднее</span></td></tr>
@@ -2171,7 +2184,7 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
     <p class="gnote">Описания типичные для таких волокон, у конкретной пряжи свойства зависят от состава и производителя: смотри этикетку.</p>
   </section>
   <section class="panel gseg" data-seg="knt">
-    <h2><span class="n"><img src="icons/hook.png?v=9" alt="" width="44" height="44"></span>Крючки, спицы и приёмы</h2>
+    <h2><span class="n"><img src="icons/hook.png?v=10" alt="" width="44" height="44"></span>Крючки, спицы и приёмы</h2>
     <h3 class="gh">Какой крючок или спицы к какой пряжи</h3>
     <div class="tscroll"><table class="gt wtab4"><thead><tr><th>Категория пряжи</th><th>Метраж на 100 г</th><th>Крючок, мм</th><th>Спицы, мм</th></tr></thead><tbody>
       <tr><td>Кружевная (0)</td><td>около 400–800 м</td><td>1,6–2,25</td><td>1,5–2,25</td></tr>
@@ -2196,7 +2209,7 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
     </tbody></table></div>
   </section>
   <section class="panel gseg" data-seg="knc">
-    <h2><span class="n"><img src="icons/clock.png?v=9" alt="" width="44" height="44"></span>Расход пряжи и время</h2>
+    <h2><span class="n"><img src="icons/clock.png?v=10" alt="" width="44" height="44"></span>Расход пряжи и время</h2>
     <p class="gnote" style="margin-top:0">Расход зависит от пряжи, крючка и плотности вашей вязки, поэтому надёжнее считать его по своему образцу.</p>
     <h3 class="gh">Как посчитать самому</h3>
     <ol class="gl">
@@ -2245,7 +2258,7 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
     <p class="gnote">Режимы общие: у конкретной пряжи они могут отличаться, ориентируйся на этикетку мотка.</p>
   </section>
   <section class="panel gseg" data-seg="knp">
-    <h2><span class="n"><img src="icons/chart.png?v=9" alt="" width="44" height="44"></span>Схемы и выкройки</h2>
+    <h2><span class="n"><img src="icons/chart.png?v=10" alt="" width="44" height="44"></span>Схемы и выкройки</h2>
     <h3 class="gh">Где брать схемы</h3>
     <ul class="gl">
       <li><b>Каталоги авторских схем:</b> крупные площадки с описаниями и схемами от авторов (например, Ravelry, Etsy). Платные и бесплатные.</li>
@@ -2281,7 +2294,7 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
   </section>
 </div>
 <section class="panel" id="ordPanel">
-  <h2><span class="n"><img src="icons/clip.png?v=9" alt="" width="44" height="44"></span>Заказ<span class="otag" id="ordTag"></span></h2>
+  <h2><span class="n"><img src="icons/clip.png?v=10" alt="" width="44" height="44"></span>Заказ<span class="otag" id="ordTag"></span></h2>
   <div class="obfields">
       <div class="of-name"><label for="ordName">Что за изделие</label><div class="inp"><input id="ordName" type="text" placeholder="Например, зайка с подставкой"></div></div>
       <div><label for="ordCustomer">Покупатель</label><div class="inp"><input id="ordCustomer" type="text" placeholder="Имя или ник"></div></div>
@@ -3675,7 +3688,7 @@ $("omBody").addEventListener("change",async e=>{const f=e.target.closest("#omPho
 const LOGO_RU={"yarn": "Клубок", "hook": "Крючок и клубок", "chart": "Схема узора", "calc": "Калькулятор", "infill": "Заполнение", "shapes": "Фигуры", "license": "Документ с печатью", "print": "Принтер", "box": "Коробка", "book": "Книга", "piggy": "Копилка", "shield": "Щит", "clock": "Часы", "truck": "Грузовик", "toys/ball": "Мяч", "toys/balloon_air": "Воздушный шар с корзиной", "toys/balloon": "Шарик", "toys/blocks": "Кубики", "toys/boat": "Кораблик", "toys/bunny": "Зайка", "toys/cactus": "Кактус", "toys/car": "Машинка", "toys/castle": "Замок", "toys/cat": "Котик", "toys/cloud": "Облачко", "toys/crab": "Краб", "toys/crown": "Корона", "toys/cupcake": "Кекс", "toys/dino": "Динозавр", "toys/dog": "Собачка", "toys/duck": "Уточка", "toys/flower": "Цветок", "toys/frog": "Лягушка", "toys/gear": "Шестерёнка", "toys/gift": "Подарок", "toys/heart": "Сердце", "toys/house": "Домик", "toys/key": "Ключ", "toys/kite": "Воздушный змей", "toys/lighthouse": "Маяк", "toys/owl": "Сова", "toys/pawn": "Пешка", "toys/penguin": "Пингвин", "toys/pine": "Ёлочка", "toys/plane": "Самолёт", "toys/robot": "Робот", "toys/rocket": "Ракета", "toys/snowman": "Снеговик", "toys/star": "Звезда", "toys/tank": "Танк", "toys/teddy": "Мишка", "toys/train": "Паровозик", "toys/truck2": "Грузовик", "toys/turtle": "Черепаха", "toys/ufo": "Тарелка", "toys/vase": "Ваза"};
 const LOGOS=["hook","chart","calc","infill","shapes","license","yarn","print","box","book","piggy","shield","clock","truck","toys/ball","toys/balloon","toys/balloon_air","toys/blocks","toys/boat","toys/bunny","toys/cactus","toys/car","toys/castle","toys/cat","toys/cloud","toys/crab","toys/crown","toys/cupcake","toys/dino","toys/dog","toys/duck","toys/flower","toys/frog","toys/gear","toys/gift","toys/heart","toys/house","toys/key","toys/kite","toys/lighthouse","toys/owl","toys/pawn","toys/penguin","toys/pine","toys/plane","toys/robot","toys/rocket","toys/snowman","toys/star","toys/tank","toys/teddy","toys/train","toys/truck2","toys/turtle","toys/ufo","toys/vase"];
 const iconCache={};
-const iconSrc=n=>n.startsWith("line/")?`icons/${n}.svg?v=6`:`icons/${n}.png?v=9`;
+const iconSrc=n=>n.startsWith("line/")?`icons/${n}.svg?v=6`:`icons/${n}.png?v=10`;
 const iconImg=n=>iconCache[n]||(iconCache[n]=new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=iconSrc(n);}));
 /* Линейные значки: монолиния в стиле заголовочного шрифта; цвет подставляется в SVG, поэтому на холсте всегда резкие */
 const LINE_ICONS=[["vase","Ваза"],["gear","Шестерня"],["key","Ключ"],["rocket","Ракета"],["pot","Кашпо"],["organizer","Органайзер"],["hook","Крючок"],["bunny","Зайка"],["yarn","Клубок"],["spool","Катушка"],["printer","Принтер"],["layers","Слои"],["heart","Сердце"],["star","Звезда"],["box","Коробка"],["gift","Подарок"],["tree","Ёлочка"],["cat","Кот"],["house","Домик"],["cup","Чашка"],["lamp","Лампа"],["car","Машинка"]];
@@ -3779,18 +3792,6 @@ const hsl2rgb=(h,s,l)=>{s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l)
 const rgb2hex=r=>"#"+r.map(v=>v.toString(16).padStart(2,"0")).join("");
 const hex2rgb=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
 function rgb2hue(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),d=mx-mn;if(!d)return 0;let h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h=Math.round(h*60);return h<0?h+360:h;}
-function tintIcon(img,deg){
-  const gid=document.documentElement.getAttribute("data-scheme"),gst=GRADS[gid];
-  if(img&&gst){const c=document.createElement("canvas");c.width=img.naturalWidth;c.height=img.naturalHeight;const g=c.getContext("2d");g.drawImage(img,0,0);
-    const gr=g.createLinearGradient(0,0,c.width,c.height);gst.forEach((col,i)=>gr.addColorStop(i/(gst.length-1),col));
-    g.globalCompositeOperation="color";g.fillStyle=gr;g.fillRect(0,0,c.width,c.height);g.globalCompositeOperation="destination-in";g.drawImage(img,0,0);return c;}
-  if(!img||!deg)return img;
-  const c=document.createElement("canvas");c.width=img.naturalWidth;c.height=img.naturalHeight;const g=c.getContext("2d");g.drawImage(img,0,0);
-  const d=g.getImageData(0,0,c.width,c.height),px=d.data,a=deg*Math.PI/180,cs=Math.cos(a),sn=Math.sin(a);
-  const m=[.213+cs*.787-sn*.213,.715-cs*.715-sn*.715,.072-cs*.072+sn*.928,.213-cs*.213+sn*.143,.715+cs*.285+sn*.140,.072-cs*.072-sn*.283,.213-cs*.213-sn*.787,.715-cs*.715+sn*.715,.072+cs*.928+sn*.072];
-  for(let i=0;i<px.length;i+=4){const r=px[i],gg=px[i+1],b=px[i+2];let R=m[0]*r+m[1]*gg+m[2]*b,G=m[3]*r+m[4]*gg+m[5]*b,B=m[6]*r+m[7]*gg+m[8]*b;const L=.299*R+.587*G+.114*B;R=L+(R-L)*.88;G=L+(G-L)*.88;B=L+(B-L)*.88;px[i]=Math.max(0,Math.min(255,R));px[i+1]=Math.max(0,Math.min(255,G));px[i+2]=Math.max(0,Math.min(255,B));}
-  g.putImageData(d,0,0);return c;
-}
 
 /* ---------- Открытка: форматы, шаблоны (сетка слотов), цвет и значок ---------- */
 const PXMM=8.378;                       // ≈212,8 точки на дюйм: A5 книжная 1240×1759
@@ -3805,14 +3806,25 @@ const printHex=h=>rgb2hex(hsl2rgb(h,Math.min(satMax(h),68),44));
 const PRINT_SWATCHES=[["Терракот","#c8553d"],["Кирпич","#a8432f"],["Охра","#c48a2c"],["Олива","#7d8b3a"],["Хвоя","#3f7a56"],["Морская волна","#2f7f86"],["Небо","#3f78b5"],["Индиго","#2f4a85"],["Фиалка","#6d559e"],["Слива","#8a4a7d"],["Роза","#c0506f"],["Графит","#3a3a3a"]];
 function ringBackground(){const st=[];for(let h=0;h<=360;h+=15){st.push(`hsl(${h} ${Math.min(satMax(h),68)}% 44%) ${h/360*100}%`);}return `conic-gradient(from 0deg,${st.join(",")})`;}
 function rgb2hsl(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.min(r,g,b),l=(mx+mn)/2,d=mx-mn;if(!d)return [0,0,l];const s=d/(1-Math.abs(2*l-1));let h=mx===r?((g-b)/d)%6:mx===g?(b-r)/d+2:(r-g)/d+4;h*=60;return [h<0?h+360:h,s,l];}
-function recolorIcon(img,hex){
-  /* Перекраска 3D-значка: тело (насыщенные оранжевые пиксели) красится в выбранный цвет, тёмные детали остаются.
-     Нейтральный цвет (графит) даёт чистый серый без оттенка, а тело не темнее деталей, иначе форма сливается. */
-  if(!img)return img;const [tr,tg,tb]=hex2rgb(hex),[th,ts,tl]=rgb2hsl(tr,tg,tb),neutral=ts<.14;
-  const c=document.createElement("canvas");c.width=img.naturalWidth;c.height=img.naturalHeight;const g=c.getContext("2d");g.drawImage(img,0,0);
-  const d=g.getImageData(0,0,c.width,c.height),px=d.data;
-  for(let i=0;i<px.length;i+=4){if(!px[i+3])continue;const [h,s,l]=rgb2hsl(px[i],px[i+1],px[i+2]);
-    if(s>.3&&l>.2){const sh=l/.56,nl=Math.max(neutral?.4:.2,Math.min(.9,tl*sh+(neutral?.12:0))),ns=neutral?0:Math.min(1,s*Math.max(.35,Math.min(1.2,ts/.85))),[r,gg,b]=hsl2rgb(th,ns*100,nl*100);px[i]=r;px[i+1]=gg;px[i+2]=b;}}
+/* 3D-значки нейтральные: серое тело, тёмные детали. Цвет кладётся картой градиента по светлоте пикселя:
+   полутон тела (ICO_BODY) → цвет темы, тени темнее, блики светлее; детали темнее ICO_INK остаются тёмными
+   (в тёмной теме приподняты, чтобы не слиться с фоном). Тело в коридоре светлоты .44–.56: детали читаются и на графите, и на неоне. */
+const ICO_INK=.2,ICO_BODY=.7;   // ICO_BODY — медиана светлоты тела нейтральных рендеров (0,62–0,74)
+function icoTone(y,th,ts,tl,dark){
+  tl=Math.max(.44,Math.min(.56,tl));
+  if(y<ICO_INK)return dark?hsl2rgb(th,Math.min(ts,.25)*100,(.24+y*.8)*100):[y*255,y*255,y*255];
+  const k=Math.min(1.8,(y-ICO_INK)/(ICO_BODY-ICO_INK));
+  const nl=Math.max(.12,Math.min(.94,tl*Math.pow(k,.85)+(k>1?(k-1)*.35:0))),ns=ts*(k>1.25?Math.max(.4,1-(k-1.25)*.9):1);
+  return hsl2rgb(th,ns*100,nl*100);
+}
+/* Открытка: тот же цвет на холсте; stops — один цвет или градиент (по диагонали, как на сайте) */
+function paintIcon(img,stops){
+  if(!img)return img;const W=img.naturalWidth,H=img.naturalHeight,st=stops.map(hex2rgb);
+  const at=t=>{if(st.length<2)return st[0];const f=t*(st.length-1),i=Math.min(st.length-2,Math.floor(f)),u=f-i;return st[i].map((v,j)=>v+(st[i+1][j]-v)*u);};
+  const c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");g.drawImage(img,0,0);
+  const d=g.getImageData(0,0,W,H),px=d.data,one=st.length<2?rgb2hsl(...st[0]):null;
+  for(let i=0;i<px.length;i+=4){if(!px[i+3])continue;const q=i>>2,[th,ts,tl]=one||rgb2hsl(...at(((q%W)+Math.floor(q/W))/(W+H-2)));
+    const [r,gg,b]=icoTone((.2126*px[i]+.7152*px[i+1]+.0722*px[i+2])/255,th,ts,tl,false);px[i]=r;px[i+1]=gg;px[i+2]=b;}
   g.putImageData(d,0,0);return c;
 }
 function careText(o){
@@ -3846,7 +3858,7 @@ async function drawCard(cv,o,d,opts){
   const paint=(x0,y0,x1,y1)=>{if(stops){const g=x.createLinearGradient(x0,y0,x1,y1);stops.forEach((c,i)=>g.addColorStop(i/(stops.length-1),c));return g;}return base;};
   let img;
   if(d.logo&&d.logo.startsWith("line/")){img=await lineImg(d.logo,d.tpl==="tag"?ink:(site?(cs.getPropertyValue("--acc").trim()||"#e8552d"):base));}
-  else{img=await iconImg(d.logo);img=site?tintIcon(img,parseFloat(cs.getPropertyValue("--icon-hue"))||0):recolorIcon(img,base);}
+  else{img=await iconImg(d.logo);img=paintIcon(img,stops||[base]);}
   if(d.photo)await phReady;
   const photo=d.photo?await photoImg(photoLoad(photoKey())):null;
   /* Форма фото: круг (по умолчанию) или квадрат с немного скруглёнными углами (радиус 8 % стороны).
@@ -4356,30 +4368,43 @@ function swapGuard(fn){const h=document.documentElement;h.classList.add("swap");
   clearTimeout(swapGuard.t);swapGuard.t=setTimeout(()=>h.classList.remove("swap"),2200);}
 function themeNow(){const t=document.documentElement.getAttribute("data-theme");return t||(matchMedia("(prefers-color-scheme:dark)").matches?"dark":"light");}
 function themeUI(){const d=themeNow()==="dark";$("themeBtn").classList.toggle("sun",d);$("themeBtn").setAttribute("aria-pressed",d);const m=document.querySelector('meta[name="theme-color"]');if(m)m.content=d?"#16130f":"#f4efe4";}
-$("themeBtn").onclick=()=>{const n=themeNow()==="dark"?"light":"dark";const tb=$("themeBtn");tb.classList.remove("spin");void tb.offsetWidth;tb.classList.add("spin");setTimeout(()=>tb.classList.remove("spin"),800);swapGuard(()=>{document.documentElement.setAttribute("data-theme",n);ls.set("p3dtheme",n);themeUI();});};
+$("themeBtn").onclick=()=>{const n=themeNow()==="dark"?"light":"dark";const tb=$("themeBtn");tb.classList.remove("spin");void tb.offsetWidth;tb.classList.add("spin");setTimeout(()=>tb.classList.remove("spin"),800);swapGuard(()=>{document.documentElement.setAttribute("data-theme",n);ls.set("p3dtheme",n);themeUI();iconFilter();});};
 themeUI();
 
 
 const SCHEMES=[["terracotta","Терракот","#e8552d",0],["sage","Шалфей","#4f8561",126],["sky","Небо","#3f7fc0",196],["lavender","Лаванда","#7c64b8",244],["rose","Роза","#c7506f",326],["ochre","Охра","#b9791a",24],["mint","Мята","#2a8f83",159],["sunset","Закат","linear-gradient(135deg,#ff8a2b,#ff2d7a,#8a3dff)",317],["aurora","Аврора","linear-gradient(135deg,#00c9a7,#2f86ff,#9156ff)",196],["peach","Персик","linear-gradient(135deg,#ffa23a,#ff5a5f,#ff2f92)",350],["rainbow","Радуга","linear-gradient(135deg,#ff4d6d,#ff9f1c,#2ec27e,#2f86ff,#9156ff)",352],["iridescent","Перелив","linear-gradient(135deg,#00c9a7,#8a5cff,#ff3d8b)",244]];
 const GRADS={sunset:["#ff8a2b","#ff2d7a","#8a3dff"],aurora:["#00c9a7","#2f86ff","#9156ff"],peach:["#ffa23a","#ff5a5f","#ff2f92"],rainbow:["#ff4d6d","#ff9f1c","#2ec27e","#2f86ff","#9156ff"],iridescent:["#00c9a7","#8a5cff","#ff3d8b"]};
-function gradFilter(){
-  const id=document.documentElement.getAttribute("data-scheme"),st=GRADS[id];let svg=document.getElementById("icGradSvg");
-  if(!st){document.documentElement.removeAttribute("data-grad");if(svg)svg.remove();return;}
-  document.documentElement.setAttribute("data-grad","1");
-  const stops=st.map((c,i)=>`<stop offset='${Math.round(i/(st.length-1)*100)}%' stop-color='${c}'/>`).join("");
-  const uri="data:image/svg+xml,"+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' preserveAspectRatio='none'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>${stops}</linearGradient></defs><rect width='100' height='100' fill='url(#g)'/></svg>`);
-  const html=`<svg id="icGradSvg" width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="icGrad" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feImage href="${uri}" preserveAspectRatio="none" result="g"/><feBlend in="g" in2="SourceGraphic" mode="color" result="b"/><feComposite in="b" in2="SourceGraphic" operator="in"/></filter></svg>`;
-  if(svg)svg.remove();document.body.insertAdjacentHTML("beforeend",html);
+/* Фильтр #icTheme для 3D-значков сайта: светлота → карта градиента (таблица из icoTone).
+   Сплошная схема: таблица сразу даёт цвет. Градиентная: таблица даёт серый рельеф, оттенок кладёт градиент наложением color. */
+function iconFilter(){
+  const h=document.documentElement,calm=h.getAttribute("data-mode")==="calm",st=calm?null:GRADS[h.getAttribute("data-scheme")],dark=themeNow()==="dark";
+  if(st)h.setAttribute("data-grad","1");else h.removeAttribute("data-grad");
+  const acc=getComputedStyle(h).getPropertyValue("--acc").trim()||"#e8552d";
+  let [th,ts,tl]=rgb2hsl(...hex2rgb(acc));
+  if(st){ts=0;tl=st.reduce((a,c)=>a+rgb2hsl(...hex2rgb(c))[2],0)/st.length;}
+  const N=48,T=[[],[],[]];
+  for(let j=0;j<=N;j++)icoTone(j/N,th,ts,tl,dark).forEach((v,ch)=>T[ch].push((v/255).toFixed(3)));
+  const fn=(c,i)=>`<feFunc${c} type="table" tableValues="${T[i].join(" ")}"/>`;
+  let tail='<feComposite in="m" in2="SourceGraphic" operator="in"/>';
+  if(st){
+    const soft=st.map(c=>{const [hh,ss,ll]=rgb2hsl(...hex2rgb(c));return rgb2hex(hsl2rgb(hh,Math.min(ss,.85)*100,ll*100));});  // без кислотных пиков
+    const stops=soft.map((c,i)=>`<stop offset='${Math.round(i/(soft.length-1)*100)}%' stop-color='${c}'/>`).join("");
+    const uri="data:image/svg+xml,"+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' preserveAspectRatio='none'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>${stops}</linearGradient></defs><rect width='100' height='100' fill='url(#g)'/></svg>`);
+    tail=`<feImage href="${uri}" preserveAspectRatio="none" result="g"/><feBlend in="g" in2="m" mode="color" result="b"/><feComposite in="b" in2="SourceGraphic" operator="in"/>`;
+  }
+  const html=`<svg id="icThemeSvg" width="0" height="0" style="position:absolute" aria-hidden="true"><filter id="icTheme" x="0" y="0" width="1" height="1" color-interpolation-filters="sRGB"><feColorMatrix type="matrix" values=".2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 .2126 .7152 .0722 0 0 0 0 0 1 0"/><feComponentTransfer result="m">${fn("R",0)}${fn("G",1)}${fn("B",2)}</feComponentTransfer>${tail}</filter></svg>`;
+  const old=document.getElementById("icThemeSvg");if(old)old.remove();document.body.insertAdjacentHTML("beforeend",html);
 }
 function schemeNow(){return document.documentElement.getAttribute("data-scheme")||"terracotta";}
 function schemeUI(){const cur=schemeNow();$("schemes").innerHTML='<span>Цветовая схема</span>'+SCHEMES.map(([id,name,col])=>`<button type="button" class="sw" data-sc="${id}" style="--c:${col}" aria-label="${name}" title="${name}" aria-pressed="${id===cur}"></button>`).join("");}
-$("schemes").addEventListener("click",e=>{const b=e.target.closest(".sw");if(!b)return;const id=b.dataset.sc;swapGuard(()=>{if(id==="terracotta")document.documentElement.removeAttribute("data-scheme");else document.documentElement.setAttribute("data-scheme",id);ls.set("p3dscheme",id==="terracotta"?"":id);gradFilter();schemeUI();});});
-schemeUI();
+$("schemes").addEventListener("click",e=>{const b=e.target.closest(".sw");if(!b)return;const id=b.dataset.sc;swapGuard(()=>{if(id==="terracotta")document.documentElement.removeAttribute("data-scheme");else document.documentElement.setAttribute("data-scheme",id);ls.set("p3dscheme",id==="terracotta"?"":id);iconFilter();schemeUI();});});
+schemeUI();iconFilter();
+matchMedia("(prefers-color-scheme:dark)").addEventListener("change",()=>iconFilter());
 
 function calmUI(){requestAnimationFrame(()=>moveInd(false));}
 function curStyle(){const h=document.documentElement;return h.getAttribute("data-mode")==="calm"?"calm":h.getAttribute("data-ui")==="v1"?"v1":"now";}
 function styleUI(){const cur=curStyle(),names={now:"Как сейчас",v1:"Первая версия",calm:"Простое"};$("styleCur").textContent=names[cur];document.querySelectorAll("#styleList [data-style]").forEach(b=>{const on=b.dataset.style===cur;b.classList.toggle("on",on);b.setAttribute("aria-checked",on);});calmUI();}
-function setStyle(v){const h=document.documentElement;swapGuard(()=>{h.removeAttribute("data-ui");h.removeAttribute("data-mode");if(v==="v1")h.setAttribute("data-ui","v1");if(v==="calm")h.setAttribute("data-mode","calm");ls.set("p3dui",v==="v1"?"v1":"now");ls.set("p3dcalm",v==="calm");if(window.placeBar)window.placeBar();styleUI();});}
+function setStyle(v){const h=document.documentElement;swapGuard(()=>{h.removeAttribute("data-ui");h.removeAttribute("data-mode");if(v==="v1")h.setAttribute("data-ui","v1");if(v==="calm")h.setAttribute("data-mode","calm");ls.set("p3dui",v==="v1"?"v1":"now");ls.set("p3dcalm",v==="calm");if(window.placeBar)window.placeBar();styleUI();iconFilter();});}
 (function(){const btn=$("styleBtn"),list=$("styleList");
   const close=(focus)=>{list.hidden=true;btn.setAttribute("aria-expanded","false");if(focus)btn.focus();};
   const open=()=>{list.hidden=false;btn.setAttribute("aria-expanded","true");const on=list.querySelector(".on")||list.firstElementChild;on.focus();};

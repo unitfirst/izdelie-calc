@@ -16,7 +16,7 @@ def lin(h):
     h = h.lstrip("#")
     return tuple(((int(h[i:i + 2], 16) / 255) ** 2.2) for i in (0, 2, 4))
 
-ORANGE, DARK = "#ee5a2b", "#2b1d18"   # оранжевый и тёмный тёплый (как чернила сайта): чище, чем коричневый
+ORANGE, DARK = os.environ.get("ICON_BODY", "#ee5a2b"), "#2b1d18"   # тело (оранжевое; ICON_BODY — нейтральное под покраску) и тёмный тёплый (как чернила сайта)
 
 _jit = [0]
 def mat(hexc):
@@ -278,7 +278,7 @@ def glow(o, core="#ffcf6a", strength=1.5):
 
 def m_bulb():
     g = sph(1.0, (0, 0, 1.55), O)
-    glow(g)
+    glow(g, *(("#9a958c", 0.6) if os.environ.get("ICON_BODY") else ()))  # нейтральный рендер: свечение серое и слабее, иначе цвет темы не ложится
     cyl(0.62, 0.34, (0, 0, 0.55), D, bevel=0.05)
     cyl(0.5, 0.3, (0, 0, 0.22), D, bevel=0.05)
     cyl(0.18, 0.2, (0, 0, 0.02), D, bevel=0.03)
