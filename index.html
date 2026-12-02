@@ -1377,11 +1377,11 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
 .rndcnt{font-size:var(--t-sm);color:var(--muted);margin-left:auto}
 @media(max-width:600px){.rndcard{padding:var(--s-5);min-height:190px}.rnd-title{font-size:var(--t-2xl)}.rndact .savebtn{flex:1 1 100%;justify-content:center}.rndcnt{margin-left:0;flex-basis:100%}}
 @media(prefers-reduced-motion:reduce){.rndcard.pop{animation:none}}
-.rnd-ico{display:block;width:72px;height:72px;margin-bottom:var(--s-2);background:var(--ink);-webkit-mask:var(--ico) center/contain no-repeat;mask:var(--ico) center/contain no-repeat}
+.rnd-ico{display:block;width:72px;height:72px;margin-bottom:var(--s-2);object-fit:contain}
 .rndcard{position:relative}
 @media(max-width:600px){.rnd-ico{width:60px;height:60px}}
 /* Карточка идеи: по центру, крупнее; без кнопки «Назад» */
-.rndcard{align-items:center;text-align:center;justify-content:flex-end;min-height:300px;padding:var(--s-7) var(--s-7) var(--s-6);gap:var(--s-3)}
+.rndcard{align-items:center;text-align:center;justify-content:flex-end;min-height:540px;padding:var(--s-7) var(--s-7) var(--s-6);gap:var(--s-3)}
 .rnd-ico{width:132px;height:132px;margin:0 auto var(--s-3)}
 .rnd-tags{justify-content:center}
 .rnd-tag{font-size:var(--t-sm);padding:var(--s-2) var(--s-4)}
@@ -1392,7 +1392,7 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
 .rndact{justify-content:center}
 .rndact .savebtn{flex:1 1 320px;justify-content:center;font-size:var(--t-lg);padding-block:var(--s-5)}
 .rndcnt{margin-left:0;flex-basis:100%;text-align:center}
-@media(max-width:600px){.rndcard{min-height:280px;padding:var(--s-6) var(--s-5) var(--s-5)}.rnd-title{font-size:24px}.rnd-needs{font-size:var(--t-md)}}
+@media(max-width:600px){.rndcard{min-height:530px;padding:var(--s-6) var(--s-5) var(--s-5)}.rnd-title{font-size:24px}.rnd-needs{font-size:var(--t-md)}}
 .rnd-ico{width:112px;height:112px;margin-block:auto}   /* значок посередине между верхом карточки и началом текста; текст прижат вниз */
 .rndcard .rnd-ico+.rnd-tags{margin-top:var(--s-4)}
 @media(max-width:600px){.rnd-ico{width:88px;height:88px}}
@@ -2755,7 +2755,7 @@ function rndOpenIdea(i,opener){
   const idx=(window.IDEAS||[]).indexOf(i)+1, r=rndRisk(i);
   $("idMeta").textContent=`Идея №${idx} · ${RND_K[i[0]]} · ${RND_L[i[1]]}`;
   $("idTitle").textContent=i[2];
-  $("idBody").innerHTML=(i[4]?`<span class="rnd-ico md" style="--ico:url(icons/line/${i[4]}.svg?v=6)" aria-hidden="true"></span>`:"")+rndGuideHtml(i);
+  $("idBody").innerHTML=(i[4]?`<img class="rnd-ico md" src="icons/idea3d/${i[4]}.webp?v=1" alt="" width="120" height="120">`:"")+rndGuideHtml(i);
   $("idFoot").innerHTML=`<button class="savebtn" type="button" id="idShow">Показать в карточке</button><button class="chip" type="button" id="idRm">Убрать из моих идей</button>`;
   RND.openIdea=i; openModal("ideaModal",opener);
 }
@@ -2767,12 +2767,12 @@ function rndFilters(){
   mk($("rndLvl"),[[0,"Любая сложность"],[1,RND_L[1]],[2,RND_L[2]],[3,RND_L[3]]],RND.lvl,v=>RND.lvl=+v);
 }
 function rndCount(){const n=rndPool().length;$("rndCnt").textContent=n?`в подборке ${n} ${plural(n,["идея","идеи","идей"])}`:"по этим условиям идей нет";$("rndBtn").disabled=!n;}
-const rndHtml=i=>`${i[4]?`<span class="rnd-ico" style="--ico:url(icons/line/${i[4]}.svg?v=6)" aria-hidden="true"></span>`:""}<div class="rnd-tags"><span class="rnd-tag k-${i[0]}">${RND_K[i[0]]}</span><span class="rnd-tag l-${i[1]}">${RND_L[i[1]]}</span></div>${rndRisk(i).resp?`<div class="rnd-resp">Ответственная деталь</div>`:""}<div class="rnd-title">${esc(i[2])}</div><div class="rnd-lbl">Что потребуется</div><div class="rnd-needs">${termify(i[3])}</div>${rndRisk(i).resp?`<div class="rnd-warn">Сохрани идею и открой её в «Моих идеях»: там предупреждения и рекомендации.</div>`:""}`;
+const rndHtml=i=>`${i[4]?`<img class="rnd-ico" src="icons/idea3d/${i[4]}.webp?v=1" alt="" width="112" height="112">`:""}<div class="rnd-tags"><span class="rnd-tag k-${i[0]}">${RND_K[i[0]]}</span><span class="rnd-tag l-${i[1]}">${RND_L[i[1]]}</span></div>${rndRisk(i).resp?`<div class="rnd-resp">Ответственная деталь</div>`:""}<div class="rnd-title">${esc(i[2])}</div><div class="rnd-lbl">Что потребуется</div><div class="rnd-needs">${termify(i[3])}</div>${rndRisk(i).resp?`<div class="rnd-warn">Сохрани идею и открой её в «Моих идеях»: там предупреждения и рекомендации.</div>`:""}`;
 // Значок идеи грузим до показа карточки (не дольше 0,6 с), а значки следующих идей заранее: иначе на медленной сети он «впрыгивает».
 const icoP=new Map();
 function icoLoad(slug){
   if(!slug)return Promise.resolve(true);
-  const u=`icons/line/${slug}.svg?v=6`; let p=icoP.get(u);
+  const u=`icons/idea3d/${slug}.webp?v=1`; let p=icoP.get(u);
   if(!p){p=new Promise(r=>{const im=new Image();im.onload=()=>r(true);im.onerror=()=>{icoP.delete(u);r(false);};im.src=u;});icoP.set(u,p);}
   return p;
 }
@@ -2793,8 +2793,14 @@ function rndFit(){
   const w=c.offsetWidth; if(RND.fitW===w&&RND.fitN===window.IDEAS.length)return;
   const m=c.cloneNode(false); m.removeAttribute("id"); m.style.cssText="position:absolute;visibility:hidden;left:-9999px;top:0;min-height:0;width:"+w+"px";
   c.parentNode.appendChild(m); let mx=0;
-  window.IDEAS.forEach(i=>{m.innerHTML=rndHtml(i);mx=Math.max(mx,m.offsetHeight);});
+  window.IDEAS.forEach(i=>{m.innerHTML=rndHtml(i).replace(/<img [^>]*>/,'<span class="rnd-ico"></span>');mx=Math.max(mx,m.offsetHeight);});   // замер без картинок: иначе браузер качает все 1022 значка
   m.remove(); c.style.minHeight=Math.ceil(mx)+"px"; RND.fitW=w; RND.fitN=window.IDEAS.length;
+  try{localStorage.setItem("p3drndh",JSON.stringify([w,Math.ceil(mx)]));}catch(e){}
+}
+/* Пока идеи грузятся (ideas.js по требованию), карточка берёт высоту, посчитанную в прошлый раз на этой ширине: иначе при входе она сначала низкая и потом вырастает */
+function rndFitCached(){
+  const c=$("rndCard"); if(!c||!c.offsetWidth||RND.fitW)return;
+  try{const v=JSON.parse(localStorage.getItem("p3drndh")||"null");if(v&&v[0]===c.offsetWidth)c.style.minHeight=v[1]+"px";}catch(e){}
 }
 /* Мои идеи: список названий в localStorage этого браузера */
 RND.my=[]; try{RND.my=JSON.parse(localStorage.getItem("p3dmyideas")||"[]");if(!Array.isArray(RND.my))RND.my=[];}catch(e){RND.my=[];}
@@ -2808,7 +2814,7 @@ function rndMyRender(){
   const box=$("rndMy"); if(!box)return;
   const items=RND.my.map(t=>(window.IDEAS||[]).find(i=>i[2]===t)).filter(Boolean);
   box.hidden=!items.length; $("rndMyN").textContent=items.length?"· "+items.length:"";
-  $("rndMyList").innerHTML=items.map(i=>`<div class="rndmy-row"><button type="button" class="rndmy-open" data-t="${esc(i[2])}"><span class="rnd-ico sm" style="--ico:url(icons/line/${i[4]}.svg?v=6)" aria-hidden="true"></span><span class="rndmy-t">${esc(i[2])}</span><span class="rndmy-k">${rndRisk(i).resp?"Ответственная деталь":RND_K[i[0]]}</span></button><button type="button" class="rndmy-x" data-x="${esc(i[2])}" aria-label="Убрать из моих идей" title="Убрать">×</button></div>`).join("");
+  $("rndMyList").innerHTML=items.map(i=>`<div class="rndmy-row"><button type="button" class="rndmy-open" data-t="${esc(i[2])}"><img class="rnd-ico sm" src="icons/idea3d/${i[4]}.webp?v=1" alt="" width="36" height="36" loading="lazy"><span class="rndmy-t">${esc(i[2])}</span><span class="rndmy-k">${rndRisk(i).resp?"Ответственная деталь":RND_K[i[0]]}</span></button><button type="button" class="rndmy-x" data-x="${esc(i[2])}" aria-label="Убрать из моих идей" title="Убрать">×</button></div>`).join("");
 }
 function rndNext(){
   const pool=rndPool(); if(!pool.length)return;
@@ -2837,7 +2843,7 @@ function setGuideSeg(id,remember){
   if(id==="rnd")rndInit();
   document.querySelectorAll("#pane-guide .gseg").forEach(p=>p.hidden=p.dataset.seg!==id);
   document.querySelectorAll("#guideSeg .chip").forEach(b=>{const on=b.dataset.seg===id;b.classList.toggle("on",on);b.setAttribute("aria-selected",on);});
-  if(id==="rnd"&&window.IDEAS)rndFit();
+  if(id==="rnd"){if(window.IDEAS)rndFit();else rndFitCached();}
   if(remember){try{localStorage.setItem("p3dseg",id);}catch(e){}}
 }
 function initGuide(){
@@ -3795,7 +3801,7 @@ function rgb2hsl(r,g,b){r/=255;g/=255;b/=255;const mx=Math.max(r,g,b),mn=Math.mi
 const ICO_INK=.2,ICO_BODY=.7;   // ICO_BODY — медиана светлоты тела нейтральных рендеров (0,62–0,74)
 function icoTone(y,th,ts,tl,dark){
   tl=Math.max(.44,Math.min(.56,tl));
-  if(y<ICO_INK)return dark?hsl2rgb(th,Math.min(ts,.25)*100,(.24+y*.8)*100):[y*255,y*255,y*255];
+  if(y<ICO_INK)return dark?hsl2rgb(th,Math.min(ts,.25)*100,(.32+y*.6)*100):[y*255,y*255,y*255];   // тёмная тема: детали .32–.44, видны и на фоне, и на теле
   const k=Math.min(1.8,(y-ICO_INK)/(ICO_BODY-ICO_INK));
   const nl=Math.max(.12,Math.min(.94,tl*Math.pow(k,.85)+(k>1?(k-1)*.35:0))),ns=ts*(k>1.25?Math.max(.4,1-(k-1.25)*.9):1);
   return hsl2rgb(th,ns*100,nl*100);
@@ -4370,7 +4376,7 @@ function iconFilter(){
   const fn=(c,i)=>`<feFunc${c} type="table" tableValues="${T[i].join(" ")}"/>`;
   let tail='<feComposite in="m" in2="SourceGraphic" operator="in"/>';
   if(st){
-    const soft=st.map(c=>{const [hh,ss,ll]=rgb2hsl(...hex2rgb(c));return rgb2hex(hsl2rgb(hh,Math.min(ss,.85)*100,ll*100));});  // без кислотных пиков
+    const soft=st.map(c=>{const [hh,ss,ll]=rgb2hsl(...hex2rgb(c));return rgb2hex(hsl2rgb(hh,Math.min(ss,.7)*100,ll*100));});  // без кислотных пиков
     const stops=soft.map((c,i)=>`<stop offset='${Math.round(i/(soft.length-1)*100)}%' stop-color='${c}'/>`).join("");
     const uri="data:image/svg+xml,"+encodeURIComponent(`<svg xmlns='http://www.w3.org/2000/svg' width='100' height='100' preserveAspectRatio='none'><defs><linearGradient id='g' x1='0' y1='0' x2='1' y2='1'>${stops}</linearGradient></defs><rect width='100' height='100' fill='url(#g)'/></svg>`);
     tail=`<feImage href="${uri}" preserveAspectRatio="none" result="g"/><feBlend in="g" in2="m" mode="color" result="b"/><feComposite in="b" in2="SourceGraphic" operator="in"/>`;

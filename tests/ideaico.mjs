@@ -13,7 +13,7 @@ const errs=[];
 {const c=await b.newContext({viewport:{width:390,height:844}}); const p=await c.newPage(); p.on("pageerror",e=>errs.push(String(e).slice(0,200)));
  await p.goto("http://localhost:8149/index.html"); await p.waitForTimeout(1500);
  await p.click('[data-tab="guide"]'); await p.waitForTimeout(600); await p.evaluate(()=>{const b=[...document.querySelectorAll('[data-seg="rnd"]')].find(x=>x.tagName==="BUTTON");b&&b.click();}); await p.waitForTimeout(1500);
- await p.evaluate(()=>{window._ch=[];new MutationObserver(()=>{const e=document.querySelector("#rndCard .rnd-ico");if(e)window._ch.push({t:performance.now(),u:getComputedStyle(e).getPropertyValue("--ico").match(/url\(\"?([^)"]+)/)[1]});}).observe(document.getElementById("rndCard"),{childList:true});});
+ await p.evaluate(()=>{window._ch=[];new MutationObserver(()=>{const e=document.querySelector("#rndCard .rnd-ico");if(e)window._ch.push({t:performance.now(),u:e.getAttribute("src")});}).observe(document.getElementById("rndCard"),{childList:true});});
  for(let k=0;k<6;k++){await p.click("#rndBtn");await p.waitForTimeout(k<2?1200:900);}
  const res=await p.evaluate(()=>window._ch.map(c=>{const e=performance.getEntriesByType("resource").filter(x=>x.name.includes(c.u.split("?")[0]));const done=e.some(x=>x.responseEnd&&x.responseEnd<=c.t+1);return {u:c.u.split("/").pop(),done,ahead:e.length?Math.round(c.t-e[0].responseEnd):null};}));
  ok("идеи: значок загружен к показу карточки (6 нажатий)", res.length>=6&&res.every(r=>r.done), JSON.stringify(res));
