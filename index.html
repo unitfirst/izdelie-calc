@@ -3047,8 +3047,9 @@ const SET_KEYS=["myPrinters","prn","power","printerPrice","lifeHours","maint","b
 let setStamp=ls.get("p3dsetst",""), setQ=ls.get("p3dsetq",false), setSig=null, setCapable=null, setErr=false;
 const setPick=()=>{const o={};SET_KEYS.forEach(k=>{if(k in state&&state[k]!==undefined)o[k]=state[k];});return o;};
 const setMeta=()=>{ls.set("p3dsetst",setStamp);ls.set("p3dsetq",setQ);};
+const setOk=()=>typeof syncUrl!=="undefined"&&!!syncUrl&&ls.get("p3dsetok","")===syncUrl;   // настройки из этой таблицы уже получены
 /* вызывается после каждого расчёта: изменились настройки, значит помечаем и отправляем */
-function settingsWatch(){const sig=JSON.stringify(setPick());if(setSig===null){setSig=sig;return;}if(sig===setSig)return;setSig=sig;setStamp=new Date().toISOString();setQ=true;setMeta();if(typeof syncUrl!=="undefined"&&syncUrl&&typeof syncSoon==="function")syncSoon();}
+function settingsWatch(){const sig=JSON.stringify(setPick());if(setSig===null){setSig=sig;return;}if(sig===setSig)return;setSig=sig;if(!setOk())return;setStamp=new Date().toISOString();setQ=true;setMeta();if(typeof syncUrl!=="undefined"&&syncUrl&&typeof syncSoon==="function")syncSoon();}
 /* Фото заказов в Drive: очередь отправки, отметки времени, признак, что скрипт в Таблице умеет фото */
 let phQ=new Set(ls.get("p3dphq",[])), phStamps=ls.get("p3dphst",{}), phCapable=null;
 const phSaveMeta=()=>{ls.set("p3dphq",[...phQ]);ls.set("p3dphst",phStamps);};
@@ -3138,6 +3139,19 @@ async function syncSettings(){
   const j=await api(null,"&set=1");
   if(!j.settings){setCapable=false;return;}
   setCapable=true; const r=j.doc; let applied=false;
+  if(!setOk()){
+    if(r&&r.json){
+      try{Object.assign(state,JSON.parse(r.json));setSig=JSON.stringify(setPick());setStamp=r.updated;setQ=false;applied=true;ls.set("p3dsetok",syncUrl);}catch(e){}
+    }else{
+      setStamp=new Date().toISOString();setSig=JSON.stringify(setPick());
+      const k=await api({settings:{updated:setStamp,json:JSON.stringify(setPick()),first:true}});
+      if(!k.settings)setCapable=false;
+      else if(!k.kept){setQ=false;ls.set("p3dsetok",syncUrl);}   // kept: другое устройство успело раньше, его настройки придут в следующий раз
+    }
+    setMeta();
+    if(applied){localStorage.setItem("p3dcalc",JSON.stringify(state));load();calc();}
+    return;
+  }
   if(r&&r.json&&(!setQ||r.updated>setStamp)&&r.updated>setStamp){
     try{Object.assign(state,JSON.parse(r.json));setSig=JSON.stringify(setPick());setStamp=r.updated;setQ=false;applied=true;}catch(e){}
   }
@@ -3178,7 +3192,7 @@ function initSync(){
   $("syncOutBtn").onclick=()=>{
     const n=queue.size;
     if(!confirm(n?`Есть заказы, которые ещё не ушли в таблицу: ${n}. Выход удалит их с этого устройства. Выйти?`:"Выйти на этом устройстве? Ключ, имя и копия заказов будут стёрты, в таблице всё останется."))return;
-    ["p3dkey","p3dsync","p3duser","p3dorders","p3dqueue","p3dtomb","p3dlast","p3dcalc"].forEach(k=>{try{localStorage.removeItem(k);}catch(e){}});
+    ["p3dkey","p3dsync","p3duser","p3dorders","p3dqueue","p3dtomb","p3dlast","p3dcalc","p3dsetok","p3dsetst","p3dsetq"].forEach(k=>{try{localStorage.removeItem(k);}catch(e){}});
     location.hash=""; location.reload();
   };
   $("syncCopyBtn").onclick=async()=>{

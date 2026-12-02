@@ -188,7 +188,7 @@ function doPost(e) {
       var st = body.settings, js = String(st.json || ''), upd = String(st.updated || '');
       if (!js || js.length > SETTINGS_MAX) return out_({ ok: false, error: 'bad_settings' });
       var ssh = settingsSheet_(), cur = settingsRead_();
-      if (cur && cur.updated > upd) return out_({ ok: true, settings: true, kept: true });
+      if (cur && (st.first || cur.updated > upd)) return out_({ ok: true, settings: true, kept: true });
       var row = ['main', upd, user.name, js];
       if (cur) ssh.getRange(2, 1, 1, 4).setValues([row]); else ssh.appendRow(row);
       return out_({ ok: true, settings: true });
