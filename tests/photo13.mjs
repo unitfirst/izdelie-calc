@@ -21,7 +21,7 @@ async function mock(c){await c.route("https://script.google.com/**",async r=>{co
   if(q.all)return r.fulfill(json({ok:true,all:true,full:true,now:new Date().toISOString(),user:"Люда",orders:[],settings:{updated:"2026-12-01T10:00:00.000Z",json:"{}"},photos:[]}));
   return r.fulfill(json({ok:true}));});}
 
-const info=p=>p.evaluate(async()=>{const id=String(omId),bl=photoBlob(id),i=await photoImg(photoLoad(id));return {engine:phEngine,kb:Math.round(bl.size/1024),w:i.naturalWidth,h:i.naturalHeight,thumb:!!photoThumb(id)};});
+const info=p=>p.evaluate(async()=>{const id=String(omId),bl=photoBlob(id),i=await photoImg(photoLoad(id));const ti=await photoImg(photoThumb(id));return {engine:phEngine,kb:Math.round(bl.size/1024),w:i.naturalWidth,h:i.naturalHeight,thumb:!!ti&&Math.abs(ti.naturalWidth/ti.naturalHeight-i.naturalWidth/i.naturalHeight)<0.02&&Math.min(ti.naturalWidth,ti.naturalHeight)===Math.min(120,i.naturalWidth,i.naturalHeight),tw:ti&&ti.naturalWidth,th:ti&&ti.naturalHeight};});
 
 // 1. Загрузка разных фото через окно заказа
 const c=await b.newContext({viewport:{width:390,height:844}}); const p=await c.newPage(); p.on("pageerror",e=>errs.push(String(e).slice(0,200)));

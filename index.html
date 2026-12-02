@@ -3721,7 +3721,8 @@ function photoWrite(id,data,thumb){
 /* Локальное изменение: помечаем отметкой времени и ставим в очередь отправки в Drive */
 function photoSave(id,data,thumb){const ok=photoWrite(id,data,thumb);if(ok&&String(id)!=="draft"&&!String(id).startsWith("demo-")){phStamps[id]=new Date().toISOString();phQ.add(String(id));phSaveMeta();if(typeof syncSoon==="function"&&typeof syncUrl!=="undefined"&&syncUrl)syncSoon();}return ok;}
 const photoThumb=id=>{try{return (JSON.parse(localStorage.getItem(THUMB_KEY)||"{}"))[id]||null;}catch(e){return null;}};
-async function photoMakeThumb(src){const i=await photoImg(src);if(!i)return null;const S=120,s=Math.min(i.naturalWidth,i.naturalHeight),c=document.createElement("canvas");c.width=c.height=S;const g=c.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(i,(i.naturalWidth-s)/2,(i.naturalHeight-s)/2,s,s,0,0,S,S);return c.toDataURL("image/jpeg",.75);}
+/* Миниатюра: всё фото пропорционально, короткая сторона 120 px (4:3 → 160×120), без обрезки */
+async function photoMakeThumb(src){const i=await photoImg(src);if(!i)return null;const w=i.naturalWidth,h=i.naturalHeight,k=Math.min(1,120/Math.min(w,h)),c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);const g=c.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(i,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.75);}
 /* Загрузить файл как фото заказа (id заказа или "draft"); true, если сохранилось */
 async function photoSetFromFile(id,file){const blob=await photoFromFile(file),u=URL.createObjectURL(blob),th=await photoMakeThumb(u);URL.revokeObjectURL(u);const ok=photoSave(id,blob,th);if(!ok)toast("Не хватило места для фото на этом устройстве");return ok;}
 function photoMove(from,to){const b=photoBlob(from);if(!b)return;photoSave(to,b,photoThumb(from));photoSave(from,null);}
@@ -3735,7 +3736,7 @@ const photoImg=src=>new Promise(res=>{if(!src)return res(null);const i=new Image
    4) MozJPEG (photo-worker.js) с качеством 80, пока файл больше PHOTO_MAX (600 КБ) — 75, 70, 65, 60;
       при равном SSIM файл на 17–43 % меньше встроенного JPEG (замер 02.12: 12 Мп → 1920×1440, q80 ≈ 450 КБ, SSIM 0.98);
       разрешение при этом не снижается. Если WASM не загрузился — встроенный JPEG браузера с теми же шагами;
-   5) миниатюра 120 px — центральный квадрат, качество 0.75 (около 3–5 КБ, для списка заказов). */
+   5) миниатюра для списка: всё фото пропорционально, короткая сторона 120 px, качество 0.75 (5–8 КБ). */
 const PHOTO_MAX=600000, PHOTO_L=1920, PHOTO_S=1080, PHOTO_QS=[80,75,70,65,60];
 function photoSize(w,h){const k=Math.min(1,Math.max(PHOTO_L/Math.max(w,h),PHOTO_S/Math.min(w,h)));return [Math.round(w*k),Math.round(h*k)];}
 function photoCanvas(src,W,H){
