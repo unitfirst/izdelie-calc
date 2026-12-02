@@ -384,8 +384,13 @@ button[aria-busy="true"]{cursor:progress;animation:blink 1s ease-in-out infinite
 .gsgrp{display:flex;flex-direction:column;gap:var(--s-2);min-width:0}
 .gsglbl{font-size:var(--t-xs);color:var(--muted);padding-left:var(--s-1)}
 .gsbtns{display:flex;flex-wrap:wrap;gap:var(--s-2)}
-/* группы читаются сверху вниз по колонкам: слева 3D-печать, справа модели, идеи, вязание */
-@media(min-width:601px){.segg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:repeat(4,auto);grid-auto-flow:column;gap:var(--s-5) var(--s-8)}}
+/* навигация «Полезного» строками: название группы слева, её кнопки справа; вязание отделено линией от 3D-печати */
+@media(min-width:601px){
+.segg{display:grid;grid-template-columns:max-content minmax(0,1fr);align-items:center;gap:var(--s-3) 0}
+.segg .gsgrp{display:contents}
+.segg .gsglbl{padding:0 var(--s-6) 0 0;font-size:var(--t-sm)}
+.segg .gssep>.gsglbl,.segg .gssep>.gsbtns{border-top:1px solid var(--bd);padding-top:var(--s-4);margin-top:var(--s-2);align-self:stretch;display:flex;align-items:center}
+}
 @media(max-width:600px){.segg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:var(--s-6);margin:0 calc(-1 * var(--s-4)) var(--s-5);padding:0 var(--s-4) var(--s-2)}.segg::-webkit-scrollbar{display:none}.gsbtns{flex-wrap:nowrap}.gsgrp{flex:none}.segg .chip{flex:none}}
 .tgs{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-2)}
 .tgs .tg{margin:0}
@@ -735,7 +740,7 @@ html:not([data-mode="calm"]) .rcard .cloud.fc{background:rgb(255 255 255 / .04);
 @media print{.rcard{-webkit-mask:none;mask:none}}
 
 /* Открытка: фото и кольцо цвета */
-.cdphoto{display:flex;align-items:center;gap:var(--s-4);flex-wrap:wrap}
+.cdphoto{display:flex;align-items:center;gap:var(--s-4);flex-wrap:wrap;margin-top:var(--s-4)}
 .cdph-prev{width:84px;height:84px;border-radius:50%;border:2px solid var(--accent);padding:3px;display:grid;place-items:center;background:var(--tint);flex:none;overflow:hidden}
 .cdph-prev img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
 .cdph-prev.sq{border-radius:var(--r-md)}.cdph-prev.sq img{border-radius:calc(var(--r-md) - 3px)}
@@ -1828,7 +1833,7 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
     <div class="gsgrp"><span class="gsglbl">Электрика</span><div class="gsbtns"><button type="button" class="chip" data-seg="epw" role="tab">Питание</button><button type="button" class="chip" data-seg="eled" role="tab">Свет</button><button type="button" class="chip" data-seg="ectl" role="tab">Платы и моторы</button><button type="button" class="chip" data-seg="ebox" role="tab">Корпус и сборка</button></div></div>
     <div class="gsgrp"><span class="gsglbl">Модели</span><div class="gsbtns"><button type="button" class="chip" data-seg="mod" role="tab">Модели и лицензии</button><button type="button" class="chip" data-seg="cad" role="tab">Моделирование и ИИ</button></div></div>
     <div class="gsgrp"><span class="gsglbl">Идеи</span><div class="gsbtns"><button type="button" class="chip" data-seg="rnd" role="tab">Что напечатать</button><button type="button" class="chip" data-seg="terms" role="tab">Термины</button></div></div>
-    <div class="gsgrp"><span class="gsglbl">Вязание</span><div class="gsbtns"><button type="button" class="chip" data-seg="kny" role="tab">Пряжа</button><button type="button" class="chip" data-seg="knt" role="tab">Крючки и приёмы</button><button type="button" class="chip" data-seg="knc" role="tab">Расход и время</button><button type="button" class="chip" data-seg="knq" role="tab">Брак и уход</button><button type="button" class="chip" data-seg="knp" role="tab">Схемы</button></div></div>
+    <div class="gsgrp gssep"><span class="gsglbl">Вязание</span><div class="gsbtns"><button type="button" class="chip" data-seg="kny" role="tab">Пряжа</button><button type="button" class="chip" data-seg="knt" role="tab">Крючки и приёмы</button><button type="button" class="chip" data-seg="knc" role="tab">Расход и время</button><button type="button" class="chip" data-seg="knq" role="tab">Брак и уход</button><button type="button" class="chip" data-seg="knp" role="tab">Схемы</button></div></div>
   </div>
   <section class="panel gseg" data-seg="rnd">
     <h2><span class="n"><img src="icons/bulb.png?v=9" alt="" width="44" height="44"></span>Что напечатать: идея для старта</h2>
