@@ -1381,7 +1381,7 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
 .rndcard{position:relative}
 @media(max-width:600px){.rnd-ico{width:60px;height:60px}}
 /* Карточка идеи: по центру, крупнее; без кнопки «Назад» */
-.rndcard{align-items:center;text-align:center;justify-content:space-around;min-height:540px;padding:var(--s-8) var(--s-7);gap:var(--s-3)}
+.rndcard{align-items:center;text-align:center;justify-content:flex-start;min-height:540px;padding:var(--s-8) var(--s-7) 0;gap:0}
 .rnd-ico{width:132px;height:132px;margin:0 auto var(--s-3)}
 .rnd-tags{justify-content:center}
 .rnd-tag{font-size:var(--t-sm);padding:var(--s-2) var(--s-4)}
@@ -1392,14 +1392,16 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
 .rndact{justify-content:center}
 .rndact .savebtn{flex:1 1 320px;justify-content:center;font-size:var(--t-lg);padding-block:var(--s-5)}
 .rndcnt{margin-left:0;flex-basis:100%;text-align:center}
-@media(max-width:600px){.rndcard{min-height:530px;padding:var(--s-8) var(--s-5) var(--s-7)}.rnd-title{font-size:24px}.rnd-needs{font-size:var(--t-md)}}
-.rnd-ico{width:112px;height:112px;margin:0}   /* значок и текст — два блока карточки, свободное место space-around: сверху и снизу доля, между ними две */
-.rnd-body{display:flex;flex-direction:column;align-items:center;gap:var(--s-3);margin-top:var(--s-6);width:100%}
-/* ритм карточки: значок отделён от текста (не меньше 24+12), метки и «Ответственная деталь» вместе, заголовок отдельно, «Что потребуется» с составом вместе */
+@media(max-width:600px){.rndcard{min-height:530px;padding:var(--s-8) var(--s-5) 0}.rnd-title{font-size:24px}.rnd-needs{font-size:var(--t-md)}}
+/* карточка из двух блоков: сверху значок (блок тянется на всю свободную высоту, значок по центру), снизу текст по содержимому с отступами */
+.rnd-vis{flex:1 1 auto;align-self:stretch;display:flex;align-items:center;justify-content:center;min-height:0}
+.rnd-ico{width:160px;height:160px;margin:0}
+.rnd-body{flex:none;display:flex;flex-direction:column;align-items:center;gap:var(--s-3);width:100%;padding:var(--s-6) 0 var(--s-8)}
+/* ритм текста карточки: метки и «Ответственная деталь» вместе, заголовок отдельно, «Что потребуется» с составом вместе */
 .rndcard .rnd-resp{margin-top:calc(var(--s-1) - var(--s-3))}
 .rndcard .rnd-title{margin-top:var(--s-2)}
 .rndcard .rnd-lbl+.rnd-needs{margin-top:calc(var(--s-1) - var(--s-3))}
-@media(max-width:600px){.rnd-ico{width:88px;height:88px}}
+@media(max-width:600px){.rnd-ico{width:128px;height:128px}.rnd-body{padding:var(--s-5) 0 var(--s-7)}}
 /* Счётчик и номер идеи — в углах карточки */
 .rndwrap{position:relative}
 .rndn,.rndcnt{position:absolute;top:var(--s-4);z-index:1;font-size:var(--t-sm);color:var(--muted);font-variant-numeric:tabular-nums;margin:0;flex-basis:auto}
@@ -2770,7 +2772,7 @@ function rndFilters(){
   mk($("rndLvl"),[[0,"Любая сложность"],[1,RND_L[1]],[2,RND_L[2]],[3,RND_L[3]]],RND.lvl,v=>RND.lvl=+v);
 }
 function rndCount(){const n=rndPool().length;$("rndCnt").textContent=n?`в подборке ${n} ${plural(n,["идея","идеи","идей"])}`:"по этим условиям идей нет";$("rndBtn").disabled=!n;}
-const rndHtml=i=>`${i[4]?`<img class="rnd-ico" src="icons/idea3d/${i[4]}.webp?v=1" alt="" width="112" height="112">`:""}<div class="rnd-body"><div class="rnd-tags"><span class="rnd-tag k-${i[0]}">${RND_K[i[0]]}</span><span class="rnd-tag l-${i[1]}">${RND_L[i[1]]}</span></div>${rndRisk(i).resp?`<div class="rnd-resp">Ответственная деталь</div>`:""}<div class="rnd-title">${esc(i[2])}</div><div class="rnd-lbl">Что потребуется</div><div class="rnd-needs">${termify(i[3])}</div></div>`;
+const rndHtml=i=>`<div class="rnd-vis">${i[4]?`<img class="rnd-ico" src="icons/idea3d/${i[4]}.webp?v=1" alt="" width="160" height="160">`:""}</div><div class="rnd-body"><div class="rnd-tags"><span class="rnd-tag k-${i[0]}">${RND_K[i[0]]}</span><span class="rnd-tag l-${i[1]}">${RND_L[i[1]]}</span></div>${rndRisk(i).resp?`<div class="rnd-resp">Ответственная деталь</div>`:""}<div class="rnd-title">${esc(i[2])}</div><div class="rnd-lbl">Что потребуется</div><div class="rnd-needs">${termify(i[3])}</div></div>`;
 // Значок идеи грузим до показа карточки (не дольше 0,6 с), а значки следующих идей заранее: иначе на медленной сети он «впрыгивает».
 const icoP=new Map();
 function icoLoad(slug){
