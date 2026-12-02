@@ -162,13 +162,17 @@ RULES = [
 ]
 
 
+# идеи со своей ручной моделью всегда берут её
+HAND = set(re.findall(r'@model\("(idea-\d+)"\)', open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "make_ideas_hand.py"), encoding="utf-8").read()))
+
+
 def main(ideas_js):
     src = open(ideas_js, encoding="utf-8").read()
     ideas = json.loads(src[src.index("["):src.rindex("]") + 1])
     out, miss = {}, []
     for it in ideas:
         slug, en = it[4], it[5].lower()
-        tgt = next((t for pat, t in RULES if re.search(pat, en)), None)
+        tgt = slug if slug in HAND else next((t for pat, t in RULES if re.search(pat, en)), None)
         if tgt is None: miss.append(f"{slug} {en}"); tgt = "a-box"
         out[slug] = tgt
     here = os.path.dirname(os.path.abspath(__file__))

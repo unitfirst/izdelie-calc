@@ -2761,7 +2761,7 @@ function rndOpenIdea(i,opener){
   const idx=(window.IDEAS||[]).indexOf(i)+1, r=rndRisk(i);
   $("idMeta").textContent=`Идея №${idx} · ${RND_K[i[0]]} · ${RND_L[i[1]]}`;
   $("idTitle").textContent=i[2];
-  $("idBody").innerHTML=(i[4]?`<img class="rnd-ico md" src="icons/idea3d/${i[4]}.webp?v=2" alt="" width="120" height="120">`:"")+rndGuideHtml(i);
+  $("idBody").innerHTML=(i[4]?`<img class="rnd-ico md" src="icons/idea3d/${i[4]}.webp?v=3" alt="" width="120" height="120">`:"")+rndGuideHtml(i);
   $("idFoot").innerHTML=`<button class="savebtn" type="button" id="idShow">Показать в карточке</button><button class="chip" type="button" id="idRm">Убрать из моих идей</button>`;
   RND.openIdea=i; openModal("ideaModal",opener);
 }
@@ -2773,12 +2773,12 @@ function rndFilters(){
   mk($("rndLvl"),[[0,"Любая сложность"],[1,RND_L[1]],[2,RND_L[2]],[3,RND_L[3]]],RND.lvl,v=>RND.lvl=+v);
 }
 function rndCount(){const n=rndPool().length;$("rndCnt").textContent=n?`в подборке ${n} ${plural(n,["идея","идеи","идей"])}`:"по этим условиям идей нет";$("rndBtn").disabled=!n;}
-const rndHtml=i=>`<div class="rnd-vis">${i[4]?`<img class="rnd-ico" src="icons/idea3d/${i[4]}.webp?v=2" alt="" width="160" height="160">`:""}</div><div class="rnd-body"><div class="rnd-tags"><span class="rnd-tag k-${i[0]}">${RND_K[i[0]]}</span><span class="rnd-tag l-${i[1]}">${RND_L[i[1]]}</span></div>${rndRisk(i).resp?`<div class="rnd-resp">Ответственная деталь</div>`:""}<div class="rnd-title">${esc(i[2])}</div><div class="rnd-lbl">Что потребуется</div><div class="rnd-needs">${termify(i[3])}</div></div>`;
+const rndHtml=i=>`<div class="rnd-vis">${i[4]?`<img class="rnd-ico" src="icons/idea3d/${i[4]}.webp?v=3" alt="" width="160" height="160">`:""}</div><div class="rnd-body"><div class="rnd-tags"><span class="rnd-tag k-${i[0]}">${RND_K[i[0]]}</span><span class="rnd-tag l-${i[1]}">${RND_L[i[1]]}</span></div>${rndRisk(i).resp?`<div class="rnd-resp">Ответственная деталь</div>`:""}<div class="rnd-title">${esc(i[2])}</div><div class="rnd-lbl">Что потребуется</div><div class="rnd-needs">${termify(i[3])}</div></div>`;
 // Значок идеи грузим до показа карточки (не дольше 0,6 с), а значки следующих идей заранее: иначе на медленной сети он «впрыгивает».
 const icoP=new Map();
 function icoLoad(slug){
   if(!slug)return Promise.resolve(true);
-  const u=`icons/idea3d/${slug}.webp?v=2`; let p=icoP.get(u);
+  const u=`icons/idea3d/${slug}.webp?v=3`; let p=icoP.get(u);
   if(!p){p=new Promise(r=>{const im=new Image();im.onload=()=>r(true);im.onerror=()=>{icoP.delete(u);r(false);};im.src=u;});icoP.set(u,p);}
   return p;
 }
@@ -2820,7 +2820,7 @@ function rndMyRender(){
   const box=$("rndMy"); if(!box)return;
   const items=RND.my.map(t=>(window.IDEAS||[]).find(i=>i[2]===t)).filter(Boolean);
   box.hidden=!items.length; $("rndMyN").textContent=items.length?"· "+items.length:"";
-  $("rndMyList").innerHTML=items.map(i=>`<div class="rndmy-row"><button type="button" class="rndmy-open" data-t="${esc(i[2])}"><img class="rnd-ico sm" src="icons/idea3d/${i[4]}.webp?v=2" alt="" width="36" height="36" loading="lazy"><span class="rndmy-t">${esc(i[2])}</span><span class="rndmy-k">${rndRisk(i).resp?"Ответственная деталь":RND_K[i[0]]}</span></button><button type="button" class="rndmy-x" data-x="${esc(i[2])}" aria-label="Убрать из моих идей" title="Убрать">×</button></div>`).join("");
+  $("rndMyList").innerHTML=items.map(i=>`<div class="rndmy-row"><button type="button" class="rndmy-open" data-t="${esc(i[2])}"><img class="rnd-ico sm" src="icons/idea3d/${i[4]}.webp?v=3" alt="" width="36" height="36" loading="lazy"><span class="rndmy-t">${esc(i[2])}</span><span class="rndmy-k">${rndRisk(i).resp?"Ответственная деталь":RND_K[i[0]]}</span></button><button type="button" class="rndmy-x" data-x="${esc(i[2])}" aria-label="Убрать из моих идей" title="Убрать">×</button></div>`).join("");
 }
 function rndNext(){
   const pool=rndPool(); if(!pool.length)return;
