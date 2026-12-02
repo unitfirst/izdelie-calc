@@ -384,18 +384,8 @@ button[aria-busy="true"]{cursor:progress;animation:blink 1s ease-in-out infinite
 .gsgrp{display:flex;flex-direction:column;gap:var(--s-2);min-width:0}
 .gsglbl{font-size:var(--t-xs);color:var(--muted);padding-left:var(--s-1)}
 .gsbtns{display:flex;flex-wrap:wrap;gap:var(--s-2)}
-/* навигация «Полезного»: на десктопе 4 колонки (3D-печать / Электрика / Вязание / Идеи), подгруппы внутри колонки;
-   на мобайле колонки растворяются в горизонтальную ленту групп */
-.gscolh{display:none}
-@media(max-width:600px){.gscol{display:contents}}
-@media(min-width:601px){
-.segg{display:grid;grid-template-columns:minmax(0,1.5fr) repeat(3,minmax(0,1fr));gap:var(--s-5) var(--s-7);align-items:start}
-.gscol{display:flex;flex-direction:column;gap:var(--s-4);min-width:0;padding-left:var(--s-5);border-left:1px solid var(--bd)}
-.gscol:first-child{padding-left:0;border-left:0}
-.gscolh{display:block;font-size:var(--t-sm);color:var(--ink)}
-.gscol.solo .gsglbl,.gsgrp.nolbl .gsglbl{display:none}
-}
-@media(min-width:601px) and (max-width:860px){.segg{grid-template-columns:repeat(2,minmax(0,1fr))}.gscol:nth-child(3){padding-left:0;border-left:0}}
+@media(min-width:601px){.segg{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:var(--s-5) var(--s-8)}}
+@media(min-width:601px) and (max-width:820px){.segg{grid-template-columns:repeat(2,minmax(0,1fr))}}  /* без вылета вбок на узких */
 @media(max-width:600px){.segg{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;gap:var(--s-6);margin:0 calc(-1 * var(--s-4)) var(--s-5);padding:0 var(--s-4) var(--s-2)}.segg::-webkit-scrollbar{display:none}.gsbtns{flex-wrap:nowrap}.gsgrp{flex:none}.segg .chip{flex:none}}
 .tgs{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-2)}
 .tgs .tg{margin:0}
@@ -1832,21 +1822,13 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
 </div>
 <div id="pane-guide" hidden>
   <div class="segg" id="guideSeg" role="tablist">
-    <div class="gscol"><span class="gscolh">3D-печать</span>
-      <div class="gsgrp"><span class="gsglbl">Пластик</span><div class="gsbtns"><button type="button" class="chip on" data-seg="mat" role="tab">Материалы</button><button type="button" class="chip" data-seg="add" role="tab">Добавки</button><button type="button" class="chip" data-seg="dry" role="tab">Сушка</button></div></div>
-      <div class="gsgrp"><span class="gsglbl">Печать</span><div class="gsbtns"><button type="button" class="chip" data-seg="set" role="tab">Настройки</button><button type="button" class="chip" data-seg="first" role="tab">Первая печать</button><button type="button" class="chip" data-seg="wt" role="tab">Вес и заполнение</button><button type="button" class="chip" data-seg="pre" role="tab">Как избежать брака</button><button type="button" class="chip" data-seg="prob" role="tab">Проблемы</button></div></div>
-      <div class="gsgrp"><span class="gsglbl">Принтер</span><div class="gsbtns"><button type="button" class="chip" data-seg="prn" role="tab">Принтеры</button><button type="button" class="chip" data-seg="serv" role="tab">Обслуживание</button></div></div>
-    </div>
-    <div class="gscol solo"><span class="gscolh">Электрика</span>
-      <div class="gsgrp"><span class="gsglbl">Электрика</span><div class="gsbtns"><button type="button" class="chip" data-seg="epw" role="tab">Питание</button><button type="button" class="chip" data-seg="eled" role="tab">Свет</button><button type="button" class="chip" data-seg="ectl" role="tab">Платы и моторы</button><button type="button" class="chip" data-seg="ebox" role="tab">Корпус и сборка</button></div></div>
-    </div>
-    <div class="gscol solo"><span class="gscolh">Вязание</span>
-      <div class="gsgrp"><span class="gsglbl">Вязание</span><div class="gsbtns"><button type="button" class="chip" data-seg="kny" role="tab">Пряжа</button><button type="button" class="chip" data-seg="knt" role="tab">Крючки и приёмы</button><button type="button" class="chip" data-seg="knc" role="tab">Расход и время</button><button type="button" class="chip" data-seg="knq" role="tab">Брак и уход</button><button type="button" class="chip" data-seg="knp" role="tab">Схемы</button></div></div>
-    </div>
-    <div class="gscol"><span class="gscolh">Идеи</span>
-      <div class="gsgrp nolbl"><span class="gsglbl">Идеи</span><div class="gsbtns"><button type="button" class="chip" data-seg="rnd" role="tab">Что напечатать</button><button type="button" class="chip" data-seg="terms" role="tab">Термины</button></div></div>
-      <div class="gsgrp"><span class="gsglbl">Модели</span><div class="gsbtns"><button type="button" class="chip" data-seg="mod" role="tab">Модели и лицензии</button><button type="button" class="chip" data-seg="cad" role="tab">Моделирование и ИИ</button></div></div>
-    </div>
+    <div class="gsgrp"><span class="gsglbl">Пластик</span><div class="gsbtns"><button type="button" class="chip on" data-seg="mat" role="tab">Материалы</button><button type="button" class="chip" data-seg="add" role="tab">Добавки</button><button type="button" class="chip" data-seg="dry" role="tab">Сушка</button></div></div>
+    <div class="gsgrp"><span class="gsglbl">Печать</span><div class="gsbtns"><button type="button" class="chip" data-seg="set" role="tab">Настройки</button><button type="button" class="chip" data-seg="first" role="tab">Первая печать</button><button type="button" class="chip" data-seg="wt" role="tab">Вес и заполнение</button><button type="button" class="chip" data-seg="pre" role="tab">Как избежать брака</button><button type="button" class="chip" data-seg="prob" role="tab">Проблемы</button></div></div>
+    <div class="gsgrp"><span class="gsglbl">Принтер</span><div class="gsbtns"><button type="button" class="chip" data-seg="prn" role="tab">Принтеры</button><button type="button" class="chip" data-seg="serv" role="tab">Обслуживание</button></div></div>
+    <div class="gsgrp"><span class="gsglbl">Электрика</span><div class="gsbtns"><button type="button" class="chip" data-seg="epw" role="tab">Питание</button><button type="button" class="chip" data-seg="eled" role="tab">Свет</button><button type="button" class="chip" data-seg="ectl" role="tab">Платы и моторы</button><button type="button" class="chip" data-seg="ebox" role="tab">Корпус и сборка</button></div></div>
+    <div class="gsgrp"><span class="gsglbl">Вязание</span><div class="gsbtns"><button type="button" class="chip" data-seg="kny" role="tab">Пряжа</button><button type="button" class="chip" data-seg="knt" role="tab">Крючки и приёмы</button><button type="button" class="chip" data-seg="knc" role="tab">Расход и время</button><button type="button" class="chip" data-seg="knq" role="tab">Брак и уход</button><button type="button" class="chip" data-seg="knp" role="tab">Схемы</button></div></div>
+    <div class="gsgrp"><span class="gsglbl">Идеи</span><div class="gsbtns"><button type="button" class="chip" data-seg="rnd" role="tab">Что напечатать</button><button type="button" class="chip" data-seg="terms" role="tab">Термины</button></div></div>
+    <div class="gsgrp"><span class="gsglbl">Модели</span><div class="gsbtns"><button type="button" class="chip" data-seg="mod" role="tab">Модели и лицензии</button><button type="button" class="chip" data-seg="cad" role="tab">Моделирование и ИИ</button></div></div>
   </div>
   <section class="panel gseg" data-seg="rnd">
     <h2><span class="n"><img src="icons/bulb.png?v=10" alt="" width="44" height="44"></span>Что напечатать: идея для старта</h2>
