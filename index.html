@@ -737,6 +737,7 @@ html:not([data-mode="calm"]) .rcard .cloud.fc{background:rgb(255 255 255 / .04);
 .cdphoto{display:flex;align-items:center;gap:var(--s-4);flex-wrap:wrap}
 .cdph-prev{width:84px;height:84px;border-radius:50%;border:2px solid var(--accent);padding:3px;display:grid;place-items:center;background:var(--tint);flex:none;overflow:hidden}
 .cdph-prev img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.cdph-prev.sq{border-radius:var(--r-md)}.cdph-prev.sq img{border-radius:calc(var(--r-md) - 3px)}
 .cdph-btns{display:flex;flex-wrap:wrap;gap:var(--s-2)}
 .cdfile{cursor:pointer}
 .cring{display:flex;gap:var(--s-6);align-items:center;flex-wrap:wrap}
@@ -3842,6 +3843,14 @@ async function drawCard(cv,o,d,opts){
   else{img=await iconImg(d.logo);img=site?tintIcon(img,parseFloat(cs.getPropertyValue("--icon-hue"))||0):recolorIcon(img,base);}
   if(d.photo)await phReady;
   const photo=d.photo?await photoImg(photoLoad(photoKey())):null;
+  /* Форма фото: круг (по умолчанию) или квадрат с немного скруглёнными углами (радиус 8 % стороны).
+     В шаблоне «Плашка» фото может заполнить цветную плашку целиком: тогда значок над заголовком не рисуется. */
+  const phShape=d.photoShape==="square"?"square":"circle", bandPhoto=!!photo&&d.tpl==="band"&&d.photoShape==="band";
+  const shapePath=(cx,cy,r,off)=>{x.beginPath();if(phShape==="circle"){x.arc(cx,cy,r+off,0,Math.PI*2);return;}const h=r+off,rr=Math.max(0,r*.16+off);x.moveTo(cx-h+rr,cy-h);x.arcTo(cx+h,cy-h,cx+h,cy+h,rr);x.arcTo(cx+h,cy+h,cx-h,cy+h,rr);x.arcTo(cx-h,cy+h,cx-h,cy-h,rr);x.arcTo(cx-h,cy-h,cx+h,cy-h,rr);x.closePath();};
+  const coverDraw=(img,X,Y,w,h)=>{const iw=img.naturalWidth,ih=img.naturalHeight,k=Math.max(w/iw,h/ih),sw=w/k,sh=h/k;x.drawImage(img,(iw-sw)/2,(ih-sh)/2,sw,sh,X,Y,w,h);};
+  const bandFill=(X,Y,w,h,vertical)=>{if(!bandPhoto){x.fillStyle=paint(X,Y,vertical?X:X+w,vertical?Y+h:Y);x.fillRect(X,Y,w,h);return;}
+    x.save();x.beginPath();x.rect(X,Y,w,h);x.clip();coverDraw(photo,X,Y,w,h);
+    x.fillStyle="rgba(0,0,0,.22)";x.fillRect(X,Y,w,h);const g=x.createLinearGradient(0,Y+h*.35,0,Y+h);g.addColorStop(0,"rgba(0,0,0,0)");g.addColorStop(1,"rgba(0,0,0,.45)");x.fillStyle=g;x.fillRect(X,Y,w,h);x.restore();};
   const SF='"Inter","Avenir Next",Arial,sans-serif',SG='"Midflite","Inter",sans-serif';
   const fillT=t=>{let r=String(t||"").replace(/\{customer\},\s*/g,o.customer?o.customer+", ":"").replace(/\{customer\}/g,o.customer||"").replace(/\{item\}/g,o.name||"").replace(/\{date\}/g,dfmt(o.date));return r.charAt(0).toUpperCase()+r.slice(1);};
   const LS=px=>{if("letterSpacing" in x)x.letterSpacing=px+"px";};
@@ -3868,9 +3877,10 @@ async function drawCard(cv,o,d,opts){
     head:(X,Y,w,al,f,dr,rg)=>para(head,{size:22,weight:500,color:R.label,ls:3.5,w,al,x:X,y:Y,f,dr,zone:"head"})+gap(rg.rings?96:44,f),
     mark:(X,Y,w,al,f,dr,rg)=>{const m=(rg.mark||210)*f*u,cx=al==="center"?X+w/2:X+m/2;
       if(dr){const cy=Y+m/2;
-        if(rg.disc){x.fillStyle="#fff";x.beginPath();x.arc(cx,cy,m/2+14*u,0,Math.PI*2);x.fill();}
-        if(rg.rings){x.strokeStyle=R.photoRing;x.lineWidth=3*u;x.beginPath();x.arc(cx,cy,m/2+16*u,0,Math.PI*2);x.stroke();x.setLineDash([10*u,9*u]);x.lineWidth=2*u;x.beginPath();x.arc(cx,cy,m/2+34*u,0,Math.PI*2);x.stroke();x.setLineDash([]);}
-        if(photo){x.save();x.beginPath();x.arc(cx,cy,m/2,0,Math.PI*2);x.clip();const ps=Math.min(photo.naturalWidth,photo.naturalHeight);x.drawImage(photo,(photo.naturalWidth-ps)/2,(photo.naturalHeight-ps)/2,ps,ps,cx-m/2,Y,m,m);x.restore();x.beginPath();x.arc(cx,cy,m/2+7*u,0,Math.PI*2);x.lineWidth=2*Math.max(1,u);x.strokeStyle=R.photoRing;x.stroke();}
+        const shp=photo?shapePath:(a,b,r,o)=>{x.beginPath();x.arc(a,b,r+o,0,Math.PI*2);}; // значок всегда в круге
+        if(rg.disc){x.fillStyle="#fff";shp(cx,cy,m/2,14*u);x.fill();}
+        if(rg.rings){x.strokeStyle=R.photoRing;x.lineWidth=3*u;shp(cx,cy,m/2,16*u);x.stroke();x.setLineDash([10*u,9*u]);x.lineWidth=2*u;shp(cx,cy,m/2,34*u);x.stroke();x.setLineDash([]);}
+        if(photo){x.save();shapePath(cx,cy,m/2,0);x.clip();coverDraw(photo,cx-m/2,Y,m,m);x.restore();shapePath(cx,cy,m/2,7*u);x.lineWidth=2*Math.max(1,u);x.strokeStyle=R.photoRing;x.stroke();}
         else if(img){const ox=(al==="left"&&!rg.disc&&!rg.rings)?-padL(img)*m:0;x.drawImage(img,cx-m/2+ox,Y,m,m);}
         zones.push({id:"mark",x:cx-m/2,y:Y,w:m,h:m});}
       return m+gap(rg.rings?96:64,f);},
@@ -3969,8 +3979,10 @@ async function drawCard(cv,o,d,opts){
         if(mode==="tall")return {bg,regions:[{x:pg+60*u,y:pg+50*u,w:W-2*pg-120*u,h:mh,slots:["head","mark","title","rule","greet","order","sep","fields"],al:"left",mark:150,titleSize:210},Object.assign({},fr,{w:W-2*pg-120*u})]};
         return {bg,regions:[{x:pg+60*u,y:pg+50*u,w:W*.52-pg,h:mh,slots:["head","title","rule","greet"],al:"left",titleSize:170,signSize:64},fr,{x:W*.62,y:pg+50*u,w:W*.38-pg-50*u,h:H-2*pg-90*u,slots:["mark","order","sep","fields"],al:"left",mark:150}]};},
       band:()=>{
-        if(mode==="tall"){const bh=H*.37;return {bg:()=>{frame();x.fillStyle=paint(0,0,W,bh);x.fillRect(0,0,W,bh);ghost("№ "+num,W-pg,bh-30*u,300*u,"#fff","right");scallop(0,bh,W,16*u,1,stops?"#fff":base);x.fillStyle=R.page;x.fillRect(0,bh-1,W,0);},regions:[{x:pg+40*u,y:48*u,w:W-2*(pg+40*u),h:bh-70*u,slots:["mark","title"],al:"center",titleColor:"#fff",disc:true,mark:170,titleSize:118},{x:pg+86*u,y:bh+56*u,w:W-2*(pg+86*u),h:H-bh-56*u-pg,slots:["greet","order","sep","fields"],foot:["sign","brand"],al:"center"}]};}
-        const bw=W*.38;return {bg:()=>{frame();x.fillStyle=paint(0,0,bw,H);x.fillRect(0,0,bw,H);ghost(num,bw-30*u,H-90*u,320*u,"#fff","right");scallopV(bw,0,H,16*u,stops?"#fff":base);},regions:[{x:50*u,y:60*u,w:bw-100*u,h:H-120*u,slots:["mark","title"],foot:["brand"],al:"center",titleColor:"#fff",disc:true,mark:170,titleSize:105,onDark:true},{x:bw+56*u,y:pg+40*u,w:W-bw-56*u-pg-30*u,h:H-2*pg-40*u,slots:["greet","order","sep","fields"],foot:["sign"],al:"left",signSize:64}]};},
+        /* фото на плашке: заголовок внизу на затемнении, без крупного номера, фигурный край цветом бумаги */
+        const bSlots=bandPhoto?[]:["mark","title"],edge=bandPhoto?R.page:(stops?"#fff":base);
+        if(mode==="tall"){const bh=H*.37;return {bg:()=>{frame();bandFill(0,0,W,bh,true);if(!bandPhoto)ghost("№ "+num,W-pg,bh-30*u,300*u,"#fff","right");scallop(0,bh,W,16*u,1,edge);x.fillStyle=R.page;x.fillRect(0,bh-1,W,0);},regions:[{x:pg+40*u,y:48*u,w:W-2*(pg+40*u),h:bh-70*u,slots:bSlots,foot:bandPhoto?["title"]:[],al:"center",titleColor:"#fff",disc:true,mark:170,titleSize:118},{x:pg+86*u,y:bh+56*u,w:W-2*(pg+86*u),h:H-bh-56*u-pg,slots:["greet","order","sep","fields"],foot:["sign","brand"],al:"center"}]};}
+        const bw=W*.38;return {bg:()=>{frame();bandFill(0,0,bw,H,true);if(!bandPhoto)ghost(num,bw-30*u,H-90*u,320*u,"#fff","right");scallopV(bw,0,H,16*u,edge);},regions:[{x:50*u,y:60*u,w:bw-100*u,h:H-120*u,slots:bSlots,foot:bandPhoto?["title","brand"]:["brand"],al:"center",titleColor:"#fff",disc:true,mark:170,titleSize:105,onDark:true},{x:bw+56*u,y:pg+40*u,w:W-bw-56*u-pg-30*u,h:H-2*pg-40*u,slots:["greet","order","sep","fields"],foot:["sign"],al:"left",signSize:64}]};},
       stamp:()=>{
         const bg=()=>{frame();x.setLineDash([22*u,14*u]);x.strokeStyle=R.topbar;x.lineWidth=5*u;x.strokeRect(pg,pg,W-2*pg,H-2*pg);x.setLineDash([]);[[pg,pg],[W-pg,pg],[pg,H-pg],[W-pg,H-pg]].forEach(([a,b])=>{x.fillStyle=R.page;x.fillRect(a-22*u,b-22*u,44*u,44*u);diamond(a,b,14*u,base);});};
         if(mode==="tall")return {bg,regions:[{x:pg+90*u,y:pg+90*u,w:W-2*(pg+90*u),h:H-2*pg-140*u,slots:["head","mark","title","greet","sep","order","sep","fields"],foot:["sign","brand"],al:"center",mark:170,rings:true,titleSize:130}]};
@@ -4026,9 +4038,11 @@ function iconsBlockHtml(d){
   return `<div class="lsearch"><input type="search" id="lgQ" placeholder="Найти значок: зайка, ракета, кран…" value="${esc(logoQ)}" aria-label="Поиск значка"></div><div class="lcats" role="tablist">${cats}</div><div class="lgmeta"><span id="lgCnt">${logoQ?"Найдено":"В категории"}: ${list.length}</span><span class="lgcap" id="lgCap" data-sel="${esc(cur)}">${cur?"Выбран: "+esc(cur):"Выбери значок"}</span></div><div class="logos" id="cdLogos">${btn||'<div class="hint">Ничего не нашлось. Попробуй другое слово.</div>'}</div>`;
 }
 function photoBlockHtml(d){
-  return `<div class="cdphoto"><div class="cdph-prev" id="cdPhPrev">${d.photo&&photoLoad(photoKey())?'<img alt="" src="'+photoLoad(photoKey())+'">':""}</div>
+  const cur=d.photoShape==="square"||(d.photoShape==="band"&&d.tpl==="band")?d.photoShape:"circle",seg=(attr,items)=>items.map(([v,lab])=>`<button type="button" class="sgb${cur===v?" on":""}" ${attr}="${v}" aria-pressed="${cur===v}">${lab}</button>`).join("");
+  return `<div class="cdphoto"><div class="cdph-prev${cur==="circle"?"":" sq"}" id="cdPhPrev">${d.photo&&photoLoad(photoKey())?'<img alt="" src="'+photoLoad(photoKey())+'">':""}</div>
     <div class="cdph-btns"><label class="chip ic cdfile">${phSvg("image")}Загрузить фото<input id="cdPhotoFile" type="file" accept="image/*" hidden></label><label class="chip ic cdfile">${phSvg("camera")}Сделать фото<input id="cdPhotoCam" type="file" accept="image/*" capture="environment" hidden></label><button class="chip ic" type="button" id="cdPhotoDel"${d.photo&&photoLoad(photoKey())?"":" hidden"}>${phSvg("x")}Убрать фото</button></div></div>
-    <div class="hint">Фото обрезается в круг и обводится тонкой рамкой. Оно хранится только на этом устройстве и в таблицу не отправляется.</div>`;
+    <div class="cgl">Форма фото</div><div class="sgrp" id="phShapeSeg">${seg("data-phshape",[["circle","Круг"],["square","Квадрат"]].concat(d.tpl==="band"?[["band","На плашке"]]:[]))}</div>
+    <div class="hint">${d.tpl==="band"&&d.photoShape==="band"?"Фото заполняет цветную плашку целиком, заголовок поверх него белым.":"В круге или квадрате видна середина кадра, сам файл не обрезается."} Фото хранится на этом устройстве и в Google Диске вместе с заказом.</div>`;
 }
 function renderCardForm(){
   const d=cardData,f=$("cdForm");
@@ -4176,6 +4190,7 @@ function initCard(){
   f.addEventListener("click",e=>{
     const T=e.target;
     const sd=T.closest("[data-sides]");if(sd){cardData.sides=sd.dataset.sides==="1"?1:2;if(cardData.sides===1)cardData.side="front";renderCardForm();scheduleCard();return;}
+    const psh=T.closest("[data-phshape]");if(psh){cardData.photoShape=psh.dataset.phshape;renderCardForm();scheduleCard();return;}
     const tbg=T.closest("[data-tagbg]");if(tbg){cardData.tagBg=tbg.dataset.tagbg==="1";renderCardForm();scheduleCard();return;}
     const tp=T.closest("[data-tpl]");if(tp){cardData.tpl=tp.dataset.tpl;renderCardForm();scheduleCard();return;}
     const fm=T.closest("[data-fmt]");if(fm){cardData.format=fm.dataset.fmt;if(String(cardData.format).startsWith("tag"))cardData.tpl="tag";renderCardForm();scheduleCard();return;}
@@ -4201,7 +4216,7 @@ function initCard(){
   $("pvSafe").onclick=()=>{cardData.bleed=!cardData.bleed;syncSides();scheduleCard();};
   $("cdPdf").onclick=()=>exportCard("pdf");
   $("cdPng").onclick=()=>exportCard("png");
-  $("cdTpl").onclick=()=>{const {title,greeting,signature,brand,showBrand,fields,tpl,format,orient,color,hue,siteColor}=cardData;ls.set("p3dcardtpl",{title,greeting,signature,brand,showBrand,fields,tpl,format,orient,color,hue,siteColor});const b=$("cdTpl");const old=b.textContent;b.textContent="Шаблон сохранён";setTimeout(()=>b.textContent=old,1800);};
+  $("cdTpl").onclick=()=>{const {title,greeting,signature,brand,showBrand,fields,tpl,format,orient,color,hue,siteColor,photoShape}=cardData;ls.set("p3dcardtpl",{title,greeting,signature,brand,showBrand,fields,tpl,format,orient,color,hue,siteColor,photoShape});const b=$("cdTpl");const old=b.textContent;b.textContent="Шаблон сохранён";setTimeout(()=>b.textContent=old,1800);};
 }
 
 
