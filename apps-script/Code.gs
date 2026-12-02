@@ -28,7 +28,7 @@ var SETTINGS_MAX = 45000; // лимит ячейки Google Таблицы 50 00
 var PHOTO_SHEET = 'photos';
 var PHOTO_HEAD = ['id', 'updated', 'deleted', 'fileId', 'thumb'];
 var PHOTO_FOLDER = 'Lucy makes — фото заказов';
-var PHOTO_MAX_B64 = 260000; // ~190 КБ в base64: защита от случайно огромных файлов
+var PHOTO_MAX_B64 = 1100000; // ~800 КБ в base64 (приложение сжимает до 600 КБ): защита от случайно огромных файлов
 var HEAD = ['id', 'updated', 'deleted', 'date', 'name', 'customer', 'status', 'cost', 'sale', 'profit', 'note', 'json', 'by', 'srv'];
 var SINCE_OVERLAP = 120000; // запас 2 мин: запись, начатая до прошлого чтения, всё равно придёт
 

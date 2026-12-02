@@ -3205,6 +3205,7 @@ async function pushQueue(){
   ids.forEach(id=>{const cur=tomb[id]||orders.find(o=>String(o.id)===id); if(!cur||stampOf(cur)===sentStamp[id])queue.delete(id);}); // не трогаем то, что изменили во время отправки
 }
 async function pullPhotos(pre){
+  await phReady;
   const j=pre||await api(null,"&ph=1");
   if(!j.photos){phCapable=false;return false;}
   phCapable=true; const remote=new Map((j.list||[]).map(r=>[String(r.id),r])); let changed=false;
@@ -3216,17 +3217,20 @@ async function pullPhotos(pre){
     const f=await api(null,"&photo="+encodeURIComponent(id));
     photoWrite(id,"data:image/jpeg;base64,"+f.data,f.thumb?"data:image/jpeg;base64,"+f.thumb:null);phStamps[id]=f.updated||r.updated;changed=true;
   }
-  const all=(()=>{try{return JSON.parse(localStorage.getItem(PHOTO_KEY)||"{}");}catch(e){return {};}})();
-  Object.keys(all).forEach(id=>{if(id!=="draft"&&!id.startsWith("demo-")&&!remote.has(id)&&!phQ.has(id)){phStamps[id]=new Date().toISOString();phQ.add(id);}}); // фото, сделанные до подключения Drive
+  [...phMem.keys()].forEach(id=>{if(id!=="draft"&&!id.startsWith("demo-")&&!remote.has(id)&&!phQ.has(id)){phStamps[id]=new Date().toISOString();phQ.add(id);}}); // фото, сделанные до подключения Drive
   phSaveMeta(); return changed;
 }
+const phBig=new Set(); // фото, которые старый скрипт не принял по размеру: до перезапуска не шлём повторно
 async function pushPhotos(){
   if(phCapable===false)return;
+  await phReady;
   for(const id of [...phQ]){
     if(id==="draft"||id.startsWith("demo-")){phQ.delete(id);continue;}
-    const data=photoLoad(id), upd=phStamps[id]||new Date().toISOString(), b64=u=>(u||"").split(",")[1]||"";
-    const body={photo:data?{id,updated:upd,data:b64(data),thumb:b64(photoThumb(id))}:{id,updated:upd,deleted:true}};
-    const r=await api(body);
+    const data=photoBlob(id), upd=phStamps[id]||new Date().toISOString(), b64=u=>(u||"").split(",")[1]||"";
+    if(phBig.has(id+"|"+upd)){phErr=true;continue;}
+    const body={photo:data?{id,updated:upd,data:await blobB64(data),thumb:b64(photoThumb(id))}:{id,updated:upd,deleted:true}};
+    let r;
+    try{r=await api(body);}catch(e){if(e&&e.message==="bad_photo"){phBig.add(id+"|"+upd);phErr=true;continue;}throw e;}
     if(!r.photo){phCapable=false;break;}
     if(phStamps[id]===upd)phQ.delete(id);              // не трогаем то, что изменили во время отправки
   }
@@ -3678,38 +3682,89 @@ const lineCache={};
 const padCache=new WeakMap();const padL=im=>{if(padCache.has(im))return padCache.get(im);let r=0;try{const n=96,c=document.createElement("canvas");c.width=c.height=n;const q=c.getContext("2d");q.drawImage(im,0,0,n,n);const d=q.getImageData(0,0,n,n).data;let mn=n;for(let yy=0;yy<n;yy++)for(let xx=0;xx<mn;xx++)if(d[(yy*n+xx)*4+3]>24){mn=xx;break;}r=mn<n?mn/n:0;}catch(e){}padCache.set(im,r);return r;};
 const lineImg=(n,col)=>{const k=n+col;return lineCache[k]||(lineCache[k]=fetch(iconSrc(n)).then(r=>r.text()).then(t=>new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(t.replace(/#1f1c17/g,col).replace('viewBox="0 0 96 96"','viewBox="0 0 96 96" width="640" height="640"'));})).catch(()=>null));};
 let cardOrder=null, cardData=null, cardPrevT=null, cardSaveT=null, cardDraft=null;
-/* Фото изделия для открытки: хранится на этом устройстве, в таблицу не уходит */
+/* Фото заказа: полное — в IndexedDB этого устройства (база "p3d", хранилище "photos": id -> Blob JPEG),
+   миниатюра 120 px — в localStorage (p3dthumbs), копия обоих — в Google Диске через скрипт Таблицы.
+   До v1.3 полные фото лежали в localStorage (p3dphotos, ~5 МБ на всё) — при запуске переносятся в IndexedDB. */
 const PHOTO_KEY="p3dphotos", THUMB_KEY="p3dthumbs";
 const photoKey=()=>cardOrder&&cardOrder.id?String(cardOrder.id):"draft";
-const photoLoad=id=>{try{return (JSON.parse(localStorage.getItem(PHOTO_KEY)||"{}"))[id]||null;}catch(e){return null;}};
-function photoWrite(id,data,thumb){try{const all=JSON.parse(localStorage.getItem(PHOTO_KEY)||"{}"),th=JSON.parse(localStorage.getItem(THUMB_KEY)||"{}");if(data){all[id]=data;if(thumb)th[id]=thumb;}else{delete all[id];delete th[id];}localStorage.setItem(PHOTO_KEY,JSON.stringify(all));localStorage.setItem(THUMB_KEY,JSON.stringify(th));return true;}catch(e){return false;}}
+const phMem=new Map(); // id -> {blob,url}: для синхронного показа (img src, открытка)
+let phDb=null;
+const dataToBlob=u=>{const [h,b]=String(u).split(","),bin=atob(b||""),a=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)a[i]=bin.charCodeAt(i);return new Blob([a],{type:(h.match(/data:([^;]+)/)||[])[1]||"image/jpeg"});};
+const blobB64=b=>new Promise((res,rej)=>{const r=new FileReader();r.onload=()=>res(String(r.result).split(",")[1]||"");r.onerror=()=>rej(r.error);r.readAsDataURL(b);});
+function phMemSet(id,blob){const old=phMem.get(id);phMem.set(id,{blob,url:URL.createObjectURL(blob)});if(old)setTimeout(()=>URL.revokeObjectURL(old.url),30000);}
+function phIdb(op,id,blob){
+  if(!phDb)return Promise.resolve(false);
+  return new Promise(res=>{try{const t=phDb.transaction("photos","readwrite"),st=t.objectStore("photos");op==="put"?st.put(blob,id):st.delete(id);t.oncomplete=()=>res(true);t.onerror=t.onabort=()=>{if(op==="put")toast("Не хватило места для фото на этом устройстве");res(false);};}catch(e){res(false);}});
+}
+const phReady=(async()=>{
+  try{
+    phDb=await new Promise((res,rej)=>{const r=indexedDB.open("p3d",1);r.onupgradeneeded=()=>r.result.createObjectStore("photos");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error);});
+    const [keys,vals]=await new Promise((res,rej)=>{const t=phDb.transaction("photos"),st=t.objectStore("photos"),k=st.getAllKeys(),v=st.getAll();t.oncomplete=()=>res([k.result,v.result]);t.onerror=()=>rej(t.error);});
+    keys.forEach((k,i)=>{if(!phMem.has(String(k))&&vals[i])phMemSet(String(k),vals[i]);});
+  }catch(e){phDb=null;}
+  try{ // перенос старых фото из localStorage
+    const old=JSON.parse(localStorage.getItem(PHOTO_KEY)||"null");
+    if(old){let ok=true;for(const [id,u] of Object.entries(old)){if(phMem.has(id))continue;const b=dataToBlob(u);phMemSet(id,b);if(!await phIdb("put",id,b))ok=false;}if(ok&&phDb)localStorage.removeItem(PHOTO_KEY);}
+  }catch(e){}
+  if(phMem.size&&typeof renderOrders==="function"&&state.tab==="orders")renderOrders();
+})();
+const photoLoad=id=>{const m=phMem.get(String(id));return m?m.url:null;};
+const photoBlob=id=>{const m=phMem.get(String(id));return m?m.blob:null;};
+/* data: Blob, data:URL (с сервера) или null (удалить) */
+function photoWrite(id,data,thumb){
+  id=String(id);
+  try{const th=JSON.parse(localStorage.getItem(THUMB_KEY)||"{}");if(data){if(thumb)th[id]=thumb;}else delete th[id];localStorage.setItem(THUMB_KEY,JSON.stringify(th));}catch(e){return false;}
+  if(data){const b=typeof data==="string"?dataToBlob(data):data;phMemSet(id,b);phIdb("put",id,b);}
+  else{const old=phMem.get(id);phMem.delete(id);if(old)setTimeout(()=>URL.revokeObjectURL(old.url),30000);phIdb("delete",id);}
+  return true;
+}
 /* Локальное изменение: помечаем отметкой времени и ставим в очередь отправки в Drive */
 function photoSave(id,data,thumb){const ok=photoWrite(id,data,thumb);if(ok&&String(id)!=="draft"&&!String(id).startsWith("demo-")){phStamps[id]=new Date().toISOString();phQ.add(String(id));phSaveMeta();if(typeof syncSoon==="function"&&typeof syncUrl!=="undefined"&&syncUrl)syncSoon();}return ok;}
 const photoThumb=id=>{try{return (JSON.parse(localStorage.getItem(THUMB_KEY)||"{}"))[id]||null;}catch(e){return null;}};
-async function photoMakeThumb(data){const i=await photoImg(data);if(!i)return null;const S=120,c=document.createElement("canvas");c.width=c.height=S;const g=c.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(i,0,0,S,S);return c.toDataURL("image/jpeg",.75);}
+async function photoMakeThumb(src){const i=await photoImg(src);if(!i)return null;const S=120,s=Math.min(i.naturalWidth,i.naturalHeight),c=document.createElement("canvas");c.width=c.height=S;const g=c.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(i,(i.naturalWidth-s)/2,(i.naturalHeight-s)/2,s,s,0,0,S,S);return c.toDataURL("image/jpeg",.75);}
 /* Загрузить файл как фото заказа (id заказа или "draft"); true, если сохранилось */
-async function photoSetFromFile(id,file){const data=await photoFromFile(file);const ok=photoSave(id,data,await photoMakeThumb(data));if(!ok)toast("Не хватило места для фото на этом устройстве");return ok;}
-function photoMove(from,to){const d=photoLoad(from);if(!d)return;photoSave(to,d,photoThumb(from));photoSave(from,null);}
+async function photoSetFromFile(id,file){const blob=await photoFromFile(file),u=URL.createObjectURL(blob),th=await photoMakeThumb(u);URL.revokeObjectURL(u);const ok=photoSave(id,blob,th);if(!ok)toast("Не хватило места для фото на этом устройстве");return ok;}
+function photoMove(from,to){const b=photoBlob(from);if(!b)return;photoSave(to,b,photoThumb(from));photoSave(from,null);}
 const avatarHtml=id=>{const t=photoThumb(id)||photoLoad(id);return t?`<img src="${t}" alt="">`:phSvg("camera");};
 const photoImg=src=>new Promise(res=>{if(!src)return res(null);const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=src;});
-/* Сжатие фото заказа (чтобы не весить много в Drive и в localStorage):
-   1) EXIF-поворот применяется при декодировании, метаданные не сохраняются (перекодирование через canvas);
-   2) центральный квадрат, без увеличения: сторона = min(720, меньшая сторона фото);
-   3) JPEG с качеством 0.84, пока файл больше PHOTO_MAX (90 КБ), качество падает шагом 0.06 до 0.52;
-   4) если и так больше бюджета, сторона 560 px при качестве 0.70;
-   5) миниатюра 120 px, качество 0.75 (около 3–5 КБ).
-   Итог обычно 40–90 КБ на заказ, сто заказов займут меньше 10 МБ. */
-const PHOTO_MAX=90000;
-const dataBytes=u=>Math.round((u.length-23)*3/4);
+/* Сжатие фото заказа (с v1.3):
+   1) EXIF-поворот применяется при декодировании, метаданные не сохраняются (перекодирование из пикселей);
+   2) кадр целиком, пропорции фото; уменьшаем, но не меньше 1920×1080 (у вертикального 1080×1920):
+      длинная сторона ≥ 1920 и короткая ≥ 1080, без увеличения маленьких фото (12 Мп 4:3 → 1920×1440);
+   3) уменьшение ступенями по половине, чтобы мелкие детали не рябили;
+   4) MozJPEG (photo-worker.js) с качеством 80, пока файл больше PHOTO_MAX (600 КБ) — 75, 70, 65, 60;
+      при равном SSIM файл на 17–43 % меньше встроенного JPEG (замер 02.12: 12 Мп → 1920×1440, q80 ≈ 450 КБ, SSIM 0.98);
+      разрешение при этом не снижается. Если WASM не загрузился — встроенный JPEG браузера с теми же шагами;
+   5) миниатюра 120 px — центральный квадрат, качество 0.75 (около 3–5 КБ, для списка заказов). */
+const PHOTO_MAX=600000, PHOTO_L=1920, PHOTO_S=1080, PHOTO_QS=[80,75,70,65,60];
+function photoSize(w,h){const k=Math.min(1,Math.max(PHOTO_L/Math.max(w,h),PHOTO_S/Math.min(w,h)));return [Math.round(w*k),Math.round(h*k)];}
+function photoCanvas(src,W,H){
+  let cur=src,cw=src.width,ch=src.height;
+  while(cw/2>=W&&ch/2>=H){const c=document.createElement("canvas");c.width=cw=Math.round(cw/2);c.height=ch=Math.round(ch/2);const g=c.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(cur,0,0,cw,ch);cur=c;}
+  const c=document.createElement("canvas");c.width=W;c.height=H;const g=c.getContext("2d");g.imageSmoothingQuality="high";g.fillStyle="#fff";g.fillRect(0,0,W,H);g.drawImage(cur,0,0,W,H);return c;
+}
+let phWorker=null;
+function mozEncode(img,qs,max){
+  return new Promise((res,rej)=>{
+    let w;try{w=phWorker||(phWorker=new Worker("photo-worker.js",{type:"module"}));}catch(e){return rej(e);}
+    const done=()=>{clearTimeout(t);w.onmessage=w.onerror=null;};
+    const fail=e=>{done();try{w.terminate();}catch(x){}phWorker=null;rej(e);};
+    const t=setTimeout(()=>fail(new Error("timeout")),90000);
+    w.onmessage=e=>{if(e.data&&e.data.ok){done();res(e.data);}else fail(new Error((e.data&&e.data.error)||"encode"));};
+    w.onerror=e=>fail(new Error((e&&e.message)||"worker"));
+    w.postMessage({w:img.width,h:img.height,buf:img.data.buffer,qs,max},[img.data.buffer]);
+  });
+}
+let phEngine=""; // каким движком сжато последнее фото (для проверки)
 async function photoFromFile(file){
   const bmp=await createImageBitmap(file,{imageOrientation:"from-image"});
-  const side=Math.min(bmp.width,bmp.height);
-  const enc=(S,q)=>{const c=document.createElement("canvas");c.width=c.height=S;const g=c.getContext("2d");g.imageSmoothingQuality="high";g.fillStyle="#fff";g.fillRect(0,0,S,S);g.drawImage(bmp,(bmp.width-side)/2,(bmp.height-side)/2,side,side,0,0,S,S);return c.toDataURL("image/jpeg",q);};
-  let S=Math.min(720,side),q=.84,u=enc(S,q);
-  while(dataBytes(u)>PHOTO_MAX&&q>.52){q=Math.round((q-.06)*100)/100;u=enc(S,q);}
-  if(dataBytes(u)>PHOTO_MAX&&S>560){S=560;u=enc(S,.7);}
+  const [W,H]=photoSize(bmp.width,bmp.height), c=photoCanvas(bmp,W,H);
   if(bmp.close)bmp.close();
-  return u;
+  try{const r=await mozEncode(c.getContext("2d").getImageData(0,0,W,H),PHOTO_QS,PHOTO_MAX);phEngine="mozjpeg q"+r.q;c.width=c.height=0;return new Blob([r.buf],{type:"image/jpeg"});}
+  catch(e){
+    let b=null,q=0;for(q of PHOTO_QS){b=await new Promise(r=>c.toBlob(r,"image/jpeg",q/100));if(b&&b.size<=PHOTO_MAX)break;}
+    phEngine="canvas q"+q;c.width=c.height=0;return b;
+  }
 }
 function rgb2cmyk([r,g,b]){r/=255;g/=255;b/=255;const k=1-Math.max(r,g,b);if(k>=1)return [0,0,0,100];return [(1-r-k)/(1-k),(1-g-k)/(1-k),(1-b-k)/(1-k),k].map(v=>Math.round(v*100));}
 const hsl2rgb=(h,s,l)=>{s/=100;l/=100;const k=n=>(n+h/30)%12,a=s*Math.min(l,1-l),f=n=>l-a*Math.max(-1,Math.min(k(n)-3,Math.min(9-k(n),1)));return [f(0),f(8),f(4)].map(v=>Math.round(v*255));};
@@ -3784,6 +3839,7 @@ async function drawCard(cv,o,d,opts){
   let img;
   if(d.logo&&d.logo.startsWith("line/")){img=await lineImg(d.logo,d.tpl==="tag"?ink:(site?(cs.getPropertyValue("--acc").trim()||"#e8552d"):base));}
   else{img=await iconImg(d.logo);img=site?tintIcon(img,parseFloat(cs.getPropertyValue("--icon-hue"))||0):recolorIcon(img,base);}
+  if(d.photo)await phReady;
   const photo=d.photo?await photoImg(photoLoad(photoKey())):null;
   const SF='"Inter","Avenir Next",Arial,sans-serif',SG='"Midflite","Inter",sans-serif';
   const fillT=t=>{let r=String(t||"").replace(/\{customer\},\s*/g,o.customer?o.customer+", ":"").replace(/\{customer\}/g,o.customer||"").replace(/\{item\}/g,o.name||"").replace(/\{date\}/g,dfmt(o.date));return r.charAt(0).toUpperCase()+r.slice(1);};
@@ -3813,7 +3869,7 @@ async function drawCard(cv,o,d,opts){
       if(dr){const cy=Y+m/2;
         if(rg.disc){x.fillStyle="#fff";x.beginPath();x.arc(cx,cy,m/2+14*u,0,Math.PI*2);x.fill();}
         if(rg.rings){x.strokeStyle=R.photoRing;x.lineWidth=3*u;x.beginPath();x.arc(cx,cy,m/2+16*u,0,Math.PI*2);x.stroke();x.setLineDash([10*u,9*u]);x.lineWidth=2*u;x.beginPath();x.arc(cx,cy,m/2+34*u,0,Math.PI*2);x.stroke();x.setLineDash([]);}
-        if(photo){x.save();x.beginPath();x.arc(cx,cy,m/2,0,Math.PI*2);x.clip();x.drawImage(photo,cx-m/2,Y,m,m);x.restore();x.beginPath();x.arc(cx,cy,m/2+7*u,0,Math.PI*2);x.lineWidth=2*Math.max(1,u);x.strokeStyle=R.photoRing;x.stroke();}
+        if(photo){x.save();x.beginPath();x.arc(cx,cy,m/2,0,Math.PI*2);x.clip();const ps=Math.min(photo.naturalWidth,photo.naturalHeight);x.drawImage(photo,(photo.naturalWidth-ps)/2,(photo.naturalHeight-ps)/2,ps,ps,cx-m/2,Y,m,m);x.restore();x.beginPath();x.arc(cx,cy,m/2+7*u,0,Math.PI*2);x.lineWidth=2*Math.max(1,u);x.strokeStyle=R.photoRing;x.stroke();}
         else if(img){const ox=(al==="left"&&!rg.disc&&!rg.rings)?-padL(img)*m:0;x.drawImage(img,cx-m/2+ox,Y,m,m);}
         zones.push({id:"mark",x:cx-m/2,y:Y,w:m,h:m});}
       return m+gap(rg.rings?96:64,f);},
