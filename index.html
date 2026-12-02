@@ -1436,7 +1436,8 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
 .lcat{white-space:nowrap;font-size:var(--t-sm);padding:var(--s-2) var(--s-4)}
 .lcat span{opacity:.6;margin-left:2px;font-variant-numeric:tabular-nums}
 .lgmeta{display:flex;justify-content:space-between;gap:var(--s-4);margin:0 0 var(--s-2);font-size:var(--t-sm);color:var(--muted)}
-.lgcap{color:var(--ink);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+.lgcap{color:var(--ink);text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;flex:1}
+.lgmeta>:first-child{flex:none;white-space:nowrap}
 .logos,#cdLogos{grid-template-columns:repeat(auto-fill,minmax(72px,1fr));gap:var(--s-2);max-height:min(52vh,460px);min-height:150px;overflow:auto;padding:var(--s-1);overscroll-behavior:contain;border:1px solid var(--bd);border-radius:var(--r-md);background:var(--card)}
 .logos button{width:100%;height:auto;aspect-ratio:1;padding:var(--s-3)}
 .logos button.on{outline:2px solid var(--accent);outline-offset:-2px}
@@ -2704,13 +2705,25 @@ function rndFilters(){
 }
 function rndCount(){const n=rndPool().length;$("rndCnt").textContent=n?`в подборке ${n} ${plural(n,["идея","идеи","идей"])}`:"по этим условиям идей нет";$("rndBtn").disabled=!n;}
 const rndHtml=i=>`${i[4]?`<span class="rnd-ico" style="--ico:url(icons/line/${i[4]}.svg?v=4)" aria-hidden="true"></span>`:""}<div class="rnd-tags"><span class="rnd-tag k-${i[0]}">${RND_K[i[0]]}</span><span class="rnd-tag l-${i[1]}">${RND_L[i[1]]}</span></div>${rndRisk(i).resp?`<div class="rnd-resp">Ответственная деталь</div>`:""}<div class="rnd-title">${esc(i[2])}</div><div class="rnd-lbl">Что потребуется</div><div class="rnd-needs">${termify(i[3])}</div>${rndRisk(i).resp?`<div class="rnd-warn">Сохрани идею и открой её в «Моих идеях»: там предупреждения и рекомендации.</div>`:""}`;
-function rndShow(i){
-  RND.cur=i;
+// Значок идеи грузим до показа карточки (не дольше 0,6 с), а значки следующих идей заранее: иначе на медленной сети он «впрыгивает».
+const icoP=new Map();
+function icoLoad(slug){
+  if(!slug)return Promise.resolve(true);
+  const u=`icons/line/${slug}.svg?v=4`; let p=icoP.get(u);
+  if(!p){p=new Promise(r=>{const im=new Image();im.onload=()=>r(true);im.onerror=()=>{icoP.delete(u);r(false);};im.src=u;});icoP.set(u,p);}
+  return p;
+}
+let rndTok=0;
+async function rndShow(i){
+  RND.cur=i; const tok=++rndTok;
+  await Promise.race([icoLoad(i[4]),new Promise(r=>setTimeout(r,600))]);
+  if(tok!==rndTok)return;
   $("rndNum").textContent="Идея №"+((window.IDEAS||[]).indexOf(i)+1);
   const c=$("rndCard");
   c.innerHTML=rndHtml(i);
   c.classList.remove("pop");void c.offsetWidth;c.classList.add("pop");
   rndSaveBtn();
+  RND.bag.slice(-3).forEach(n=>icoLoad(n[4]));
 }
 function rndFit(){
   const c=$("rndCard"); if(!c||!window.IDEAS||!c.offsetWidth)return;
@@ -3200,7 +3213,7 @@ let bootOn=false;
 async function sync(loud){
   if(!syncUrl||syncing)return;
   syncing=true; syncUI();
-  const pillT=loud===true&&!bootOn?setTimeout(()=>{if(syncing)$("syncPill").hidden=false;},400):0;
+  const pillT=loud===true&&!bootOn&&syncKey?setTimeout(()=>{if(syncing)$("syncPill").hidden=false;},400):0;
   let ok=false, changed=false; const wasSynced=!!lastSync;
   try{
     const since=ls.get("p3dsince",""), full=!since||!(Date.now()-Date.parse(ls.get("p3dfull",""))<FULL_EVERY);
