@@ -458,6 +458,21 @@ html{scrollbar-gutter:stable}
 @media(max-width:900px){.cgrid{grid-template-columns:minmax(0,1fr)}.cprev{position:static;order:-1}}
 @media(max-width:700px){.modal{padding:0;align-items:flex-end}.mbox,.mbox.wide{width:100%;max-height:94dvh;box-shadow:none;padding:var(--s-5);border-width:1.5px 0 0 0}.mhead h3{font-size:var(--t-2xl)}.cform .row2{grid-template-columns:minmax(0,1fr)}}
 @media print{.modal{display:none}}
+/* первый вход на устройстве и индикатор синхронизации */
+.bootcover{position:fixed;inset:0;z-index:80;display:flex;align-items:center;justify-content:center;padding:var(--s-5);background:var(--paper)}
+.bootcover[hidden]{display:none}
+.bootbox{width:min(460px,100%);display:grid;gap:var(--s-4);justify-items:start}
+.bootbox h2{font-family:var(--serif);font-size:var(--t-2xl);line-height:1.15;margin:0;font-weight:600;color:var(--ink)}
+.bootbox p{margin:0;color:var(--muted);font-family:var(--ui);font-size:var(--t-md);line-height:1.5}
+.bootdot{width:12px;height:12px;border-radius:50%;background:var(--accent);animation:blink 1s ease-in-out infinite}
+.bootcover.bad .bootdot{animation:none}
+.bootact{display:flex;flex-wrap:wrap;gap:var(--s-3);margin-top:var(--s-2)}
+.bootact[hidden]{display:none}
+.bootact .savebtn,.bootact .chip{width:auto;min-height:44px;padding:var(--s-3) var(--s-5);border-radius:var(--r-md);margin:0}
+.syncpill{position:fixed;top:calc(var(--s-3) + env(safe-area-inset-top));left:50%;transform:translateX(-50%);z-index:65;display:flex;align-items:center;gap:var(--s-2);padding:var(--s-1) var(--s-3);background:var(--card);border:1px solid var(--line);border-radius:var(--r-pill);font-family:var(--ui);font-size:var(--t-xs);color:var(--muted);pointer-events:none;white-space:nowrap}
+.syncpill[hidden]{display:none}
+.syncpill i{width:8px;height:8px;border-radius:50%;background:var(--c2);animation:blink 1s ease-in-out infinite}
+@media print{.bootcover,.syncpill{display:none}}
 /* микроанимация */
 .tabs{position:relative}
 .tabind{position:absolute;top:var(--s-2);bottom:var(--s-2);left:0;width:var(--w,0);transform:translateX(var(--x,0));background:var(--ink);border-radius:var(--r-md);pointer-events:none;z-index:0}
@@ -2319,6 +2334,15 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
 </div>
 
 
+<div class="bootcover" id="bootCover" hidden>
+  <div class="bootbox" role="status" aria-live="polite">
+    <i class="bootdot" aria-hidden="true"></i>
+    <h2 id="bootTitle">Загружаю заказы и настройки</h2>
+    <p id="bootTxt">Первый вход на этом устройстве. Беру всё из Таблицы, чтобы цены, ставки и заказы были такие же, как на другом устройстве.</p>
+    <div class="bootact" id="bootAct" hidden><button class="savebtn" id="bootRetry" type="button">Повторить</button><button class="chip" id="bootSkip" type="button">Продолжить без синхронизации</button></div>
+  </div>
+</div>
+<div class="syncpill" id="syncPill" role="status" aria-live="polite" hidden><i aria-hidden="true"></i>Обновляю из Таблицы…</div>
 <div class="modal" id="ideaModal" hidden>
   <div class="mback" data-close></div>
   <div class="mbox" role="dialog" aria-modal="true" aria-labelledby="idTitle">
@@ -3086,7 +3110,7 @@ async function api(body,extra){
     const j=await res.json(); if(!j||!j.ok)throw new Error((j&&j.error)||"bad response"); return j;
   }finally{clearTimeout(to);}
 }
-function mergeRemote(list){
+function mergeRemote(list,full){
   let changed=false; const remoteIds=new Set();
   list.forEach(r=>{
     if(!r||r.id==null)return; const id=String(r.id); remoteIds.add(id); const ru=stampOf(r);
@@ -3097,7 +3121,7 @@ function mergeRemote(list){
     else if(ru>lu){orders[i]=r;queue.delete(id);changed=true;}
     else if(lu>ru)queue.add(id);
   });
-  orders.forEach(o=>{if(!o.demo&&!remoteIds.has(String(o.id)))queue.add(String(o.id));}); // созданные до подключения таблицы
+  if(full)orders.forEach(o=>{if(!o.demo&&!remoteIds.has(String(o.id)))queue.add(String(o.id));}); // созданные до подключения таблицы (видно только по полному списку)
   return changed;
 }
 async function pushQueue(){
@@ -3107,8 +3131,8 @@ async function pushQueue(){
   const sentStamp=Object.fromEntries(sent.map(o=>[String(o.id),stampOf(o)]));
   ids.forEach(id=>{const cur=tomb[id]||orders.find(o=>String(o.id)===id); if(!cur||stampOf(cur)===sentStamp[id])queue.delete(id);}); // не трогаем то, что изменили во время отправки
 }
-async function pullPhotos(){
-  const j=await api(null,"&ph=1");
+async function pullPhotos(pre){
+  const j=pre||await api(null,"&ph=1");
   if(!j.photos){phCapable=false;return false;}
   phCapable=true; const remote=new Map((j.list||[]).map(r=>[String(r.id),r])); let changed=false;
   for(const [id,r] of remote){
@@ -3135,8 +3159,8 @@ async function pushPhotos(){
   }
   phSaveMeta();
 }
-async function syncSettings(){
-  const j=await api(null,"&set=1");
+async function syncSettings(pre){
+  const j=pre||await api(null,"&set=1");
   if(!j.settings){setCapable=false;return;}
   setCapable=true; const r=j.doc; let applied=false;
   if(!setOk()){
@@ -3150,7 +3174,7 @@ async function syncSettings(){
     }
     setMeta();
     if(applied){localStorage.setItem("p3dcalc",JSON.stringify(state));load();calc();}
-    return;
+    return applied;
   }
   if(r&&r.json&&(!setQ||r.updated>setStamp)&&r.updated>setStamp){
     try{Object.assign(state,JSON.parse(r.json));setSig=JSON.stringify(setPick());setStamp=r.updated;setQ=false;applied=true;}catch(e){}
@@ -3163,22 +3187,50 @@ async function syncSettings(){
   }
   setMeta();
   if(applied){localStorage.setItem("p3dcalc",JSON.stringify(state));load();calc();}
+  return applied;
 }
-async function syncPhotos(){
-  try{const ch=await pullPhotos();await pushPhotos();if(ch&&state.tab==="orders")renderOrders();if(ch&&window.paintOrdPhoto)window.paintOrdPhoto();}
+async function syncPhotos(pre){
+  try{const ch=await pullPhotos(pre);await pushPhotos();if(ch&&state.tab==="orders")renderOrders();if(ch&&window.paintOrdPhoto)window.paintOrdPhoto();}
   catch(e){phErr=true;}
 }
-async function sync(){
+// Один запрос ?all=1: заказы (раз в сутки все, иначе только изменённые после since), настройки и список фото.
+// Старый скрипт в Таблице не знает all=1 и отвечает списком заказов: тогда идём прежним путём, отдельными запросами.
+const FULL_EVERY=864e5;
+let bootOn=false;
+async function sync(loud){
   if(!syncUrl||syncing)return;
   syncing=true; syncUI();
+  const pillT=loud===true&&!bootOn?setTimeout(()=>{if(syncing)$("syncPill").hidden=false;},400):0;
+  let ok=false, changed=false; const wasSynced=!!lastSync;
   try{
-    const j=await api(); userName=j.user||""; ls.set("p3duser",userName); ideaTexts(); const changed=mergeRemote(j.orders||[]);
-    await pushQueue(); sendIdeas(); phErr=false; try{await syncSettings();}catch(e){setErr=true;} await syncPhotos();
+    const since=ls.get("p3dsince",""), full=!since||!(Date.now()-Date.parse(ls.get("p3dfull",""))<FULL_EVERY);
+    const j=await api(null,"&all=1"+(full?"":"&since="+encodeURIComponent(since)));
+    userName=j.user||""; ls.set("p3duser",userName); ideaTexts(); changed=mergeRemote(j.orders||[],!j.all||j.full);
+    await pushQueue(); sendIdeas(); phErr=false;
+    try{if(await syncSettings(j.all?{settings:true,doc:j.settings}:null))changed=true;}catch(e){setErr=true;}
+    await syncPhotos(j.all?{photos:true,list:j.photos||[]}:null);
+    if(j.all){ls.set("p3dsince",j.now);if(j.full)ls.set("p3dfull",new Date().toISOString());}
     lastSync=new Date().toISOString(); ls.set("p3dlast",lastSync); syncErr="";
     localStorage.setItem("p3dorders",JSON.stringify(orders)); saveQueue(); badge();
-    if(changed){calc(); if(state.tab==="orders")renderOrders();}
+    if(changed){calc(); if(state.tab==="orders")renderOrders(); if(!bootOn&&wasSynced)toast("Подтянул изменения из Таблицы");}
+    ok=true;
   }catch(e){ syncErr=e&&e.message==="forbidden"?"Нет доступа: открой ссылку, которую тебе прислали":navigator.onLine?"Таблица не отвечает":"Нет сети"; saveQueue(); }
-  finally{syncing=false; syncUI();}
+  finally{clearTimeout(pillT); $("syncPill").hidden=true; syncing=false; syncUI(); if(bootOn)bootDone(ok);}
+}
+// Экран первого входа: держим, пока не придут заказы и настройки из Таблицы, чтобы ничего не поменять до них.
+let bootT=null;
+function bootShow(){
+  bootOn=true; const c=$("bootCover"); c.hidden=false; c.classList.remove("bad"); $("bootAct").hidden=true;
+  $("bootTitle").textContent="Загружаю заказы и настройки";
+  $("bootTxt").textContent="Первый вход на этом устройстве. Беру всё из Таблицы, чтобы цены, ставки и заказы были такие же, как на другом устройстве.";
+  clearTimeout(bootT); bootT=setTimeout(()=>{if(!bootOn)return;$("bootTxt").textContent="Таблица отвечает дольше обычного. Можно подождать или продолжить: заказы и настройки придут сами, когда она ответит.";$("bootAct").hidden=false;},10000);
+}
+function bootHide(){bootOn=false; clearTimeout(bootT); $("bootCover").hidden=true;}
+function bootDone(ok){
+  if(ok){bootHide();return;}
+  const c=$("bootCover"); c.classList.add("bad"); $("bootAct").hidden=false;
+  $("bootTitle").textContent=syncErr==="Нет сети"?"Нет сети":"Не получилось загрузить";
+  $("bootTxt").textContent=(syncErr||"Таблица не отвечает")+". Можно повторить или продолжить без синхронизации: всё подтянется, когда связь появится. Настройки на этом устройстве до первой синхронизации лучше не менять.";
 }
 const syncSoon=()=>{syncUI();clearTimeout(syncTimer);syncTimer=setTimeout(sync,400);};
 function initSync(){
@@ -3187,12 +3239,14 @@ function initSync(){
   $("syncSaveBtn").onclick=()=>{const raw=$("syncUrl").value.trim(), u=toScriptUrl(raw);
     if(raw&&!u){fieldErr($("syncUrl"),"Ссылка должна начинаться с https://script.google.com/macros/s/ и заканчиваться на /exec");return;}
     $("syncUrl").value=u;
-    syncUrl=u; syncKey=$("syncKey").value.trim(); try{localStorage.setItem("p3dsync",u);localStorage.setItem("p3dkey",syncKey);}catch(e){} syncErr=""; syncUI(); if(u)sync();};
+    syncUrl=u; syncKey=$("syncKey").value.trim(); try{localStorage.setItem("p3dsync",u);localStorage.setItem("p3dkey",syncKey);localStorage.removeItem("p3dsince");}catch(e){} syncErr=""; syncUI(); if(u)sync();};
   $("syncNowBtn").onclick=()=>sync();
+  $("bootRetry").onclick=()=>{bootShow();sync();};
+  $("bootSkip").onclick=bootHide;
   $("syncOutBtn").onclick=()=>{
     const n=queue.size;
     if(!confirm(n?`Есть заказы, которые ещё не ушли в таблицу: ${n}. Выход удалит их с этого устройства. Выйти?`:"Выйти на этом устройстве? Ключ, имя и копия заказов будут стёрты, в таблице всё останется."))return;
-    ["p3dkey","p3dsync","p3duser","p3dorders","p3dqueue","p3dtomb","p3dlast","p3dcalc","p3dsetok","p3dsetst","p3dsetq"].forEach(k=>{try{localStorage.removeItem(k);}catch(e){}});
+    ["p3dkey","p3dsync","p3duser","p3dorders","p3dqueue","p3dtomb","p3dlast","p3dcalc","p3dsetok","p3dsetst","p3dsetq","p3dsince","p3dfull"].forEach(k=>{try{localStorage.removeItem(k);}catch(e){}});
     location.hash=""; location.reload();
   };
   $("syncCopyBtn").onclick=async()=>{
@@ -3201,11 +3255,12 @@ function initSync(){
     const link=location.origin+location.pathname+"#"+(kk&&syncUrl===DEFAULT_SCRIPT?"k="+kk:"s="+idm+(kk?"&k="+kk:""));
     try{await navigator.clipboard.writeText(link);alert("Ссылка скопирована. Открой её на другом устройстве, и заказы подтянутся.");}catch(e){prompt("Скопируй ссылку:",link);}
   };
-  window.addEventListener("online",sync);
+  window.addEventListener("online",()=>sync(true));
   window.addEventListener("offline",syncUI);
-  document.addEventListener("visibilitychange",()=>{if(!document.hidden)sync();});
-  setInterval(()=>{if(!document.hidden)sync();},90000);
-  syncUI(); sync();
+  document.addEventListener("visibilitychange",()=>{if(!document.hidden)sync(true);});
+  setInterval(()=>{if(!document.hidden)sync();},30000);
+  if(syncUrl&&syncKey&&!lastSync)bootShow();
+  syncUI(); sync(true);
   if("serviceWorker"in navigator&&(location.protocol==="https:"||location.hostname==="localhost")){const had=!!navigator.serviceWorker.controller;navigator.serviceWorker.register("sw.js").catch(()=>{});navigator.serviceWorker.addEventListener("controllerchange",()=>{if(had&&!window._swr){window._swr=1;location.reload();}});}
 }
 const stCls=s=>"st-"+s.replace(/\s+/g,"-");
@@ -3278,7 +3333,7 @@ $("orderList").addEventListener("click",e=>{
   if(e.target.closest("[data-go]")){setTab("print");calc();window.scrollTo({top:0,behavior:"smooth"});return;}
   if(op){const o=orders.find(x=>x.id===op.dataset.open);if(!o||!confirm(`Открыть расчёт «${o.name}»? Текущие значения полей заменятся.`))return;
     const keep=state.myPrinters,keepG=state.goals,keepGi=state.goalIdx; const keepTax=Object.fromEntries(TAXK.map(k=>[k,state[k]])); state=Object.assign(fresh(),o.snap,{...keepTax,myPrinters:keep,goals:keepG,goalIdx:keepGi,tab:"print",curOrderId:o.id,ordName:o.name,ordCustomer:o.customer||"",ordStatus:o.status,ordNote:o.note||""}); $("ordMsg").hidden=true; load(); calc(); window.scrollTo({top:0,behavior:"smooth"});}
-  if(dl){const o=orders.find(x=>x.id===dl.dataset.del);if(!o||!confirm(`Удалить заказ «${o.name}»?`))return;orders=orders.filter(x=>x!==o);if(!o.demo)tombstone(o);if(state.curOrderId===o.id)state.curOrderId=null;saveOrders();calc();renderOrders();syncSoon();}
+  if(dl){const o=orders.find(x=>x.id===dl.dataset.del);if(!o||!confirm(`Удалить заказ «${o.name}»?`))return;orders=orders.filter(x=>x!==o);if(!o.demo)tombstone(o);if(state.curOrderId===o.id)state.curOrderId=null;photoSave(o.id,null);saveOrders();calc();renderOrders();syncSoon();}
 });
 function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
 const stamp=()=>new Date().toISOString().slice(0,10);

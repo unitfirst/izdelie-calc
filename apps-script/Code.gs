@@ -5,7 +5,8 @@
  *
  * Лист "orders": id | updated | deleted | date | name | customer | status | cost | sale | profit | note | json
  * Источник истины — колонка json (весь заказ). Остальные колонки только чтобы таблицу было читать глазами.
- * Колонка by — кто последним менял заказ (имя из листа users).
+ * Колонка by — кто последним менял заказ (имя из листа users). Колонка srv — время записи по часам сервера:
+ * по ней приложение забирает только изменения с прошлой синхронизации (запрос ?all=1&since=...).
  * Лист "suggest": id | date | name | text. Сюда приходят предложения из вкладки «Что улучшить».
  *
  * Настройки (принтеры, тарифы, ставки, налог, цели): лист "settings" (key | updated | by | json), одна строка 'main'.
@@ -28,7 +29,8 @@ var PHOTO_SHEET = 'photos';
 var PHOTO_HEAD = ['id', 'updated', 'deleted', 'fileId', 'thumb'];
 var PHOTO_FOLDER = 'Lucy makes — фото заказов';
 var PHOTO_MAX_B64 = 260000; // ~190 КБ в base64: защита от случайно огромных файлов
-var HEAD = ['id', 'updated', 'deleted', 'date', 'name', 'customer', 'status', 'cost', 'sale', 'profit', 'note', 'json', 'by'];
+var HEAD = ['id', 'updated', 'deleted', 'date', 'name', 'customer', 'status', 'cost', 'sale', 'profit', 'note', 'json', 'by', 'srv'];
+var SINCE_OVERLAP = 120000; // запас 2 мин: запись, начатая до прошлого чтения, всё равно придёт
 
 function sheet_() {
   var ss = SpreadsheetApp.getActiveSpreadsheet();
@@ -37,8 +39,8 @@ function sheet_() {
     sh = ss.insertSheet(SHEET);
     sh.appendRow(HEAD);
     sh.setFrozenRows(1);
-  } else if (sh.getRange(1, 13).getValue() !== 'by') {
-    sh.getRange(1, 13).setValue('by');
+  } else if (sh.getRange(1, 14).getValue() !== 'srv') {
+    sh.getRange(1, 13, 1, 2).setValues([['by', 'srv']]);
   }
   return sh;
 }
@@ -158,6 +160,7 @@ function doGet(e) {
   var user = auth_(e && e.parameter && e.parameter.k);
   if (!user) return out_({ ok: false, error: 'forbidden' });
   var q = (e && e.parameter) || {};
+  if (q.all) return out_(all_(user, q.since));
   if (q.set) return out_({ ok: true, settings: true, doc: settingsRead_() });
   if (q.ph) { // список фото без самих картинок
     var ps = photoSheet_(), rows = photoRows_(ps), plist = [];
@@ -182,6 +185,23 @@ function doGet(e) {
     }
   }
   return out_({ ok: true, user: user.name, orders: list });
+}
+
+// Всё за один запрос: заказы (все или изменённые после since), настройки и список фото.
+function all_(user, since) {
+  var now = new Date().toISOString(), from = '';
+  if (since) { var t = new Date(String(since)).getTime(); if (!isNaN(t)) from = new Date(t - SINCE_OVERLAP).toISOString(); }
+  var sh = sheet_(), n = sh.getLastRow(), list = [];
+  if (n > 1) {
+    var vals = sh.getRange(2, 12, n - 1, 3).getValues(); // json | by | srv
+    for (var i = 0; i < vals.length; i++) {
+      if (from && !(String(vals[i][2] || '') > from)) continue;
+      try { if (vals[i][0]) list.push(JSON.parse(vals[i][0])); } catch (err) {}
+    }
+  }
+  var rows = photoRows_(photoSheet_()), plist = [];
+  Object.keys(rows).forEach(function (k) { plist.push({ id: k, updated: rows[k].upd, deleted: rows[k].del }); });
+  return { ok: true, all: true, full: !from, now: now, user: user.name, orders: list, settings: settingsRead_(), photos: plist };
 }
 
 // Тело: {orders:[{id, updated, deleted?, ...}]}. Побеждает запись с более поздним updated.
@@ -231,7 +251,7 @@ function doPost(e) {
       var line = [
         id, upd, o.deleted ? 'yes' : '', o.date || '', o.name || '', o.customer || '', o.status || '',
         o.cost || 0, o.sale || 0, Math.round(((o.sale || 0) - (o.cost || 0)) * 100) / 100, o.note || '',
-        JSON.stringify(o), user.name
+        JSON.stringify(o), user.name, new Date().toISOString()
       ];
       var ex = rowOf[id];
       var applied = false;
