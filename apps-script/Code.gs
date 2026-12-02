@@ -14,7 +14,7 @@
  * Фото заказов: лист "photos" (id | updated | deleted | fileId | thumb) и папка в Google Диске
  * «Lucy makes — фото заказов» (создаётся сама при первом фото, id хранится в свойствах скрипта).
  * Файл на диск кладёт браузер уже сжатым (JPEG, квадрат до 720 px, не больше ~90 КБ), миниатюра 120 px лежит в таблице.
- * Один файл на заказ: при замене старый уходит в корзину Диска. После вставки этого файла один раз выполните
+ * Один файл на заказ: при замене старый уходит в корзину Диска; удалили заказ — его фото тоже уходит в корзину. После вставки этого файла один раз выполните
  * функцию setup и подтвердите доступ к Диску, затем «Новая версия» развёртывания.
  *
  * Доступ только по ключам. Лист "users": name | key | active. Если листа нет или в нём нет строк с ключом,
@@ -81,6 +81,14 @@ function photoRows_(sh) {
     for (var i = 0; i < v.length; i++) map[String(v[i][0])] = { row: i + 2, upd: String(v[i][1]), del: v[i][2] === 'yes', fileId: String(v[i][3] || '') };
   }
   return map;
+}
+
+// Заказ удалён: его фото уходит в Корзину Диска, строка в листе photos помечается удалённой.
+function photoDropForOrder_(id, upd) {
+  var sh = photoSheet_(), ex = photoRows_(sh)[String(id)];
+  if (!ex || ex.del) return;
+  trashFile_(ex.fileId);
+  sh.getRange(ex.row, 1, 1, 5).setValues([[String(id), upd > ex.upd ? upd : ex.upd, 'yes', '', '']]);
 }
 
 function trashFile_(fileId) {
@@ -226,13 +234,15 @@ function doPost(e) {
         JSON.stringify(o), user.name
       ];
       var ex = rowOf[id];
+      var applied = false;
       if (ex) {
-        if (upd >= ex.upd) { sh.getRange(ex.row, 1, 1, HEAD.length).setValues([line]); saved++; }
+        if (upd >= ex.upd) { sh.getRange(ex.row, 1, 1, HEAD.length).setValues([line]); saved++; applied = true; }
       } else {
         sh.appendRow(line);
         rowOf[id] = { row: sh.getLastRow(), upd: upd };
-        saved++;
+        saved++; applied = true;
       }
+      if (applied && o.deleted) { try { photoDropForOrder_(id, upd); } catch (e) {} }
     });
     return out_({ ok: true, saved: saved });
   } catch (err) {
