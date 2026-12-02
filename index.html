@@ -1381,20 +1381,21 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
 .rndcard{position:relative}
 @media(max-width:600px){.rnd-ico{width:60px;height:60px}}
 /* Карточка идеи: по центру, крупнее; без кнопки «Назад» */
-.rndcard{align-items:center;text-align:center;justify-content:center;min-height:360px;padding:var(--s-8) var(--s-7);gap:var(--s-4)}
+.rndcard{align-items:center;text-align:center;justify-content:flex-end;min-height:300px;padding:var(--s-7) var(--s-7) var(--s-6);gap:var(--s-3)}
 .rnd-ico{width:132px;height:132px;margin:0 auto var(--s-3)}
 .rnd-tags{justify-content:center}
 .rnd-tag{font-size:var(--t-sm);padding:var(--s-2) var(--s-4)}
-.rnd-title{font-size:clamp(28px,4.2vw,44px);line-height:1.12;max-width:20ch;margin:0 auto}
-.rnd-lbl{margin-top:var(--s-5);font-size:var(--t-sm)}
-.rnd-needs{font-size:var(--t-xl);line-height:1.5;max-width:46ch;margin:0 auto}
+.rnd-title{font-size:clamp(24px,3vw,34px);line-height:1.12;max-width:24ch;margin:0 auto}
+.rnd-lbl{margin-top:var(--s-2);font-size:var(--t-sm)}
+.rnd-needs{font-size:var(--t-lg);line-height:1.45;max-width:60ch;margin:0 auto}
 .rnd-empty{margin:auto;font-size:var(--t-lg);text-align:center}
 .rndact{justify-content:center}
 .rndact .savebtn{flex:1 1 320px;justify-content:center;font-size:var(--t-lg);padding-block:var(--s-5)}
 .rndcnt{margin-left:0;flex-basis:100%;text-align:center}
-@media(max-width:600px){.rndcard{min-height:320px;padding:var(--s-7) var(--s-5)}.rnd-ico{width:104px;height:104px}.rnd-title{font-size:30px}.rnd-needs{font-size:var(--t-lg)}}
-.rnd-ico{width:200px;height:200px;margin-bottom:var(--s-4)}
-@media(max-width:600px){.rnd-ico{width:160px;height:160px}}
+@media(max-width:600px){.rndcard{min-height:280px;padding:var(--s-6) var(--s-5) var(--s-5)}.rnd-title{font-size:24px}.rnd-needs{font-size:var(--t-md)}}
+.rnd-ico{width:112px;height:112px;margin-block:auto}   /* значок посередине между верхом карточки и началом текста; текст прижат вниз */
+.rndcard .rnd-ico+.rnd-tags{margin-top:var(--s-4)}
+@media(max-width:600px){.rnd-ico{width:88px;height:88px}}
 /* Счётчик и номер идеи — в углах карточки */
 .rndwrap{position:relative}
 .rndn,.rndcnt{position:absolute;top:var(--s-4);z-index:1;font-size:var(--t-sm);color:var(--muted);font-variant-numeric:tabular-nums;margin:0;flex-basis:auto}
