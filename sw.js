@@ -1,6 +1,6 @@
 // Нужен только чтобы калькулятор открывался без сети. Сначала сеть, при неудаче — копия.
 // Запросы к скрипту таблицы не кэшируются.
-const CACHE = "calc-v1.7.1";
+const CACHE = "calc-v1.7.2";
 const FILES = ["./", "index.html", "ideas.js", "obj3d.js", "apple-touch-icon.png", "favicon.png"].concat( ["Inter-cyrillic","Inter-latin","Midflite-C"].map(n => "fonts/" + n + ".woff2")).concat(["ball", "balloon", "balloon_air", "blocks", "boat", "bunny", "cactus", "car", "castle", "cat", "cloud", "crab", "crown", "cupcake", "dino", "dog", "duck", "flower", "frog", "gear", "gift", "heart", "house", "key", "kite", "lighthouse", "owl", "pawn", "penguin", "pine", "plane", "robot", "rocket", "snowman", "star", "tank", "teddy", "train", "truck2", "turtle", "ufo", "vase"].map(n => "icons/toys/" + n + ".png")).concat(["hook","chart","calc","infill","shapes","license","print","yarn","box","clip","pencil","spool","bolt","shield","piggy","clock","stack","weight","truck","angry","bulb"].map(n => "icons/" + n + ".png"));
 FILES.push("icons/onb/heart.webp", "photo-worker.js", "lib/mozjpeg/encode.js", "lib/mozjpeg/meta.js", "lib/mozjpeg/utils.js", "lib/mozjpeg/codec/enc/mozjpeg_enc.js", "lib/mozjpeg/codec/enc/mozjpeg_enc.wasm");
 FILES.push(...["vase","gear","key","rocket","pot","organizer","hook","bunny","yarn","spool","printer","layers","heart","star","box","gift","tree","cat","house","cup","lamp","car"].map(n => "icons/line/" + n + ".svg"));

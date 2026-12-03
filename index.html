@@ -12,6 +12,7 @@
 <meta name="color-scheme" content="light dark">
 <script>try{var _u=new URLSearchParams(location.search).get("ui");if(_u){localStorage.setItem("p3dui",JSON.stringify(_u==="v1"?"v1":"now"));if(_u==="v1")localStorage.setItem("p3dcalm","false")}if(JSON.parse(localStorage.getItem("p3dui")||"null")==="v1")document.documentElement.setAttribute("data-ui","v1")}catch(e){}try{var t=localStorage.getItem("p3dtheme");if(t)document.documentElement.setAttribute("data-theme",JSON.parse(t));if(localStorage.getItem("p3dcalm")==="true")document.documentElement.setAttribute("data-mode","calm");var sc=localStorage.getItem("p3dscheme");if(sc){sc=JSON.parse(sc);document.documentElement.setAttribute("data-scheme",sc);if(/^(sunset|aurora|peach|rainbow|iridescent)$/.test(sc))document.documentElement.setAttribute("data-grad","1")}}catch(e){}</script>
 <meta name="robots" content="noindex,nofollow">
+<script>/* Первый вход: до сплэша страница скрыта под его фоном, иначе на миг виден интерфейс. Снимает intro(); страховка 4 с. */try{if(location.search.indexOf("intro")>-1||(!localStorage.getItem("p3dintro")&&!navigator.webdriver&&!matchMedia("(prefers-reduced-motion:reduce)").matches)){document.documentElement.classList.add("pre-intro");setTimeout(function(){document.documentElement.classList.remove("pre-intro")},4000)}}catch(e){}</script>
 <link rel="preload" href="fonts/Midflite-C.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Inter-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/Inter-latin.woff2" as="font" type="font/woff2" crossorigin>
@@ -546,6 +547,8 @@ html.first .pchips .pchip{animation:rise .4s ease backwards;animation-delay:calc
 .themebtn:active{transform:translateY(1px)}
 .themebtn svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;transition:transform .5s cubic-bezier(.3,1.4,.5,1)}
 .themebtn .sunI{display:none}.themebtn.sun .moon{display:none}.themebtn.sun .sunI{display:block}
+html.pre-intro{background:var(--paper);background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:18px 18px}
+html.pre-intro body{visibility:hidden}
 .intro{position:fixed;inset:0;z-index:200;display:grid;place-items:center;text-align:center;background:var(--paper);background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:18px 18px;clip-path:circle(150% at 50% 50%);transition:clip-path .95s cubic-bezier(.7,0,.2,1);cursor:pointer}
 .intro.out{clip-path:circle(0% at 50% 50%)}
 .intro .ib{display:flex;flex-direction:column;align-items:center;gap:var(--s-4);padding:var(--s-6)}
@@ -4517,12 +4520,12 @@ function setStyle(v){const h=document.documentElement;swapGuard(()=>{h.removeAtt
 })();
 function intro(){
   const force=location.search.includes("intro");
-  if(!force&&(navigator.webdriver||ls.get("p3dintro",false)||matchMedia("(prefers-reduced-motion:reduce)").matches))return;
+  if(!force&&(navigator.webdriver||ls.get("p3dintro",false)||matchMedia("(prefers-reduced-motion:reduce)").matches)){document.documentElement.classList.remove("pre-intro");return;}
   ls.set("p3dintro",true);
   const el=document.createElement("div"); el.className="intro"; el.setAttribute("role","presentation");
   const word="Lucy makes";
   el.innerHTML='<div class="ib"><svg class="iflower" viewBox="-50 -50 100 100" width="132" height="132" aria-hidden="true"><g>'+[0,1,2,3,4].map(i=>{const a=i*Math.PI*2/5-Math.PI/2;return `<circle cx="${(Math.cos(a)*21).toFixed(1)}" cy="${(Math.sin(a)*21).toFixed(1)}" r="14.5" style="--p:${i}"/>`;}).join("")+'</g><circle r="7.5" class="ic0"/></svg><h2>'+[...word].map((c,k)=>'<i style="--k:'+k+'">'+(c===" "?"&nbsp;":c)+'</i>').join("")+'</h2><div class="il"></div><p>Печать, вязание, доставка. Всё посчитаем честно.</p></div><div class="skip">Нажми в любом месте, чтобы продолжить</div>';
-  document.body.appendChild(el);
+  document.body.appendChild(el); document.documentElement.classList.remove("pre-intro");
   let done=false; const end=()=>{if(done)return;done=true;el.classList.add("out");setTimeout(()=>el.remove(),1100);};
   el.addEventListener("click",end); document.addEventListener("keydown",e=>{if(!["Shift","Meta","Control","Alt","CapsLock","Tab"].includes(e.key))end();});
 }
