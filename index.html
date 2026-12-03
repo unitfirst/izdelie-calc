@@ -309,6 +309,26 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 #syncUrl,#syncKey{-webkit-text-security:disc}
 .syncset .ofoot{margin-top:var(--s-4)}
 .syncset p{color:var(--muted);line-height:1.5;margin:var(--s-3) 0 0}
+/* Катушки: выбор в «Материале» и сворачиваемый учёт «Мои катушки» */
+.sppick{margin-top:var(--s-7)}
+.spools{margin-top:var(--s-7);border-top:1px dashed var(--line);padding-top:var(--s-6)}
+.spools>summary{cursor:pointer;font-family:var(--ui);font-size:var(--t-md);display:flex;align-items:baseline;gap:var(--s-3);flex-wrap:wrap}
+.spsum{font-size:var(--t-sm);color:var(--muted)}
+.sptxt{font-size:var(--t-sm);color:var(--muted);line-height:1.5;margin:var(--s-4) 0 var(--s-6);max-width:64ch}
+.spools .ostats{margin-bottom:var(--s-5)}
+.spmats{font-family:var(--ui);font-size:var(--t-sm);margin-bottom:var(--s-6)}
+.spmats div{display:flex;justify-content:space-between;gap:var(--s-4);padding:var(--s-2) 0;border-top:1px dashed var(--line)}
+.spmats span{color:var(--muted);text-align:right}
+.sprow{border-top:1px dashed var(--line);padding:var(--s-6) 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s-4) var(--s-5);align-items:start}
+.sprow.done .oname,.sprow.done .omoney b{color:var(--muted)}
+.sprow .omoney .neg{color:var(--accent)}
+.sprow .omoney .pos{color:var(--c3)}
+.spweigh{display:flex;align-items:center;gap:var(--s-2)}
+.spweigh label{margin:0;font-size:var(--t-xs);color:var(--muted)}
+.spweigh .inp{min-height:32px;min-width:5.5em;font-size:var(--t-md)}
+.spform{border-top:1px dashed var(--line);padding-top:var(--s-6);margin-top:var(--s-2)}
+.spformh{font-family:var(--ui);font-size:var(--t-sm);color:var(--muted);margin-bottom:var(--s-5)}
+.spform .ofoot{margin-top:var(--s-6)}
 .ico{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round;flex:none}
 .ph{width:16px;height:16px;fill:currentColor;flex:none}
 .chip .ph,.savebtn .ph{width:16px;height:16px}
@@ -1782,11 +1802,15 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
       <li>Пресеты PLA, PETG и другие задают только цену и вес катушки, остальные поля не трогают.</li>
       <li><b>Нейлон</b> сильно впитывает влагу: перед печатью его сушат 6–12 ч, и сушилка тоже ест электричество. Стол и сопло горячее, чем для PLA, поэтому среднюю мощность лучше поднять. Для PA‑CF с углеволокном нужно закалённое сопло, обычное оно быстро стачивает.</li>
       <li><b>Несколько деталей за раз:</b> вес укажи суммарный для всего стола, а количество поставь в «Деталей за одну печать». В блоке «Одна печать» появится цена за штуку.</li>
+      <li><b>Мои катушки</b> внизу этого блока: добавь купленные катушки и выбирай нужную в поле «С какой катушки печатаю». Вес модели из заказов спишется с неё. Если взвесить катушку, станет видно, сколько пластика ушло сверх расчёта.</li>
     </ul></div></div>
     <div class="chips" id="matChips"></div>
     <div class="fields">
       <div><label>Цена катушки</label><div class="inp"><input id="spoolPrice" type="number" min="0" max="10000000" step="10"><span>₽</span></div></div>
       <div><label>Вес катушки</label><div class="inp"><input id="spoolWeight" type="number" min="1" max="100000" step="50"><span>г</span></div></div>
+    </div>
+    <div class="fields sppick" id="spPick" hidden>
+      <div><label for="spoolId">С какой катушки печатаю</label><div class="inp"><select id="spoolId"></select></div><div class="hint" id="spPickHint"></div></div>
     </div>
     <div class="fields">
       <div><label>Вес модели (из слайсера)</label><div class="inp"><input id="weight" type="number" min="0" max="100000" step="1"><span>г</span></div><div class="hint">Вместе с поддержками и юбкой</div></div>
@@ -1799,6 +1823,28 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
       <div id="licNWrap"><label>Окупить за</label><div class="inp"><input id="licN" type="number" min="1" max="100000" step="1"><span>печатей</span></div></div>
       <div style="grid-column:1/-1"><div class="hint" id="licHint" style="margin-top:0"></div></div>
     </div>
+    <details class="spools" id="spBox">
+      <summary>Мои катушки<span class="spsum" id="spSum"></span></summary>
+      <p class="sptxt">Добавь купленную катушку и выбирай её в поле «С какой катушки печатаю». Вес модели из каждого заказа спишется с неё, и будет видно, сколько осталось по расчёту. Время от времени взвешивай катушку: разница между весами и расчётом покажет, сколько ушло на пробы, брак и продувку.</p>
+      <div class="ostats" id="spStats"></div>
+      <div class="spmats" id="spMats"></div>
+      <div id="spList"></div>
+      <div class="spform" id="spForm">
+        <div class="spformh" id="spFormH">Новая катушка</div>
+        <div class="fields">
+          <div><label for="spName">Название</label><div class="inp"><input id="spName" type="text" maxlength="60" placeholder="Например, PLA белый Bambu"></div></div>
+          <div><label for="spMat">Материал</label><div class="inp"><select id="spMat"></select></div></div>
+          <div><label for="spPrice">Цена</label><div class="inp"><input id="spPrice" type="number" min="0" max="10000000" step="10"><span>₽</span></div></div>
+          <div><label for="spWeight">Пластика в катушке</label><div class="inp"><input id="spWeight" type="number" min="1" max="100000" step="50"><span>г</span></div><div class="hint">Без веса самой катушки</div></div>
+          <div><label for="spTare">Пустая катушка</label><div class="inp"><input id="spTare" type="number" min="0" max="5000" step="10"><span>г</span></div><div class="hint">Пластиковая обычно 200–250 г, картонная 130–150 г</div></div>
+          <div><label for="spDate">Дата покупки</label><div class="inp"><input id="spDate" type="date"></div></div>
+        </div>
+        <div class="ofoot">
+          <button class="chip on" id="spSave" type="button">Добавить катушку</button>
+          <button class="chip" id="spCancel" type="button" hidden>Отмена</button>
+        </div>
+      </div>
+    </details>
   </section>
 
   <section class="panel">
@@ -2968,13 +3014,13 @@ const DEF={spoolPrice:1500,spoolWeight:1000,weight:45,qty:1,hours:3,mins:30,powe
   packList:[{name:"Коробка",q:1,p:60},{name:"Пупырчатая плёнка",q:1,p:25},{name:"Скотч",q:1,p:10},{name:"Открытка или визитка",q:1,p:15}],
   pExtras:[],stickerOn:false,stickerQty:1,stickerPrice:25,packMins:10,packWeight:150,parcelL:25,parcelW:20,parcelH:10,volOn:true,
   carrier:"СДЭК",zone:"По региону",shipBase:450,shipKg:120,insPct:0.75,codPct:0,buyerPays:false,myPrinters:[],zoneOn:false,zoneK:{"По городу":1,"По региону":1,"Соседние регионы":1,"Через всю страну":1},
-  goals:null,goalIdx:0,parts:{print:true,knit:true,ship:true},ordName:"Зайка с подставкой",ordCustomer:"Аня",ordStatus:"Новый",ordNote:"Пример заказа: розовая пряжа, к пятнице",curOrderId:null};
+  goals:null,goalIdx:0,parts:{print:true,knit:true,ship:true},ordName:"Зайка с подставкой",ordCustomer:"Аня",ordStatus:"Новый",ordNote:"Пример заказа: розовая пряжа, к пятнице",curOrderId:null,spools:[],spoolId:""};
 const PARTS=[["print","Печать"],["knit","Вязание и материалы"],["ship","Упаковка и доставка"]];
 const ORDER_FIELDS={licOn:false,licCost:0,weight:0,qty:1,hours:0,mins:0,labor:0,laborH:0,yarnUse:0,knitHours:0,knitMins:0,assembly:0,assemblyH:0,extras:[],pExtras:[],ordName:"",ordCustomer:"",ordStatus:"Новый",ordNote:"",curOrderId:null};
 const zk=()=>(state.zoneK&&state.zoneK[state.zone])||1;
 const CARRIERS={"Почта России":{b:350,k:60,ins:4,v:false},"СДЭК":{b:450,k:120,ins:0.75,v:true},"Яндекс Доставка":{b:300,k:80,ins:0,v:true},"Boxberry":{b:330,k:90,ins:0.5,v:true}};
 const ZONES={"По городу":1,"По региону":1,"Соседние регионы":1,"Через всю страну":1};
-const NONNUM=["mat","prn","incLabor","goalName","buyDate","yarn","fullSkeins","tab","extras","ver","incPrint","packList","pExtras","stickerOn","volOn","carrier","zone","buyerPays","myPrinters","goals","goalIdx","zoneOn","zoneK","parts","ordName","ordCustomer","ordStatus","ordNote","curOrderId","licOn","licMode","taxOn","taxIn","taxForm","taxCur"];
+const NONNUM=["mat","prn","incLabor","goalName","buyDate","yarn","fullSkeins","tab","extras","ver","incPrint","packList","pExtras","stickerOn","volOn","carrier","zone","buyerPays","myPrinters","goals","goalIdx","zoneOn","zoneK","parts","ordName","ordCustomer","ordStatus","ordNote","curOrderId","spools","spoolId","licOn","licMode","taxOn","taxIn","taxForm","taxCur"];
 const LISTS={extras:"xsum",packList:"packSum",pExtras:"pxsum"};
 const ids=Object.keys(DEF).filter(k=>!NONNUM.includes(k));
 const $=id=>document.getElementById(id);
@@ -3560,7 +3606,7 @@ function calc(){
   state.zoneOn=$("zoneOn").checked;
   ["ordName","ordCustomer","ordNote"].forEach(k=>state[k]=$(k).value);
   state.ordStatus=$("ordStatus").value;
-  localStorage.setItem("p3dcalc",JSON.stringify(state)); settingsWatch();
+  localStorage.setItem("p3dcalc",JSON.stringify(state)); settingsWatch(); if(window.spReady)spRender();
   const s=state, t=s.hours+s.mins/60, qty=Math.max(1,s.qty);
   const failK=1/(1-Math.min(s.fail,90)/100);
   const mat=s.spoolPrice/Math.max(1,s.spoolWeight)*s.weight;
@@ -3757,7 +3803,7 @@ document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
   setTab(b.dataset.tab);calc();
   if(window.scrollY>top)window.scrollTo({top,behavior:"smooth"});
 });
-$("reset").onclick=()=>{if(!confirm("Сбросить все поля расчёта к начальным значениям?\n\nЗаказы, отметки оборудования и обучение останутся."))return;const t=state.tab;state=fresh();state.tab=t;localStorage.removeItem("p3dcalc");load();calc();};
+$("reset").onclick=()=>{if(!confirm("Сбросить все поля расчёта к начальным значениям?\n\nЗаказы, отметки оборудования и обучение останутся."))return;const t=state.tab,sp=state.spools;state=fresh();state.tab=t;state.spools=sp;localStorage.removeItem("p3dcalc");load();calc();};
 /* Подсказки «?»: всплывающее окошко рядом с кнопкой, поверх страницы, вёрстку не раздвигает */
 (function(){
   let cur=null;
@@ -3792,7 +3838,7 @@ let queue=new Set(ls.get("p3dqueue",[]));
 let tomb=ls.get("p3dtomb",{});
 const saveQueue=()=>{ls.set("p3dqueue",[...queue]);ls.set("p3dtomb",tomb);};
 /* Настройки (принтеры, тарифы, ставки, налог, цели) синхронизируются одним документом, побеждает более новый */
-const SET_KEYS=["myPrinters","prn","power","printerPrice","lifeHours","maint","buyDate","tariff","spoolPrice","spoolWeight","fail","markup","rate","yarnPrice","yarnWeight","yarnLen","itemMarkup","packList","stickerPrice","packMins","packWeight","parcelL","parcelW","parcelH","volOn","carrier","zone","shipBase","shipKg","insPct","codPct","buyerPays","zoneOn","zoneK","goals","goalIdx","taxOn","taxIn","taxForm","taxRate","taxLimit","taxCur","taxFx","onb","gear"];   // onb — шаг обучения: продолжить с того же места на другом устройстве
+const SET_KEYS=["myPrinters","spools","prn","power","printerPrice","lifeHours","maint","buyDate","tariff","spoolPrice","spoolWeight","fail","markup","rate","yarnPrice","yarnWeight","yarnLen","itemMarkup","packList","stickerPrice","packMins","packWeight","parcelL","parcelW","parcelH","volOn","carrier","zone","shipBase","shipKg","insPct","codPct","buyerPays","zoneOn","zoneK","goals","goalIdx","taxOn","taxIn","taxForm","taxRate","taxLimit","taxCur","taxFx","onb","gear"];   // onb — шаг обучения: продолжить с того же места на другом устройстве
 let setStamp=ls.get("p3dsetst",""), setQ=ls.get("p3dsetq",false), setSig=null, setCapable=null, setErr=false;
 const setPick=()=>{const o={};SET_KEYS.forEach(k=>{if(k in state&&state[k]!==undefined)o[k]=state[k];});return o;};
 const setMeta=()=>{ls.set("p3dsetst",setStamp);ls.set("p3dsetq",setQ);};
@@ -3894,7 +3940,7 @@ async function syncSettings(pre){
   setCapable=true; const r=j.doc; let applied=false;
   if(!setOk()){
     if(r&&r.json){
-      try{Object.assign(state,JSON.parse(r.json));setSig=JSON.stringify(setPick());setStamp=r.updated;setQ=false;applied=true;ls.set("p3dsetok",syncUrl);}catch(e){}
+      try{setApply(r.json);setStamp=r.updated;setQ=false;applied=true;ls.set("p3dsetok",syncUrl);}catch(e){}
     }else{
       setStamp=new Date().toISOString();setSig=JSON.stringify(setPick());
       const k=await api({settings:{updated:setStamp,json:JSON.stringify(setPick()),first:true}});
@@ -3906,7 +3952,7 @@ async function syncSettings(pre){
     return applied;
   }
   if(r&&r.json&&(!setQ||r.updated>setStamp)&&r.updated>setStamp){
-    try{Object.assign(state,JSON.parse(r.json));setSig=JSON.stringify(setPick());setStamp=r.updated;setQ=false;applied=true;}catch(e){}
+    try{setApply(r.json);setStamp=r.updated;setQ=false;applied=true;}catch(e){}
   }
   if(!r&&!setQ){setStamp=setStamp||new Date().toISOString();setQ=true;}   // первое подключение: отправляем свои настройки
   if(r&&!setQ&&!applied&&r.updated<setStamp)setQ=true;
@@ -4003,7 +4049,7 @@ function renderOrders(){
   $("oStats").innerHTML=[["Заказов",live.length],["Выручка",fmt(rev)+" ₽"],["Прибыль",fmt(prof)+" ₽"],["Выручка · "+now.toLocaleDateString("ru-RU",{month:"long"}),fmt(monRev)+" ₽",1]]
     .map(([l,v,a])=>`<div class="ostat${a?" acc":""}"><div class="lbl">${l}</div><div class="v">${v}</div></div>`).join("");
   $("oFilter").innerHTML=["Все",...STATUSES].map(s=>{const n=s==="Все"?orders.length:orders.filter(o=>o.status===s).length;return `<button class="chip${oFilter===s?" on":""}" data-f="${s}" type="button">${s}${n?` · ${n}`:""}</button>`;}).join("");
-  $("oSearchBox").hidden=orders.length<4; if(orders.length<4&&oQuery){oQuery="";$("oSearch").value="";renderOrders();return;} $("oExpCsv").disabled=!real.length; if(typeof renderTax==="function")renderTax();
+  $("oSearchBox").hidden=orders.length<4; if(orders.length<4&&oQuery){oQuery="";$("oSearch").value="";renderOrders();return;} $("oExpCsv").disabled=!real.length; if(typeof renderTax==="function")renderTax(); if(window.spReady)spRender();
   const q=oQuery.trim().toLowerCase();
   const list=orders.filter(o=>(oFilter==="Все"||o.status===oFilter)&&(!q||[o.name,o.customer,o.note].join(" ").toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date));
   $("orderList").innerHTML=list.length?list.map(o=>{const pf=Math.round((o.sale-o.cost-(o.tax||0))*100)/100;return `<div class="orow${o.id===lastAdded?" fresh":""}" data-row="${o.id}" tabindex="0" role="button" aria-label="Открыть карточку заказа: ${esc(o.name||"Без названия")}">
@@ -4019,6 +4065,99 @@ function renderOrders(){
 }
 $("ordStatus").innerHTML=STATUSES.map(s=>`<option>${s}</option>`).join("");
 const curOrder=()=>state.curOrderId&&orders.find(o=>o.id===state.curOrderId);
+/* ---------- Катушки ----------
+   state.spools — список катушек, синхронизируется с настройками. У каждой своя метка upd: при приходе настроек из Таблицы
+   списки сливаются по id (побеждает больший upd), удалённая катушка остаётся «надгробием» {id,del:true,upd}.
+   Расход по плану — сумма веса модели из заказов, где в расчёте выбрана эта катушка (кроме отменённых и без печати).
+   Взвешивание: gross — вес на весах вместе с пустой катушкой, usedW — расход по плану на момент взвешивания.
+   Факт = gross − tare; расхождение = факт − (weight − usedW): минус значит, что ушло больше расчёта. */
+const spAll=()=>Array.isArray(state.spools)?state.spools:(state.spools=[]);
+const spLive=()=>spAll().filter(s=>!s.del);
+const spById=id=>id?spLive().find(s=>s.id===id):null;
+const spNow=()=>new Date().toISOString();
+function spMerge(loc,rem){const m=new Map();[...rem,...loc].forEach(s=>{if(!s||!s.id)return;const c=m.get(s.id);if(!c||String(s.upd||"")>String(c.upd||""))m.set(s.id,s);});return [...m.values()];}
+function setApply(js){const r=JSON.parse(js),loc=spAll().slice();if(!Array.isArray(r.spools))r.spools=[];Object.assign(state,r);setSig=JSON.stringify(setPick());state.spools=spMerge(loc,r.spools);}
+const spOrdW=o=>(!o||o.demo||o.status==="Отменён"||!o.snap||(o.snap.parts&&o.snap.parts.print===false))?0:Math.max(0,+o.snap.weight||0);
+function spUse(id){let g=0,n=0;orders.forEach(o=>{if(!o.snap||o.snap.spoolId!==id)return;const w=spOrdW(o);if(w){g+=w;n++;}});return{g,n};}
+function spCalc(s){const u=spUse(s.id),fact=s.gross!=null?Math.max(0,s.gross-(s.tare||0)):null;
+  const left=s.done?0:fact!=null?fact-Math.max(0,u.g-(s.usedW||0)):s.weight-u.g;
+  return{used:u.g,n:u.n,fact,left,diff:fact!=null?fact-(s.weight-(s.usedW||0)):null,plan:s.usedW||0};}
+const gfmt=g=>{const a=Math.abs(g);return a>=1000?(a/1000).toLocaleString("ru-RU",{maximumFractionDigits:2})+" кг":Math.round(a).toLocaleString("ru-RU")+" г";};
+const gsign=g=>(Math.round(g)>0?"+":Math.round(g)<0?"−":"")+gfmt(g);
+let spEdit=null, spSig="", spPickSig="";
+function spFormFill(s){
+  $("spMat").innerHTML=Object.keys(MATS).concat("Другой").map(m=>`<option>${esc(m)}</option>`).join("");
+  $("spName").value=s?s.name:""; $("spMat").value=s?(MATS[s.mat]||s.mat==="Другой"?s.mat:"Другой"):(MATS[state.mat]?state.mat:"PLA");
+  $("spPrice").value=s?s.price:state.spoolPrice; $("spWeight").value=s?s.weight:state.spoolWeight; $("spTare").value=s?(s.tare||0):250;
+  $("spDate").value=s?(s.date||""):new Date().toISOString().slice(0,10);
+  $("spFormH").textContent=s?`Изменить «${s.name}»`:"Новая катушка"; $("spSave").textContent=s?"Сохранить":"Добавить катушку"; $("spCancel").hidden=!s;
+  fitNums($("spForm"));
+}
+function spPick(){
+  const live=spLive(), cur=spById(state.spoolId); if(state.spoolId&&!cur)state.spoolId="";
+  $("spPick").hidden=!live.length;
+  const opts=live.filter(s=>!s.done||s.id===state.spoolId).map(s=>[s.id,`${s.name} · осталось ~${gfmt(Math.max(0,spCalc(s).left))}`]);
+  const sig=JSON.stringify([opts,state.spoolId]);
+  if(sig!==spPickSig){spPickSig=sig;$("spoolId").innerHTML=`<option value="">Не выбрана</option>`+opts.map(([id,t])=>`<option value="${esc(id)}">${esc(t)}</option>`).join("");$("spoolId").value=state.spoolId||"";}
+  let h="";
+  if(cur){const c=spCalc(cur),o=curOrder(),own=o&&o.snap&&o.snap.spoolId===cur.id&&(cur.gross==null||String(o.date)>String(cur.wAt||""))?spOrdW(o):0;
+    const after=c.left+own-(state.parts&&state.parts.print===false?0:state.weight||0);
+    h=after>=0?`После этой печати останется около ${gfmt(after)}`:`Не хватит около ${gfmt(after)}: понадобится вторая катушка`;}
+  else if(live.length)h="Выбери катушку, и вес модели спишется с неё при сохранении заказа";
+  $("spPickHint").textContent=h;
+}
+function spRender(){
+  spPick();
+  const live=spLive(), rows=live.map(s=>({s,c:spCalc(s)}));
+  const sig=JSON.stringify([rows,spEdit,state.fail]); if(sig===spSig)return; spSig=sig;
+  const act=rows.filter(r=>!r.s.done), sum=(a,f)=>a.reduce((x,r)=>x+f(r),0);
+  const bought=sum(rows,r=>r.s.weight), left=sum(rows,r=>Math.max(0,r.c.left)), money=sum(rows,r=>+r.s.price||0);
+  const wd=rows.filter(r=>r.c.diff!=null), dg=sum(wd,r=>r.c.diff), dp=sum(wd,r=>r.c.plan);
+  $("spSum").textContent=live.length?`${act.length} в работе · осталось ~${gfmt(left)}`:"";
+  $("spStats").hidden=!live.length; $("spMats").hidden=!live.length;
+  $("spStats").innerHTML=!live.length?"":[[`Куплено · ${live.length} шт`,gfmt(bought)],["Потрачено",fmt(money)+" ₽"],["Израсходовано",gfmt(Math.max(0,bought-left))],["Осталось",gfmt(left),1]]
+    .concat(wd.length?[["Весы и расчёт"+(dp>0&&Math.round(dg)?` · ${Math.round(Math.abs(dg)/dp*100)}%`:""),gsign(dg)]]:[])
+    .map(([l,v,a])=>`<div class="ostat${a?" acc":""}"><div class="lbl">${l}</div><div class="v">${v}</div></div>`).join("");
+  const by={}; rows.forEach(r=>{const k=r.s.mat||"Другой",b=by[k]||(by[k]={n:0,w:0,p:0,l:0});b.n++;b.w+=r.s.weight;b.p+=+r.s.price||0;b.l+=Math.max(0,r.c.left);});
+  const over=dp>=200&&dg<0?Math.round(-dg/dp*100):0;
+  $("spMats").innerHTML=Object.keys(by).length>1||over?Object.entries(by).map(([k,b])=>`<div><b>${esc(k)}</b><span>${b.n} шт · ${fmt(b.p)} ₽ · куплено ${gfmt(b.w)} · израсходовано ${gfmt(Math.max(0,b.w-b.l))} · осталось ${gfmt(b.l)}</span></div>`).join("")
+    +(over>(state.fail||0)?`<p class="hint">По весам пластика уходит на ${over}% больше расчёта, а в поле «Доля неудачных печатей» стоит ${state.fail||0}%. Можно поднять её, чтобы цена покрывала реальный расход.</p>`:""):"";
+  $("spList").innerHTML=rows.sort((a,b)=>(a.s.done-b.s.done)||String(b.s.date||"").localeCompare(String(a.s.date||""))).map(({s,c})=>`<div class="sprow${s.done?" done":""}">
+      <div><div class="oname">${esc(s.name)}${s.done?" <span class=\"otag\">закончилась</span>":""}</div>
+      <div class="ometa">${[s.mat,gfmt(s.weight),fmt(+s.price||0)+" ₽",s.date?dfmt(s.date):"",c.n?`${c.n} ${c.n%10===1&&c.n%100!==11?"заказ":c.n%10>=2&&c.n%10<=4&&(c.n%100<12||c.n%100>14)?"заказа":"заказов"} · ${gfmt(c.used)}`:"заказов пока нет"].filter(Boolean).map(esc).join(" · ")}</div></div>
+      <div class="omoney"><b>${s.done?"0 г":"~"+gfmt(Math.max(0,c.left))}</b><span>${s.done?"закончилась":c.fact!=null?"по весам и заказам после них":"осталось по расчёту"}</span>${c.fact!=null&&!s.done?`<span>на весах ${gfmt(c.fact)} · ${dfmt(s.wAt)}</span>`:""}${c.diff!=null?`<span class="${Math.round(c.diff)<0?"neg":Math.round(c.diff)>0?"pos":""}">${Math.round(c.diff)?`${gsign(c.diff)} к расчёту`:"сходится с расчётом"}</span>`:""}</div>
+      <div class="oact">${s.done?"":`<span class="spweigh"><label for="spg-${esc(s.id)}">На весах</label><span class="inp"><input id="spg-${esc(s.id)}" type="number" min="0" max="100000" step="1" data-spg="${esc(s.id)}" placeholder="0" aria-label="Вес на весах вместе с катушкой, г"><span>г</span></span><button class="chip" data-spw="${esc(s.id)}" type="button">Взвесил</button></span>`}
+        <button class="chip" data-spedit="${esc(s.id)}" type="button">Изменить</button>
+        <button class="chip" data-spdone="${esc(s.id)}" type="button">${s.done?"Вернуть в работу":"Закончилась"}</button>
+        <button class="chip ic odel" data-spdel="${esc(s.id)}" type="button" title="Удалить катушку">${ic("del")}Удалить</button></div></div>`).join("");
+}
+function spTouch(s){s.upd=spNow();calc();}
+$("spoolId").addEventListener("change",e=>{
+  state.spoolId=e.target.value; const s=spById(state.spoolId);
+  if(s){state.spoolPrice=+s.price||0;state.spoolWeight=s.weight;if(MATS[s.mat])state.mat=s.mat;$("spoolPrice").value=state.spoolPrice;$("spoolWeight").value=state.spoolWeight;fitNums($("pane-print"));}
+  calc(); document.querySelectorAll("#matChips .chip").forEach(c=>c.classList.toggle("on",c.dataset.n===state.mat));
+});
+$("spSave").onclick=()=>{
+  const w=Math.min(100000,Math.max(0,parseFloat($("spWeight").value)||0)); if(!(w>0)){fieldErr($("spWeight"),"Сколько пластика в катушке");return;}
+  const mat=$("spMat").value, d={name:$("spName").value.trim().slice(0,60)||mat,mat,price:Math.max(0,parseFloat($("spPrice").value)||0),weight:w,tare:Math.max(0,parseFloat($("spTare").value)||0),date:$("spDate").value||new Date().toISOString().slice(0,10)};
+  const s=spEdit&&spById(spEdit);
+  if(s)Object.assign(s,d); else spAll().push(Object.assign({id:"sp"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),gross:null,usedW:0,wAt:"",done:false},d));
+  spEdit=null; spFormFill(null); spTouch(s||spAll()[spAll().length-1]);
+};
+$("spCancel").onclick=()=>{spEdit=null;spFormFill(null);spSig="";spRender();};
+$("spList").addEventListener("keydown",e=>{const i=e.target.closest("[data-spg]");if(i&&e.key==="Enter"){e.preventDefault();const b=$("spList").querySelector(`[data-spw="${CSS.escape(i.dataset.spg)}"]`);if(b)b.click();}});
+$("spList").addEventListener("click",e=>{
+  const b=e.target.closest("button"); if(!b)return; const id=b.dataset.spw||b.dataset.spedit||b.dataset.spdone||b.dataset.spdel, s=spById(id); if(!s)return;
+  if(b.dataset.spw){const i=$("spList").querySelector(`[data-spg="${CSS.escape(id)}"]`),v=parseFloat(i&&i.value);
+    if(!(v>=0)||i.value===""){fieldErr(i,"Сколько показали весы");return;}
+    if(v<(s.tare||0)){fieldErr(i,`Меньше пустой катушки (${gfmt(s.tare||0)}). Поправь её вес в «Изменить»`);return;}
+    s.gross=v; s.usedW=spUse(s.id).g; s.wAt=spNow(); spTouch(s); toast(`Записал: на катушке ${gfmt(v-(s.tare||0))} пластика`); return;}
+  if(b.dataset.spedit){spEdit=id;spFormFill(s);spSig="";spRender();$("spForm").scrollIntoView({behavior:"smooth",block:"center"});return;}
+  if(b.dataset.spdone){if(s.done){s.done=false;const p=s.prevW||{};s.gross=p.gross??null;s.usedW=p.usedW||0;s.wAt=p.wAt||"";delete s.prevW;}else{s.prevW={gross:s.gross,usedW:s.usedW,wAt:s.wAt};s.done=true;s.gross=s.tare||0;s.usedW=spUse(s.id).g;s.wAt=spNow();if(state.spoolId===s.id)state.spoolId="";}spTouch(s);return;}
+  if(b.dataset.spdel){if(!confirm(`Удалить катушку «${s.name}»? Заказы останутся, но её расход пропадёт из статистики.`))return;
+    const all=spAll(),k=all.indexOf(s); all[k]={id:s.id,del:true,upd:spNow()}; if(state.spoolId===s.id)state.spoolId=""; if(spEdit===s.id){spEdit=null;spFormFill(null);} calc();}
+});
+spFormFill(null); window.spReady=true; spRender();
 function orderUI(){
   const o=curOrder();
   $("ordTag").textContent=o?`в заказах · ${dfmt(o.date)}`:"не добавлен";
@@ -4042,7 +4181,7 @@ $("ordSave").onclick=()=>{
   calc();
   const name=state.ordName.trim();
   if(!name){$("ordPanel").scrollIntoView({behavior:"smooth",block:"center"});fieldErr($("ordName"),"Впиши, что за изделие");setTimeout(()=>$("ordName").focus({preventScroll:true}),350);return;}
-  const snap=JSON.parse(JSON.stringify(state)); delete snap.tab; delete snap.myPrinters; delete snap.goals; delete snap.goalIdx; TAXK.forEach(k=>delete snap[k]);
+  const snap=JSON.parse(JSON.stringify(state)); delete snap.tab; delete snap.myPrinters; delete snap.spools; delete snap.goals; delete snap.goalIdx; TAXK.forEach(k=>delete snap[k]);
   const data={name,customer:state.ordCustomer.trim(),status:state.ordStatus,note:state.ordNote.trim(),
     cost:Math.round(lastTot.cost*100)/100,sale:lastTot.sale,tax:lastTot.tax,parts:{print:lastTot.print,knit:lastTot.knit,ship:lastTot.ship},buyerDelivery:lastTot.buyerDelivery,gear:lastTot.print[0]>0?Math.round(gearLast*100)/100:0,snap};
   const o=curOrder();
@@ -4062,7 +4201,7 @@ $("orderList").addEventListener("click",e=>{
   const op=e.target.closest("[data-open]"), dl=e.target.closest("[data-del]");
   if(e.target.closest("[data-go]")){setTab("print");calc();window.scrollTo({top:0,behavior:"smooth"});return;}
   if(op){const o=orders.find(x=>x.id===op.dataset.open);if(!o||!confirm(`Открыть расчёт «${o.name}»? Текущие значения полей заменятся.`))return;
-    const keep=state.myPrinters,keepG=state.goals,keepGi=state.goalIdx; const keepTax=Object.fromEntries(TAXK.map(k=>[k,state[k]])); state=Object.assign(fresh(),o.snap,{...keepTax,myPrinters:keep,goals:keepG,goalIdx:keepGi,onb:state.onb,gear:state.gear,tab:"print",curOrderId:o.id,ordName:o.name,ordCustomer:o.customer||"",ordStatus:o.status,ordNote:o.note||""}); $("ordMsg").hidden=true; load(); calc(); window.scrollTo({top:0,behavior:"smooth"});}
+    const keep=state.myPrinters,keepG=state.goals,keepGi=state.goalIdx; const keepTax=Object.fromEntries(TAXK.map(k=>[k,state[k]])); state=Object.assign(fresh(),o.snap,{...keepTax,myPrinters:keep,spools:state.spools,goals:keepG,goalIdx:keepGi,onb:state.onb,gear:state.gear,tab:"print",curOrderId:o.id,ordName:o.name,ordCustomer:o.customer||"",ordStatus:o.status,ordNote:o.note||""}); $("ordMsg").hidden=true; load(); calc(); window.scrollTo({top:0,behavior:"smooth"});}
   if(dl){const o=orders.find(x=>x.id===dl.dataset.del);if(!o||!confirm(`Удалить заказ «${o.name}»?`))return;orders=orders.filter(x=>x!==o);if(!o.demo)tombstone(o);if(state.curOrderId===o.id)state.curOrderId=null;photoSave(o.id,null);saveOrders();calc();renderOrders();syncSoon();}
 });
 function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
@@ -4250,7 +4389,7 @@ function initIdeas(){
 /* ---------- Пример заказа ---------- */
 function addDemoOrder(){
   if(orders.some(o=>o.demo))return false;
-  const snap=JSON.parse(JSON.stringify(state)); delete snap.tab; delete snap.myPrinters; delete snap.goals; delete snap.goalIdx; TAXK.forEach(k=>delete snap[k]);
+  const snap=JSON.parse(JSON.stringify(state)); delete snap.tab; delete snap.myPrinters; delete snap.spools; delete snap.goals; delete snap.goalIdx; TAXK.forEach(k=>delete snap[k]);
   orders.push({id:"demo-"+Date.now(),demo:true,date:new Date().toISOString(),name:"Пример: зайка с подставкой",customer:"Аня",status:"В работе",note:"Это пример заказа. Нажми на строку, чтобы открыть карточку. Его можно удалить.",cost:Math.round(lastTot.cost*100)/100,sale:lastTot.sale,tax:lastTot.tax,parts:{print:lastTot.print,knit:lastTot.knit,ship:lastTot.ship},buyerDelivery:lastTot.buyerDelivery,snap});
   saveOrders(); return true;
 }
@@ -4301,7 +4440,7 @@ function initModals(){
     if(e.target.closest("#omOpen")){
       if(!confirm(`Открыть расчёт «${o.name}»? Текущие значения полей заменятся.`))return;
       const keepTax=Object.fromEntries(TAXK.map(k=>[k,state[k]])), keep=state.myPrinters,keepG=state.goals,keepGi=state.goalIdx;
-      state=Object.assign(fresh(),o.snap,{...keepTax,myPrinters:keep,goals:keepG,goalIdx:keepGi,onb:state.onb,gear:state.gear,tab:"print",curOrderId:o.id,ordName:o.name,ordCustomer:o.customer||"",ordStatus:o.status,ordNote:o.note||""});
+      state=Object.assign(fresh(),o.snap,{...keepTax,myPrinters:keep,spools:state.spools,goals:keepG,goalIdx:keepGi,onb:state.onb,gear:state.gear,tab:"print",curOrderId:o.id,ordName:o.name,ordCustomer:o.customer||"",ordStatus:o.status,ordNote:o.note||""});
       $("ordMsg").hidden=true; closeModal($("ordModal")); load(); calc(); window.scrollTo({top:0,behavior:"smooth"});
     }
     if(e.target.closest("#omCard")){const op=modalOpener;closeModal($("ordModal"));openCardModal(o,op);}
