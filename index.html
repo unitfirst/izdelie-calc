@@ -398,6 +398,11 @@ button[aria-busy="true"]{cursor:progress;animation:blink 1s ease-in-out infinite
 .gl li{margin:0 0 var(--s-3)}
 .gtips{margin:var(--s-5) 0 0;padding:var(--s-4) var(--s-5) var(--s-4) var(--s-7);background:var(--tint);border-left:3px solid var(--accent);font-size:var(--t-md);line-height:1.55;max-width:78ch}
 .gtips li{margin:0 0 var(--s-2)}.gtips li:last-child{margin:0}
+/* «Окупаемость и копилка» → «Загрузка принтера» */
+.dayld{margin-top:var(--s-8)}
+.dayld .chips{margin:var(--s-3) 0 var(--s-2)}
+.dayld>.hint{margin-top:0}
+.dayld #dayOwn{margin-top:var(--s-5)}
 /* «Полезное» → «Принтеры»: добавленные модели ждут справки */
 .gprn.wait .gh{display:flex;align-items:center;gap:var(--s-3);flex-wrap:wrap}
 .gprn.wait .gnote{margin-top:var(--s-2)}
@@ -1905,16 +1910,21 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
     <div class="tips" id="tip5"><div><ul>
       <li><b>Полная загрузка</b> значит, что принтер печатает эту деталь без остановок, а всё напечатанное продаётся по цене из блока «Одна печать». Это верхняя граница: в реальности часть времени уходит на простой, смену катушек и поиск покупателей.</li>
       <li><b>В копилку</b> идёт то, что остаётся от цены продажи после пластика, электричества, расходников, брака и оплаты твоего времени. Износ принтера сюда не вычитается: это и есть деньги на его окупаемость или замену.</li>
-      <li><b>Часов в день:</b> 24 — жёсткий максимум. Реалистично 14–20 с учётом снятия деталей, ночей без присмотра и обслуживания.</li>
+      <li><b>Загрузка «По заказам»</b> — часы печати из заказов за последние 30 дней (или с даты покупки принтера, если она позже), делённые на все дни, включая дни без печати. Отменённые заказы и заказы без печати не считаются. <b>«Своё значение»</b> — если заказы ведутся не здесь или хочется прикинуть другой сценарий: 24 ч — жёсткий максимум, реалистично 14–20 при полной загрузке, 0 — принтер простаивает.</li>
       <li><b>Цели:</b> название и сумму можно поменять на что угодно: второй принтер, AMS, сушилку, отпуск. Кружок «+» рядом с кнопками добавляет ещё одну цель, крестик на кнопке удаляет её. У каждой цели свои сумма и накопления, срок считается для каждой отдельно.</li>
     </ul></div></div>
-    <p class="hint est" data-dismiss="est-payback"><span><b>Это прикидка.</b> Срок считается по среднему числу печатей в день и не учитывает простои, брак и колебания спроса.</span></p>
+    <p class="hint est" data-dismiss="est-payback"><span><b>Это прикидка.</b> Срок считается по средней загрузке принтера. По заказам она уже учитывает дни простоя за последние 30 дней, но не брак и колебания спроса.</span></p>
     <div class="chips" id="goalChips"></div>
     <div class="fields">
       <div><label>На что копим</label><div class="inp"><input id="goalName" type="text"></div></div>
       <div><label>Сумма цели</label><div class="inp"><input id="goal" type="number" min="0" max="10000000" step="1000"><span>₽</span></div></div>
       <div><label>Уже накоплено</label><div class="inp"><input id="saved" type="number" min="0" max="10000000" step="1000"><span>₽</span></div></div>
-      <div><label>Печатает в день</label><div class="inp"><input id="dayHours" type="number" min="1" max="24" step="1"><span>ч</span></div></div>
+    </div>
+    <div class="dayld">
+      <label>Загрузка принтера</label>
+      <div class="chips" id="dayMode" role="radiogroup" aria-label="Как считать загрузку"><button class="chip" type="button" data-dm="orders" role="radio">По заказам за 30 дней</button><button class="chip" type="button" data-dm="own" role="radio">Своё значение</button></div>
+      <div class="hint" id="dayAuto"></div>
+      <div class="fields" id="dayOwn"><div><label for="dayHours">Печатает в день</label><div class="inp"><input id="dayHours" type="number" min="0" max="24" step="1"><span>ч</span></div><div class="hint">0, если принтер сейчас простаивает</div></div></div>
     </div>
     <div class="payback" id="payback"></div>
   </section>
@@ -3032,13 +3042,13 @@ const DEF={spoolPrice:1500,spoolWeight:1000,weight:45,qty:1,hours:3,mins:30,powe
   packList:[{name:"Коробка",q:1,p:60},{name:"Пупырчатая плёнка",q:1,p:25},{name:"Скотч",q:1,p:10},{name:"Открытка или визитка",q:1,p:15}],
   pExtras:[],stickerOn:false,stickerQty:1,stickerPrice:25,packMins:10,packWeight:150,parcelL:25,parcelW:20,parcelH:10,volOn:true,
   carrier:"СДЭК",zone:"По региону",shipBase:450,shipKg:120,insPct:0.75,codPct:0,buyerPays:false,myPrinters:[],zoneOn:false,zoneK:{"По городу":1,"По региону":1,"Соседние регионы":1,"Через всю страну":1},
-  goals:null,goalIdx:0,parts:{print:true,knit:true,ship:true},ordName:"Зайка с подставкой",ordCustomer:"Аня",ordStatus:"Новый",ordNote:"Пример заказа: розовая пряжа, к пятнице",curOrderId:null,spools:[],spoolId:"",guidePrinters:[]};
+  goals:null,goalIdx:0,parts:{print:true,knit:true,ship:true},ordName:"Зайка с подставкой",ordCustomer:"Аня",ordStatus:"Новый",ordNote:"Пример заказа: розовая пряжа, к пятнице",curOrderId:null,spools:[],spoolId:"",guidePrinters:[],dayMode:""};
 const PARTS=[["print","Печать"],["knit","Вязание и материалы"],["ship","Упаковка и доставка"]];
 const ORDER_FIELDS={licOn:false,licCost:0,weight:0,qty:1,hours:0,mins:0,labor:0,laborH:0,yarnUse:0,knitHours:0,knitMins:0,assembly:0,assemblyH:0,extras:[],pExtras:[],ordName:"",ordCustomer:"",ordStatus:"Новый",ordNote:"",curOrderId:null};
 const zk=()=>(state.zoneK&&state.zoneK[state.zone])||1;
 const CARRIERS={"Почта России":{b:350,k:60,ins:4,v:false},"СДЭК":{b:450,k:120,ins:0.75,v:true},"Яндекс Доставка":{b:300,k:80,ins:0,v:true},"Boxberry":{b:330,k:90,ins:0.5,v:true}};
 const ZONES={"По городу":1,"По региону":1,"Соседние регионы":1,"Через всю страну":1};
-const NONNUM=["mat","prn","incLabor","goalName","buyDate","yarn","fullSkeins","tab","extras","ver","incPrint","packList","pExtras","stickerOn","volOn","carrier","zone","buyerPays","myPrinters","goals","goalIdx","zoneOn","zoneK","parts","ordName","ordCustomer","ordStatus","ordNote","curOrderId","spools","spoolId","guidePrinters","licOn","licMode","taxOn","taxIn","taxForm","taxCur"];
+const NONNUM=["mat","prn","incLabor","goalName","buyDate","yarn","fullSkeins","tab","extras","ver","incPrint","packList","pExtras","stickerOn","volOn","carrier","zone","buyerPays","myPrinters","goals","goalIdx","zoneOn","zoneK","parts","ordName","ordCustomer","ordStatus","ordNote","curOrderId","spools","spoolId","guidePrinters","dayMode","licOn","licMode","taxOn","taxIn","taxForm","taxCur"];
 const LISTS={extras:"xsum",packList:"packSum",pExtras:"pxsum"};
 const ids=Object.keys(DEF).filter(k=>!NONNUM.includes(k));
 const $=id=>document.getElementById(id);
@@ -3762,8 +3772,27 @@ function dur(days){
   return m<24?`${m.toLocaleString("ru-RU",{maximumFractionDigits:1})} <small>мес</small>`:`${(m/12).toLocaleString("ru-RU",{maximumFractionDigits:1})} <small>${m/12<5?"года":"лет"}</small>`;
 }
 const dateIn=d=>new Date(Date.now()+d*864e5).toLocaleDateString("ru-RU",{day:"numeric",month:"long",year:"numeric"});
+/* Загрузка по заказам: часы печати заказов за окно ÷ дни окна (простой = 0).
+   Окно — последние 30 дней, но не раньше даты покупки принтера. Режим по умолчанию: «по заказам», если они есть. */
+function dayLoad(s){
+  const now=Date.now(), bd=Date.parse(s.buyDate), from=Math.max(now-30*864e5,isNaN(bd)||bd>now?0:bd), days=Math.max(1,(now-from)/864e5);
+  let h=0,n=0,list=[]; const on=new Set(); try{list=orders;}catch(e){}   // calc() может идти до объявления orders
+  list.forEach(o=>{if(!o||o.demo||o.status==="Отменён"||!o.snap||(o.snap.parts&&o.snap.parts.print===false))return;const d=Date.parse(o.date);if(isNaN(d)||d<from||d>now)return;
+    const oh=(+o.snap.hours||0)+(+o.snap.mins||0)/60; if(!(oh>0))return; h+=oh; n++; on.add(new Date(d).toDateString());});
+  const any=list.some(o=>o&&!o.demo);
+  return {h:Math.min(24,h/days),n,days:Math.round(days),idle:Math.max(0,Math.round(days)-on.size),any};
+}
+function dayModeNow(s){return s.dayMode==="orders"||s.dayMode==="own"?s.dayMode:(dayLoad(s).any?"orders":"own");}
 function payback(s,{t,qty,salePrint,cash}){
-  const el=$("payback"), dh=Math.min(24,Math.max(1,s.dayHours||0));
+  const dl=dayLoad(s), mode=dayModeNow(s), dh=mode==="orders"?dl.h:Math.min(24,Math.max(0,s.dayHours||0));
+  document.querySelectorAll("#dayMode .chip").forEach(c=>{const on=c.dataset.dm===mode;c.classList.toggle("on",on);c.setAttribute("aria-checked",on);});
+  $("dayOwn").hidden=mode!=="own";
+  $("dayAuto").textContent=mode==="orders"
+    ?(dl.n?`${dl.h.toLocaleString("ru-RU",{maximumFractionDigits:1})} ч в день · ${dl.n} ${plural(dl.n,["печать","печати","печатей"])} за ${dl.days} ${plural(dl.days,["день","дня","дней"])} · ${dl.idle} ${plural(dl.idle,["день","дня","дней"])} без печати`
+      :`За ${dl.days} ${plural(dl.days,["день","дня","дней"])} заказов с печатью нет: принтер простаивает. Чтобы прикинуть другой сценарий, выбери «Своё значение».`)
+    :"Сколько часов в день принтер печатает в среднем, вместе с днями простоя.";
+  const el=$("payback");
+  if(!(dh>0)){el.innerHTML=`<div class="pb bad"><div class="lbl">Не окупится</div><div class="v">Принтер простаивает</div><div class="m">${mode==="orders"?"За последние дни нет заказов с печатью.":"Загрузка 0 ч в день."} Срок появится, когда принтер начнёт печатать.</div></div>`;return;}
   const margin=salePrint-cash;
   const perDay=t>0?dh/t:0;
   const dayInc=margin*perDay;
@@ -4176,6 +4205,7 @@ $("spList").addEventListener("click",e=>{
     const all=spAll(),k=all.indexOf(s); all[k]={id:s.id,del:true,upd:spNow()}; if(state.spoolId===s.id)state.spoolId=""; if(spEdit===s.id){spEdit=null;spFormFill(null);} calc();}
 });
 spFormFill(null); window.spReady=true; spRender();
+$("dayMode").addEventListener("click",e=>{const b=e.target.closest("[data-dm]");if(!b)return;state.dayMode=b.dataset.dm;calc();if(state.dayMode==="own")$("dayHours").focus({preventScroll:true});});
 /* «Полезное» → «Принтеры»: свои модели. Если справка по модели уже есть (карточка .gprn[data-model]), заглушку не показываем. */
 const gpNorm=n=>String(n||"").toLowerCase().replace(/bambu\s*lab|bambu/g,"").replace(/[^a-z0-9а-яё]+/g,"");
 const gpAll=()=>Array.isArray(state.guidePrinters)?state.guidePrinters:(state.guidePrinters=[]);
