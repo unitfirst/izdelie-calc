@@ -398,6 +398,15 @@ button[aria-busy="true"]{cursor:progress;animation:blink 1s ease-in-out infinite
 .gl li{margin:0 0 var(--s-3)}
 .gtips{margin:var(--s-5) 0 0;padding:var(--s-4) var(--s-5) var(--s-4) var(--s-7);background:var(--tint);border-left:3px solid var(--accent);font-size:var(--t-md);line-height:1.55;max-width:78ch}
 .gtips li{margin:0 0 var(--s-2)}.gtips li:last-child{margin:0}
+/* «Полезное» → «Принтеры»: добавленные модели ждут справки */
+.gprn.wait .gh{display:flex;align-items:center;gap:var(--s-3);flex-wrap:wrap}
+.gprn.wait .gnote{margin-top:var(--s-2)}
+.gprn.wait .chip{margin-top:var(--s-4)}
+.gprnadd{border-top:1px dashed var(--line);margin-top:var(--s-9)}
+.gprnadd .gh{margin-top:var(--s-7)}
+.gprnrow{display:flex;align-items:flex-start;gap:var(--s-4);margin-top:var(--s-5);max-width:520px}
+.gprnfld{flex:1;min-width:0}
+.gprnrow>.chip{margin-top:var(--s-1)}
 .seg{display:flex;flex-wrap:wrap;gap:var(--s-2);margin:0 0 var(--s-6)}
 .segg{display:flex;flex-wrap:wrap;align-items:flex-start;gap:var(--s-5) var(--s-8);margin:0 0 var(--s-7)}
 .gsgrp{display:flex;flex-direction:column;gap:var(--s-2);min-width:0}
@@ -2700,10 +2709,17 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
   </section>
   <section class="panel gseg" data-seg="prn">
     <h2><span class="n"><img src="icons/print.png?v=12" alt="" width="44" height="44"></span>Принтеры</h2>
+    <div class="gprn" data-model="p1s">
     <h3 class="gh">Bambu Lab P1S</h3>
     <div class="tscroll"><table class="gt "><thead><tr><th>Параметр</th><th>Значение</th></tr></thead><tbody><tr><td>Область печати</td><td>256 × 256 × 256 мм</td></tr><tr><td>Корпус</td><td>закрытый, пластик и стекло. Камера активно не подогревается: тепло дают стол и сопло</td></tr><tr><td>Сопло из коробки</td><td>0,4 мм, до 300 °C</td></tr><tr><td>Стол</td><td>до 100 °C</td></tr><tr><td>Скорость и ускорение</td><td>до 500 мм/с и 20 000 мм/с² на инструментальной головке</td></tr><tr><td>Камера</td><td>встроенная: смотреть печать и снимать таймлапс в Bambu Studio или Handy</td></tr><tr><td>Несколько цветов</td><td>через AMS</td></tr></tbody></table></div>
     <p class="gnote">Данные с официальной страницы P1S и из вики Bambu Lab, 30.11.2026. Углепластики и стеклопластики (CF, GF) сильно стачивают сопло: для них нужны закалённый хотэнд и закалённая шестерня экструдера.</p>
-    <p class="gnote">Другие принтеры появятся здесь отдельными карточками: у каждого свои область печати, температуры и совместимость пластиков.</p>
+    </div>
+    <div id="gPrnList"></div>
+    <div class="gprnadd">
+      <h3 class="gh">Добавить принтер</h3>
+      <p class="gnote">Впиши модель, которая у тебя есть или которую присматриваешь. Справку под неё допишут при следующем обновлении раздела «Полезное»: характеристики, настройки печати, обслуживание, какие пластики подходят. Тогда же принтер появится среди кнопок на вкладке «Печать».</p>
+      <div class="gprnrow"><div class="gprnfld"><div class="inp"><input id="gPrnName" type="text" maxlength="60" placeholder="Например, Bambu Lab A1" autocomplete="off"></div></div><button class="chip on" id="gPrnAdd" type="button">Добавить</button></div>
+    </div>
   </section>
   <section class="panel gseg" data-seg="kny">
     <h2><span class="n"><img src="icons/yarn.png?v=12" alt="" width="44" height="44"></span>Пряжа: что выбрать</h2>
@@ -3016,13 +3032,13 @@ const DEF={spoolPrice:1500,spoolWeight:1000,weight:45,qty:1,hours:3,mins:30,powe
   packList:[{name:"Коробка",q:1,p:60},{name:"Пупырчатая плёнка",q:1,p:25},{name:"Скотч",q:1,p:10},{name:"Открытка или визитка",q:1,p:15}],
   pExtras:[],stickerOn:false,stickerQty:1,stickerPrice:25,packMins:10,packWeight:150,parcelL:25,parcelW:20,parcelH:10,volOn:true,
   carrier:"СДЭК",zone:"По региону",shipBase:450,shipKg:120,insPct:0.75,codPct:0,buyerPays:false,myPrinters:[],zoneOn:false,zoneK:{"По городу":1,"По региону":1,"Соседние регионы":1,"Через всю страну":1},
-  goals:null,goalIdx:0,parts:{print:true,knit:true,ship:true},ordName:"Зайка с подставкой",ordCustomer:"Аня",ordStatus:"Новый",ordNote:"Пример заказа: розовая пряжа, к пятнице",curOrderId:null,spools:[],spoolId:""};
+  goals:null,goalIdx:0,parts:{print:true,knit:true,ship:true},ordName:"Зайка с подставкой",ordCustomer:"Аня",ordStatus:"Новый",ordNote:"Пример заказа: розовая пряжа, к пятнице",curOrderId:null,spools:[],spoolId:"",guidePrinters:[]};
 const PARTS=[["print","Печать"],["knit","Вязание и материалы"],["ship","Упаковка и доставка"]];
 const ORDER_FIELDS={licOn:false,licCost:0,weight:0,qty:1,hours:0,mins:0,labor:0,laborH:0,yarnUse:0,knitHours:0,knitMins:0,assembly:0,assemblyH:0,extras:[],pExtras:[],ordName:"",ordCustomer:"",ordStatus:"Новый",ordNote:"",curOrderId:null};
 const zk=()=>(state.zoneK&&state.zoneK[state.zone])||1;
 const CARRIERS={"Почта России":{b:350,k:60,ins:4,v:false},"СДЭК":{b:450,k:120,ins:0.75,v:true},"Яндекс Доставка":{b:300,k:80,ins:0,v:true},"Boxberry":{b:330,k:90,ins:0.5,v:true}};
 const ZONES={"По городу":1,"По региону":1,"Соседние регионы":1,"Через всю страну":1};
-const NONNUM=["mat","prn","incLabor","goalName","buyDate","yarn","fullSkeins","tab","extras","ver","incPrint","packList","pExtras","stickerOn","volOn","carrier","zone","buyerPays","myPrinters","goals","goalIdx","zoneOn","zoneK","parts","ordName","ordCustomer","ordStatus","ordNote","curOrderId","spools","spoolId","licOn","licMode","taxOn","taxIn","taxForm","taxCur"];
+const NONNUM=["mat","prn","incLabor","goalName","buyDate","yarn","fullSkeins","tab","extras","ver","incPrint","packList","pExtras","stickerOn","volOn","carrier","zone","buyerPays","myPrinters","goals","goalIdx","zoneOn","zoneK","parts","ordName","ordCustomer","ordStatus","ordNote","curOrderId","spools","spoolId","guidePrinters","licOn","licMode","taxOn","taxIn","taxForm","taxCur"];
 const LISTS={extras:"xsum",packList:"packSum",pExtras:"pxsum"};
 const ids=Object.keys(DEF).filter(k=>!NONNUM.includes(k));
 const $=id=>document.getElementById(id);
@@ -3608,7 +3624,7 @@ function calc(){
   state.zoneOn=$("zoneOn").checked;
   ["ordName","ordCustomer","ordNote"].forEach(k=>state[k]=$(k).value);
   state.ordStatus=$("ordStatus").value;
-  localStorage.setItem("p3dcalc",JSON.stringify(state)); settingsWatch(); if(window.spReady)spRender();
+  localStorage.setItem("p3dcalc",JSON.stringify(state)); settingsWatch(); if(window.spReady){spRender();gpRender();}
   const s=state, t=s.hours+s.mins/60, qty=Math.max(1,s.qty);
   const failK=1/(1-Math.min(s.fail,90)/100);
   const mat=s.spoolPrice/Math.max(1,s.spoolWeight)*s.weight;
@@ -3805,7 +3821,7 @@ document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
   setTab(b.dataset.tab);calc();
   if(window.scrollY>top)window.scrollTo({top,behavior:"smooth"});
 });
-$("reset").onclick=()=>{if(!confirm("Сбросить все поля расчёта к начальным значениям?\n\nЗаказы, отметки оборудования и обучение останутся."))return;const t=state.tab,sp=state.spools;state=fresh();state.tab=t;state.spools=sp;localStorage.removeItem("p3dcalc");load();calc();};
+$("reset").onclick=()=>{if(!confirm("Сбросить все поля расчёта к начальным значениям?\n\nЗаказы, отметки оборудования и обучение останутся."))return;const t=state.tab,sp=state.spools,gp=state.guidePrinters;state=fresh();state.tab=t;state.spools=sp;state.guidePrinters=gp;localStorage.removeItem("p3dcalc");load();calc();};
 /* Подсказки «?»: всплывающее окошко рядом с кнопкой, поверх страницы, вёрстку не раздвигает */
 (function(){
   let cur=null;
@@ -3840,7 +3856,7 @@ let queue=new Set(ls.get("p3dqueue",[]));
 let tomb=ls.get("p3dtomb",{});
 const saveQueue=()=>{ls.set("p3dqueue",[...queue]);ls.set("p3dtomb",tomb);};
 /* Настройки (принтеры, тарифы, ставки, налог, цели) синхронизируются одним документом, побеждает более новый */
-const SET_KEYS=["myPrinters","spools","prn","power","printerPrice","lifeHours","maint","buyDate","tariff","spoolPrice","spoolWeight","fail","markup","rate","yarnPrice","yarnWeight","yarnLen","itemMarkup","packList","stickerPrice","packMins","packWeight","parcelL","parcelW","parcelH","volOn","carrier","zone","shipBase","shipKg","insPct","codPct","buyerPays","zoneOn","zoneK","goals","goalIdx","taxOn","taxIn","taxForm","taxRate","taxLimit","taxCur","taxFx","onb","gear"];   // onb — шаг обучения: продолжить с того же места на другом устройстве
+const SET_KEYS=["myPrinters","spools","guidePrinters","prn","power","printerPrice","lifeHours","maint","buyDate","tariff","spoolPrice","spoolWeight","fail","markup","rate","yarnPrice","yarnWeight","yarnLen","itemMarkup","packList","stickerPrice","packMins","packWeight","parcelL","parcelW","parcelH","volOn","carrier","zone","shipBase","shipKg","insPct","codPct","buyerPays","zoneOn","zoneK","goals","goalIdx","taxOn","taxIn","taxForm","taxRate","taxLimit","taxCur","taxFx","onb","gear"];   // onb — шаг обучения: продолжить с того же места на другом устройстве
 let setStamp=ls.get("p3dsetst",""), setQ=ls.get("p3dsetq",false), setSig=null, setCapable=null, setErr=false;
 const setPick=()=>{const o={};SET_KEYS.forEach(k=>{if(k in state&&state[k]!==undefined)o[k]=state[k];});return o;};
 const setMeta=()=>{ls.set("p3dsetst",setStamp);ls.set("p3dsetq",setQ);};
@@ -4078,7 +4094,8 @@ const spLive=()=>spAll().filter(s=>!s.del);
 const spById=id=>id?spLive().find(s=>s.id===id):null;
 const spNow=()=>new Date().toISOString();
 function spMerge(loc,rem){const m=new Map();[...rem,...loc].forEach(s=>{if(!s||!s.id)return;const c=m.get(s.id);if(!c||String(s.upd||"")>String(c.upd||""))m.set(s.id,s);});return [...m.values()];}
-function setApply(js){const r=JSON.parse(js),loc=spAll().slice();if(!Array.isArray(r.spools))r.spools=[];Object.assign(state,r);setSig=JSON.stringify(setPick());state.spools=spMerge(loc,r.spools);}
+const MERGE_LISTS=["spools","guidePrinters"];
+function setApply(js){const r=JSON.parse(js),loc={};MERGE_LISTS.forEach(k=>{loc[k]=Array.isArray(state[k])?state[k].slice():[];if(!Array.isArray(r[k]))r[k]=[];});Object.assign(state,r);setSig=JSON.stringify(setPick());MERGE_LISTS.forEach(k=>state[k]=spMerge(loc[k],r[k]));}
 const spOrdW=o=>(!o||o.demo||o.status==="Отменён"||!o.snap||(o.snap.parts&&o.snap.parts.print===false))?0:Math.max(0,+o.snap.weight||0);
 function spUse(id){let g=0,n=0;orders.forEach(o=>{if(!o.snap||o.snap.spoolId!==id)return;const w=spOrdW(o);if(w){g+=w;n++;}});return{g,n};}
 function spCalc(s){const u=spUse(s.id),fact=s.gross!=null?Math.max(0,s.gross-(s.tare||0)):null;
@@ -4159,6 +4176,28 @@ $("spList").addEventListener("click",e=>{
     const all=spAll(),k=all.indexOf(s); all[k]={id:s.id,del:true,upd:spNow()}; if(state.spoolId===s.id)state.spoolId=""; if(spEdit===s.id){spEdit=null;spFormFill(null);} calc();}
 });
 spFormFill(null); window.spReady=true; spRender();
+/* «Полезное» → «Принтеры»: свои модели. Если справка по модели уже есть (карточка .gprn[data-model]), заглушку не показываем. */
+const gpNorm=n=>String(n||"").toLowerCase().replace(/bambu\s*lab|bambu/g,"").replace(/[^a-z0-9а-яё]+/g,"");
+const gpAll=()=>Array.isArray(state.guidePrinters)?state.guidePrinters:(state.guidePrinters=[]);
+const gpHave=m=>!!document.querySelector(`.gprn[data-model="${CSS.escape(gpNorm(m))}"]`);
+let gpSig="";
+function gpRender(){
+  const list=gpAll().filter(p=>!p.del&&!gpHave(p.name)), sig=JSON.stringify(list); if(sig===gpSig)return; gpSig=sig;
+  $("gPrnList").innerHTML=list.map(p=>`<div class="gprn wait"><h3 class="gh">${esc(p.name)} <span class="otag">ждёт справки</span></h3>
+    <p class="gnote">Справки по этой модели пока нет. Её допишут при следующем обновлении «Полезного» и сверят с ней остальные разделы.</p>
+    <button class="chip ic" data-gpdel="${esc(p.id)}" type="button">${ic("del")}Убрать</button></div>`).join("");
+}
+$("gPrnAdd").onclick=()=>{
+  const i=$("gPrnName"), name=i.value.trim().replace(/\s+/g," ").slice(0,60);
+  if(!gpNorm(name)){fieldErr(i,"Впиши модель принтера");return;}
+  if(gpHave(name)){fieldErr(i,"Справка по этой модели уже есть выше");return;}
+  if(gpAll().some(p=>!p.del&&gpNorm(p.name)===gpNorm(name))){fieldErr(i,"Этот принтер уже добавлен");return;}
+  gpAll().push({id:"gp"+Date.now().toString(36),name,upd:spNow()}); i.value=""; calc(); toast(`Добавил «${name}». Справку допишут при обновлении раздела`);
+};
+$("gPrnName").addEventListener("keydown",e=>{if(e.key==="Enter"){e.preventDefault();$("gPrnAdd").click();}});
+$("gPrnList").addEventListener("click",e=>{const b=e.target.closest("[data-gpdel]");if(!b)return;const a=gpAll(),k=a.findIndex(p=>p.id===b.dataset.gpdel);if(k<0)return;
+  if(!confirm(`Убрать «${a[k].name}» из списка?`))return; a[k]={id:a[k].id,del:true,upd:spNow()}; calc();});
+gpRender();
 function orderUI(){
   const o=curOrder();
   $("ordTag").textContent=o?`в заказах · ${dfmt(o.date)}`:"не добавлен";
@@ -4182,7 +4221,7 @@ $("ordSave").onclick=()=>{
   calc();
   const name=state.ordName.trim();
   if(!name){$("ordPanel").scrollIntoView({behavior:"smooth",block:"center"});fieldErr($("ordName"),"Впиши, что за изделие");setTimeout(()=>$("ordName").focus({preventScroll:true}),350);return;}
-  const snap=JSON.parse(JSON.stringify(state)); delete snap.tab; delete snap.myPrinters; delete snap.spools; delete snap.goals; delete snap.goalIdx; TAXK.forEach(k=>delete snap[k]);
+  const snap=JSON.parse(JSON.stringify(state)); delete snap.tab; delete snap.myPrinters; delete snap.spools; delete snap.guidePrinters; delete snap.goals; delete snap.goalIdx; TAXK.forEach(k=>delete snap[k]);
   const data={name,customer:state.ordCustomer.trim(),status:state.ordStatus,note:state.ordNote.trim(),
     cost:Math.round(lastTot.cost*100)/100,sale:lastTot.sale,tax:lastTot.tax,parts:{print:lastTot.print,knit:lastTot.knit,ship:lastTot.ship},buyerDelivery:lastTot.buyerDelivery,gear:lastTot.print[0]>0?Math.round(gearLast*100)/100:0,snap};
   const o=curOrder();
@@ -4202,7 +4241,7 @@ $("orderList").addEventListener("click",e=>{
   const op=e.target.closest("[data-open]"), dl=e.target.closest("[data-del]");
   if(e.target.closest("[data-go]")){setTab("print");calc();window.scrollTo({top:0,behavior:"smooth"});return;}
   if(op){const o=orders.find(x=>x.id===op.dataset.open);if(!o||!confirm(`Открыть расчёт «${o.name}»? Текущие значения полей заменятся.`))return;
-    const keep=state.myPrinters,keepG=state.goals,keepGi=state.goalIdx; const keepTax=Object.fromEntries(TAXK.map(k=>[k,state[k]])); state=Object.assign(fresh(),o.snap,{...keepTax,myPrinters:keep,spools:state.spools,goals:keepG,goalIdx:keepGi,onb:state.onb,gear:state.gear,tab:"print",curOrderId:o.id,ordName:o.name,ordCustomer:o.customer||"",ordStatus:o.status,ordNote:o.note||""}); $("ordMsg").hidden=true; load(); calc(); window.scrollTo({top:0,behavior:"smooth"});}
+    const keep=state.myPrinters,keepG=state.goals,keepGi=state.goalIdx; const keepTax=Object.fromEntries(TAXK.map(k=>[k,state[k]])); state=Object.assign(fresh(),o.snap,{...keepTax,myPrinters:keep,spools:state.spools,guidePrinters:state.guidePrinters,goals:keepG,goalIdx:keepGi,onb:state.onb,gear:state.gear,tab:"print",curOrderId:o.id,ordName:o.name,ordCustomer:o.customer||"",ordStatus:o.status,ordNote:o.note||""}); $("ordMsg").hidden=true; load(); calc(); window.scrollTo({top:0,behavior:"smooth"});}
   if(dl){const o=orders.find(x=>x.id===dl.dataset.del);if(!o||!confirm(`Удалить заказ «${o.name}»?`))return;orders=orders.filter(x=>x!==o);if(!o.demo)tombstone(o);if(state.curOrderId===o.id)state.curOrderId=null;photoSave(o.id,null);saveOrders();calc();renderOrders();syncSoon();}
 });
 function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
@@ -4390,7 +4429,7 @@ function initIdeas(){
 /* ---------- Пример заказа ---------- */
 function addDemoOrder(){
   if(orders.some(o=>o.demo))return false;
-  const snap=JSON.parse(JSON.stringify(state)); delete snap.tab; delete snap.myPrinters; delete snap.spools; delete snap.goals; delete snap.goalIdx; TAXK.forEach(k=>delete snap[k]);
+  const snap=JSON.parse(JSON.stringify(state)); delete snap.tab; delete snap.myPrinters; delete snap.spools; delete snap.guidePrinters; delete snap.goals; delete snap.goalIdx; TAXK.forEach(k=>delete snap[k]);
   orders.push({id:"demo-"+Date.now(),demo:true,date:new Date().toISOString(),name:"Пример: зайка с подставкой",customer:"Аня",status:"В работе",note:"Это пример заказа. Нажми на строку, чтобы открыть карточку. Его можно удалить.",cost:Math.round(lastTot.cost*100)/100,sale:lastTot.sale,tax:lastTot.tax,parts:{print:lastTot.print,knit:lastTot.knit,ship:lastTot.ship},buyerDelivery:lastTot.buyerDelivery,snap});
   saveOrders(); return true;
 }
@@ -4441,7 +4480,7 @@ function initModals(){
     if(e.target.closest("#omOpen")){
       if(!confirm(`Открыть расчёт «${o.name}»? Текущие значения полей заменятся.`))return;
       const keepTax=Object.fromEntries(TAXK.map(k=>[k,state[k]])), keep=state.myPrinters,keepG=state.goals,keepGi=state.goalIdx;
-      state=Object.assign(fresh(),o.snap,{...keepTax,myPrinters:keep,spools:state.spools,goals:keepG,goalIdx:keepGi,onb:state.onb,gear:state.gear,tab:"print",curOrderId:o.id,ordName:o.name,ordCustomer:o.customer||"",ordStatus:o.status,ordNote:o.note||""});
+      state=Object.assign(fresh(),o.snap,{...keepTax,myPrinters:keep,spools:state.spools,guidePrinters:state.guidePrinters,goals:keepG,goalIdx:keepGi,onb:state.onb,gear:state.gear,tab:"print",curOrderId:o.id,ordName:o.name,ordCustomer:o.customer||"",ordStatus:o.status,ordNote:o.note||""});
       $("ordMsg").hidden=true; closeModal($("ordModal")); load(); calc(); window.scrollTo({top:0,behavior:"smooth"});
     }
     if(e.target.closest("#omCard")){const op=modalOpener;closeModal($("ordModal"));openCardModal(o,op);}
