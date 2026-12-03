@@ -24,6 +24,7 @@
 - 2026-12-03 3D-предметы, которые читаются слабее остальных (кандидаты на переделку): `a-plane`, `a-soap`, `a-easel`, `a-tape`, `a-stake`, `a-tablet`, `a-pull`, `a-cutter`, `a-chips`, `a-stamp`, `a-ice-tray`, `a-spider`, `a-solar`, `a-crystal`, `a-jar-bagclip` (идея 407), `a-glasses-case`, `a-pyramid-pattern`, `a-pyramid-weight`, `a-vise-hands`, `a-wreath-cones`, `a-stake-tent`, `a-pick-capo`, `a-bowl-fish`, `a-spider-crab`, `a-pull-zip`, `a-pull-car`, `a-i110-kaleido`, `a-pompom-maker`. Свечение ламп (`GL()`) на нейтральном теле еле заметно.
 - 2026-12-03 Синхронизация шага обучения проверена в Chrome подменой ответа (`onbRemote`), на двух настоящих устройствах с Таблицей — нет.
 - 2026-12-03 Тест `tests/features.mjs` устарел (как и `photo.mjs`): ищет вкладку «Содержание» в конструкторе открытки.
+- 2026-12-03 Обучение v1.7.1 проверено в настоящем Safari на Mac (1440 и 390 во фрейме, 42 из 42); на iPhone — нет.
 - 2026-12-02 v1.4–v1.6.1 в Safari и на iPhone: окраска значков фильтром `#icTheme` (градиент, тёмная тема), карточка идеи, категория «3D: Предметы» в открытке; проверено только headless Chrome.
 - 2026-12-02 Наушники на крюке (идея 003) и карабин читаются хуже остальных предметов.
 - 2026-12-02 Фото v1.3 (MozJPEG в потоке, IndexedDB) в Safari и на iPhone: время сжатия 12–48 Мп, перенос старых фото, съёмка камерой; проверено только headless Chrome.

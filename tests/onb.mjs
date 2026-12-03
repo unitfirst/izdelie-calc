@@ -29,8 +29,13 @@ for(const w of WS.split(",").map(Number)) for(const th of TH.split(",")){
   }
   await p.click(".onb-next"); await p.waitForTimeout(900);
   ok(`${w} ${th} «Начать работу» закрывает`,await p.locator("#onb:not([hidden])").count()===0);
-  // подсветка — уже на калькуляторе, после обучения
-  ok(`${w} ${th} подсветка открылась на калькуляторе`,await p.locator("#tour:not([hidden])").count()===1);
+  // сначала страница целиком: калькулятор сверху, подсветки ещё нет
+  const pre=await p.evaluate(()=>({y:scrollY,tab:state.tab,tour:!!document.getElementById("tour")&&!document.getElementById("tour").hidden}));
+  ok(`${w} ${th} после обучения — калькулятор сверху без подсветки`,pre.y===0&&pre.tab==="print"&&!pre.tour,JSON.stringify(pre));
+  await p.screenshot({path:`${OUT}/after-onb-${w}-${th}.png`});
+  await p.waitForTimeout(1700);
+  // подсветка — уже на калькуляторе, после паузы
+  ok(`${w} ${th} подсветка открылась на калькуляторе после паузы`,await p.locator("#tour.on:not([hidden])").count()===1);
   let j=0; while(await p.locator("#tour:not([hidden])").count()&&j<14){
     await p.screenshot({path:`${OUT}/tour-${w}-${th}-${j+1}.png`});
     const vis=await p.evaluate(()=>{const r=tourTarget.getBoundingClientRect(),pp=document.querySelector(".tour-pop").getBoundingClientRect();
@@ -39,13 +44,14 @@ for(const w of WS.split(",").map(Number)) for(const th of TH.split(",")){
     ok(`  ${w} ${th} стоп ${j+1} ${vis.k}: поле в кадре, подсказка не закрывает`,vis.inView&&!vis.inter,JSON.stringify(vis));
     await p.click(".tour-next"); await p.waitForTimeout(700); j++;
   }
+  await p.waitForTimeout(600);
   ok(`${w} ${th} подсветка закрылась после последнего стопа`,await p.locator("#tour:not([hidden])").count()===0&&await p.locator("#onb:not([hidden])").count()===0);
   const st=await p.evaluate(()=>JSON.parse(localStorage.getItem("p3donb")));
   ok(`${w} ${th} состояние done`,st&&st.done===true);
   // повторное открытие из подвала
   await p.evaluate(()=>document.getElementById("onbOpenBtn").click()); await p.waitForTimeout(300);
   ok(`${w} ${th} «Пройти обучение заново» открывает с 1 шага`,await p.evaluate(()=>!document.getElementById("onb").hidden&&onbS.i===0));
-  await p.click(".onb-skip"); await p.waitForTimeout(200);
+  await p.click(".onb-skip"); await p.waitForTimeout(500);
   ok(`${w} ${th} «Пропустить» закрывает`,await p.locator("#onb:not([hidden])").count()===0);
   // второе устройство: шаг и отметки приходят с настройками (state.onb), побеждает более новое
   const sync=await p.evaluate(()=>{

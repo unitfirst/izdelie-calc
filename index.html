@@ -562,6 +562,8 @@ html.first .pchips .pchip{animation:rise .4s ease backwards;animation-delay:calc
 /* Онбординг первого входа (v1.7): под сплэшем и экраном загрузки (z 70 < 80 < 200), поверх модалок */
 .onb{position:fixed;inset:0;z-index:70;display:grid;grid-template-rows:auto auto;align-content:center;gap:var(--s-5);padding:var(--s-6) var(--s-7) var(--s-7);background:var(--paper);background-image:radial-gradient(var(--dot) 1px,transparent 1px);background-size:18px 18px;overflow:hidden}
 .onb[hidden]{display:none}
+.onb{transition:opacity .35s ease}
+.onb.out{opacity:0;pointer-events:none}
 .onb-top{display:flex;align-items:center;gap:var(--s-5);width:min(960px,100%);margin:0 auto}
 .onb-prog{flex:1;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:6px}
 .onb-prog button{height:22px;padding:0;border:0;background:none;cursor:pointer;display:grid;align-items:center}
@@ -634,7 +636,8 @@ html.first .pchips .pchip{animation:rise .4s ease backwards;animation-delay:calc
 }
 @media(max-width:820px) and (max-height:700px){.onb-vis img{width:72px}.onb-vis img.big{width:128px}}
 /* Показ на сайте: подсветка поля и подсказка рядом; страница остаётся живой (можно сразу ввести число) */
-.tour{position:fixed;inset:0;z-index:75;pointer-events:none}
+.tour{position:fixed;inset:0;z-index:75;pointer-events:none;opacity:0;transition:opacity .5s ease}
+.tour.on{opacity:1}
 .tour[hidden]{display:none}
 .tour-ring{position:fixed;border-radius:var(--r-lg);box-shadow:0 0 0 3px var(--accent),0 0 0 9999px rgb(31 28 23 / .5);transition:top .3s cubic-bezier(.3,.7,.2,1),left .3s cubic-bezier(.3,.7,.2,1),width .3s cubic-bezier(.3,.7,.2,1),height .3s cubic-bezier(.3,.7,.2,1)}
 .tour-pop{position:fixed;pointer-events:auto;width:min(360px,calc(100vw - 24px));padding:var(--s-5);background:var(--card);color:var(--ink);border:1px solid var(--bd2);border-radius:var(--r-lg);box-shadow:var(--e3);transition:top .3s cubic-bezier(.3,.7,.2,1),left .3s cubic-bezier(.3,.7,.2,1)}
@@ -649,7 +652,7 @@ html.first .pchips .pchip{animation:rise .4s ease backwards;animation-delay:calc
 .tour-end{font-family:var(--ui);font-size:var(--t-xs);color:var(--muted);background:none;border:0;padding:var(--s-2) 0;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
 :root[data-theme="dark"] .tour-ring{box-shadow:0 0 0 3px var(--accent),0 0 0 9999px rgb(0 0 0 / .62)}
 @media(max-width:820px){.tour-pop{left:12px;right:12px;width:auto;bottom:max(12px,env(safe-area-inset-bottom))}}
-@media(prefers-reduced-motion:reduce){.onb-anim,.onb.hi .onb-vis img{animation:none}.tour-ring,.tour-pop{transition:none}}
+@media(prefers-reduced-motion:reduce){.onb-anim,.onb.hi .onb-vis img{animation:none}.tour-ring,.tour-pop,.onb,.tour{transition:none}}
 @media print{.onb,.tour,.onb-resume{display:none}}
 html.onb-lock{overflow:hidden}
 .onb-num .onb-ck{border-color:var(--bd2);background:none;font-family:var(--ui);font-size:var(--t-xs);font-weight:600;color:var(--muted);cursor:default}
@@ -4644,6 +4647,7 @@ function onbOpen(i,touch){
     });
   }
   $("onbResume")&&$("onbResume").remove();
+  clearTimeout(onbTourT); if(onbEl)onbEl.classList.remove("out");
   const was=onbS.done; onbS.done=false; if(i!=null)onbS.i=i; onbS.i=Math.min(onbS.i,onbSteps().length-1); onbSave(!!touch||was);
   onbEl.hidden=false; document.documentElement.classList.add("onb-lock"); onbRender(true);
 }
@@ -4677,14 +4681,22 @@ function onbFoot(){
 function onbNext(){
   const s=onbSteps_[onbS.i];
   if(s.all)(s.items||[]).forEach(x=>onbS.ck[s.id+"."+x.id]=true);
-  if(onbS.i>=onbSteps_.length-1){onbClose(false);tourStart();return;}
+  if(onbS.i>=onbSteps_.length-1){onbClose(false,true);return;}
   onbGo(onbS.i+1);
 }
 function onbGo(i){if(i<0||i>=onbSteps_.length)return; onbS.i=i; onbSave(true); onbRender(true);}
-function onbClose(skipped){
+/* Выход из обучения отдельно от входа на сайт: обучение плавно уходит, под ним калькулятор сверху,
+   пауза, чтобы она увидела страницу целиком, и только потом проявляется подсветка (сразу — дёргается). */
+const ONB_TOUR_DELAY=1500; let onbTourT=0;
+function onbClose(skipped,tour){
   onbS.done=true; if(!skipped)onbS.i=0; onbSave(true);
-  if(onbEl)onbEl.hidden=true; document.documentElement.classList.remove("onb-lock");
-  if(skipped)toast("Обучение можно пройти снова: кнопка внизу страницы");
+  const fin=()=>{if(onbEl){onbEl.hidden=true;onbEl.classList.remove("out");} document.documentElement.classList.remove("onb-lock");
+    if(skipped)toast("Обучение можно пройти снова: кнопка внизу страницы");
+    if(tour){clearTimeout(onbTourT);onbTourT=setTimeout(tourStart,ONB_TOUR_DELAY);}};
+  if(!onbEl||onbEl.hidden){fin();return;}
+  if(!skipped&&state.tab!=="print"){setTab("print");calc();}
+  scrollTo({top:0,behavior:"auto"});
+  onbEl.classList.add("out"); setTimeout(fin,350);
 }
 function onbHide(){onbEl.hidden=true; document.documentElement.classList.remove("onb-lock");}
 function onbToGuide(){
@@ -4706,7 +4718,8 @@ function tourStart(){
     addEventListener("scroll",tourPlaceSoon,{passive:true}); addEventListener("resize",tourPlaceSoon);
     document.addEventListener("keydown",e=>{if(e.key==="Escape"&&tourEl&&!tourEl.hidden)tourDone();});
   }
-  tourEl.hidden=false; tourI=0; tourStep(0,1);
+  tourEl.classList.remove("on"); tourEl.hidden=false; tourI=0; tourStep(0,1);
+  requestAnimationFrame(()=>requestAnimationFrame(()=>tourEl.classList.add("on")));
 }
 const tourVis=el=>el&&el.getClientRects().length>0&&getComputedStyle(el).visibility!=="hidden";
 function tourStep(i,dir){
@@ -4745,7 +4758,8 @@ function tourPlace(){
   p.style.top=top+"px"; p.style.left=Math.min(Math.max(12,r.left-pad),vw-pw-12)+"px";
 }
 function tourDone(){
-  if(!tourEl)return; tourEl.hidden=true; tourTarget=null;
+  if(!tourEl||tourEl.hidden)return; tourEl.classList.remove("on"); tourTarget=null;
+  setTimeout(()=>{if(!tourEl.classList.contains("on"))tourEl.hidden=true;},500);
   if(tourI>=tourQ.length-1)toast("Готово. Обучение можно пройти снова: кнопка внизу страницы");
 }
 function onbInit(){

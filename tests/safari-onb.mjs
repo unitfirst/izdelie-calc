@@ -33,9 +33,10 @@ try{
       await s.shot(`${OUT}/safari-${mode}-${i+1}-${st.id}.png`);
       await J(`${w}.document.querySelector('.onb-next').click();return 1`);
     }
+    await s.sleep(700);
     ok(`${mode}: «Начать работу» закрыл`,await J(`return ${w}.document.getElementById('onb').hidden`));
-    await s.sleep(1200);
-    // подсветка — уже на калькуляторе, после обучения
+    await s.sleep(2100);
+    // подсветка — уже на калькуляторе, после паузы (страница видна целиком)
     let j=0; while(j<14&&await J(`const t=${w}.document.getElementById('tour');return !!t&&!t.hidden`)){
       const v=await J(`const w=${w},r=w.eval('tourTarget').getBoundingClientRect(),p=w.document.querySelector('.tour-pop').getBoundingClientRect();
         return {k:w.document.querySelector('.tour-k').textContent,inView:r.top>=-2&&r.bottom<=w.innerHeight+2,inter:!(r.bottom<=p.top||r.top>=p.bottom||r.right<=p.left||r.left>=p.right)}`);
