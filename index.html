@@ -1662,7 +1662,7 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
 .gbadge{display:inline-block;padding:1px 8px;margin-right:6px;border-radius:999px;background:var(--c3);color:#fff;font-weight:500}
 .inp.gro{border-bottom-style:dashed;border-bottom-color:var(--bd2)}
 .inp.gro b{flex:none;font-weight:400;margin-right:.35em;font-feature-settings:normal}
-#gearPHint a{color:var(--accent);text-underline-offset:2px}
+#gearPHint a,.sphint a{color:var(--accent);text-underline-offset:2px}
 .gpay .gok{flex:none}
 .gpayset{display:flex;flex-wrap:wrap;align-items:flex-end;gap:var(--s-2) var(--s-4);margin:var(--s-4) 0 var(--s-2)}
 .gpayset label{margin:0 0 10px}
@@ -1816,7 +1816,7 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
       <div><label>Вес катушки</label><div class="inp"><input id="spoolWeight" type="number" min="1" max="100000" step="50"><span>г</span></div></div>
     </div>
     <div class="fields sppick" id="spPick">
-      <div><label for="spoolId">С какой катушки печатаю</label><div class="inp"><select id="spoolId"></select></div><div class="hint"><span id="spPickHint"></span> <button type="button" class="linkbtn" id="spGo">Мои катушки</button></div></div>
+      <div><label for="spoolId">С какой катушки печатаю</label><div class="inp"><select id="spoolId"></select></div><div class="hint sphint"><span id="spPickHint"></span><span id="spGoTxt"></span><a href="#spPanel" id="spGo">«Учёт» → «Катушки»</a>.</div></div>
     </div>
     <div class="fields">
       <div><label>Вес модели (из слайсера)</label><div class="inp"><input id="weight" type="number" min="0" max="100000" step="1"><span>г</span></div><div class="hint">Вместе с поддержками и юбкой</div></div>
@@ -1862,7 +1862,7 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
     </div>
       <label class="toggle"><input type="checkbox" id="gearOn">Окупать оборудование в цене печати</label>
     <div class="fields lic" id="gearFields" hidden>
-      <div><label>Оборудование в каждой печати</label><div class="inp gro"><b id="gearShareV">0</b><span>₽</span></div></div>
+      <div><label>Оборудование в каждой печати</label><div class="inp gro"><b id="gearShareV">0</b><span>₽</span></div><div class="hint">Считается само: неокупленные покупки ÷ «Окупить за»</div></div>
       <div><label>Окупить за</label><div class="inp"><input data-gn type="number" min="1" max="100000" step="5" inputmode="numeric" aria-label="Окупить оборудование за, печатей"><span>печатей</span></div></div>
       <div style="grid-column:1/-1"><div class="hint" id="gearPHint" style="margin-top:0"></div></div>
     </div>
@@ -3524,7 +3524,7 @@ function gearPaint(){
   const on=$("gearOn"); if(on){on.checked=gp.on;$("gearFields").hidden=!gp.on;$("gearShareV").textContent=fmt(gp.share);
     $("gearPHint").innerHTML=gp.open>0?`Не окупились покупки на ${gInt(gp.open)} ₽: в каждую печать +${fmt(gp.share)} ₽, без наценки. Засчитывается по заказам со статусом «Оплачен». Цены и статусы в <a href="#" data-gogear>«Полезное» → «Оборудование»</a>.`
       :gp.ids.length?`Все покупки окупились, в цену ничего не добавляется. Список в <a href="#" data-gogear>«Полезное» → «Оборудование»</a>.`
-      :`Впиши цены купленных вещей в <a href="#" data-gogear>«Полезное» → «Оборудование»</a>, и они окупятся за ${gearS.n} ${plural(gearS.n,["печать","печати","печатей"])}.`;}
+      :`Отметь купленные вещи и впиши их цены в <a href="#" data-gogear>«Полезное» → «Оборудование»</a>. Сумма в каждой печати посчитается сама, и покупки окупятся за ${gearS.n} ${plural(gearS.n,["печать","печати","печатей"])}.`;}
   const h=$("gearHint"); if(h){const n1=gp.n;
     h.innerHTML=!gp.on&&gp.ids.length?`Окупаемость выключена в «Печать» → «Принтер и электричество»: цены и статусы считаются, но в цену печати не входят.`
       :gp.open>0?`Сейчас в каждую печать добавляется <b>${fmt(gp.share)} ₽</b> на оборудование, без наценки: ${gInt(gp.open)} ₽ за ${n1} ${plural(n1,["печать","печати","печатей"])}. Это строка «Оборудование» в расчёте печати. Деньги засчитываются, когда заказ получает статус «Оплачен».`
@@ -4122,7 +4122,7 @@ function spPick(){
     const after=c.left+own-(state.parts&&state.parts.print===false?0:state.weight||0);
     h=after>=0?`После этой печати останется около ${gfmt(after)}`:`Не хватит около ${gfmt(after)}: понадобится вторая катушка`;}
   else h=live.length?"Выбери катушку, и вес модели спишется с неё при сохранении заказа.":"Катушек пока нет.";
-  $("spPickHint").textContent=h;
+  $("spPickHint").textContent=h+(cur?".":""); $("spGoTxt").textContent=live.length?" Остатки и взвешивания в ":" Добавь купленные в ";
 }
 function spRender(){
   spPick();
@@ -4161,7 +4161,7 @@ $("spSave").onclick=()=>{
   if(s)Object.assign(s,d); else spAll().push(Object.assign({id:"sp"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),gross:null,usedW:0,wAt:"",done:false},d));
   spEdit=null; spFormFill(null); spTouch(s||spAll()[spAll().length-1]);
 };
-$("spGo").onclick=()=>{setTab("orders");requestAnimationFrame(()=>$("spPanel").scrollIntoView({behavior:"smooth",block:"start"}));};
+$("spGo").onclick=e=>{e.preventDefault();setTab("orders");requestAnimationFrame(()=>{const tb=document.querySelector(".tabsbar"),y=$("spPanel").getBoundingClientRect().top+scrollY-(tb?tb.offsetHeight:0)-12;window.scrollTo({top:Math.max(0,y),behavior:"smooth"});});};   // под липкой строкой вкладок
 $("spCancel").onclick=()=>{spEdit=null;spFormFill(null);spSig="";spRender();};
 $("spList").addEventListener("keydown",e=>{const i=e.target.closest("[data-spg]");if(i&&e.key==="Enter"){e.preventDefault();const b=$("spList").querySelector(`[data-spw="${CSS.escape(i.dataset.spg)}"]`);if(b)b.click();}});
 $("spList").addEventListener("click",e=>{
