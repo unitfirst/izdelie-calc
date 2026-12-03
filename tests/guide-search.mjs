@@ -17,8 +17,8 @@ for(const w of WS.split(",").map(Number)) for(const th of TH.split(",")){
   const T=`${w} ${th}`;
   // раздел «Слайсер»
   await p.click('#guideSeg [data-seg="sli"]'); await p.waitForTimeout(300);
-  const sli=await p.evaluate(()=>{const s=document.querySelector('.gseg[data-seg="sli"]');return {vis:!s.hidden,steps:s.querySelectorAll("ol.gl>li").length,rows:s.querySelectorAll("table.wide tbody tr").length,sx:document.documentElement.scrollWidth>innerWidth};});
-  ok(`${T}: «Слайсер» открыт, 8 шагов, 15 параметров`,sli.vis&&sli.steps===8&&sli.rows===15,JSON.stringify(sli));
+  const sli=await p.evaluate(()=>{const s=document.querySelector('.gseg[data-seg="sli"]');return {vis:!s.hidden,first:s.querySelectorAll("ol.gl")[0].children.length,steps:s.querySelectorAll("ol.gl")[1].children.length,shots:s.querySelectorAll(".gshot img").length,rows:s.querySelectorAll("table.wide tbody tr").length,sx:document.documentElement.scrollWidth>innerWidth};});
+  ok(`${T}: «Слайсер» открыт: первый запуск 8 шагов, путь 8 шагов, 11 кадров, 15 параметров`,sli.vis&&sli.first===8&&sli.steps===8&&sli.shots===11&&sli.rows===15,JSON.stringify(sli));
   ok(`${T}: «Слайсер» без горизонтального скролла страницы`,!sli.sx);
   await p.screenshot({path:`${OUT}/sli-${w}-${th}.png`,fullPage:false});
   await p.locator('.gseg[data-seg="sli"] table.wide').scrollIntoViewIfNeeded(); await p.waitForTimeout(200);
@@ -60,7 +60,7 @@ for(const w of WS.split(",").map(Number)) for(const th of TH.split(",")){
     return {rows:t?t.querySelectorAll("tbody tr").length:0,wiki:t?t.querySelectorAll('a[href^="https://wiki.bambulab.com/ru/"]').length:0,chips:s.querySelectorAll(".glinks .chip").length,blank:ext.every(a=>a.target==="_blank"&&a.rel.includes("noopener")),sx:document.documentElement.scrollWidth>innerWidth};});
   ok(`${T}: «Дефекты по виду» 14 строк со ссылками на вики, 10 сообществ`,pr.rows===14&&pr.wiki===14&&pr.chips===10&&pr.blank,JSON.stringify(pr));
   ok(`${T}: «Проблемы» без горизонтального скролла`,!pr.sx);
-  await p.locator(".glinks").scrollIntoViewIfNeeded(); await p.waitForTimeout(200); await p.screenshot({path:`${OUT}/prob-links-${w}-${th}.png`});
+  await p.locator('.gseg[data-seg="prob"] .glinks').scrollIntoViewIfNeeded(); await p.waitForTimeout(200); await p.screenshot({path:`${OUT}/prob-links-${w}-${th}.png`});
   await p.evaluate(()=>scrollTo(0,0));
   await p.fill("#gsQ","вертикальная линия"); await p.waitForTimeout(250);
   ok(`${T}: поиск находит дефект «вертикальная линия»`,await p.evaluate(()=>[...document.querySelectorAll("#gsRes .gsr")].some(b=>b.textContent.includes("Дефекты по виду"))));
@@ -68,6 +68,64 @@ for(const w of WS.split(",").map(Number)) for(const th of TH.split(",")){
   ok(`${T}: старого «P1S остановит сам» нет`,await p.evaluate(()=>!document.body.innerHTML.includes("У Bambu P1S есть камера и ИИ")));
   await p.focus("#gsQ"); await p.keyboard.press("Escape");
   ok(`${T}: ошибок JS нет`,errs.length===0,errs.join(" | "));
+  await c.close();
+}
+// «Оборудование»: отметки сохраняются, идут в синхронизацию, переживают открытие заказа; идея 1001 с 3D-значком
+{
+  const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:2}); const p=await c.newPage(); const errs=[]; p.on("pageerror",e=>errs.push(String(e).slice(0,200)));
+  await p.addInitScript(()=>{if(!sessionStorage.getItem("seeded")){localStorage.clear();localStorage.setItem("p3dintro","1");localStorage.setItem("p3donb",JSON.stringify({i:0,max:0,ck:{},done:true,at:""}));sessionStorage.setItem("seeded","1");}});
+  await p.goto("http://localhost:8174/index.html"); await p.waitForTimeout(800);
+  await p.evaluate(()=>{setTab("guide");setGuideSeg("gear",false);}); await p.waitForTimeout(300);
+  const g0=await p.evaluate(()=>({n:document.querySelectorAll('.gseg[data-seg="gear"] input[data-g]').length,tot:document.getElementById("gearTotal").textContent,small:[...document.querySelectorAll(".gitem")].filter(e=>e.getBoundingClientRect().height<44).length,sx:document.documentElement.scrollWidth>innerWidth}));
+  ok("оборудование: 29 пунктов, «Есть 0 из 29», строки ≥44 px, без скролла вбок",g0.n===29&&g0.tot==="Есть 0 из 29."&&g0.small===0&&!g0.sx,JSON.stringify(g0));
+  await p.click('.gitem:has(input[data-g="dryer"])'); await p.click('.gitem:has(input[data-g="scales"])'); await p.waitForTimeout(200);
+  const g1=await p.evaluate(()=>({tot:document.getElementById("gearTotal").textContent,grp:document.querySelector('.gcount[data-gc="start"]').textContent,st:!!(state.gear&&state.gear.ck.dryer&&state.gear.ck.scales&&state.gear.at),pick:"gear" in setPick()}));
+  ok("оборудование: отметки считаются и попадают в настройки для синхронизации",g1.tot==="Есть 2 из 29."&&g1.grp==="· 2 из 6"&&g1.st&&g1.pick,JSON.stringify(g1));
+  await p.screenshot({path:`${OUT}/gear-390.png`});
+  await p.reload(); await p.waitForTimeout(800); await p.evaluate(()=>{setTab("guide");setGuideSeg("gear",false);});
+  ok("оборудование: отметки на месте после перезагрузки",await p.evaluate(()=>document.querySelector('input[data-g="dryer"]').checked&&document.getElementById("gearTotal").textContent==="Есть 2 из 29."));
+  // окупаемость: цена → строка «Оборудование» в печати → оплаченные заказы гасят покупку → «Окупилось»
+  ok("окупаемость: без цены подсказка, срок по умолчанию 30",await p.evaluate(()=>{const g=document.querySelector('.gcell[data-id="dryer"] .gpay');return !g.hidden&&/Впиши цену/.test(g.textContent)&&document.getElementById("gearN").value==="30"&&document.querySelector('.gcell[data-id="caliper"] .gpay').hidden;}));
+  await p.fill('input[data-gp="dryer"]',"3000"); await p.waitForTimeout(200);
+  const pay1=await p.evaluate(()=>({st:document.querySelector('.gcell[data-id="dryer"] .gst').textContent,hint:document.getElementById("gearHint").textContent,sync:state.gear.pr&&state.gear.pr.dryer,row:[...document.querySelectorAll("#rows .row")].some(r=>/Оборудование/.test(r.textContent)),dry:document.querySelector('input[data-g="dryer"]').checked}));
+  ok("окупаемость: цена 3000 → 100 ₽ в каждую печать, строка «Оборудование», в синхронизации",/0 из 3\s000/.test(pay1.st)&&/100\s₽/.test(pay1.hint)&&pay1.sync===3000&&pay1.row&&pay1.dry,JSON.stringify(pay1));
+  // «Печать»: переключатель включён по умолчанию, доля видна, наценка на долю не начисляется
+  await p.evaluate(()=>setTab("print")); await p.waitForTimeout(200);
+  const pp=await p.evaluate(()=>{const num=id=>parseFloat($(id).textContent.replace(/\s/g,"").replace(",","."));const a={on:$("gearOn").checked,vis:!$("gearFields").hidden,v:$("gearShareV").textContent,sale:num("sale"),mk:state.markup};
+    $("gearOn").click();const b={sale:num("sale"),vis:!$("gearFields").hidden,row:[...document.querySelectorAll("#rows .row")].some(r=>/Оборудование/.test(r.textContent))};$("gearOn").click();return {a,b,back:num("sale")};});
+  ok("окупаемость в «Печати»: включена по умолчанию, 100 ₽, выключение убирает ровно долю без наценки",pp.a.on&&pp.a.vis&&pp.a.v==="100"&&pp.a.mk>0&&Math.abs(pp.a.sale-pp.b.sale-100)<=10&&!pp.b.vis&&!pp.b.row&&pp.back===pp.a.sale,JSON.stringify(pp));
+  await p.evaluate(()=>$("gearOn").closest("section").scrollIntoView({block:"end"})); await p.waitForTimeout(150);
+  await p.screenshot({path:`${OUT}/gear-print-390.png`});
+  await p.evaluate(()=>{setTab("print");$("ordName").value="Тест окупаемости";$("ordName").dispatchEvent(new Event("input",{bubbles:true}));$("ordSave").click();});
+  await p.waitForTimeout(300);
+  const o1=await p.evaluate(()=>{const o=orders[orders.length-1];return {gear:o.gear,name:o.name};});
+  ok("окупаемость: заказ хранит долю на оборудование",o1.gear===100,JSON.stringify(o1));
+  // повторное сохранение того же заказа не меняет его вклад, даже если доля уже другая
+  const o2=await p.evaluate(()=>{const id=orders[orders.length-1].id;state.curOrderId=id;const keep=gearS.n;gearS.n=10;calc();$("ordSave").click();const g=orders.find(x=>x.id===id).gear;gearS.n=keep;gearSave();calc();return g;});
+  ok("окупаемость: повторное сохранение заказа не пересчитывает вклад",o2===100,String(o2));
+  await p.evaluate(()=>{orders[orders.length-1].status="Оплачен";setTab("guide");setGuideSeg("gear",false);calc();}); await p.waitForTimeout(200);
+  ok("окупаемость: оплаченный заказ засчитан: 100 из 3 000",await p.evaluate(()=>/100 из 3\s000/.test(document.querySelector('.gcell[data-id="dryer"] .gst').textContent)));
+  await p.evaluate(()=>{orders.push({id:"t-pay",date:new Date().toISOString(),name:"t",status:"Оплачен",gear:2900});calc();}); await p.waitForTimeout(200);
+  const pay2=await p.evaluate(()=>({st:document.querySelector('.gcell[data-id="dryer"] .gst').textContent,btn:document.querySelector('.gcell[data-id="dryer"] .gok').hidden,row:[...document.querySelectorAll("#rows .row")].some(r=>/Оборудование/.test(r.textContent)),hint:document.getElementById("gearHint").textContent}));
+  ok("окупаемость: статус «Окупилось» зелёный",await p.evaluate(()=>getComputedStyle(document.querySelector('.gcell[data-id="dryer"] .gbadge')).backgroundColor==="rgb(58, 125, 107)"));
+  ok("окупаемость: покрыто → «Окупилось», строка из ценника пропадает",/Окупилось/.test(pay2.st)&&pay2.btn&&!pay2.row&&/Все покупки окупились/.test(pay2.hint),JSON.stringify(pay2));
+  await p.fill('input[data-gp="scales"]',"800"); await p.waitForTimeout(150);
+  await p.click('.gcell[data-id="scales"] .gok'); await p.waitForTimeout(150);
+  const pay3=await p.evaluate(()=>({st:document.querySelector('.gcell[data-id="scales"] .gst').textContent,b:document.querySelector('.gcell[data-id="scales"] .gok').textContent,man:!!state.gear.ok.scales,ck:document.querySelector('input[data-g="scales"]').checked}));
+  ok("окупаемость: «Уже окупилось» вручную, можно вернуть, отметка «есть» не слетает",/Окупилось/.test(pay3.st)&&/отмечено вручную/.test(pay3.st)&&pay3.b==="Вернуть в окупаемость"&&pay3.man&&pay3.ck,JSON.stringify(pay3));
+  await p.evaluate(()=>document.querySelector('.gcell[data-id="dryer"]').scrollIntoView({block:"center"})); await p.waitForTimeout(150);
+  await p.screenshot({path:`${OUT}/gear-pay-390.png`});
+  const gsx=await p.evaluate(()=>({sx:document.documentElement.scrollWidth>innerWidth,inp:Math.round(document.querySelector('input[data-gp="dryer"]').getBoundingClientRect().height)}));
+  ok("окупаемость: без скролла вбок, поле цены ≥ 34 px",!gsx.sx&&gsx.inp>=34,JSON.stringify(gsx));
+  await p.evaluate(()=>{orders=orders.filter(o=>o.id!=="t-pay"&&o.name!=="Тест окупаемости");saveOrders();});
+  // пришло с другого устройства: новее — применяется
+  await p.evaluate(()=>{state.gear={ck:{ams:1},at:new Date(Date.now()+60000).toISOString()};gearRemote();});
+  ok("оборудование: более новые отметки с другого устройства применяются",await p.evaluate(()=>document.querySelector('input[data-g="ams"]').checked&&!document.querySelector('input[data-g="dryer"]').checked));
+  // идея 1001
+  const idea=await p.evaluate(()=>{const s=document.createElement("script");s.src="ideas.js?v=9";document.head.appendChild(s);return new Promise(r=>s.onload=()=>{const i=window.IDEAS[1000];r({n:window.IDEAS.length,slug:i[4],t:i[2]});});});
+  const img=await p.evaluate(()=>new Promise(r=>{const im=new Image();im.onload=()=>r(im.naturalWidth);im.onerror=()=>r(0);im.src="icons/idea3d/idea-1001.webp";}));
+  ok("идея 1001: маска сёгуна с 3D-значком",idea.n===1001&&idea.slug==="idea-1001"&&idea.t.includes("сёгуна")&&img>0,JSON.stringify({...idea,img}));
+  ok("оборудование: ошибок JS нет",errs.length===0,errs.join(" | "));
   await c.close();
 }
 // обучение: подписи кнопок Bambu Studio

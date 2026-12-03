@@ -38,5 +38,27 @@ for (const [w, h] of [[390, 844], [1440, 900]]) {
   ok(`${w}: ошибок JS нет`, errs.length === 0, errs.join(" | "));
   await c.close();
 }
+// уже видела сплэш, обучение не пройдено: до онбординга интерфейс не мелькает
+for (const [w, h] of [[390, 844], [1440, 900]]) {
+  const c = await b.newContext({viewport: {width: w, height: h}});
+  await c.addInitScript(() => {
+    Object.defineProperty(Navigator.prototype, "webdriver", {get: () => false});
+    try { localStorage.setItem("p3dintro", "true"); localStorage.removeItem("p3donb"); } catch (e) {}
+    window.__fr = [];
+    const tick = () => { const bd = document.body, o = document.querySelector(".onb:not([hidden])");
+      window.__fr.push({onb: !!o, body: !!bd, vis: bd ? getComputedStyle(bd).visibility : "-", n: bd ? bd.querySelectorAll("*").length : 0});
+      if (window.__fr.length < 400) requestAnimationFrame(tick); };
+    requestAnimationFrame(tick);
+  });
+  const p = await c.newPage(); const errs = []; p.on("pageerror", e => errs.push(String(e)));
+  await p.goto("http://localhost:8173/"); await p.waitForTimeout(2500);
+  const fr = await p.evaluate(() => window.__fr);
+  const first = fr.findIndex(f => f.onb);
+  const flash = fr.slice(0, first < 0 ? fr.length : first).filter(f => f.body && f.n > 5 && f.vis !== "hidden").length;
+  ok(`${w}: онбординг показан`, first >= 0, `кадр ${first}`);
+  ok(`${w}: до онбординга интерфейс не мелькает`, flash === 0, `кадров с интерфейсом до онбординга: ${flash}`);
+  ok(`${w}: ошибок JS нет (онбординг)`, errs.length === 0, errs.join(" | "));
+  await c.close();
+}
 await b.close(); srv.close();
 console.log(fails ? `FAIL ${fails}` : "ВСЁ OK");
