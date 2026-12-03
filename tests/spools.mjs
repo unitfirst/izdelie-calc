@@ -1,4 +1,4 @@
-// Катушки: учёт в «Материале», взвешивание, слияние двух устройств через эмулятор Apps Script.
+// Катушки: выбор в «Материале», панель во вкладке «Учёт», взвешивание, слияние двух устройств через эмулятор Apps Script.
 // node tests/spools.mjs <корень сайта> [папка кадров]
 import http from "http"; import fs from "fs"; import path from "path"; import { createRequire } from "module";
 import { startEmu } from "./lib/gs-emu.mjs";
@@ -63,13 +63,16 @@ try {
   for (const d of [d1, d2]) { await d.page.goto(SITE + "#k=" + KEY); await d.page.waitForFunction(() => !document.getElementById("bootCover") || document.getElementById("bootCover").hidden, null, { timeout: 15000 }); }
 
   // 1. Добавить катушку через форму в «Материале»
-  await d1.page.evaluate(() => { document.getElementById("spBox").open = true; });
-  ok("1. поле выбора скрыто, пока катушек нет", await d1.page.evaluate(() => document.getElementById("spPick").hidden));
+  ok("1. вкладка называется «Учёт»", (await d1.page.textContent('.tab[data-tab="orders"] .tl')).trim() === "Учёт");
+  ok("1. в «Материале» поле выбора и подсказка «Катушек пока нет»", await d1.page.evaluate(() => !document.getElementById("spPick").hidden && /Катушек пока нет/.test(document.getElementById("spPickHint").textContent)));
+  await d1.page.click("#spGo");
+  ok("1. ссылка «Мои катушки» открывает «Учёт»", await d1.page.evaluate(() => state.tab === "orders" && !document.getElementById("spPanel").closest("[hidden]")));
   await d1.page.fill("#spName", "PLA белый"); await d1.page.fill("#spPrice", "1600"); await d1.page.fill("#spWeight", "1000"); await d1.page.fill("#spTare", "250");
   await d1.page.click("#spSave");
   let s = await sp(d1);
   ok("1. катушка добавлена", s.length === 1 && s[0].name === "PLA белый" && s[0].weight === 1000 && s[0].tare === 250, JSON.stringify(s.map(x => x.name)));
-  ok("1. поле выбора появилось", await d1.page.evaluate(() => !document.getElementById("spPick").hidden));
+  ok("1. катушка появилась в списке выбора", await d1.page.evaluate(id => [...document.getElementById("spoolId").options].some(o => o.value === id), s[0].id));
+  await d1.page.evaluate(() => setTab("print"));
   await shot(d1, "sp-1-added");
 
   // 2. Выбрать катушку, посчитать изделие 120 г и сохранить заказ
@@ -91,6 +94,7 @@ try {
   await d1.page.evaluate(() => { const o = orders.find(x => x.name === "Подставка"); o.status = "В работе"; saveOrders(); renderOrders(); });
 
   // 4. Взвешивание: на весах 1080 г с катушкой 250 г → факт 830, план 880 → −50
+  await d1.page.evaluate(() => setTab("orders"));
   await d1.page.fill(`[data-spg="${s[0].id}"]`, "1080"); await d1.page.click(`[data-spw="${s[0].id}"]`);
   s = await sp(d1);
   ok("4. факт 830 г, расхождение −50 г", s[0].c.fact === 830 && s[0].c.diff === -50 && s[0].c.left === 830, JSON.stringify(s[0].c));
@@ -127,22 +131,22 @@ try {
 
   // 9. «Закончилась»: остаток 0, расхождение считается от расчёта
   const pla = (await sp(d1))[0];
-  await d1.page.evaluate(() => { document.getElementById("spBox").open = true; });
+  await d1.page.evaluate(() => setTab("orders"));
   await d1.page.click(`[data-spdone="${pla.id}"]`);
   s = await sp(d1); ok("9. закончилась: остаток 0, расхождение −880 г", s[0].done && s[0].c.left === 0 && s[0].c.diff === -880, JSON.stringify(s[0].c));
 
   // 10. Кадры: светлая и тёмная, 390 и 1440
   await d1.page.click(`[data-spdone="${pla.id}"]`);
   s = await sp(d1); ok("9. вернуть в работу: прежнее взвешивание 830 г вернулось", !s[0].done && s[0].c.fact === 830 && s[0].c.diff === -50, JSON.stringify(s[0].c));
-  await d1.page.evaluate(() => setTab("print"));
+  await d1.page.evaluate(() => setTab("orders"));
   for (const [w, h] of [[390, 844], [1440, 900]]) for (const th of ["light", "dark"]) {
     await d1.page.setViewportSize({ width: w, height: h });
     await d1.page.emulateMedia({ colorScheme: th });
-    await d1.page.evaluate(t => { document.documentElement.dataset.theme = t; document.getElementById("spBox").open = true; document.getElementById("spBox").scrollIntoView({ block: "start" }); }, th);
+    await d1.page.evaluate(t => { document.documentElement.dataset.theme = t; document.getElementById("spPanel").scrollIntoView({ block: "start" }); }, th);
     await d1.page.waitForTimeout(300);
     if (OUT) await d1.page.screenshot({ path: path.join(OUT, `sp-${w}-${th}.png`) });
   }
-  await d1.page.setViewportSize({ width: 390, height: 844 }); await d1.page.evaluate(() => document.getElementById("spPick").scrollIntoView({ block: "center" })); await d1.page.waitForTimeout(300);
+  await d1.page.setViewportSize({ width: 390, height: 844 }); await d1.page.evaluate(() => setTab("print")); await d1.page.evaluate(() => document.getElementById("spPick").scrollIntoView({ block: "center" })); await d1.page.waitForTimeout(300);
   if (OUT) await d1.page.screenshot({ path: path.join(OUT, "sp-pick-390.png") });
   for (const d of [d1, d2]) ok(`ошибок JS на ${d.name} нет`, d.errs.length === 0, d.errs.join(" | "));
 } catch (e) { fails++; console.log("FAIL исключение:", e && e.message); }

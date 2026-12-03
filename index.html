@@ -309,16 +309,13 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 #syncUrl,#syncKey{-webkit-text-security:disc}
 .syncset .ofoot{margin-top:var(--s-4)}
 .syncset p{color:var(--muted);line-height:1.5;margin:var(--s-3) 0 0}
-/* Катушки: выбор в «Материале» и сворачиваемый учёт «Мои катушки» */
+/* Катушки: выбор в «Печать» → «Материал», учёт — панель «Катушки» во вкладке «Учёт» */
 .sppick{margin-top:var(--s-7)}
-.spools{margin-top:var(--s-7);border-top:1px dashed var(--line);padding-top:var(--s-6)}
-.spools>summary{cursor:pointer;font-family:var(--ui);font-size:var(--t-md);display:flex;align-items:baseline;gap:var(--s-3);flex-wrap:wrap}
-.spsum{font-size:var(--t-sm);color:var(--muted)}
-.sptxt{font-size:var(--t-sm);color:var(--muted);line-height:1.5;margin:var(--s-4) 0 var(--s-6);max-width:64ch}
-.spools .ostats{margin-bottom:var(--s-5)}
+#spPanel .ostats{margin-bottom:var(--s-5)}
 .spmats{font-family:var(--ui);font-size:var(--t-sm);margin-bottom:var(--s-6)}
 .spmats div{display:flex;justify-content:space-between;gap:var(--s-4);padding:var(--s-2) 0;border-top:1px dashed var(--line)}
 .spmats span{color:var(--muted);text-align:right}
+@media(max-width:600px){.spmats div{display:block}.spmats span{display:block;text-align:left;margin-top:var(--s-1)}}
 .sprow{border-top:1px dashed var(--line);padding:var(--s-6) 0;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:var(--s-4) var(--s-5);align-items:start}
 .sprow.done .oname,.sprow.done .omoney b{color:var(--muted)}
 .sprow .omoney .neg{color:var(--accent)}
@@ -1787,7 +1784,7 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
   <button class="tab" data-tab="print"><img class="t3d" src="icons/print.png?v=12" alt="" width="32" height="32"><span class="tl">Печать</span><span class="ts">Печать</span></button>
   <button class="tab" data-tab="knit"><img class="t3d" src="icons/yarn.png?v=12" alt="" width="32" height="32"><span class="tl">Вязание</span><span class="ts">Вязание</span></button>
   <button class="tab" data-tab="ship"><img class="t3d" src="icons/box.png?v=12" alt="" width="32" height="32"><span class="tl">Доставка</span><span class="ts">Доставка</span></button>
-  <button class="tab" data-tab="orders"><img class="t3d" src="icons/clip.png?v=12" alt="" width="32" height="32"><span class="tl">Заказы</span><span class="ts">Заказы</span><span class="tbadge" id="oBadge" hidden></span></button>
+  <button class="tab" data-tab="orders"><img class="t3d" src="icons/clip.png?v=12" alt="" width="32" height="32"><span class="tl">Учёт</span><span class="ts">Учёт</span><span class="tbadge" id="oBadge" hidden></span></button>
   <button class="tab" data-tab="guide"><img class="t3d" src="icons/book.png?v=12" alt="" width="32" height="32"><span class="tl">Полезное</span><span class="ts">Полезное</span></button>
 </nav></div></div>
 
@@ -1802,15 +1799,15 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
       <li>Пресеты PLA, PETG и другие задают только цену и вес катушки, остальные поля не трогают.</li>
       <li><b>Нейлон</b> сильно впитывает влагу: перед печатью его сушат 6–12 ч, и сушилка тоже ест электричество. Стол и сопло горячее, чем для PLA, поэтому среднюю мощность лучше поднять. Для PA‑CF с углеволокном нужно закалённое сопло, обычное оно быстро стачивает.</li>
       <li><b>Несколько деталей за раз:</b> вес укажи суммарный для всего стола, а количество поставь в «Деталей за одну печать». В блоке «Одна печать» появится цена за штуку.</li>
-      <li><b>Мои катушки</b> внизу этого блока: добавь купленные катушки и выбирай нужную в поле «С какой катушки печатаю». Вес модели из заказов спишется с неё. Если взвесить катушку, станет видно, сколько пластика ушло сверх расчёта.</li>
+      <li><b>Катушки</b> ведутся во вкладке «Учёт»: добавь купленные и выбирай нужную в поле «С какой катушки печатаю». Вес модели из заказов спишется с неё. Если взвесить катушку, станет видно, сколько пластика ушло сверх расчёта.</li>
     </ul></div></div>
     <div class="chips" id="matChips"></div>
     <div class="fields">
       <div><label>Цена катушки</label><div class="inp"><input id="spoolPrice" type="number" min="0" max="10000000" step="10"><span>₽</span></div></div>
       <div><label>Вес катушки</label><div class="inp"><input id="spoolWeight" type="number" min="1" max="100000" step="50"><span>г</span></div></div>
     </div>
-    <div class="fields sppick" id="spPick" hidden>
-      <div><label for="spoolId">С какой катушки печатаю</label><div class="inp"><select id="spoolId"></select></div><div class="hint" id="spPickHint"></div></div>
+    <div class="fields sppick" id="spPick">
+      <div><label for="spoolId">С какой катушки печатаю</label><div class="inp"><select id="spoolId"></select></div><div class="hint"><span id="spPickHint"></span> <button type="button" class="linkbtn" id="spGo">Мои катушки</button></div></div>
     </div>
     <div class="fields">
       <div><label>Вес модели (из слайсера)</label><div class="inp"><input id="weight" type="number" min="0" max="100000" step="1"><span>г</span></div><div class="hint">Вместе с поддержками и юбкой</div></div>
@@ -1823,28 +1820,6 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
       <div id="licNWrap"><label>Окупить за</label><div class="inp"><input id="licN" type="number" min="1" max="100000" step="1"><span>печатей</span></div></div>
       <div style="grid-column:1/-1"><div class="hint" id="licHint" style="margin-top:0"></div></div>
     </div>
-    <details class="spools" id="spBox">
-      <summary>Мои катушки<span class="spsum" id="spSum"></span></summary>
-      <p class="sptxt">Добавь купленную катушку и выбирай её в поле «С какой катушки печатаю». Вес модели из каждого заказа спишется с неё, и будет видно, сколько осталось по расчёту. Время от времени взвешивай катушку: разница между весами и расчётом покажет, сколько ушло на пробы, брак и продувку.</p>
-      <div class="ostats" id="spStats"></div>
-      <div class="spmats" id="spMats"></div>
-      <div id="spList"></div>
-      <div class="spform" id="spForm">
-        <div class="spformh" id="spFormH">Новая катушка</div>
-        <div class="fields">
-          <div><label for="spName">Название</label><div class="inp"><input id="spName" type="text" maxlength="60" placeholder="Например, PLA белый Bambu"></div></div>
-          <div><label for="spMat">Материал</label><div class="inp"><select id="spMat"></select></div></div>
-          <div><label for="spPrice">Цена</label><div class="inp"><input id="spPrice" type="number" min="0" max="10000000" step="10"><span>₽</span></div></div>
-          <div><label for="spWeight">Пластика в катушке</label><div class="inp"><input id="spWeight" type="number" min="1" max="100000" step="50"><span>г</span></div><div class="hint">Без веса самой катушки</div></div>
-          <div><label for="spTare">Пустая катушка</label><div class="inp"><input id="spTare" type="number" min="0" max="5000" step="10"><span>г</span></div><div class="hint">Пластиковая обычно 200–250 г, картонная 130–150 г</div></div>
-          <div><label for="spDate">Дата покупки</label><div class="inp"><input id="spDate" type="date"></div></div>
-        </div>
-        <div class="ofoot">
-          <button class="chip on" id="spSave" type="button">Добавить катушку</button>
-          <button class="chip" id="spCancel" type="button" hidden>Отмена</button>
-        </div>
-      </div>
-    </details>
   </section>
 
   <section class="panel">
@@ -2099,6 +2074,33 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
       </div>
       <p id="syncInfo"></p>
     </details>
+  </section>
+  <section class="panel" id="spPanel">
+    <h2><span class="n"><img src="icons/spool.png?v=12" alt="" width="44" height="44"></span>Катушки<button class="q" aria-expanded="false" aria-controls="tipSp" title="Подсказка">?</button></h2>
+    <div class="tips" id="tipSp"><div><ul>
+      <li><b>Как вести:</b> добавь купленную катушку, а при расчёте выбирай её во вкладке «Печать» → «Материал» → «С какой катушки печатаю». Вес модели из каждого заказа спишется с неё.</li>
+      <li><b>Осталось</b> считается так: вес пластика минус вес моделей из заказов с этой катушкой. Отменённые заказы не считаются.</li>
+      <li><b>Взвешивай</b> катушку время от времени и вписывай, что показали весы, вместе с пустой катушкой. Разница между весами и расчётом покажет, сколько ушло на пробы, брак и продувку.</li>
+      <li>Катушки хранятся вместе с настройками и видны на всех устройствах, если связь с таблицей подключена.</li>
+    </ul></div></div>
+    <div class="ostats" id="spStats"></div>
+    <div class="spmats" id="spMats"></div>
+    <div id="spList"></div>
+      <div class="spform" id="spForm">
+        <div class="spformh" id="spFormH">Новая катушка</div>
+        <div class="fields">
+          <div><label for="spName">Название</label><div class="inp"><input id="spName" type="text" maxlength="60" placeholder="Например, PLA белый Bambu"></div></div>
+          <div><label for="spMat">Материал</label><div class="inp"><select id="spMat"></select></div></div>
+          <div><label for="spPrice">Цена</label><div class="inp"><input id="spPrice" type="number" min="0" max="10000000" step="10"><span>₽</span></div></div>
+          <div><label for="spWeight">Пластика в катушке</label><div class="inp"><input id="spWeight" type="number" min="1" max="100000" step="50"><span>г</span></div><div class="hint">Без веса самой катушки</div></div>
+          <div><label for="spTare">Пустая катушка</label><div class="inp"><input id="spTare" type="number" min="0" max="5000" step="10"><span>г</span></div><div class="hint">Пластиковая обычно 200–250 г, картонная 130–150 г</div></div>
+          <div><label for="spDate">Дата покупки</label><div class="inp"><input id="spDate" type="date"></div></div>
+        </div>
+        <div class="ofoot">
+          <button class="chip on" id="spSave" type="button">Добавить катушку</button>
+          <button class="chip" id="spCancel" type="button" hidden>Отмена</button>
+        </div>
+      </div>
   </section>
   <section class="panel" id="taxPanel">
     <h2><span class="n"><img src="icons/angry.png?v=12" alt="" width="44" height="44"></span>Налоги и отчётность<button class="q" aria-expanded="false" aria-controls="tipTax" title="Подсказка">?</button></h2>
@@ -4095,7 +4097,6 @@ function spFormFill(s){
 }
 function spPick(){
   const live=spLive(), cur=spById(state.spoolId); if(state.spoolId&&!cur)state.spoolId="";
-  $("spPick").hidden=!live.length;
   const opts=live.filter(s=>!s.done||s.id===state.spoolId).map(s=>[s.id,`${s.name} · осталось ~${gfmt(Math.max(0,spCalc(s).left))}`]);
   const sig=JSON.stringify([opts,state.spoolId]);
   if(sig!==spPickSig){spPickSig=sig;$("spoolId").innerHTML=`<option value="">Не выбрана</option>`+opts.map(([id,t])=>`<option value="${esc(id)}">${esc(t)}</option>`).join("");$("spoolId").value=state.spoolId||"";}
@@ -4103,7 +4104,7 @@ function spPick(){
   if(cur){const c=spCalc(cur),o=curOrder(),own=o&&o.snap&&o.snap.spoolId===cur.id&&(cur.gross==null||String(o.date)>String(cur.wAt||""))?spOrdW(o):0;
     const after=c.left+own-(state.parts&&state.parts.print===false?0:state.weight||0);
     h=after>=0?`После этой печати останется около ${gfmt(after)}`:`Не хватит около ${gfmt(after)}: понадобится вторая катушка`;}
-  else if(live.length)h="Выбери катушку, и вес модели спишется с неё при сохранении заказа";
+  else h=live.length?"Выбери катушку, и вес модели спишется с неё при сохранении заказа.":"Катушек пока нет.";
   $("spPickHint").textContent=h;
 }
 function spRender(){
@@ -4113,7 +4114,6 @@ function spRender(){
   const act=rows.filter(r=>!r.s.done), sum=(a,f)=>a.reduce((x,r)=>x+f(r),0);
   const bought=sum(rows,r=>r.s.weight), left=sum(rows,r=>Math.max(0,r.c.left)), money=sum(rows,r=>+r.s.price||0);
   const wd=rows.filter(r=>r.c.diff!=null), dg=sum(wd,r=>r.c.diff), dp=sum(wd,r=>r.c.plan);
-  $("spSum").textContent=live.length?`${act.length} в работе · осталось ~${gfmt(left)}`:"";
   $("spStats").hidden=!live.length; $("spMats").hidden=!live.length;
   $("spStats").innerHTML=!live.length?"":[[`Куплено · ${live.length} шт`,gfmt(bought)],["Потрачено",fmt(money)+" ₽"],["Израсходовано",gfmt(Math.max(0,bought-left))],["Осталось",gfmt(left),1]]
     .concat(wd.length?[["Весы и расчёт"+(dp>0&&Math.round(dg)?` · ${Math.round(Math.abs(dg)/dp*100)}%`:""),gsign(dg)]]:[])
@@ -4122,7 +4122,7 @@ function spRender(){
   const over=dp>=200&&dg<0?Math.round(-dg/dp*100):0;
   $("spMats").innerHTML=Object.keys(by).length>1||over?Object.entries(by).map(([k,b])=>`<div><b>${esc(k)}</b><span>${b.n} шт · ${fmt(b.p)} ₽ · куплено ${gfmt(b.w)} · израсходовано ${gfmt(Math.max(0,b.w-b.l))} · осталось ${gfmt(b.l)}</span></div>`).join("")
     +(over>(state.fail||0)?`<p class="hint">По весам пластика уходит на ${over}% больше расчёта, а в поле «Доля неудачных печатей» стоит ${state.fail||0}%. Можно поднять её, чтобы цена покрывала реальный расход.</p>`:""):"";
-  $("spList").innerHTML=rows.sort((a,b)=>(a.s.done-b.s.done)||String(b.s.date||"").localeCompare(String(a.s.date||""))).map(({s,c})=>`<div class="sprow${s.done?" done":""}">
+  $("spList").innerHTML=!rows.length?`<div class="oempty">Пока нет катушек. Добавь первую ниже.</div>`:rows.sort((a,b)=>(a.s.done-b.s.done)||String(b.s.date||"").localeCompare(String(a.s.date||""))).map(({s,c})=>`<div class="sprow${s.done?" done":""}">
       <div><div class="oname">${esc(s.name)}${s.done?" <span class=\"otag\">закончилась</span>":""}</div>
       <div class="ometa">${[s.mat,gfmt(s.weight),fmt(+s.price||0)+" ₽",s.date?dfmt(s.date):"",c.n?`${c.n} ${c.n%10===1&&c.n%100!==11?"заказ":c.n%10>=2&&c.n%10<=4&&(c.n%100<12||c.n%100>14)?"заказа":"заказов"} · ${gfmt(c.used)}`:"заказов пока нет"].filter(Boolean).map(esc).join(" · ")}</div></div>
       <div class="omoney"><b>${s.done?"0 г":"~"+gfmt(Math.max(0,c.left))}</b><span>${s.done?"закончилась":c.fact!=null?"по весам и заказам после них":"осталось по расчёту"}</span>${c.fact!=null&&!s.done?`<span>на весах ${gfmt(c.fact)} · ${dfmt(s.wAt)}</span>`:""}${c.diff!=null?`<span class="${Math.round(c.diff)<0?"neg":Math.round(c.diff)>0?"pos":""}">${Math.round(c.diff)?`${gsign(c.diff)} к расчёту`:"сходится с расчётом"}</span>`:""}</div>
@@ -4144,6 +4144,7 @@ $("spSave").onclick=()=>{
   if(s)Object.assign(s,d); else spAll().push(Object.assign({id:"sp"+Date.now().toString(36)+Math.random().toString(36).slice(2,5),gross:null,usedW:0,wAt:"",done:false},d));
   spEdit=null; spFormFill(null); spTouch(s||spAll()[spAll().length-1]);
 };
+$("spGo").onclick=()=>{setTab("orders");requestAnimationFrame(()=>$("spPanel").scrollIntoView({behavior:"smooth",block:"start"}));};
 $("spCancel").onclick=()=>{spEdit=null;spFormFill(null);spSig="";spRender();};
 $("spList").addEventListener("keydown",e=>{const i=e.target.closest("[data-spg]");if(i&&e.key==="Enter"){e.preventDefault();const b=$("spList").querySelector(`[data-spw="${CSS.escape(i.dataset.spg)}"]`);if(b)b.click();}});
 $("spList").addEventListener("click",e=>{
@@ -4190,7 +4191,7 @@ $("ordSave").onclick=()=>{
   else{const id=String(Date.now());const n=Object.assign({id,date:new Date().toISOString()},data);if(cardDraft){n.card=cardDraft;cardDraft=null;}photoMove("draft",id);orders.push(n);state.curOrderId=id;touch(n);}
   saveOrders(); calc(); syncSoon(); lastAdded=(curOrder()||{}).id||lastAdded; if(window.paintOrdPhoto)window.paintOrdPhoto();
   const where=!syncUrl?" Таблица не подключена: заказ только на этом устройстве.":navigator.onLine?" Отправляю в таблицу.":" Нет сети: уйдёт в таблицу, когда она появится.";
-  $("ordMsg").hidden=false; $("ordMsg").textContent=`${o?"Обновлено":"Добавлено в заказы"}: «${name}» за ${fmt(lastTot.sale)} ₽. Смотри во вкладке «Заказы».${where}`;
+  $("ordMsg").hidden=false; $("ordMsg").textContent=`${o?"Обновлено":"Добавлено в заказы"}: «${name}» за ${fmt(lastTot.sale)} ₽. Смотри во вкладке «Учёт».${where}`;
   if(state.tab==="orders")renderOrders();
 };
 $("oFilter").addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;oFilter=b.dataset.f;renderOrders();});
@@ -5278,7 +5279,7 @@ const ONB_TOUR=[
   {g:"Первое изделие",tab:"print",sel:"#hours",t:"Время печати",d:"Часы и минуты из Bambu Studio. Цена пересчитается сразу."},
   {g:"Первое изделие",sel:"#ordName",up:".of-name",t:"Название",d:"Что за изделие. Покупателя, статус и заметку впишешь рядом или потом."},
   {g:"Первое изделие",sel:"#ordSave",alt:"#dkSave",t:"Добавить в заказы",d:"Заказ уйдёт в историю и в таблицу, его будет видно на всех устройствах."},
-  {g:"Дальше",sel:'.tab[data-tab="orders"]',t:"Заказы",d:"Все заказы, статусы, выручка и копилка с целями."},
+  {g:"Дальше",sel:'.tab[data-tab="orders"]',t:"Учёт",d:"Все заказы, статусы и выручка, катушки с остатками, налоги."},
   {g:"Дальше",sel:'.tab[data-tab="guide"]',t:"Полезное",d:"Справочник по пластику, печати и вязанию и больше 1000 идей, что напечатать."}];
 /* Шаг и отметки: p3donb на устройстве + копия в настройках (state.onb), которые синхронизируются через Таблицу.
    at — время последнего действия; на другом устройстве побеждает более новое. Показ шага (render) время не меняет,
