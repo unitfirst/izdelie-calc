@@ -302,6 +302,7 @@ input[type=number]::-webkit-inner-spin-button,input[type=number]::-webkit-outer-
 .tx-head label{margin:0}
 .tx-head .inp{width:140px;margin:0}
 #taxPanel .ostats{margin-bottom:var(--s-5)}
+#resPanel .ostats{margin:var(--s-7) 0 0}
 @media(max-width:600px){.ostats>div:last-child:nth-child(odd){grid-column:1/-1}}
 #taxProg.warn div{background:var(--c2)}
 #taxProg.over div{background:var(--accent)}
@@ -2150,6 +2151,20 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
       <button class="chip ic" id="txPrint" type="button"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M214.67,72H200V40a8,8,0,0,0-8-8H64a8,8,0,0,0-8,8V72H41.33C27.36,72,16,82.77,16,96v80a8,8,0,0,0,8,8H56v32a8,8,0,0,0,8,8H192a8,8,0,0,0,8-8V184h32a8,8,0,0,0,8-8V96C240,82.77,228.64,72,214.67,72ZM72,48H184V72H72ZM184,208H72V160H184Zm40-40H200V152a8,8,0,0,0-8-8H64a8,8,0,0,0-8,8v16H32V96c0-4.41,4.19-8,9.33-8H214.67c5.14,0,9.33,3.59,9.33,8Zm-24-52a12,12,0,1,1-12-12A12,12,0,0,1,200,116Z"/></svg>Отчёт для налоговой (печать, PDF)</button>
     </div>
   </section>
+  <section class="panel" id="resPanel">
+    <h2><span class="n"><img src="icons/shield.png?v=12" alt="" width="44" height="44"></span>Резерв<button class="q" aria-expanded="false" aria-controls="tipRes" title="Подсказка">?</button></h2>
+    <div class="tips" id="tipRes"><div><ul>
+      <li><b>Зачем:</b> часть прибыли с каждого оплаченного заказа откладывается отдельно, на случай кассового разрыва: заказов мало, сломался принтер, нужно срочно купить пластик или запчасть.</li>
+      <li><b>Сколько:</b> обычно 10–20 % прибыли. Цель подушки — расходы мастерской на 2–3 месяца: пластик, электричество, запчасти.</li>
+      <li>Считается с прибыли после налога, только по заказам со статусом «Оплачен», по дате оплаты.</li>
+      <li><b>Уже отложено</b> впиши сумму, которую реально перевела на отдельный счёт или в копилку. «Ещё отложить» покажет, сколько не хватает.</li>
+    </ul></div></div>
+    <div class="fields">
+      <div><label for="resPct">Откладывать с прибыли</label><div class="inp"><input id="resPct" type="number" min="0" max="100" step="5"><span>%</span></div></div>
+      <div><label for="resSaved">Уже отложено</label><div class="inp"><input id="resSaved" type="number" min="0" max="100000000" step="1000"><span>₽</span></div></div>
+    </div>
+    <div class="ostats" id="resStats"></div>
+  </section>
 </div>
 <div id="pane-guide" hidden>
   <div class="gsearch"><input type="search" id="gsQ" placeholder="Найти в «Полезном»: кайма, PETG, сушка…" aria-label="Поиск по разделу «Полезное»" autocomplete="off"><button type="button" class="gsclr" id="gsClr" hidden>Очистить</button></div>
@@ -3042,7 +3057,7 @@ const DEF={spoolPrice:1500,spoolWeight:1000,weight:45,qty:1,hours:3,mins:30,powe
   packList:[{name:"Коробка",q:1,p:60},{name:"Пупырчатая плёнка",q:1,p:25},{name:"Скотч",q:1,p:10},{name:"Открытка или визитка",q:1,p:15}],
   pExtras:[],stickerOn:false,stickerQty:1,stickerPrice:25,packMins:10,packWeight:150,parcelL:25,parcelW:20,parcelH:10,volOn:true,
   carrier:"СДЭК",zone:"По региону",shipBase:450,shipKg:120,insPct:0.75,codPct:0,buyerPays:false,myPrinters:[],zoneOn:false,zoneK:{"По городу":1,"По региону":1,"Соседние регионы":1,"Через всю страну":1},
-  goals:null,goalIdx:0,parts:{print:true,knit:true,ship:true},ordName:"Зайка с подставкой",ordCustomer:"Аня",ordStatus:"Новый",ordNote:"Пример заказа: розовая пряжа, к пятнице",curOrderId:null,spools:[],spoolId:"",guidePrinters:[],dayMode:""};
+  goals:null,goalIdx:0,parts:{print:true,knit:true,ship:true},ordName:"Зайка с подставкой",ordCustomer:"Аня",ordStatus:"Новый",ordNote:"Пример заказа: розовая пряжа, к пятнице",curOrderId:null,resPct:10,resSaved:0,spools:[],spoolId:"",guidePrinters:[],dayMode:""};
 const PARTS=[["print","Печать"],["knit","Вязание и материалы"],["ship","Упаковка и доставка"]];
 const ORDER_FIELDS={licOn:false,licCost:0,weight:0,qty:1,hours:0,mins:0,labor:0,laborH:0,yarnUse:0,knitHours:0,knitMins:0,assembly:0,assemblyH:0,extras:[],pExtras:[],ordName:"",ordCustomer:"",ordStatus:"Новый",ordNote:"",curOrderId:null};
 const zk=()=>(state.zoneK&&state.zoneK[state.zone])||1;
@@ -3634,7 +3649,7 @@ function calc(){
   state.zoneOn=$("zoneOn").checked;
   ["ordName","ordCustomer","ordNote"].forEach(k=>state[k]=$(k).value);
   state.ordStatus=$("ordStatus").value;
-  localStorage.setItem("p3dcalc",JSON.stringify(state)); settingsWatch(); if(window.spReady){spRender();gpRender();}
+  localStorage.setItem("p3dcalc",JSON.stringify(state)); settingsWatch(); if(window.spReady){spRender();gpRender();resRender();}
   const s=state, t=s.hours+s.mins/60, qty=Math.max(1,s.qty);
   const failK=1/(1-Math.min(s.fail,90)/100);
   const mat=s.spoolPrice/Math.max(1,s.spoolWeight)*s.weight;
@@ -3850,7 +3865,7 @@ document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
   setTab(b.dataset.tab);calc();
   if(window.scrollY>top)window.scrollTo({top,behavior:"smooth"});
 });
-$("reset").onclick=()=>{if(!confirm("Сбросить все поля расчёта к начальным значениям?\n\nЗаказы, отметки оборудования и обучение останутся."))return;const t=state.tab,sp=state.spools,gp=state.guidePrinters;state=fresh();state.tab=t;state.spools=sp;state.guidePrinters=gp;localStorage.removeItem("p3dcalc");load();calc();};
+$("reset").onclick=()=>{if(!confirm("Сбросить все поля расчёта к начальным значениям?\n\nЗаказы, отметки оборудования и обучение останутся."))return;const t=state.tab,sp=state.spools,gp=state.guidePrinters,rp=state.resPct,rs=state.resSaved;state=fresh();state.tab=t;state.spools=sp;state.guidePrinters=gp;state.resPct=rp;state.resSaved=rs;localStorage.removeItem("p3dcalc");load();calc();};
 /* Подсказки «?»: всплывающее окошко рядом с кнопкой, поверх страницы, вёрстку не раздвигает */
 (function(){
   let cur=null;
@@ -3885,7 +3900,7 @@ let queue=new Set(ls.get("p3dqueue",[]));
 let tomb=ls.get("p3dtomb",{});
 const saveQueue=()=>{ls.set("p3dqueue",[...queue]);ls.set("p3dtomb",tomb);};
 /* Настройки (принтеры, тарифы, ставки, налог, цели) синхронизируются одним документом, побеждает более новый */
-const SET_KEYS=["myPrinters","spools","guidePrinters","prn","power","printerPrice","lifeHours","maint","buyDate","tariff","spoolPrice","spoolWeight","fail","markup","rate","yarnPrice","yarnWeight","yarnLen","itemMarkup","packList","stickerPrice","packMins","packWeight","parcelL","parcelW","parcelH","volOn","carrier","zone","shipBase","shipKg","insPct","codPct","buyerPays","zoneOn","zoneK","goals","goalIdx","taxOn","taxIn","taxForm","taxRate","taxLimit","taxCur","taxFx","onb","gear"];   // onb — шаг обучения: продолжить с того же места на другом устройстве
+const SET_KEYS=["myPrinters","spools","guidePrinters","resPct","resSaved","prn","power","printerPrice","lifeHours","maint","buyDate","tariff","spoolPrice","spoolWeight","fail","markup","rate","yarnPrice","yarnWeight","yarnLen","itemMarkup","packList","stickerPrice","packMins","packWeight","parcelL","parcelW","parcelH","volOn","carrier","zone","shipBase","shipKg","insPct","codPct","buyerPays","zoneOn","zoneK","goals","goalIdx","taxOn","taxIn","taxForm","taxRate","taxLimit","taxCur","taxFx","onb","gear"];   // onb — шаг обучения: продолжить с того же места на другом устройстве
 let setStamp=ls.get("p3dsetst",""), setQ=ls.get("p3dsetq",false), setSig=null, setCapable=null, setErr=false;
 const setPick=()=>{const o={};SET_KEYS.forEach(k=>{if(k in state&&state[k]!==undefined)o[k]=state[k];});return o;};
 const setMeta=()=>{ls.set("p3dsetst",setStamp);ls.set("p3dsetq",setQ);};
@@ -4096,7 +4111,7 @@ function renderOrders(){
   $("oStats").innerHTML=[["Заказов",live.length],["Выручка",fmt(rev)+" ₽"],["Прибыль",fmt(prof)+" ₽"],["Выручка · "+now.toLocaleDateString("ru-RU",{month:"long"}),fmt(monRev)+" ₽",1]]
     .map(([l,v,a])=>`<div class="ostat${a?" acc":""}"><div class="lbl">${l}</div><div class="v">${v}</div></div>`).join("");
   $("oFilter").innerHTML=["Все",...STATUSES].map(s=>{const n=s==="Все"?orders.length:orders.filter(o=>o.status===s).length;return `<button class="chip${oFilter===s?" on":""}" data-f="${s}" type="button">${s}${n?` · ${n}`:""}</button>`;}).join("");
-  $("oSearchBox").hidden=orders.length<4; if(orders.length<4&&oQuery){oQuery="";$("oSearch").value="";renderOrders();return;} $("oExpCsv").disabled=!real.length; if(typeof renderTax==="function")renderTax(); if(window.spReady)spRender();
+  $("oSearchBox").hidden=orders.length<4; if(orders.length<4&&oQuery){oQuery="";$("oSearch").value="";renderOrders();return;} $("oExpCsv").disabled=!real.length; if(typeof renderTax==="function")renderTax(); if(window.spReady){spRender();resRender();}
   const q=oQuery.trim().toLowerCase();
   const list=orders.filter(o=>(oFilter==="Все"||o.status===oFilter)&&(!q||[o.name,o.customer,o.note].join(" ").toLowerCase().includes(q))).sort((a,b)=>b.date.localeCompare(a.date));
   $("orderList").innerHTML=list.length?list.map(o=>{const pf=Math.round((o.sale-o.cost-(o.tax||0))*100)/100;return `<div class="orow${o.id===lastAdded?" fresh":""}" data-row="${o.id}" tabindex="0" role="button" aria-label="Открыть карточку заказа: ${esc(o.name||"Без названия")}">
@@ -4205,6 +4220,17 @@ $("spList").addEventListener("click",e=>{
     const all=spAll(),k=all.indexOf(s); all[k]={id:s.id,del:true,upd:spNow()}; if(state.spoolId===s.id)state.spoolId=""; if(spEdit===s.id){spEdit=null;spFormFill(null);} calc();}
 });
 spFormFill(null); window.spReady=true; spRender();
+/* Резерв: процент с прибыли (после налога) оплаченных заказов, по дате оплаты */
+function resRender(){
+  if(!$("resStats"))return;
+  const pct=Math.min(100,Math.max(0,state.resPct||0))/100, now=new Date(), y=now.getFullYear(), m=now.getMonth();
+  let mon=0,yr=0,all=0;
+  orders.forEach(o=>{if(!o||o.demo||o.status!=="Оплачен")return;const r=Math.max(0,(o.sale||0)-(o.cost||0)-(o.tax||0))*pct,d=new Date(paidDate(o));
+    all+=r; if(d.getFullYear()===y){yr+=r;if(d.getMonth()===m)mon+=r;}});
+  const left=Math.max(0,all-(state.resSaved||0)), rub=v=>Math.round(v).toLocaleString("ru-RU")+" ₽";
+  $("resStats").innerHTML=[["В резерв · "+now.toLocaleDateString("ru-RU",{month:"long"}),rub(mon)],[`За ${y}`,rub(yr)],["Всего с оплаченных",rub(all)],[left>0?"Ещё отложить":"Отложено всё",rub(left),1]]
+    .map(([l,v,a])=>`<div class="ostat${a?" acc":""}"><div class="lbl">${l}</div><div class="v">${v}</div></div>`).join("");
+}
 $("dayMode").addEventListener("click",e=>{const b=e.target.closest("[data-dm]");if(!b)return;state.dayMode=b.dataset.dm;calc();if(state.dayMode==="own")$("dayHours").focus({preventScroll:true});});
 /* «Полезное» → «Принтеры»: свои модели. Если справка по модели уже есть (карточка .gprn[data-model]), заглушку не показываем. */
 const gpNorm=n=>String(n||"").toLowerCase().replace(/bambu\s*lab|bambu/g,"").replace(/[^a-z0-9а-яё]+/g,"");
@@ -4295,7 +4321,7 @@ $("oFile").onchange=e=>{
 };
 
 /* ---------- Налоги и отчётность ---------- */
-const TAXK=["taxOn","taxIn","taxForm","taxRate","taxLimit","taxCur","taxFx"];
+const TAXK=["taxOn","taxIn","taxForm","taxRate","taxLimit","taxCur","taxFx","resPct","resSaved"];   // настройки денег: не из снимка заказа
 const TAXF={npd:{rate:4,limit:2400000,cur:"RUB"},usn:{rate:6,limit:0,cur:"RUB"}};
 const CURSYM={RUB:"₽",USD:"$",EUR:"€"};
 let taxYear=new Date().getFullYear();
@@ -5348,7 +5374,7 @@ const ONB_TOUR=[
   {g:"Первое изделие",tab:"print",sel:"#hours",t:"Время печати",d:"Часы и минуты из Bambu Studio. Цена пересчитается сразу."},
   {g:"Первое изделие",sel:"#ordName",up:".of-name",t:"Название",d:"Что за изделие. Покупателя, статус и заметку впишешь рядом или потом."},
   {g:"Первое изделие",sel:"#ordSave",alt:"#dkSave",t:"Добавить в заказы",d:"Заказ уйдёт в историю и в таблицу, его будет видно на всех устройствах."},
-  {g:"Дальше",sel:'.tab[data-tab="orders"]',t:"Учёт",d:"Все заказы, статусы и выручка, катушки с остатками, налоги."},
+  {g:"Дальше",sel:'.tab[data-tab="orders"]',t:"Учёт",d:"Все заказы, статусы и выручка, катушки с остатками, налоги и резерв."},
   {g:"Дальше",sel:'.tab[data-tab="guide"]',t:"Полезное",d:"Справочник по пластику, печати и вязанию и больше 1000 идей, что напечатать."}];
 /* Шаг и отметки: p3donb на устройстве + копия в настройках (state.onb), которые синхронизируются через Таблицу.
    at — время последнего действия; на другом устройстве побеждает более новое. Показ шага (render) время не меняет,
