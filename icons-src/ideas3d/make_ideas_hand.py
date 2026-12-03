@@ -191,6 +191,9 @@ def m796():
 import glob
 for _f in sorted(glob.glob(os.path.join(_dir, "arch_*.py"))):
     exec(compile(open(_f, encoding="utf-8").read(), _f, "exec"))
+# черновая партия (ICON_EXTRA=путь): модели в работе, не мешают остальным партиям, пока файл не стал arch_NN.py
+if os.environ.get("ICON_EXTRA"):
+    exec(compile(open(os.environ["ICON_EXTRA"], encoding="utf-8").read(), os.environ["ICON_EXTRA"], "exec"))
 
 for n in (ONLY or MODELS):
     render(n)

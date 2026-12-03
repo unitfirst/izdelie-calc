@@ -19,14 +19,24 @@ def lin(h):
 ORANGE, DARK = os.environ.get("ICON_BODY", "#ee5a2b"), "#2b1d18"   # тело (оранжевое; ICON_BODY — нейтральное под покраску) и тёмный тёплый (как чернила сайта)
 
 _jit = [0]
+# ICON_SMOOTH=1 — гладкий пластик вместо пластилина (предметы идей, 03.12): без бугров (DISPLACE),
+# без шума на поверхности, без разброса цвета, тоньше блик. Значки калькулятора рендерятся без флага.
+SMOOTH = os.environ.get("ICON_SMOOTH") == "1"
+SIZE = int(os.environ.get("ICON_SIZE", SIZE))
 def mat(hexc):
     _jit[0] += 1
-    k = 1.0 + 0.04 * (((_jit[0] * 37) % 11) - 5) / 5
+    k = 1.0 if SMOOTH else 1.0 + 0.04 * (((_jit[0] * 37) % 11) - 5) / 5
     c = [min(1, v * k) for v in lin(hexc)]
     m = bpy.data.materials.new("m"); m.use_nodes = True
     nt = m.node_tree; nd = nt.nodes; lk = nt.links
     b = nd["Principled BSDF"]
     b.inputs["Base Color"].default_value = (*c, 1)
+    if SMOOTH:
+        b.inputs["Roughness"].default_value = 0.34
+        for name, val in (("Coat Weight", 0.3), ("Coat Roughness", 0.12), ("Specular IOR Level", 0.45)):
+            try: b.inputs[name].default_value = val
+            except KeyError: pass
+        return m
     b.inputs["Roughness"].default_value = 0.6
     for name, val in (("Coat Weight", 0.08), ("Coat Roughness", 0.45), ("Specular IOR Level", 0.32),
                       ("Subsurface Weight", 0.16), ("Subsurface Scale", 0.05)):
@@ -49,10 +59,11 @@ def finish(o, color, bevel=0.0):
         bv = o.modifiers.new("b", "BEVEL")
         bv.width = max(bevel, 0.09); bv.segments = 6; bv.limit_method = "ANGLE"; bv.angle_limit = math.radians(30)
     ss = o.modifiers.new("s", "SUBSURF"); ss.levels = 2; ss.render_levels = 2
-    tex = bpy.data.textures.get("clouds")
-    if tex is None:
-        tex = bpy.data.textures.new("clouds", "CLOUDS"); tex.noise_scale = 0.9; tex.noise_depth = 2
-    dm = o.modifiers.new("d", "DISPLACE"); dm.texture = tex; dm.strength = 0.07; dm.mid_level = 0.5
+    if not SMOOTH:
+        tex = bpy.data.textures.get("clouds")
+        if tex is None:
+            tex = bpy.data.textures.new("clouds", "CLOUDS"); tex.noise_scale = 0.9; tex.noise_depth = 2
+        dm = o.modifiers.new("d", "DISPLACE"); dm.texture = tex; dm.strength = 0.07; dm.mid_level = 0.5
     o.data.materials.append(mat(color))
     for p in o.data.polygons:
         p.use_smooth = True
