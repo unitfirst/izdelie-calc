@@ -1887,7 +1887,7 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
       <li><b>Цену катушки</b> указывай с доставкой. Если покупаешь оптом или по акции, дели итоговую сумму на количество катушек.</li>
       <li>Пресеты PLA, PETG и другие задают только цену и вес катушки, остальные поля не трогают.</li>
       <li><b>Нейлон</b> сильно впитывает влагу: перед печатью его сушат 6–12 ч, и сушилка тоже ест электричество. Стол и сопло нагреваются сильнее, чем для PLA, поэтому среднюю мощность лучше поднять. Для PA‑CF с углеволокном нужно закалённое сопло, обычное оно быстро стачивает.</li>
-      <li><b>Несколько деталей за раз:</b> разложи в слайсере все детали на одном столе и возьми оттуда вес и время всей печати, а количество поставь в «Деталей за одну печать». В блоке «Одна печать» появится цена за штуку. Если оставить вес и время одной детали и просто поднять количество, штука выйдет нереально дешёвой.</li>
+      <li><b>Несколько штук:</b> вес и время вводи за одну штуку, а количество ставь в «Штук в заказе». Пластик, электричество и износ умножатся на количество, подготовка посчитается один раз на заказ. Если печатаешь несколько штук на одном столе, раздели вес и время всей печати на количество.</li>
       <li><b>Катушки</b> ведутся во вкладке «Учёт»: добавь купленные и выбирай нужную в поле «С какой катушки печатаю». Вес модели из заказов спишется с неё. Если взвесить катушку, станет видно, сколько пластика ушло сверх расчёта.</li>
     </ul></div></div>
     <div class="chips" id="matChips"></div>
@@ -1899,8 +1899,8 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
       <div><label for="spoolId">С какой катушки печатаю</label><div class="inp"><select id="spoolId"></select></div><div class="hint sphint"><span id="spPickHint"></span><span id="spGoTxt"></span><a href="#spPanel" id="spGo">«Учёт» → «Катушки»</a>.</div></div>
     </div>
     <div class="fields">
-      <div><label>Вес модели (из слайсера)</label><div class="inp"><input id="weight" type="number" min="0" max="100000" step="1"><span>г</span></div><div class="hint">Вместе с поддержками и юбкой</div></div>
-      <div><label>Деталей за одну печать</label><div class="inp"><input id="qty" type="number" min="1" max="10000" step="1"><span>шт</span></div><div class="hint">Вес и время — за всю печать, со всеми деталями</div></div>
+      <div><label>Вес одной штуки (из слайсера)</label><div class="inp"><input id="weight" type="number" min="0" max="100000" step="1"><span>г</span></div><div class="hint">Вместе с поддержками и юбкой</div></div>
+      <div><label>Штук в заказе</label><div class="inp"><input id="qty" type="number" min="1" max="10000" step="1"><span>шт</span></div><div class="hint">Вес и время умножаются на количество</div></div>
     </div>
     <label class="toggle"><input type="checkbox" id="licOn">Включить лицензию на модель</label>
     <div class="fields lic" id="licFields" hidden>
@@ -1925,7 +1925,7 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
     <div class="chips" id="prnChips"></div>
     <div class="newprn" id="newPrn" hidden><div class="inp"><input id="newPrnName" type="text" placeholder="Название, например «Мой P1S»"></div><button class="chip on" id="newPrnSave" type="button">Сохранить</button><button class="chip" id="newPrnCancel" type="button">Отмена</button><div class="hint">Сохранятся текущие значения из полей ниже: мощность, цена принтера, срок службы, обслуживание и дата покупки.</div></div>
     <div class="fields">
-      <div><label>Время печати: часы</label><div class="inp"><input id="hours" type="number" min="0" max="1000" step="1"><span>ч</span></div><div class="hint">Из слайсера</div></div>
+      <div><label>Время печати: часы</label><div class="inp"><input id="hours" type="number" min="0" max="1000" step="1"><span>ч</span></div><div class="hint">Одной штуки, из слайсера</div></div>
       <div><label>Время печати: минуты</label><div class="inp"><input id="mins" type="number" min="0" max="59999" step="5"><span>мин</span></div></div>
     </div>
     <div class="fields">
@@ -1976,6 +1976,7 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
     <div class="fields">
       <div><label>Доля неудачных печатей</label><div class="inp"><input id="fail" type="number" min="0" max="90" step="1"><span>%</span></div><div class="hint">Перекладывается на удачные</div></div>
       <div><label>Наценка для продажи</label><div class="inp"><input id="markup" type="number" min="0" max="10000" step="5"><span>%</span></div></div>
+      <div><label>Скидка за объём, до</label><div class="inp"><input id="qtyDisc" type="number" min="0" max="50" step="5"><span>%</span></div><div class="hint">За 2 шт — половина, дальше ближе к этой цифре</div></div>
     </div>
   </section>
 
@@ -3296,8 +3297,10 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
 <aside class="receipt" id="rcPrint">
   <div class="lblrow"><div class="lbl">Одна печать</div><button class="q" aria-expanded="false" aria-controls="tip4" title="Подсказка">?</button></div>
   <div class="tips" id="tip4"><div><ul style="margin-top:var(--s-3)">
-    <li><b>Себестоимость</b> — во сколько тебе обходится одна печать целиком, со всеми деталями на столе.</li>
-    <li><b>Цена для продажи</b> = себестоимость × (1 + наценка), делённая на количество деталей и округлённая вверх: до 100 ₽ за штуку — до рубля, дороже — до 10 ₽.</li>
+    <li><b>Себестоимость</b> — во сколько тебе обходится одна штука. Пластик, электричество, износ, обслуживание и брак = вес и время одной штуки × количество. Подготовка, лицензия, оборудование и дополнительные материалы считаются один раз на заказ и делятся на все штуки, поэтому каждая следующая штука дешевле.</li>
+    <li><b>Цена для продажи</b> = себестоимость × (1 + наценка) − скидка за объём.</li>
+    <li><b>Скидка за объём</b> = <span id="tipDisc">20</span>% × (1 − 1 / штук). Пример при цене штуки 100 ₽ и скидке до 20%: 1 шт — 100 ₽; 2 шт — скидка 10%, по 90 ₽, всего 180 ₽; 3 шт — 13%, по 87 ₽, всего 261 ₽; 5 шт — 16%, по 84 ₽, всего 420 ₽; 10 шт — 18%, по 82 ₽, всего 820 ₽. Сумма заказа растёт, цена штуки падает. Ниже себестоимости штука не опускается. Поставь 0%, чтобы убрать скидку.</li>
+    <li><b>Округление:</b> цена штуки вверх, до 100 ₽ — до рубля, дороже — до 10 ₽.</li>
     <li>Полоса и строки ниже показывают, из чего складывается себестоимость. Обычно больше всего съедает пластик или твоё время; электричество редко больше 5–10%.</li>
     <li>Все значения сохраняются в браузере автоматически. «Сбросить всё» вернёт исходные цифры.</li>
   </ul></div></div>
@@ -3363,7 +3366,7 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
       <li>Слайсер и дефекты печати: русский перевод и исходники Bambu Studio 02.09 (профили процесса, файл принтера P1S), вики Bambu Lab (шов, калибровки, качество печати, карта microSD). Проверено 03.12.2026</li>
       <li>Комок на сопле: вики Bambu Lab (hotend blob для A1 mini и H2, замена хотэнда и силиконового чехла P1S, распознавание «спагетти»), форум Bambu Lab</li>
       <li>Электрика: паспорта CR2032 (Energizer, Duracell), Adafruit NeoPixel Überguide, справочники Mouser и DigiKey по резисторам для светодиодов, руководства Adafruit и SparkFun по Li-Po, документация Espressif, форум Arduino, CNC Kitchen (термовставки), правила CPSC (Reese's Law), стандарт Австралии и PAS 7055 о батарейках-таблетках. Проверено 02.12.2026</li>
-    </ul><p class="tfnote">Проверено 30.11.2026. Страницы вики Bambu Lab не открываются для автоматического чтения, поэтому часть значений помечена «среднее» или «сообщество»: перед важной печатью сверься с профилем пластика в Bambu Studio.</p></details><p class="appver">v1.16.8</p></footer>
+    </ul><p class="tfnote">Проверено 30.11.2026. Страницы вики Bambu Lab не открываются для автоматического чтения, поэтому часть значений помечена «среднее» или «сообщество»: перед важной печатью сверься с профилем пластика в Bambu Studio.</p></details><p class="appver">v1.17.0</p></footer>
 </div>
 
 
@@ -3438,7 +3441,7 @@ const MATS={PLA:{p:1500,w:1000},PETG:{p:1600,w:1000},ABS:{p:1500,w:1000},TPU:{p:
 const PRNS={"Bambu P1S":{pw:110,pr:70000,l:6000}};
 const FABRICS={"Хлопок":{p:450,w:150,g:140},"Лён":{p:900,w:150,g:180},"Флис":{p:500,w:150,g:250},"Плюш, минки":{p:1000,w:160,g:300},"Трикотаж":{p:700,w:180,g:180}};
 const YARNS={"Акрил":{p:150,w:100,l:300},"Хлопок":{p:350,w:100,l:170},"Меринос":{p:550,w:50,l:125},"Плюшевая":{p:300,w:100,l:120},"Мохер":{p:450,w:25,l:200}};
-const DEF={spoolPrice:1500,spoolWeight:1000,weight:45,qty:1,hours:3,mins:30,power:110,tariff:8,printerPrice:70000,lifeHours:6000,maint:4,fail:8,labor:15,laborH:0,rate:500,markup:100,licOn:false,licCost:0,licMode:"once",licN:10,taxOn:false,taxIn:false,taxForm:"npd",taxRate:4,taxLimit:2400000,taxCur:"RUB",taxFx:1,dayHours:18,goal:150000,saved:0,goalName:"Bambu X1 Carbon + AMS",buyDate:"2026-12-02",incLabor:true,mat:"PLA",prn:"Bambu P1S",
+const DEF={spoolPrice:1500,spoolWeight:1000,weight:45,qty:1,hours:3,mins:30,power:110,tariff:8,printerPrice:70000,lifeHours:6000,maint:4,fail:8,labor:15,laborH:0,rate:500,markup:100,qtyDisc:20,licOn:false,licCost:0,licMode:"once",licN:10,taxOn:false,taxIn:false,taxForm:"npd",taxRate:4,taxLimit:2400000,taxCur:"RUB",taxFx:1,dayHours:18,goal:150000,saved:0,goalName:"Bambu X1 Carbon + AMS",buyDate:"2026-12-02",incLabor:true,mat:"PLA",prn:"Bambu P1S",
   yarnPrice:350,yarnWeight:100,yarnLen:170,yarnUse:120,hook:3.5,fullSkeins:true,yarn:"Хлопок",knitHours:6,knitMins:0,assembly:30,assemblyH:0,fabPrice:450,fabWidth:150,fabGsm:140,fabL:0,fabW:0,fullCut:true,fab:"Хлопок",sewHours:0,sewMins:0,tx:"knit",txOn:{knit:true,sew:true},incPrint:true,itemMarkup:80,tab:"print",ver:5,
   extras:[{name:"Наполнитель, доля пачки",q:0.2,p:300},{name:"Глазки на безопасном креплении",q:2,p:15},{name:"Светодиод + батарейка CR2032",q:1,p:45}],
   packList:[{name:"Коробка",q:1,p:60},{name:"Пупырчатая плёнка",q:1,p:25},{name:"Скотч",q:1,p:10},{name:"Открытка или визитка",q:1,p:15}],
@@ -3464,7 +3467,10 @@ const fresh=()=>JSON.parse(JSON.stringify(DEF));
 const saved=JSON.parse(localStorage.getItem("p3dcalc")||"{}");
 if(!(saved.ver>=4))["yarnPrice","yarnWeight","yarnLen","yarnUse","hook","fullSkeins","yarn","knitHours","knitMins","assembly","knitRate","printParts","itemMarkup","extras","tab"].forEach(k=>delete saved[k]);
 if(!(saved.ver>=5))delete saved.buyDate;
-let state=Object.assign(fresh(),saved);
+/* С v1.17 вес и время — одной штуки, qty умножает. Старые снимки (без pq) хранили всю печать: делим на qty. */
+function pqFix(st){if(!st||st.pq)return st;const n=Math.max(1,+st.qty||1);if(n>1){st.weight=Math.round((+st.weight||0)/n*100)/100;const m=Math.round(((+st.hours||0)*60+(+st.mins||0))/n);st.hours=Math.floor(m/60);st.mins=m%60;}st.pq=1;return st;}
+const pqN=s=>s&&s.pq?Math.max(1,+s.qty||1):1;   // множитель веса и времени снимка заказа
+let state=pqFix(Object.assign(fresh(),saved));
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
 
 function printerChips(){
@@ -4063,9 +4069,9 @@ function calc(){
   {const a=$("ordStart").value,b=$("ordPaid").value; state.ordStart=a&&a!==ordStartDef()?a:""; state.ordPaid=b&&b!==ordPaidDef()?b:"";
    $("ordPaidF").hidden=state.ordStatus!=="Оплачен"; $("ordStartF").hidden=!(state.parts&&state.parts.print);}
   localStorage.setItem("p3dcalc",JSON.stringify(state)); settingsWatch(); if(window.spReady){spRender();gpRender();resRender();}
-  const s=state, t=s.hours+s.mins/60, qty=Math.max(1,s.qty);
+  const s=state, qty=Math.max(1,s.qty), t=(s.hours+s.mins/60)*qty, w=s.weight*qty, tH=Math.floor(t+1e-9), tM=Math.round((t-tH)*60);
   const failK=1/(1-Math.min(s.fail,90)/100);
-  const mat=s.spoolPrice/Math.max(1,s.spoolWeight)*s.weight;
+  const mat=s.spoolPrice/Math.max(1,s.spoolWeight)*w;
   const kwh=s.power/1000*t, elec=kwh*s.tariff;
   const dep=s.printerPrice/Math.max(1,s.lifeHours)*t;
   const mnt=s.maint*t;
@@ -4087,12 +4093,15 @@ function calc(){
   const total=parts.reduce((a,p)=>a+p[1],0);
   $("total").innerHTML=fmt(total/qty)+" <small>₽"+(qty>1?" / шт":"")+"</small>";
   $("total2").textContent=fmt(total)+" ₽";
-  $("perPiece").textContent=qty>1?`${qty} шт за печать · вся печать ${fmt(total)} ₽ · ${fmt(s.weight)} г · ${Math.floor(t)} ч ${s.mins|0} мин`:`${fmt(s.weight)} г · ${Math.floor(t)} ч ${s.mins|0} мин`;
+  $("perPiece").textContent=(qty>1?`${qty} шт · весь заказ ${fmt(total)} ₽ · `:"")+`${fmt(w)} г · ${tH} ч ${tM} мин`;
   $("bar").innerHTML=parts.map(p=>`<div style="flex-grow:${Math.max(p[1],0)};background:${p[2]}"></div>`).join("");
   $("rows").innerHTML=parts.map(p=>`<div class="row"><span class="dot" style="background:${p[2]};color:${p[2]==="var(--b2)"?"var(--ink)":"#fff"}">${rowIc(p[0])}</span><span class="name">${p[0]}</span><span class="pct">${total?Math.round(p[1]/total*100):0}%</span><span class="val">${fmt(p[1])} ₽</span></div>`).join("");
   setCloud("rows","bar",parts);
   const sale=(total-gearShare)*(1+s.markup/100)+gearShare+(s.incLabor?0:lab);
-  const salePer=sale/qty, salePerR=salePer<100?Math.ceil(salePer-1e-9):Math.ceil(salePer/10-1e-9)*10, saleR=salePerR*qty;
+  const discMax=Math.max(0,Math.min(50,+s.qtyDisc||0))/100, salePer0=sale/qty, floorPer=(total+(s.incLabor?0:lab))/qty;
+  const salePer=qty>1?Math.max(Math.min(salePer0,floorPer),salePer0*(1-discMax*(1-1/qty))):salePer0, discPct=salePer0>0?Math.round((1-salePer/salePer0)*100):0;
+  const salePerR=salePer<100?Math.ceil(salePer-1e-9):Math.ceil(salePer/10-1e-9)*10, saleR=salePerR*qty;
+  $("tipDisc").textContent=Math.round(discMax*100);
   if(s.licOn){
     const inPrice=licShare*(1+s.markup/100), pr=saleR;
     $("licHint").textContent=!s.licCost?"Впиши стоимость лицензии.":once
@@ -4100,13 +4109,13 @@ function calc(){
       :`За каждую печать: ${fmt(s.licCost)} ₽ входят в себестоимость и в цену с наценкой, всего ${fmt(inPrice)} ₽ (${pr?Math.round(inPrice/pr*100):0}% цены).`;
   }else $("licHint").textContent="";
   $("sale").innerHTML=salePerR.toLocaleString("ru-RU")+" <small>₽"+(qty>1?" / шт":"")+"</small>";
-  $("saleMeta").textContent=`наценка ${s.markup}% · прибыль ${fmt(saleR-total-(s.incLabor?0:lab))} ₽ за печать`;
-  const perGram=s.weight?total/s.weight:0;
-  $("note").textContent=`${fmt(kwh)} кВт·ч за печать. Один грамм готовой детали обходится в ${fmt(perGram)} ₽. Цена за штуку округлена вверх: до 100 ₽ — до рубля, дороже — до 10 ₽.`;
+  $("saleMeta").textContent=`наценка ${s.markup}%`+(discPct>0?` · скидка ${discPct}% за ${qty} шт`:"")+` · прибыль ${fmt(saleR-total-(s.incLabor?0:lab))} ₽ за ${qty>1?"заказ":"печать"}`;
+  const perGram=w?total/w:0;
+  $("note").textContent=`${fmt(kwh)} кВт·ч за ${qty>1?"заказ":"печать"}. Один грамм готовой детали обходится в ${fmt(perGram)} ₽. Цена за штуку округлена вверх: до 100 ₽ — до рубля, дороже — до 10 ₽.`;
   {const pbSale=saleR, pbCash=(mat+elec+mnt)*failK+lab+licShare+gearShare; pigLast=pbSale-pbCash; payback(s,{t,qty,salePrint:pbSale,cash:pbCash});}
   const bd=buyDays(s);
   $("buyAge").textContent=bd===null?"Когда купили принтер":bd<0?"Дата ещё не наступила":bd<1?"Куплен сегодня":`Работает ${age(bd)}`;
-  item(s,total,saleR,qty,sale);
+  item(s,total,saleR,qty,salePer*qty);
   gearPaint();
 }
 // «Красивая цена»: вверх до сотни и минус 1 ₽ (2237 → 2299, 950 → 999); до 100 ₽ — до десятка минус 1 (47 → 49)
@@ -4150,7 +4159,7 @@ function item(s,printCost,printSale,qty,printSaleX){
   const kc=P.knit?cost:0, ks=P.knit?sale:0, ksX=P.knit?cost*(1+s.itemMarkup/100):0;
   $("cbPl").textContent="Печать"+(qty>1?` · ${qty} шт`:"");
   $("cbPl").parentNode.hidden=!P.print;
-  const sh0=ship(s,(P.print?s.weight:0)+(P.knit?(s.txOn&&s.txOn.knit===false?0:s.yarnUse)+lastFabG:0),psX+ksX);
+  const sh0=ship(s,(P.print?s.weight*qty:0)+(P.knit?(s.txOn&&s.txOn.knit===false?0:s.yarnUse)+lastFabG:0),psX+ksX);
   const sh=P.ship?sh0:{cost:0,sale:0,delivery:0};
   $("combo").hidden=false;
   $("cbKrow").hidden=!P.knit; $("cbSrow").hidden=!P.ship;
@@ -4222,7 +4231,7 @@ function dayLoad(s){
   const now=Date.now(), bd=Date.parse(s.buyDate), from=Math.max(now-30*864e5,isNaN(bd)||bd>now?0:bd), days=Math.max(1,(now-from)/864e5);
   let h=0,n=0,list=[]; const on=new Set(); try{list=orders;}catch(e){}   // calc() может идти до объявления orders
   list.forEach(o=>{if(!o||o.demo||o.status==="Отменён"||!o.snap||(o.snap.parts&&o.snap.parts.print===false))return;const d=Date.parse(o.startedAt||o.date);if(isNaN(d)||d<from||d>now)return;
-    const oh=(+o.snap.hours||0)+(+o.snap.mins||0)/60; if(!(oh>0))return; h+=oh; n++; on.add(new Date(d).toDateString());});
+    const oh=((+o.snap.hours||0)+(+o.snap.mins||0)/60)*pqN(o.snap); if(!(oh>0))return; h+=oh; n++; on.add(new Date(d).toDateString());});
   const any=list.some(o=>o&&!o.demo);
   return {h:Math.min(24,h/days),n,days:Math.round(days),idle:Math.max(0,Math.round(days)-on.size),any};
 }
@@ -4232,7 +4241,7 @@ function dayModeNow(s){return s.dayMode==="orders"||s.dayMode==="own"?s.dayMode:
    у старых заказов считается по снимку. */
 var pigLast=0;
 function ordPig(o){if(typeof o.pig==="number")return o.pig;const p=o.parts&&o.parts.print;if(!p||!(p[1]>0))return 0;
-  const s=o.snap||{},t=(+s.hours||0)+(+s.mins||0)/60,fk=1/(1-Math.min(+s.fail||0,90)/100),dep=(+s.printerPrice||0)/Math.max(1,+s.lifeHours||1)*t,
+  const s=o.snap||{},t=((+s.hours||0)+(+s.mins||0)/60)*pqN(s),fk=1/(1-Math.min(+s.fail||0,90)/100),dep=(+s.printerPrice||0)/Math.max(1,+s.lifeHours||1)*t,
     lab=((+s.laborH||0)*60+(+s.labor||0))/60*(+s.rate||0),pex=(Array.isArray(s.pExtras)?s.pExtras:[]).reduce((a,x)=>a+(+x.q||0)*(+x.p||0),0);
   return p[1]-p[0]+dep*fk+pex-(s.incLabor?0:lab);}
 function pigFact(s){let list=[];try{list=orders;}catch(e){}const bd=Date.parse(s.buyDate);let got=0,n=0;
@@ -4369,7 +4378,7 @@ function nowISO(){return new Date(Date.now()+clkSkew()).toISOString();}
 function clkSet(srvNow,t0,t1){const v=Date.parse(srvNow);if(isNaN(v))return;let d=v-(t0+t1)/2;if(Math.abs(d)<2000)d=0;window.__p3sk=Math.round(d);try{localStorage.setItem("p3dskew",JSON.stringify(window.__p3sk));}catch(e){}}
 /* Настройки (принтеры, тарифы, ставки, налог, цели) синхронизируются одним документом, но сливаются по ключам:
    у каждого ключа своя метка правки (setAt, в документе — _at), побеждает более поздняя правка ключа. */
-const SET_KEYS=["myPrinters","spools","guidePrinters","resPct","resSaved","prn","power","printerPrice","lifeHours","maint","buyDate","tariff","spoolPrice","spoolWeight","fail","markup","rate","yarnPrice","yarnWeight","yarnLen","fabPrice","fabWidth","fabGsm","itemMarkup","packList","stickerPrice","packMins","packWeight","parcelL","parcelW","parcelH","volOn","carrier","zone","shipBase","shipKg","insPct","codPct","buyerPays","charm","zoneOn","zoneK","goals","goalIdx","taxOn","taxIn","taxForm","taxRate","taxLimit","taxCur","taxFx","onb","gear","stk"];   // onb — шаг обучения: продолжить с того же места на другом устройстве
+const SET_KEYS=["myPrinters","spools","guidePrinters","resPct","resSaved","prn","power","printerPrice","lifeHours","maint","buyDate","tariff","spoolPrice","spoolWeight","fail","markup","qtyDisc","rate","yarnPrice","yarnWeight","yarnLen","fabPrice","fabWidth","fabGsm","itemMarkup","packList","stickerPrice","packMins","packWeight","parcelL","parcelW","parcelH","volOn","carrier","zone","shipBase","shipKg","insPct","codPct","buyerPays","charm","zoneOn","zoneK","goals","goalIdx","taxOn","taxIn","taxForm","taxRate","taxLimit","taxCur","taxFx","onb","gear","stk"];   // onb — шаг обучения: продолжить с того же места на другом устройстве
 let setStamp=ls.get("p3dsetst",""), setQ=ls.get("p3dsetq",false), setSig=null, setCapable=null, setErr=false;
 let setAt=ls.get("p3dsetat",{}), setSeen=ls.get("p3dsetseen",""), setHold=ls.get("p3dsethold",{});
 if(!Object.keys(setAt).length&&setStamp)SET_KEYS.forEach(k=>setAt[k]=setStamp);   // переход со старой версии: все ключи с меткой документа
@@ -4654,7 +4663,7 @@ function setMerge(js,upd,first){const r=JSON.parse(js),rAt=(r&&r._at)||{};delete
   });
   setSig=JSON.stringify(setPick()); setKeep(); return {took,kept};}
 function setApply(js){const r=JSON.parse(js),loc={};MERGE_LISTS.forEach(k=>{loc[k]=Array.isArray(state[k])?state[k].slice():[];if(!Array.isArray(r[k]))r[k]=[];});Object.assign(state,r);setSig=JSON.stringify(setPick());MERGE_LISTS.forEach(k=>state[k]=spMerge(loc[k],r[k]));}
-const spOrdW=o=>(!o||o.demo||o.status==="Отменён"||!o.snap||(o.snap.parts&&o.snap.parts.print===false))?0:Math.max(0,+o.snap.weight||0);
+const spOrdW=o=>(!o||o.demo||o.status==="Отменён"||!o.snap||(o.snap.parts&&o.snap.parts.print===false))?0:Math.max(0,(+o.snap.weight||0)*pqN(o.snap));
 function spUse(id){let g=0,n=0;orders.forEach(o=>{if(!o.snap||o.snap.spoolId!==id)return;const w=spOrdW(o);if(w){g+=w;n++;}});return{g,n};}
 function spCalc(s){const u=spUse(s.id),fact=s.gross!=null?Math.max(0,s.gross-(s.tare||0)):null;
   const left=s.done?0:fact!=null?fact-Math.max(0,u.g-(s.usedW||0)):s.weight-u.g;
@@ -4677,7 +4686,7 @@ function spPick(){
   if(sig!==spPickSig){spPickSig=sig;$("spoolId").innerHTML=`<option value="">Не выбрана</option>`+opts.map(([id,t])=>`<option value="${esc(id)}">${esc(t)}</option>`).join("");$("spoolId").value=state.spoolId||"";}
   let h="";
   if(cur){const c=spCalc(cur),o=curOrder(),own=o&&o.snap&&o.snap.spoolId===cur.id&&(cur.gross==null||String(o.date)>String(cur.wAt||""))?spOrdW(o):0;
-    const after=c.left+own-(state.parts&&state.parts.print===false?0:state.weight||0);
+    const after=c.left+own-(state.parts&&state.parts.print===false?0:(state.weight||0)*Math.max(1,state.qty||1));
     h=after>=0?`После этой печати останется около ${gfmt(after)}`:`Не хватит около ${gfmt(after)}: понадобится вторая катушка`;}
   else h=live.length?"Выбери катушку, и вес модели спишется с неё при сохранении заказа.":"Катушек пока нет.";
   $("spPickHint").textContent=h+(cur?".":""); $("spGoTxt").textContent=live.length?" Остатки и взвешивания в ":" Добавь купленные в ";
@@ -4812,7 +4821,7 @@ $("orderList").addEventListener("click",e=>{
   const op=e.target.closest("[data-open]"), dl=e.target.closest("[data-del]");
   if(e.target.closest("[data-go]")){setTab("print");calc();window.scrollTo({top:0,behavior:"smooth"});return;}
   if(op){const o=orders.find(x=>x.id===op.dataset.open);if(!o||!confirm(`Открыть расчёт «${o.name}»? Текущие значения полей заменятся.`))return;
-    const keep=state.myPrinters,keepG=state.goals,keepGi=state.goalIdx; const keepTax=Object.fromEntries(TAXK.map(k=>[k,state[k]])); const shared=setHoldOpen(); state=Object.assign(fresh(),o.snap,{...keepTax,myPrinters:keep,spools:state.spools,guidePrinters:state.guidePrinters,goals:keepG,goalIdx:keepGi,onb:state.onb,gear:state.gear,tab:"print",curOrderId:o.id,ordName:o.name,ordCustomer:o.customer||"",ordStatus:o.status,ordNote:o.note||"",ordStart:"",ordPaid:""}); setHoldAfter(shared); $("ordMsg").hidden=true; load(); calc(); window.scrollTo({top:0,behavior:"smooth"});}
+    const keep=state.myPrinters,keepG=state.goals,keepGi=state.goalIdx; const keepTax=Object.fromEntries(TAXK.map(k=>[k,state[k]])); const shared=setHoldOpen(); state=Object.assign(fresh(),o.snap,{...keepTax,myPrinters:keep,spools:state.spools,guidePrinters:state.guidePrinters,goals:keepG,goalIdx:keepGi,onb:state.onb,gear:state.gear,tab:"print",curOrderId:o.id,ordName:o.name,ordCustomer:o.customer||"",ordStatus:o.status,ordNote:o.note||"",ordStart:"",ordPaid:""}); pqFix(state); setHoldAfter(shared); $("ordMsg").hidden=true; load(); calc(); window.scrollTo({top:0,behavior:"smooth"});}
   if(dl){const o=orders.find(x=>x.id===dl.dataset.del);if(!o||!confirm(`Удалить заказ «${o.name}»?`))return;orders=orders.filter(x=>x!==o);if(!o.demo)tombstone(o);if(state.curOrderId===o.id)state.curOrderId=null;photoSave(o.id,null);saveOrders();calc();renderOrders();syncSoon();}
 });
 function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
@@ -5021,7 +5030,7 @@ function openOrderModal(o,opener){
   $("omTitle").textContent=o.name||"Без названия";
   const rows=PARTS.filter(([k])=>o.parts&&o.parts[k]&&(o.parts[k][0]||o.parts[k][1])).map(([k,l])=>`<tr><td>${l}</td><td>${fmt(o.parts[k][0])} ₽</td><td>${fmt(o.parts[k][1])} ₽</td></tr>`).join("");
   const det=[];
-  if(o.parts&&o.parts.print&&(o.parts.print[0]||o.parts.print[1]))det.push(["Печать",`${fmt(sn.weight||0)} г пластика, ${sn.hours|0} ч ${sn.mins|0} мин`]);
+  if(o.parts&&o.parts.print&&(o.parts.print[0]||o.parts.print[1]))det.push(["Печать",(()=>{const k=pqN(sn),th=((+sn.hours||0)+(+sn.mins||0)/60)*k,h=Math.floor(th+1e-9);return`${k>1?`${k} шт, `:""}${fmt((+sn.weight||0)*k)} г пластика, ${h} ч ${Math.round((th-h)*60)} мин`;})()]);
   if(o.parts&&o.parts.knit&&(o.parts.knit[0]||o.parts.knit[1])){const kO=!(sn.txOn&&sn.txOn.knit===false),sO=!(sn.txOn&&sn.txOn.sew===false);if(kO&&(sn.yarnUse>0||!(sn.fabL>0&&sO)))det.push(["Вязание",`${esc(sn.yarn||"пряжа")}, ${fmt(sn.yarnUse||0)} г, работа ${sn.knitHours|0} ч ${sn.knitMins|0} мин`]);
     if(sO&&sn.fabL>0)det.push(["Шитьё",`${esc(sn.fab||"ткань")}, ${fmt(sn.fabL)} см, работа ${sn.sewHours|0} ч ${sn.sewMins|0} мин`]);}
   if(o.parts&&o.parts.ship&&(o.parts.ship[0]||o.parts.ship[1]))det.push(["Доставка",`${esc(sn.carrier||"служба")}, ${esc(sn.zone||"")}`]);
@@ -5059,7 +5068,7 @@ function initModals(){
     if(e.target.closest("#omOpen")){
       if(!confirm(`Открыть расчёт «${o.name}»? Текущие значения полей заменятся.`))return;
       const keepTax=Object.fromEntries(TAXK.map(k=>[k,state[k]])), keep=state.myPrinters,keepG=state.goals,keepGi=state.goalIdx, shared=setHoldOpen();
-      state=Object.assign(fresh(),o.snap,{...keepTax,myPrinters:keep,spools:state.spools,guidePrinters:state.guidePrinters,goals:keepG,goalIdx:keepGi,onb:state.onb,gear:state.gear,tab:"print",curOrderId:o.id,ordName:o.name,ordCustomer:o.customer||"",ordStatus:o.status,ordNote:o.note||"",ordStart:"",ordPaid:""}); setHoldAfter(shared);
+      state=Object.assign(fresh(),o.snap,{...keepTax,myPrinters:keep,spools:state.spools,guidePrinters:state.guidePrinters,goals:keepG,goalIdx:keepGi,onb:state.onb,gear:state.gear,tab:"print",curOrderId:o.id,ordName:o.name,ordCustomer:o.customer||"",ordStatus:o.status,ordNote:o.note||"",ordStart:"",ordPaid:""}); pqFix(state); setHoldAfter(shared);
       $("ordMsg").hidden=true; closeModal($("ordModal")); load(); calc(); window.scrollTo({top:0,behavior:"smooth"});
     }
     if(e.target.closest("#omCard")){const op=modalOpener;closeModal($("ordModal"));openCardModal(o,op);}
