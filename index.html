@@ -1868,9 +1868,8 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
     </div>
       <label class="toggle"><input type="checkbox" id="gearOn">Окупать оборудование в цене печати</label>
     <div class="fields lic" id="gearFields" hidden>
-      <div><label>Оборудование в каждой печати</label><div class="inp gro"><b id="gearShareV">0</b><span>₽</span></div><div class="hint">Считается само: неокупленные покупки ÷ «Окупить за»</div></div>
+      <div><label>Оборудование в каждой печати</label><div class="inp gro"><b id="gearShareV">0</b><span>₽</span></div><div class="hint" id="gearPHint"></div></div>
       <div><label>Окупить за</label><div class="inp"><input data-gn type="number" min="1" max="100000" step="5" inputmode="numeric" aria-label="Окупить оборудование за, печатей"><span>печатей</span></div></div>
-      <div style="grid-column:1/-1"><div class="hint" id="gearPHint" style="margin-top:0"></div></div>
     </div>
   </section>
 
@@ -3547,9 +3546,9 @@ function gearPaint(){
   const t=$("gearTotal"); if(t)t.textContent=`Есть ${have} из ${all}.`;
   document.querySelectorAll("[data-gn]").forEach(n=>{if(document.activeElement!==n)n.value=gearS.n;});
   const on=$("gearOn"); if(on){on.checked=gp.on;$("gearFields").hidden=!gp.on;$("gearShareV").textContent=fmt(gp.share);
-    $("gearPHint").innerHTML=gp.open>0?`Не окупились покупки на ${gInt(gp.open)} ₽: в каждую печать +${fmt(gp.share)} ₽, без наценки. Засчитывается по заказам со статусом «Оплачен». Цены и статусы в <a href="#" data-gogear>«Полезное» → «Оборудование»</a>.`
+    $("gearPHint").innerHTML=gp.open>0?`Не окупились покупки на ${gInt(gp.open)} ₽, без наценки. Засчитываются по оплаченным заказам. Цены и статусы в <a href="#" data-gogear>«Полезное» → «Оборудование»</a>.`
       :gp.ids.length?`Все покупки окупились, в цену ничего не добавляется. Список в <a href="#" data-gogear>«Полезное» → «Оборудование»</a>.`
-      :`Отметь купленные вещи и впиши их цены в <a href="#" data-gogear>«Полезное» → «Оборудование»</a>. Сумма в каждой печати посчитается сама, и покупки окупятся за ${gearS.n} ${plural(gearS.n,["печать","печати","печатей"])}.`;}
+      :`Считается само: неокупленные покупки ÷ «Окупить за». Отметь купленное и впиши цены в <a href="#" data-gogear>«Полезное» → «Оборудование»</a>.`;}
   const h=$("gearHint"); if(h){const n1=gp.n;
     h.innerHTML=!gp.on&&gp.ids.length?`Окупаемость выключена в «Печать» → «Принтер и электричество»: цены и статусы считаются, но в цену печати не входят.`
       :gp.open>0?`Сейчас в каждую печать добавляется <b>${fmt(gp.share)} ₽</b> на оборудование, без наценки: ${gInt(gp.open)} ₽ за ${n1} ${plural(n1,["печать","печати","печатей"])}. Это строка «Оборудование» в расчёте печати. Деньги засчитываются, когда заказ получает статус «Оплачен».`
