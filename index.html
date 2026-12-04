@@ -2874,6 +2874,8 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
       <div class="of-name"><label for="ordName">Что за изделие</label><div class="inp"><input id="ordName" type="text" placeholder="Например, зайка с подставкой"></div></div>
       <div><label for="ordCustomer">Покупатель</label><div class="inp"><input id="ordCustomer" type="text" placeholder="Имя или ник"></div></div>
       <div><label for="ordStatus">Статус</label><div class="inp"><select id="ordStatus"></select></div></div>
+      <div id="ordStartF"><label for="ordStart">Начало печати</label><div class="inp"><input id="ordStart" type="date"></div><div class="hint">По ней считается загрузка принтера</div></div>
+      <div id="ordPaidF" hidden><label for="ordPaid">Дата оплаты</label><div class="inp"><input id="ordPaid" type="date"></div><div class="hint">По ней считаются налоги и резерв</div></div>
       <div class="of-note"><label for="ordNote">Заметка</label><div class="inp"><input id="ordNote" type="text" placeholder="Цвет, срок, адрес…"></div></div>
     
   </div>
@@ -3056,13 +3058,19 @@ const DEF={spoolPrice:1500,spoolWeight:1000,weight:45,qty:1,hours:3,mins:30,powe
   packList:[{name:"Коробка",q:1,p:60},{name:"Пупырчатая плёнка",q:1,p:25},{name:"Скотч",q:1,p:10},{name:"Открытка или визитка",q:1,p:15}],
   pExtras:[],stickerOn:false,stickerQty:1,stickerPrice:25,packMins:10,packWeight:150,parcelL:25,parcelW:20,parcelH:10,volOn:true,
   carrier:"СДЭК",zone:"По региону",shipBase:450,shipKg:120,insPct:0.75,codPct:0,buyerPays:false,myPrinters:[],zoneOn:false,zoneK:{"По городу":1,"По региону":1,"Соседние регионы":1,"Через всю страну":1},
-  goals:null,goalIdx:0,parts:{print:true,knit:true,ship:true},ordName:"Зайка с подставкой",ordCustomer:"Аня",ordStatus:"Новый",ordNote:"Пример заказа: розовая пряжа, к пятнице",curOrderId:null,resPct:10,resSaved:0,spools:[],spoolId:"",guidePrinters:[],dayMode:""};
+  goals:null,goalIdx:0,parts:{print:true,knit:true,ship:true},ordName:"Зайка с подставкой",ordCustomer:"Аня",ordStatus:"Новый",ordNote:"Пример заказа: розовая пряжа, к пятнице",ordStart:"",ordPaid:"",curOrderId:null,resPct:10,resSaved:0,spools:[],spoolId:"",guidePrinters:[],dayMode:""};
 const PARTS=[["print","Печать"],["knit","Вязание и материалы"],["ship","Упаковка и доставка"]];
-const ORDER_FIELDS={licOn:false,licCost:0,weight:0,qty:1,hours:0,mins:0,labor:0,laborH:0,yarnUse:0,knitHours:0,knitMins:0,assembly:0,assemblyH:0,extras:[],pExtras:[],ordName:"",ordCustomer:"",ordStatus:"Новый",ordNote:"",curOrderId:null};
+const ORDER_FIELDS={licOn:false,licCost:0,weight:0,qty:1,hours:0,mins:0,labor:0,laborH:0,yarnUse:0,knitHours:0,knitMins:0,assembly:0,assemblyH:0,extras:[],pExtras:[],ordName:"",ordCustomer:"",ordStatus:"Новый",ordNote:"",ordStart:"",ordPaid:"",curOrderId:null};
 const zk=()=>(state.zoneK&&state.zoneK[state.zone])||1;
 const CARRIERS={"Почта России":{b:350,k:60,ins:4,v:false},"СДЭК":{b:450,k:120,ins:0.75,v:true},"Яндекс Доставка":{b:300,k:80,ins:0,v:true},"Boxberry":{b:330,k:90,ins:0.5,v:true}};
 const ZONES={"По городу":1,"По региону":1,"Соседние регионы":1,"Через всю страну":1};
-const NONNUM=["mat","prn","incLabor","goalName","buyDate","yarn","fullSkeins","tab","extras","ver","incPrint","packList","pExtras","stickerOn","volOn","carrier","zone","buyerPays","myPrinters","goals","goalIdx","zoneOn","zoneK","parts","ordName","ordCustomer","ordStatus","ordNote","curOrderId","spools","spoolId","guidePrinters","dayMode","licOn","licMode","taxOn","taxIn","taxForm","taxCur"];
+/* Даты заказа: в поле — день (ГГГГ-ММ-ДД), в заказе — ISO на полдень местного дня. Пустое поле в state = «как в заказе» (по умолчанию). */
+function ymd(d){const x=new Date(d);return isNaN(x)?"":`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`;}
+function noonISO(v){const [y,m,d]=String(v).split("-").map(Number);return new Date(y,m-1,d,12).toISOString();}
+function ordCur(){try{return curOrder();}catch(e){return null;}}
+function ordStartDef(){const o=ordCur();return ymd(o?(o.startedAt||o.date):Date.now());}
+function ordPaidDef(){const o=ordCur();return ymd(o&&o.paidAt?o.paidAt:Date.now());}
+const NONNUM=["ordStart","ordPaid","mat","prn","incLabor","goalName","buyDate","yarn","fullSkeins","tab","extras","ver","incPrint","packList","pExtras","stickerOn","volOn","carrier","zone","buyerPays","myPrinters","goals","goalIdx","zoneOn","zoneK","parts","ordName","ordCustomer","ordStatus","ordNote","curOrderId","spools","spoolId","guidePrinters","dayMode","licOn","licMode","taxOn","taxIn","taxForm","taxCur"];
 const LISTS={extras:"xsum",packList:"packSum",pExtras:"pxsum"};
 const ids=Object.keys(DEF).filter(k=>!NONNUM.includes(k));
 const $=id=>document.getElementById(id);
@@ -3142,6 +3150,7 @@ function load(){
   Object.keys(LISTS).forEach(renderList);
   ["ordName","ordCustomer","ordNote"].forEach(k=>$(k).value=state[k]||"");
   $("ordStatus").value=state.ordStatus||"Новый";
+  $("ordStart").value=state.ordStart||ordStartDef(); $("ordPaid").value=state.ordPaid||ordPaidDef();
   renderParts();
   setTab(state.tab);
 }
@@ -3648,6 +3657,8 @@ function calc(){
   state.zoneOn=$("zoneOn").checked;
   ["ordName","ordCustomer","ordNote"].forEach(k=>state[k]=$(k).value);
   state.ordStatus=$("ordStatus").value;
+  {const a=$("ordStart").value,b=$("ordPaid").value; state.ordStart=a&&a!==ordStartDef()?a:""; state.ordPaid=b&&b!==ordPaidDef()?b:"";
+   $("ordPaidF").hidden=state.ordStatus!=="Оплачен"; $("ordStartF").hidden=!(state.parts&&state.parts.print);}
   localStorage.setItem("p3dcalc",JSON.stringify(state)); settingsWatch(); if(window.spReady){spRender();gpRender();resRender();}
   const s=state, t=s.hours+s.mins/60, qty=Math.max(1,s.qty);
   const failK=1/(1-Math.min(s.fail,90)/100);
@@ -3791,7 +3802,7 @@ const dateIn=d=>new Date(Date.now()+d*864e5).toLocaleDateString("ru-RU",{day:"nu
 function dayLoad(s){
   const now=Date.now(), bd=Date.parse(s.buyDate), from=Math.max(now-30*864e5,isNaN(bd)||bd>now?0:bd), days=Math.max(1,(now-from)/864e5);
   let h=0,n=0,list=[]; const on=new Set(); try{list=orders;}catch(e){}   // calc() может идти до объявления orders
-  list.forEach(o=>{if(!o||o.demo||o.status==="Отменён"||!o.snap||(o.snap.parts&&o.snap.parts.print===false))return;const d=Date.parse(o.date);if(isNaN(d)||d<from||d>now)return;
+  list.forEach(o=>{if(!o||o.demo||o.status==="Отменён"||!o.snap||(o.snap.parts&&o.snap.parts.print===false))return;const d=Date.parse(o.startedAt||o.date);if(isNaN(d)||d<from||d>now)return;
     const oh=(+o.snap.hours||0)+(+o.snap.mins||0)/60; if(!(oh>0))return; h+=oh; n++; on.add(new Date(d).toDateString());});
   const any=list.some(o=>o&&!o.demo);
   return {h:Math.min(24,h/days),n,days:Math.round(days),idle:Math.max(0,Math.round(days)-on.size),any};
@@ -4276,13 +4287,14 @@ $("ordSave").onclick=()=>{
   calc();
   const name=state.ordName.trim();
   if(!name){$("ordPanel").scrollIntoView({behavior:"smooth",block:"center"});fieldErr($("ordName"),"Впиши, что за изделие");setTimeout(()=>$("ordName").focus({preventScroll:true}),350);return;}
-  const snap=JSON.parse(JSON.stringify(state)); delete snap.tab; delete snap.myPrinters; delete snap.spools; delete snap.guidePrinters; delete snap.goals; delete snap.goalIdx; TAXK.forEach(k=>delete snap[k]);
+  const snap=JSON.parse(JSON.stringify(state)); delete snap.tab; delete snap.myPrinters; delete snap.spools; delete snap.guidePrinters; delete snap.goals; delete snap.goalIdx; delete snap.ordStart; delete snap.ordPaid; TAXK.forEach(k=>delete snap[k]);
   const data={name,customer:state.ordCustomer.trim(),status:state.ordStatus,note:state.ordNote.trim(),
     cost:Math.round(lastTot.cost*100)/100,sale:lastTot.sale,tax:lastTot.tax,parts:{print:lastTot.print,knit:lastTot.knit,ship:lastTot.ship},buyerDelivery:lastTot.buyerDelivery,gear:lastTot.print[0]>0?Math.round(gearLast*100)/100:0,snap};
   const o=curOrder();
   if(o&&typeof o.gear==="number")data.gear=o.gear;   // вклад в окупаемость оборудования записан при первом сохранении и не пересчитывается
-  if(o){Object.assign(o,data);touch(o);}
-  else{const id=String(Date.now());const n=Object.assign({id,date:new Date().toISOString()},data);if(cardDraft){n.card=cardDraft;cardDraft=null;}photoMove("draft",id);orders.push(n);state.curOrderId=id;touch(n);}
+  const dates=x=>{if(state.ordStart)x.startedAt=noonISO(state.ordStart);if(state.ordStatus==="Оплачен"&&state.ordPaid)x.paidAt=noonISO(state.ordPaid);};
+  if(o){Object.assign(o,data);dates(o);touch(o);}
+  else{const id=String(Date.now());const n=Object.assign({id,date:new Date().toISOString()},data);dates(n);if(cardDraft){n.card=cardDraft;cardDraft=null;}photoMove("draft",id);orders.push(n);state.curOrderId=id;touch(n);}
   saveOrders(); calc(); syncSoon(); lastAdded=(curOrder()||{}).id||lastAdded; if(window.paintOrdPhoto)window.paintOrdPhoto();
   const where=!syncUrl?" Таблица не подключена: заказ только на этом устройстве.":navigator.onLine?" Отправляю в таблицу.":" Нет сети: уйдёт в таблицу, когда она появится.";
   $("ordMsg").hidden=false; $("ordMsg").textContent=`${o?"Обновлено":"Добавлено в заказы"}: «${name}» за ${fmt(lastTot.sale)} ₽. Смотри во вкладке «Учёт».${where}`;
@@ -4296,7 +4308,7 @@ $("orderList").addEventListener("click",e=>{
   const op=e.target.closest("[data-open]"), dl=e.target.closest("[data-del]");
   if(e.target.closest("[data-go]")){setTab("print");calc();window.scrollTo({top:0,behavior:"smooth"});return;}
   if(op){const o=orders.find(x=>x.id===op.dataset.open);if(!o||!confirm(`Открыть расчёт «${o.name}»? Текущие значения полей заменятся.`))return;
-    const keep=state.myPrinters,keepG=state.goals,keepGi=state.goalIdx; const keepTax=Object.fromEntries(TAXK.map(k=>[k,state[k]])); state=Object.assign(fresh(),o.snap,{...keepTax,myPrinters:keep,spools:state.spools,guidePrinters:state.guidePrinters,goals:keepG,goalIdx:keepGi,onb:state.onb,gear:state.gear,tab:"print",curOrderId:o.id,ordName:o.name,ordCustomer:o.customer||"",ordStatus:o.status,ordNote:o.note||""}); $("ordMsg").hidden=true; load(); calc(); window.scrollTo({top:0,behavior:"smooth"});}
+    const keep=state.myPrinters,keepG=state.goals,keepGi=state.goalIdx; const keepTax=Object.fromEntries(TAXK.map(k=>[k,state[k]])); state=Object.assign(fresh(),o.snap,{...keepTax,myPrinters:keep,spools:state.spools,guidePrinters:state.guidePrinters,goals:keepG,goalIdx:keepGi,onb:state.onb,gear:state.gear,tab:"print",curOrderId:o.id,ordName:o.name,ordCustomer:o.customer||"",ordStatus:o.status,ordNote:o.note||"",ordStart:"",ordPaid:""}); $("ordMsg").hidden=true; load(); calc(); window.scrollTo({top:0,behavior:"smooth"});}
   if(dl){const o=orders.find(x=>x.id===dl.dataset.del);if(!o||!confirm(`Удалить заказ «${o.name}»?`))return;orders=orders.filter(x=>x!==o);if(!o.demo)tombstone(o);if(state.curOrderId===o.id)state.curOrderId=null;photoSave(o.id,null);saveOrders();calc();renderOrders();syncSoon();}
 });
 function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
@@ -4484,7 +4496,7 @@ function initIdeas(){
 /* ---------- Пример заказа ---------- */
 function addDemoOrder(){
   if(orders.some(o=>o.demo))return false;
-  const snap=JSON.parse(JSON.stringify(state)); delete snap.tab; delete snap.myPrinters; delete snap.spools; delete snap.guidePrinters; delete snap.goals; delete snap.goalIdx; TAXK.forEach(k=>delete snap[k]);
+  const snap=JSON.parse(JSON.stringify(state)); delete snap.tab; delete snap.myPrinters; delete snap.spools; delete snap.guidePrinters; delete snap.goals; delete snap.goalIdx; delete snap.ordStart; delete snap.ordPaid; TAXK.forEach(k=>delete snap[k]);
   orders.push({id:"demo-"+Date.now(),demo:true,date:new Date().toISOString(),name:"Пример: зайка с подставкой",customer:"Аня",status:"В работе",note:"Это пример заказа. Нажми на строку, чтобы открыть карточку. Его можно удалить.",cost:Math.round(lastTot.cost*100)/100,sale:lastTot.sale,tax:lastTot.tax,parts:{print:lastTot.print,knit:lastTot.knit,ship:lastTot.ship},buyerDelivery:lastTot.buyerDelivery,snap});
   saveOrders(); return true;
 }
@@ -4511,7 +4523,8 @@ function openOrderModal(o,opener){
   $("omBody").innerHTML=`${omPhotoHtml(o.id)}<div class="omfacts">
       <div><div class="lbl">Покупатель</div><div class="v">${esc(o.customer||"не указан")}</div></div>
       <div><div class="lbl">Статус</div><div class="inp"><select id="omStatus">${STATUSES.map(s=>`<option${s===o.status?" selected":""}>${s}</option>`).join("")}</select></div></div>
-      ${o.paidAt?`<div><div class="lbl">Оплачен</div><div class="v">${dfmt(o.paidAt)}</div></div>`:""}
+      ${o.parts&&o.parts.print&&(o.parts.print[0]||o.parts.print[1])?`<div><div class="lbl">Начало печати</div><div class="inp"><input id="omStart" type="date" value="${ymd(o.startedAt||o.date)}" aria-label="Начало печати"></div></div>`:""}
+      <div id="omPaidF"${o.status==="Оплачен"?"":" hidden"}><div class="lbl">Дата оплаты</div><div class="inp"><input id="omPaid" type="date" value="${ymd(o.paidAt||Date.now())}" aria-label="Дата оплаты"></div></div>
       <div style="grid-column:1/-1"><div class="lbl">Заметка</div><div class="inp"><input id="omNote" type="text" value="${esc(o.note||"")}" placeholder="Цвет, срок, адрес…"></div></div>
       ${det.map(([l,v])=>`<div><div class="lbl">${l}</div><div class="v">${v}</div></div>`).join("")}
     </div>
@@ -4527,7 +4540,13 @@ function initModals(){
   document.addEventListener("keydown",e=>{if(e.key==="Escape"){const open=[...document.querySelectorAll(".modal")].filter(x=>!x.hidden).pop();if(open)closeModal(open);}});
   $("omBody").addEventListener("change",e=>{
     const o=orderById(omId); if(!o)return;
-    if(e.target.id==="omStatus"){o.status=e.target.value;touch(o);saveOrders();renderOrders();syncSoon();}
+    if(e.target.id==="omStatus"){o.status=e.target.value;touch(o);saveOrders();renderOrders();syncSoon();
+      $("omPaidF").hidden=o.status!=="Оплачен"; $("omPaid").value=ymd(o.paidAt||Date.now()); calc();}
+    if((e.target.id==="omStart"||e.target.id==="omPaid")&&e.target.value){
+      if(e.target.id==="omStart")o.startedAt=noonISO(e.target.value); else if(o.status==="Оплачен")o.paidAt=noonISO(e.target.value);
+      touch(o);saveOrders();renderOrders();syncSoon();
+      if(state.curOrderId===o.id){$("ordStart").value=ordStartDef();$("ordPaid").value=ordPaidDef();}
+      calc();}
     if(e.target.id==="omNote"){o.note=e.target.value.trim();touch(o);saveOrders();renderOrders();syncSoon();}
   });
   $("omFoot").addEventListener("click",e=>{
@@ -4535,7 +4554,7 @@ function initModals(){
     if(e.target.closest("#omOpen")){
       if(!confirm(`Открыть расчёт «${o.name}»? Текущие значения полей заменятся.`))return;
       const keepTax=Object.fromEntries(TAXK.map(k=>[k,state[k]])), keep=state.myPrinters,keepG=state.goals,keepGi=state.goalIdx;
-      state=Object.assign(fresh(),o.snap,{...keepTax,myPrinters:keep,spools:state.spools,guidePrinters:state.guidePrinters,goals:keepG,goalIdx:keepGi,onb:state.onb,gear:state.gear,tab:"print",curOrderId:o.id,ordName:o.name,ordCustomer:o.customer||"",ordStatus:o.status,ordNote:o.note||""});
+      state=Object.assign(fresh(),o.snap,{...keepTax,myPrinters:keep,spools:state.spools,guidePrinters:state.guidePrinters,goals:keepG,goalIdx:keepGi,onb:state.onb,gear:state.gear,tab:"print",curOrderId:o.id,ordName:o.name,ordCustomer:o.customer||"",ordStatus:o.status,ordNote:o.note||"",ordStart:"",ordPaid:""});
       $("ordMsg").hidden=true; closeModal($("ordModal")); load(); calc(); window.scrollTo({top:0,behavior:"smooth"});
     }
     if(e.target.closest("#omCard")){const op=modalOpener;closeModal($("ordModal"));openCardModal(o,op);}

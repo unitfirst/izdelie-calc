@@ -1,0 +1,81 @@
+// Даты в заказе: «Начало печати» (загрузка принтера) и «Дата оплаты» (налоги, резерв), обе задним числом. node orderdates.mjs <корень> <папка кадров>
+import http from "http"; import fs from "fs"; import path from "path";
+import { chromium } from "playwright-core";
+const ROOT = path.resolve(process.argv[2]), OUT = process.argv[3]; fs.mkdirSync(OUT, { recursive: true });
+const site = http.createServer((q, r) => { let p = decodeURIComponent(q.url.split("?")[0]); if (p === "/") p = "/index.html"; const f = path.join(ROOT, p);
+  if (!f.startsWith(ROOT) || !fs.existsSync(f) || fs.statSync(f).isDirectory()) { r.writeHead(404); return r.end(); }
+  r.writeHead(200, { "Content-Type": { ".html": "text/html; charset=utf-8", ".js": "text/javascript", ".png": "image/png", ".webp": "image/webp", ".woff2": "font/woff2", ".svg": "image/svg+xml" }[path.extname(f)] || "application/octet-stream" }); r.end(fs.readFileSync(f)); });
+await new Promise(r => site.listen(0, "127.0.0.1", r));
+let fails = 0; const ok = (n, v, x = "") => { if (!v) fails++; console.log(v ? "OK  " : "FAIL", n, x); };
+const browser = await chromium.launch({ channel: "chrome", headless: true });
+const ctx = await browser.newContext({ serviceWorkers: "block" });
+await ctx.addInitScript(() => { try { localStorage.setItem("p3dintro", "1"); localStorage.setItem("p3donb", JSON.stringify({ i: 0, max: 0, ck: {}, done: true, at: "" })); } catch (e) {} });
+await ctx.route("**/*", r => new URL(r.request().url()).hostname === "127.0.0.1" ? r.continue() : r.abort());
+const page = await ctx.newPage(); const errs = []; page.on("pageerror", e => errs.push(String(e))); page.on("dialog", d => d.accept());
+await page.setViewportSize({ width: 1440, height: 900 });
+const URL0 = "http://127.0.0.1:" + site.address().port + "/index.html";
+await page.goto(URL0); await page.waitForTimeout(800);
+ok("0. без ошибок при загрузке", errs.length === 0, errs.join(" | "));
+const day = n => page.evaluate(n => ymd(Date.now() - n * 864e5), n);
+const today = await day(0), d10 = await day(10), d40 = await day(40), d5 = await day(5);
+const lastYear = (new Date().getFullYear() - 1) + "-12-20";
+const ui = () => page.evaluate(() => ({ start: $("ordStart").value, paid: $("ordPaid").value, paidShown: !$("ordPaidF").hidden, startShown: !$("ordStartF").hidden }));
+
+let r = await ui();
+ok("1. «Начало печати» по умолчанию сегодня, «Дата оплаты» скрыта", r.start === today && !r.paidShown && r.startShown, JSON.stringify(r));
+await page.evaluate(() => { state.buyDate = "2025-01-01"; orders.length = 0; saveOrders(); load(); calc(); });
+await page.fill("#ordName", "Тестовый зайка");
+await page.fill("#ordStart", d10); await page.dispatchEvent("#ordStart", "input");
+await page.selectOption("#ordStatus", "Оплачен"); await page.dispatchEvent("#ordStatus", "input");
+r = await ui(); ok("2. статус «Оплачен» показывает «Дата оплаты», по умолчанию сегодня", r.paidShown && r.paid === today, JSON.stringify(r));
+await page.fill("#ordPaid", lastYear); await page.dispatchEvent("#ordPaid", "input");
+await page.click("#ordSave"); await page.waitForTimeout(200);
+let o = await page.evaluate(() => { const o = orders.find(x => x.name === "Тестовый зайка"); return o && { s: ymd(o.startedAt), p: ymd(o.paidAt), snap: "ordStart" in o.snap || "ordPaid" in o.snap }; });
+ok("3. заказ сохранил даты задним числом", o && o.s === d10 && o.p === lastYear, JSON.stringify(o));
+ok("3. в снимке заказа дат нет", o && !o.snap, JSON.stringify(o));
+r = await page.evaluate(y => ({ last: paidIn(y - 1).length, cur: paidIn(y).length }), new Date().getFullYear());
+ok("4. налоги: заказ в прошлом году, в этом — нет", r.last === 1 && r.cur === 0, JSON.stringify(r));
+
+await page.evaluate(() => { const o = orders.find(x => x.name === "Тестовый зайка"); o.snap.hours = 6; o.snap.mins = 0; saveOrders(); calc(); });
+let dl = await page.evaluate(() => dayLoad(state));
+ok("5. загрузка: печать 10 дней назад входит в окно 30 дней", dl.n === 1, JSON.stringify(dl));
+await page.evaluate(() => { const o = orders.find(x => x.name === "Тестовый зайка"); openOrderModal(o); });
+await page.fill("#omStart", d40); await page.dispatchEvent("#omStart", "change");
+dl = await page.evaluate(() => dayLoad(state));
+o = await page.evaluate(() => ymd(orders.find(x => x.name === "Тестовый зайка").startedAt));
+ok("6. окно заказа: начало 40 дней назад — заказ выпал из загрузки", o === d40 && dl.n === 0, o + " " + JSON.stringify(dl));
+r = await ui(); ok("6. поле в панели обновилось под текущий заказ", r.start === d40, JSON.stringify(r));
+await page.fill("#omPaid", d5); await page.dispatchEvent("#omPaid", "change");
+o = await page.evaluate(() => ymd(orders.find(x => x.name === "Тестовый зайка").paidAt));
+ok("7. окно заказа: дата оплаты меняется", o === d5, o);
+await page.screenshot({ path: path.join(OUT, "modal-1440.png") });
+await page.selectOption("#omStatus", "В работе");
+o = await page.evaluate(() => ({ hidden: $("omPaidF").hidden, paid: orders.find(x => x.name === "Тестовый зайка").paidAt || null }));
+ok("8. статус не «Оплачен» — дата оплаты скрыта и снята", o.hidden && o.paid === null, JSON.stringify(o));
+await page.selectOption("#omStatus", "Оплачен");
+o = await page.evaluate(() => ({ shown: !$("omPaidF").hidden, v: $("omPaid").value, p: ymd(orders.find(x => x.name === "Тестовый зайка").paidAt) }));
+ok("8. снова «Оплачен» — дата оплаты сегодня", o.shown && o.v === today && o.p === today, JSON.stringify(o));
+await page.click("#omOpen"); await page.waitForTimeout(300);
+r = await ui(); ok("9. «Открыть расчёт» показывает даты заказа", r.start === d40 && r.paid === today && r.paidShown, JSON.stringify(r));
+await page.click("#ordSave"); await page.waitForTimeout(200);
+o = await page.evaluate(() => { const o = orders.find(x => x.name === "Тестовый зайка"); return { s: ymd(o.startedAt), p: ymd(o.paidAt), n: orders.length }; });
+ok("10. повторное сохранение не сдвигает даты", o.s === d40 && o.p === today && o.n === 1, JSON.stringify(o));
+await page.reload(); await page.waitForTimeout(800);
+r = await ui(); ok("11. после перезагрузки даты на месте", r.start === d40 && r.paid === today, JSON.stringify(r));
+await page.click("#newOrder"); await page.waitForTimeout(400);
+r = await ui(); ok("12. «Новый заказ»: начало сегодня, оплата скрыта", r.start === today && !r.paidShown, JSON.stringify(r));
+await page.evaluate(() => { state.parts.print = false; renderParts(); calc(); });
+r = await ui(); ok("13. без печати поле «Начало печати» скрыто", !r.startShown, JSON.stringify(r));
+await page.evaluate(() => { state.parts.print = true; state.ordStatus = "Оплачен"; load(); calc(); });
+
+for (const [w, h] of [[320, 760], [390, 844], [1440, 900]]) for (const th of ["light", "dark"]) {
+  await page.setViewportSize({ width: w, height: h });
+  await page.evaluate(t => { document.documentElement.dataset.theme = t; document.getElementById("ordPanel").scrollIntoView({ block: "center" }); }, th);
+  await page.waitForTimeout(250);
+  const over = await page.evaluate(() => document.documentElement.scrollWidth - innerWidth);
+  ok(`14. ${w} ${th}: без переполнения`, over <= 0, String(over));
+  await page.locator("#ordPanel").screenshot({ path: path.join(OUT, `ord-${w}-${th}.png`) });
+}
+ok("ошибок JS нет", errs.length === 0, errs.join(" | "));
+console.log(fails ? `ПРОВАЛОВ: ${fails}` : "ВСЁ ОК");
+await browser.close(); site.close(); process.exit(fails ? 1 : 0);
