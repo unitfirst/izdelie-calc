@@ -1836,6 +1836,11 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
 .stkpv{display:grid;place-items:center;background:var(--tint);border-radius:var(--r-md);padding:var(--s-4)}
 .stkpv canvas{width:100%;max-width:420px;height:auto;aspect-ratio:1}
 .stklines{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-3)}
+.stkown{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-3);margin-bottom:var(--s-2)}
+.stkup{cursor:pointer}
+.stkownb{width:56px;height:56px;border:1px solid var(--bd2);border-radius:var(--r-md);background:#fff;padding:var(--s-1);cursor:pointer}
+.stkownb img{width:100%;height:100%;object-fit:contain}
+.stkownb.on{outline:2px solid var(--accent);outline-offset:-2px}
 .stknone{font:var(--t-xs) var(--ui);color:var(--muted);line-height:1.15}
 @media(max-width:860px){.stkpv canvas{max-width:300px}}
 @media(max-width:600px){.stkbox .cdfoot{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-2)}.stkbox .cdfoot>*{width:100%;margin:0}.stkbox .cdexp{display:none}}
@@ -2026,12 +2031,14 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
       <li><b>Цена за метр и ширина</b> указаны на сайте магазина или на рулоне. Цены у кнопок примерные: впиши цену своей ткани.</li>
       <li><b>Расход:</b> разложи детали выкройки на столе и измерь прямоугольник, в который они поместились. Если ширину не указывать (0), считается вся ширина ткани.</li>
       <li><b>Покупать отрезом:</b> если галочка включена, считается весь отрез, который придётся купить: длина с шагом 10 см на всю ширину. Если выключена, только площадь деталей, а остаток ткани уйдёт в следующие изделия.</li>
+      <li><b>Плотность</b> (г/м²) нужна только для веса посылки: вес ткани добавится к весу изделия во вкладке «Доставка».</li>
       <li>Нитки, молнии, пуговицы и наполнитель впиши ниже в «Прочие материалы». Как выбрать ткань и сколько купить, смотри в «Полезное» → «Ткани».</li>
     </ul></div></div>
     <div class="chips" id="fabChips"></div>
     <div class="fields">
       <div><label>Цена за метр</label><div class="inp"><input id="fabPrice" type="number" min="0" max="10000000" step="10"><span>₽/м</span></div></div>
       <div><label>Ширина ткани</label><div class="inp"><input id="fabWidth" type="number" min="1" max="1000" step="5"><span>см</span></div><div class="hint">На рулоне или на сайте магазина</div></div>
+      <div><label>Плотность</label><div class="inp"><input id="fabGsm" type="number" min="0" max="2000" step="10"><span>г/м²</span></div><div class="hint">Для веса посылки, есть на сайте магазина</div></div>
     </div>
     <div class="fields">
       <div><label>Расход: длина</label><div class="inp"><input id="fabL" type="number" min="0" max="100000" step="5"><span>см</span></div><div class="hint" id="fabHint"></div></div>
@@ -3175,7 +3182,7 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
       <li>Слайсер и дефекты печати: русский перевод и исходники Bambu Studio 02.09 (профили процесса, файл принтера P1S), вики Bambu Lab (шов, калибровки, качество печати, карта microSD). Проверено 03.12.2026</li>
       <li>Комок на сопле: вики Bambu Lab (hotend blob для A1 mini и H2, замена хотэнда и силиконового чехла P1S, распознавание «спагетти»), форум Bambu Lab</li>
       <li>Электрика: паспорта CR2032 (Energizer, Duracell), Adafruit NeoPixel Überguide, справочники Mouser и DigiKey по резисторам для светодиодов, руководства Adafruit и SparkFun по Li-Po, документация Espressif, форум Arduino, CNC Kitchen (термовставки), правила CPSC (Reese's Law), стандарт Австралии и PAS 7055 о батарейках-таблетках. Проверено 02.12.2026</li>
-    </ul><p class="tfnote">Проверено 30.11.2026. Страницы вики Bambu Lab не открываются для автоматического чтения, поэтому часть значений помечена «среднее» или «сообщество»: перед важной печатью сверься с профилем пластика в Bambu Studio.</p></details><p class="appver">v1.15</p></footer>
+    </ul><p class="tfnote">Проверено 30.11.2026. Страницы вики Bambu Lab не открываются для автоматического чтения, поэтому часть значений помечена «среднее» или «сообщество»: перед важной печатью сверься с профилем пластика в Bambu Studio.</p></details><p class="appver">v1.16</p></footer>
 </div>
 
 
@@ -3248,10 +3255,10 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
 <script>
 const MATS={PLA:{p:1500,w:1000},PETG:{p:1600,w:1000},ABS:{p:1500,w:1000},TPU:{p:2600,w:1000},"PLA Silk":{p:1900,w:1000},"Нейлон (PA)":{p:3500,w:1000},"PA‑CF":{p:5500,w:1000}};
 const PRNS={"Bambu P1S":{pw:110,pr:70000,l:6000}};
-const FABRICS={"Хлопок":{p:450,w:150},"Лён":{p:900,w:150},"Флис":{p:500,w:150},"Плюш, минки":{p:1000,w:160},"Трикотаж":{p:700,w:180}};
+const FABRICS={"Хлопок":{p:450,w:150,g:140},"Лён":{p:900,w:150,g:180},"Флис":{p:500,w:150,g:250},"Плюш, минки":{p:1000,w:160,g:300},"Трикотаж":{p:700,w:180,g:180}};
 const YARNS={"Акрил":{p:150,w:100,l:300},"Хлопок":{p:350,w:100,l:170},"Меринос":{p:550,w:50,l:125},"Плюшевая":{p:300,w:100,l:120},"Мохер":{p:450,w:25,l:200}};
 const DEF={spoolPrice:1500,spoolWeight:1000,weight:45,qty:1,hours:3,mins:30,power:110,tariff:8,printerPrice:70000,lifeHours:6000,maint:4,fail:8,labor:15,laborH:0,rate:500,markup:100,licOn:false,licCost:0,licMode:"once",licN:10,taxOn:false,taxIn:false,taxForm:"npd",taxRate:4,taxLimit:2400000,taxCur:"RUB",taxFx:1,dayHours:18,goal:150000,saved:0,goalName:"Bambu X1 Carbon + AMS",buyDate:"2026-12-02",incLabor:true,mat:"PLA",prn:"Bambu P1S",
-  yarnPrice:350,yarnWeight:100,yarnLen:170,yarnUse:120,hook:3.5,fullSkeins:true,yarn:"Хлопок",knitHours:6,knitMins:0,assembly:30,assemblyH:0,fabPrice:450,fabWidth:150,fabL:0,fabW:0,fullCut:true,fab:"Хлопок",sewHours:0,sewMins:0,tx:"knit",incPrint:true,itemMarkup:80,tab:"print",ver:5,
+  yarnPrice:350,yarnWeight:100,yarnLen:170,yarnUse:120,hook:3.5,fullSkeins:true,yarn:"Хлопок",knitHours:6,knitMins:0,assembly:30,assemblyH:0,fabPrice:450,fabWidth:150,fabGsm:140,fabL:0,fabW:0,fullCut:true,fab:"Хлопок",sewHours:0,sewMins:0,tx:"knit",incPrint:true,itemMarkup:80,tab:"print",ver:5,
   extras:[{name:"Наполнитель, доля пачки",q:0.2,p:300},{name:"Глазки на безопасном креплении",q:2,p:15},{name:"Светодиод + батарейка CR2032",q:1,p:45}],
   packList:[{name:"Коробка",q:1,p:60},{name:"Пупырчатая плёнка",q:1,p:25},{name:"Скотч",q:1,p:10},{name:"Открытка или визитка",q:1,p:15}],
   pExtras:[],stickerOn:false,stickerQty:1,stickerPrice:25,packMins:10,packWeight:150,parcelL:25,parcelW:20,parcelH:10,volOn:true,
@@ -3345,7 +3352,7 @@ function load(){
   chips($("matChips"),MATS,"mat",m=>{state.spoolPrice=m.p;state.spoolWeight=m.w;});
   printerChips();
   chips($("yarnChips"),YARNS,"yarn",y=>{state.yarnPrice=y.p;state.yarnWeight=y.w;state.yarnLen=y.l;});
-  chips($("fabChips"),FABRICS,"fab",f=>{state.fabPrice=f.p;state.fabWidth=f.w;});
+  chips($("fabChips"),FABRICS,"fab",f=>{state.fabPrice=f.p;state.fabWidth=f.w;state.fabGsm=f.g;});
   chips($("carrierChips"),CARRIERS,"carrier",c=>{state.shipBase=c.b;state.shipKg=c.k;state.insPct=c.ins;state.volOn=c.v;});
   chips($("zoneChips"),ZONES,"zone",()=>{});
   $("zoneOn").checked=state.zoneOn;
@@ -3920,6 +3927,7 @@ function calc(){
   gearPaint();
 }
 // «Красивая цена»: вверх до сотни и минус 1 ₽ (2237 → 2299, 950 → 999); до 100 ₽ — до десятка минус 1 (47 → 49)
+let lastFabG=0;
 function charmPrice(v){const st=v<100?10:100;return Math.max(st-1,Math.ceil(Math.round(v*100)/100/st)*st-1);}
 function item(s,printCost,printSale,qty){
   const skeinUsed=s.yarnUse/Math.max(1,s.yarnWeight), skeins=Math.ceil(skeinUsed-1e-9);
@@ -3930,7 +3938,8 @@ function item(s,printCost,printSale,qty){
   const fw=Math.max(1,s.fabWidth||0), useW=s.fabW>0?s.fabW:fw, strips=Math.max(1,Math.ceil(useW/fw-1e-9));
   const cutCm=s.fabL>0?Math.ceil(s.fabL*strips/10-1e-9)*10:0, area=s.fabL*useW/10000;
   const fabric=s.fullCut?cutCm/100*s.fabPrice:area/(fw/100)*s.fabPrice;
-  $("fabHint").textContent=s.fabL?`${fmt(area)} м² · отрез ${cutCm} см`:"Длина раскладки выкройки";
+  const fabG=area*(s.fabGsm||0); lastFabG=fabG;
+  $("fabHint").textContent=s.fabL?`${fmt(area)} м² · отрез ${cutCm} см`+(fabG>=1?` · ≈ ${Math.round(fabG)} г`:""):"Длина раскладки выкройки";
   const kH=s.knitHours+s.knitMins/60, sH=s.sewHours+s.sewMins/60;
   const knitH=kH+sH+(s.assemblyH*60+s.assembly)/60, knit=knitH*s.rate;
   const rub=v=>Math.round(v).toLocaleString("ru-RU")+" ₽"; $("txKnitV").textContent=rub(yarn+kH*s.rate); $("txSewV").textContent=rub(fabric+sH*s.rate);
@@ -3955,7 +3964,7 @@ function item(s,printCost,printSale,qty){
   const kc=P.knit?cost:0, ks=P.knit?sale:0;
   $("cbPl").textContent="Печать"+(qty>1?` · ${qty} шт`:"");
   $("cbPl").parentNode.hidden=!P.print;
-  const sh0=ship(s,(P.print?s.weight:0)+(P.knit?s.yarnUse:0),ps+ks);
+  const sh0=ship(s,(P.print?s.weight:0)+(P.knit?s.yarnUse+lastFabG:0),ps+ks);
   const sh=P.ship?sh0:{cost:0,sale:0,delivery:0};
   $("combo").hidden=false;
   $("cbKrow").hidden=!P.knit; $("cbSrow").hidden=!P.ship;
@@ -4175,7 +4184,7 @@ function nowISO(){return new Date(Date.now()+clkSkew()).toISOString();}
 function clkSet(srvNow,t0,t1){const v=Date.parse(srvNow);if(isNaN(v))return;let d=v-(t0+t1)/2;if(Math.abs(d)<2000)d=0;window.__p3sk=Math.round(d);try{localStorage.setItem("p3dskew",JSON.stringify(window.__p3sk));}catch(e){}}
 /* Настройки (принтеры, тарифы, ставки, налог, цели) синхронизируются одним документом, но сливаются по ключам:
    у каждого ключа своя метка правки (setAt, в документе — _at), побеждает более поздняя правка ключа. */
-const SET_KEYS=["myPrinters","spools","guidePrinters","resPct","resSaved","prn","power","printerPrice","lifeHours","maint","buyDate","tariff","spoolPrice","spoolWeight","fail","markup","rate","yarnPrice","yarnWeight","yarnLen","fabPrice","fabWidth","itemMarkup","packList","stickerPrice","packMins","packWeight","parcelL","parcelW","parcelH","volOn","carrier","zone","shipBase","shipKg","insPct","codPct","buyerPays","charm","zoneOn","zoneK","goals","goalIdx","taxOn","taxIn","taxForm","taxRate","taxLimit","taxCur","taxFx","onb","gear","stk"];   // onb — шаг обучения: продолжить с того же места на другом устройстве
+const SET_KEYS=["myPrinters","spools","guidePrinters","resPct","resSaved","prn","power","printerPrice","lifeHours","maint","buyDate","tariff","spoolPrice","spoolWeight","fail","markup","rate","yarnPrice","yarnWeight","yarnLen","fabPrice","fabWidth","fabGsm","itemMarkup","packList","stickerPrice","packMins","packWeight","parcelL","parcelW","parcelH","volOn","carrier","zone","shipBase","shipKg","insPct","codPct","buyerPays","charm","zoneOn","zoneK","goals","goalIdx","taxOn","taxIn","taxForm","taxRate","taxLimit","taxCur","taxFx","onb","gear","stk"];   // onb — шаг обучения: продолжить с того же места на другом устройстве
 let setStamp=ls.get("p3dsetst",""), setQ=ls.get("p3dsetq",false), setSig=null, setCapable=null, setErr=false;
 let setAt=ls.get("p3dsetat",{}), setSeen=ls.get("p3dsetseen",""), setHold=ls.get("p3dsethold",{});
 if(!Object.keys(setAt).length&&setStamp)SET_KEYS.forEach(k=>setAt[k]=setStamp);   // переход со старой версии: все ключи с меткой документа
@@ -5394,12 +5403,13 @@ const STK_SIZES={round:[30,40,50,60],square:[30,40,50,60],rect:[50,60,70,80]};
 const STK_LINES=["Сделано вручную","Спасибо за заказ","С любовью","Ручная работа"];
 let stk=null, stkCat="Линейные", stkQ="", stkT=null;
 function stkDef(){const t=ls.get("p3dcardtpl",null)||{};return {shape:"round",size:40,style:"light",color:PRINT_SWATCHES[0][1],brand:t.brand||BRAND,line2:"Сделано вручную",logo:t.logo||"line/yarn",cut:true};}
-function stkLoad(){stk=Object.assign(stkDef(),state.stk&&typeof state.stk==="object"?JSON.parse(JSON.stringify(state.stk)):{});
+function stkLoad(){stk=Object.assign(stkDef(),state.stk&&typeof state.stk==="object"?JSON.parse(JSON.stringify(state.stk)):{});if(stk.logo==="own"&&!stkOwn())stk.logo="line/yarn";
   if(!STK_SIZES[stk.shape])stk.shape="round"; if(!STK_SIZES[stk.shape].includes(+stk.size))stk.size=STK_SIZES[stk.shape][1];}
 function stkSave(){state.stk=JSON.parse(JSON.stringify(stk));try{localStorage.setItem("p3dcalc",JSON.stringify(state));}catch(e){}settingsWatch();}
 const stkMM=d=>d.shape==="rect"?[+d.size,Math.round(d.size*.6)]:[+d.size,+d.size];
 const stkIcoCache={};
-function stkIcon(n,col){if(!n)return Promise.resolve(null);const k=n+col;
+const stkOwn=()=>{try{return localStorage.getItem("p3dstklogo")||"";}catch(e){return "";}};
+function stkIcon(n,col){if(!n)return Promise.resolve(null);if(n==="own"){const u=stkOwn();return u?photoImg(u):Promise.resolve(null);}const k=n+col;
   return stkIcoCache[k]||(stkIcoCache[k]=n.startsWith("line/")?lineImg(n,col):photoImg(iconSrc(n)).then(i=>i?paintIcon(i,[col]):null));}
 function stkRR(x,X,Y,W,H,r){x.moveTo(X+r,Y);x.lineTo(X+W-r,Y);x.arcTo(X+W,Y,X+W,Y+r,r);x.lineTo(X+W,Y+H-r);x.arcTo(X+W,Y+H,X+W-r,Y+H,r);x.lineTo(X+r,Y+H);x.arcTo(X,Y+H,X,Y+H-r,r);x.lineTo(X,Y+r);x.arcTo(X,Y,X+r,Y,r);x.closePath();}
 function stkPath(x,d,X,Y,W,H,ins){x.beginPath();if(d.shape==="round")x.arc(X+W/2,Y+H/2,W/2-ins,0,Math.PI*2);else stkRR(x,X+ins,Y+ins,W-2*ins,H-2*ins,Math.max(1,Math.min(W,H)*.14-ins));}
@@ -5417,7 +5427,7 @@ function stkDraw(x,d,X,Y,W,H,icon,cut){
   const brand=(d.brand||"").trim(), l2=(d.line2||"").trim();
   x.fillStyle=fg; x.textAlign="center"; x.textBaseline="middle";
   const disc=(cx,cy,sz)=>{if(!light){x.beginPath();x.arc(cx,cy,sz*.62,0,Math.PI*2);x.fillStyle="#ffffff";x.fill();x.fillStyle=fg;}
-    if(icon){const k=light?1:.8,w=sz*k;x.drawImage(icon,cx-w/2,cy-w/2,w,w);}};
+    if(icon){const k=light?1:.8,iw=icon.naturalWidth||icon.width,ih=icon.naturalHeight||icon.height,sc=sz*k/Math.max(iw,ih);x.drawImage(icon,cx-iw*sc/2,cy-ih*sc/2,iw*sc,ih*sc);}};
   if(d.shape==="round"){
     const cx=X+W/2, cy=Y+H/2, R=W/2-ins-m*.1, any=brand||l2;
     disc(cx,cy,m*(any?.4:.56));
@@ -5454,7 +5464,10 @@ function stkLogosHtml(){
   const cats=LOGO_CATS.map(([n,l])=>`<button type="button" class="lcat${stkCat===n&&!stkQ?" on":""}" data-slcat="${n}">${n} <span>${l.length}</span></button>`).join("");
   const list=stkQ?LOGOS.filter(n=>((LOGO_RU[n]||"")+" "+(IDEA_ALIAS[n.replace("line/","")]||"")).toLowerCase().includes(stkQ.toLowerCase())):(LOGO_CATS.find(c=>c[0]===stkCat)||LOGO_CATS[0])[1];
   const btn=list.map(n=>`<button type="button" data-slogo="${n}" class="${stk.logo===n?"on":""}" aria-label="${esc(LOGO_RU[n]||n)}" title="${esc(LOGO_RU[n]||n)}"><img src="${iconSrc(n)}" alt="" loading="lazy" decoding="async" width="64" height="64"></button>`).join("");
-  return `<div class="lsearch"><input type="search" id="stkQ" placeholder="Найти значок: клубок, зайка, цветок…" value="${esc(stkQ)}" aria-label="Поиск значка"></div><div class="lcats" role="tablist">${cats}</div><div class="logos" id="stkLogos"><button type="button" data-slogo="" class="stknone${stk.logo?"":" on"}" aria-label="Без значка" title="Без значка">Без значка</button>${btn||'<div class="hint">Ничего не нашлось. Попробуй другое слово.</div>'}</div>`;
+  const own=stkOwn();
+  return `<div class="stkown"><label class="chip stkup"><input type="file" id="stkFile" accept="image/png,image/jpeg,image/webp,image/svg+xml" hidden>${own?"Заменить свой логотип":"Загрузить свой логотип"}</label>${own?`<button type="button" class="stkownb${stk.logo==="own"?" on":""}" data-slogo="own" aria-label="Свой логотип" title="Свой логотип"><img src="${own}" alt=""></button><button type="button" class="linkbtn" id="stkOwnX">Убрать</button>`:""}</div>
+  <div class="hint">PNG с прозрачным фоном выглядит лучше всего. Свой логотип хранится в этом браузере на этом устройстве.</div>
+  <div class="lsearch"><input type="search" id="stkQ" placeholder="Найти значок: клубок, зайка, цветок…" value="${esc(stkQ)}" aria-label="Поиск значка"></div><div class="lcats" role="tablist">${cats}</div><div class="logos" id="stkLogos"><button type="button" data-slogo="" class="stknone${stk.logo?"":" on"}" aria-label="Без значка" title="Без значка">Без значка</button>${btn||'<div class="hint">Ничего не нашлось. Попробуй другое слово.</div>'}</div>`;
 }
 function stkForm(){
   const seg=(attr,items,cur)=>items.map(([v,lab,sub])=>`<button type="button" class="sgb${String(cur)===String(v)?" on":""}" ${attr}="${v}" aria-pressed="${String(cur)===String(v)}">${lab}${sub?`<small>${sub}</small>`:""}</button>`).join("");
@@ -5504,6 +5517,14 @@ function stkInit(){
     if(t.id==="stkQ"){stkQ=t.value.trim();$("stkLogoBody").innerHTML=stkLogosHtml();const q=$("stkQ");q.focus();q.setSelectionRange(q.value.length,q.value.length);return;}
     if(t.dataset.sk){stk[t.dataset.sk]=t.value;stkSave();stkSchedule();}
     if(t.id==="stkCut"){stk.cut=t.checked;stkSave();}});
+  f.addEventListener("change",e=>{const t=e.target;if(t.id!=="stkFile"||!t.files||!t.files[0])return;const fr=new FileReader();
+    fr.onload=async()=>{const im=await photoImg(fr.result);if(!im){toast("Не получилось открыть картинку");return;}
+      const k=Math.min(1,512/Math.max(im.naturalWidth||512,im.naturalHeight||512)),c=document.createElement("canvas");c.width=Math.max(1,Math.round((im.naturalWidth||512)*k));c.height=Math.max(1,Math.round((im.naturalHeight||512)*k));
+      c.getContext("2d").drawImage(im,0,0,c.width,c.height);
+      try{localStorage.setItem("p3dstklogo",c.toDataURL("image/png"));}catch(x){toast("Картинка слишком большая, попробуй файл поменьше");return;}
+      stk.logo="own";stkSave();$("stkLogoBody").innerHTML=stkLogosHtml();stkSchedule();};
+    fr.readAsDataURL(t.files[0]);});
+  f.addEventListener("click",e=>{if(!e.target.closest("#stkOwnX"))return;try{localStorage.removeItem("p3dstklogo");}catch(x){}if(stk.logo==="own"){stk.logo=stkDef().logo==="own"?"line/yarn":stkDef().logo;stkSave();}$("stkLogoBody").innerHTML=stkLogosHtml();stkSchedule();});
 }
 function initCard(){
   stkInit();

@@ -46,6 +46,10 @@ try {
   const sw = await p.evaluate(() => ({ v: document.getElementById("txSewV").textContent.replace(/\s/g, ""), k: document.getElementById("txKnitV").textContent.replace(/\s/g, ""), r: state.rate }));
   ok("сумма на кнопке «Шитьё» = ткань + время × ставка", sw.v === (270 + 2 * sw.r).toLocaleString("ru-RU").replace(/\s/g, "") + "₽" && sw.k === "0₽", JSON.stringify(sw));
   ok("в составе есть строка «Ткань», нет пустой «Пряжи»", await p.evaluate(() => { const t = document.getElementById("itRows").textContent; return t.includes("Ткань") && !t.includes("Пряжа"); }));
+  await set("fabGsm", 200); const wt = await p.evaluate(() => ({ g: lastFabG, hint: document.getElementById("fabHint").textContent }));
+  ok("вес ткани: 55×150 см при 200 г/м² ≈ 165 г, в подсказке", Math.abs(wt.g - 165) < 0.5 && /165 г/.test(wt.hint), JSON.stringify(wt));
+  const a0 = await p.evaluate(() => lastTot.ship[0]); await set("fabGsm", 2000); const b0 = await p.evaluate(() => lastTot.ship[0]); await set("fabGsm", 200); const sw0 = [a0, b0];
+  ok("вес ткани идёт в доставку (тяжелее ткань — дороже посылка)", sw0[1] > sw0[0], JSON.stringify(sw0));
   // заказ
   await p.fill("#ordName", "Тест шитьё"); await p.evaluate(() => document.getElementById("ordSave").click()); await p.waitForTimeout(400);
   const o = await p.evaluate(() => { const o = orders.find(x => x.name === "Тест шитьё"); return o && { fabL: o.snap.fabL, tx: o.snap.tx, sew: o.snap.sewHours, id: o.id }; });

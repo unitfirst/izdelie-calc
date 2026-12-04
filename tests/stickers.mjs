@@ -38,6 +38,11 @@ for (const [w, theme] of [[1440, "light"], [390, "dark"]]) {
     await p.click('[data-sline="Спасибо за заказ"]'); await p.fill("#stkQ", "клубок"); await p.waitForTimeout(300);
     const first = await p.$("#stkLogos [data-slogo]:not([data-slogo=''])"); if (first) await first.click(); await p.waitForTimeout(500);
     if (OUT) await (await p.$("#stkCanvas")).screenshot({ path: `${OUT}/stk-${w}-color.png` });
+    await p.setInputFiles("#stkFile", { name: "logo.png", mimeType: "image/png", buffer: Buffer.from("iVBORw0KGgoAAAANSUhEUgAAAAIAAAACCAYAAABytg0kAAAAFklEQVR4nGP4z8DwHwyBBAMDAxMDAwAs9AP9y7YTqgAAAABJRU5ErkJggg==", "base64") });
+    await p.waitForTimeout(800);
+    const own = await p.evaluate(() => ({ logo: stk.logo, saved: !!localStorage.getItem("p3dstklogo"), btn: !!document.querySelector('[data-slogo="own"].on') }));
+    ok(W + "свой логотип загружается и выбирается", own.logo === "own" && own.saved && own.btn, JSON.stringify(own));
+    if (OUT) await (await p.$("#stkCanvas")).screenshot({ path: OUT + "/stk-" + w + "-own.png" });
     const info = await p.textContent("#stkInfo");
     ok(W + "на листе A4 считается количество", /поместится \d+ шт/.test(info), info);
     const [dl] = await Promise.all([p.waitForEvent("download", { timeout: 20000 }), p.click("#stkPdf")]);
