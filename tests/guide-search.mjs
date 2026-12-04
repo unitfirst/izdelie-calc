@@ -17,14 +17,14 @@ for(const w of WS.split(",").map(Number)) for(const th of TH.split(",")){
   const T=`${w} ${th}`;
   // раздел «Слайсер»
   await p.click('#guideSeg [data-seg="sli"]'); await p.waitForTimeout(300);
-  const sli=await p.evaluate(()=>{const s=document.querySelector('.gseg[data-seg="sli"]');return {vis:!s.hidden,first:s.querySelectorAll("ol.gl")[0].children.length,steps:s.querySelectorAll("ol.gl")[1].children.length,shots:s.querySelectorAll(".gshot img").length,rows:s.querySelectorAll("table.wide tbody tr").length,sx:document.documentElement.scrollWidth>innerWidth};});
+  const sli=await p.evaluate(()=>{const S=[...document.querySelectorAll('.gseg[data-seg="sli"]')],q=sel=>S.flatMap(x=>[...x.querySelectorAll(sel)]);return {vis:!S[0].hidden,panels:S.length,first:q("ol.gl")[0].children.length,steps:q("ol.gl")[1].children.length,shots:q(".gshot img").length,rows:q("table.wide tbody tr").length,sx:document.documentElement.scrollWidth>innerWidth};});
   ok(`${T}: «Слайсер» открыт: первый запуск 8 шагов, путь 8 шагов, 11 кадров, 15 параметров`,sli.vis&&sli.first===8&&sli.steps===8&&sli.shots===11&&sli.rows===15,JSON.stringify(sli));
   ok(`${T}: «Слайсер» без горизонтального скролла страницы`,!sli.sx);
   await p.screenshot({path:`${OUT}/sli-${w}-${th}.png`,fullPage:false});
-  await p.locator('.gseg[data-seg="sli"] table.wide').scrollIntoViewIfNeeded(); await p.waitForTimeout(200);
+  await p.locator('.gseg[data-seg="sli"] table.wide').first().scrollIntoViewIfNeeded(); await p.waitForTimeout(200);
   await p.screenshot({path:`${OUT}/sli-params-${w}-${th}.png`});
   // ссылка на «Вес и заполнение»
-  await p.click('.gseg[data-seg="sli"] [data-goseg="wt"]'); await p.waitForTimeout(400);
+  await p.locator('.gseg[data-seg="sli"] [data-goseg="wt"]').first().click(); await p.waitForTimeout(400);
   ok(`${T}: ссылка ведёт в «Вес и заполнение»`,await p.evaluate(()=>!document.querySelector('.gseg[data-seg="wt"]').hidden&&document.querySelector('#guideSeg [data-seg="wt"]').classList.contains("on")));
   // поиск
   await p.evaluate(()=>scrollTo(0,0));
@@ -55,12 +55,12 @@ for(const w of WS.split(",").map(Number)) for(const th of TH.split(",")){
   ok(`${T}: Esc возвращает разделы`,await p.evaluate(()=>document.getElementById("gsRes").hidden&&getComputedStyle(document.getElementById("guideSeg")).display!=="none"));
   // «Проблемы»: дефекты по виду и сообщества
   await p.click('#guideSeg [data-seg="prob"]'); await p.waitForTimeout(300);
-  const pr=await p.evaluate(()=>{const s=document.querySelector('.gseg[data-seg="prob"]');const t=[...s.querySelectorAll("h3")].find(h=>h.textContent==="Дефекты по виду")?.nextElementSibling?.nextElementSibling;
-    const ext=[...s.querySelectorAll('a[href^="http"]')];
-    return {rows:t?t.querySelectorAll("tbody tr").length:0,wiki:t?t.querySelectorAll('a[href^="https://wiki.bambulab.com/ru/"]').length:0,chips:s.querySelectorAll(".glinks .chip").length,blank:ext.every(a=>a.target==="_blank"&&a.rel.includes("noopener")),sx:document.documentElement.scrollWidth>innerWidth};});
+  const pr=await p.evaluate(()=>{const S=[...document.querySelectorAll('.gseg[data-seg="prob"]')],q=sel=>S.flatMap(x=>[...x.querySelectorAll(sel)]);const d=S.find(x=>x.querySelector("h2").textContent.includes("Дефекты по виду"));const t=d&&d.querySelector("table");
+    const ext=q('a[href^="http"]');
+    return {rows:t?t.querySelectorAll("tbody tr").length:0,wiki:t?t.querySelectorAll('a[href^="https://wiki.bambulab.com/ru/"]').length:0,chips:q(".glinks .chip").length,blank:ext.every(a=>a.target==="_blank"&&a.rel.includes("noopener")),sx:document.documentElement.scrollWidth>innerWidth};});
   ok(`${T}: «Дефекты по виду» 14 строк со ссылками на вики, 10 сообществ`,pr.rows===14&&pr.wiki===14&&pr.chips===10&&pr.blank,JSON.stringify(pr));
   ok(`${T}: «Проблемы» без горизонтального скролла`,!pr.sx);
-  await p.locator('.gseg[data-seg="prob"] .glinks').scrollIntoViewIfNeeded(); await p.waitForTimeout(200); await p.screenshot({path:`${OUT}/prob-links-${w}-${th}.png`});
+  await p.locator('.gseg[data-seg="prob"] .glinks').first().scrollIntoViewIfNeeded(); await p.waitForTimeout(200); await p.screenshot({path:`${OUT}/prob-links-${w}-${th}.png`});
   await p.evaluate(()=>scrollTo(0,0));
   await p.fill("#gsQ","вертикальная линия"); await p.waitForTimeout(250);
   ok(`${T}: поиск находит дефект «вертикальная линия»`,await p.evaluate(()=>[...document.querySelectorAll("#gsRes .gsr")].some(b=>b.textContent.includes("Дефекты по виду"))));
