@@ -835,7 +835,7 @@ html.swap *{animation-duration:0s!important}
 @media(max-width:600px){.hact{width:100%}.hact .newbtn{flex:1 1 auto;min-width:0}}
 
 /* Правая колонка с чеком липнет верхом (итог всегда виден); если чек выше окна, он листается внутри; левая колонка едет со страницей */
-@media(min-width:901px){.grid:not(.solo)>.side{position:sticky;top:72px;align-self:start;max-height:calc(100dvh - 72px - 28px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--bd2) transparent;padding:24px 22px 28px 22px;margin:-24px -22px 0 -22px;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 20px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(to bottom,transparent,#000 20px,#000 calc(100% - 22px),transparent)}
+@media(min-width:901px){.grid:not(.solo)>.side{position:sticky;top:72px;align-self:start;max-height:calc(100dvh - 72px - 28px);overflow-y:auto;overflow-x:hidden;overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--bd2) transparent;padding:24px 22px 28px 22px;margin:-24px -22px 0 -22px;-webkit-mask-image:linear-gradient(to bottom,transparent,#000 20px,#000 calc(100% - 22px),transparent);mask-image:linear-gradient(to bottom,transparent,#000 20px,#000 calc(100% - 22px),transparent)}
 .grid:not(.solo)>.side::-webkit-scrollbar{width:6px}
 .grid:not(.solo)>.side::-webkit-scrollbar-thumb{background:var(--bd2);border-radius:3px}}
 
@@ -6101,20 +6101,6 @@ document.addEventListener("mousedown",e=>{if(e.button!==0)return;const w=e.targe
   const i=w.querySelector("input:not([type=checkbox]):not([type=radio]):not([type=range]),select,textarea");if(i&&!i.disabled&&!i.readOnly){e.preventDefault();i.focus();}});
 /* Клик по подписи поля тоже активирует поле (у подписей нет for) */
 document.addEventListener("click",e=>{const l=e.target.closest(".fields>div>label");if(!l||l.htmlFor||l.querySelector("input"))return;const i=l.parentElement.querySelector(".inp input:not([type=checkbox]),.inp select,.inp textarea");if(i&&!i.disabled)i.focus();});
-/* Чек справа: на краю своей прокрутки колесо уходит странице */
-(function(){
-  const wide=matchMedia("(min-width:901px)");
-  const px=e=>e.deltaMode===1?e.deltaY*16:e.deltaMode===2?e.deltaY*innerHeight:e.deltaY;
-  const bind=el=>{ if(!el||el._edge)return; el._edge=1;
-    el.addEventListener("wheel",e=>{
-      if(!wide.matches||e.ctrlKey||!e.deltaY||Math.abs(e.deltaX)>Math.abs(e.deltaY))return;
-      const d=px(e), top=el.scrollTop<=0, end=el.scrollTop+el.clientHeight>=el.scrollHeight-1;
-      if((d>0&&end)||(d<0&&top)){ window.scrollBy(0,d); e.preventDefault(); }
-    },{passive:false});
-  };
-  const init=()=>bind(document.querySelector(".grid>.side"));
-  init(); addEventListener("load",init);
-})();
 
 
 /* Калькулятор заполнения: вес = стенки + заполнение × доля */
