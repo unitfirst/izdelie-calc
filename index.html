@@ -1784,6 +1784,9 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
 @media(max-width:600px){header h1{font-size:34px}.panel h2{font-size:22px}#orderBar h2{font-size:18px}.mhead h3{font-size:var(--t-xl)}.rnd-title{font-size:21px}}
 @media(max-width:860px){.cdbox .cdfoot{margin-inline:calc(-1 * var(--s-6));padding-inline:var(--s-6)}}
 @media(max-width:600px){.cdbox .cdfoot{margin-inline:calc(-1 * var(--s-5));padding-inline:var(--s-5)}}
+/* iOS Safari: поле даты как остальные — значение слева, высота строки, без системной рамки (Q B1) */
+.inp input[type=date]{-webkit-appearance:none;appearance:none;text-align:left;min-width:0;line-height:34px}
+.inp input[type=date]::-webkit-date-and-time-value{text-align:left;margin:0}
 </style>
 </head>
 <body>
