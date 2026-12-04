@@ -1822,6 +1822,14 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
 .rndmy-row.own .rndmy-open{cursor:default}
 .rndmy-row.fresh{animation:flash 1.6s ease both}
 @media(max-width:600px){.rndown-f{flex-direction:column;align-items:stretch}.rndown-f input{font-size:16px}}
+/* рукоделие: переключатель вязание/шитьё */
+.txwrap{margin:0 0 var(--s-5)}
+.txbar{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-1);padding:var(--s-1);border:1.5px solid var(--ink);border-radius:var(--r-pill);max-width:560px}
+.txb{display:flex;align-items:baseline;justify-content:center;gap:var(--s-2);min-height:48px;padding:0 var(--s-4);border:0;border-radius:var(--r-pill);background:transparent;color:var(--ink);font-family:var(--ui);font-size:var(--t-lg);cursor:pointer}
+.txb.on{background:var(--ink);color:var(--card)}
+.txv{font-size:var(--t-sm);opacity:.7;font-variant-numeric:tabular-nums}
+.txnote{margin:var(--s-3) 0 0;max-width:62ch}
+@media(max-width:600px){.txbar{max-width:none}.txb{font-size:var(--t-md);min-height:44px;padding:0 var(--s-2)}}
 </style>
 </head>
 <body>
@@ -1835,7 +1843,7 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
 <section class="panel orderbar" id="orderBar">
   <h2><span class="n"><img src="icons/pencil.png?v=12" alt="" width="44" height="44"></span>Что входит в заказ<button class="q" aria-expanded="false" aria-controls="tipOB" title="Подсказка">?</button></h2>
   <div class="tips" id="tipOB"><div><ul>
-    <li>Сейчас здесь пример заказа, чтобы было видно, как всё считается. <b>«Новый заказ»</b> справа от заголовка очистит данные конкретного заказа: вес и время печати, пряжу, время вязания, материалы и поля этого блока. Настройки останутся: принтер, пластик, тарифы, ставки, наценки, упаковка и доставка.</li>
+    <li>Сейчас здесь пример заказа, чтобы было видно, как всё считается. <b>«Новый заказ»</b> справа от заголовка очистит данные конкретного заказа: вес и время печати, пряжу, ткань, время вязания и шитья, материалы и поля этого блока. Настройки останутся: принтер, пластик, тарифы, ставки, наценки, упаковка и доставка.</li>
     <li><b>Что входит в заказ:</b> отметь нужные части. Неотмеченные вкладки скрываются и не входят в итог. Название изделия, покупателя, статус и заметку впиши в блоке «Заказ» в конце этой колонки.</li>
     <li>Когда всё посчитано, нажми «Добавить в заказы» в итоговом блоке. Если заказ открыт из истории, кнопка обновит его, а не создаст копию.</li>
   </ul></div></div>
@@ -1844,7 +1852,7 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
 
 <div class="tabsbar"><div class="tabswrap"><nav class="tabs"><span class="tabind" id="tabInd" aria-hidden="true"></span>
   <button class="tab" data-tab="print"><img class="t3d" src="icons/print.png?v=12" alt="" width="32" height="32"><span class="tl">Печать</span><span class="ts">Печать</span></button>
-  <button class="tab" data-tab="knit"><img class="t3d" src="icons/yarn.png?v=12" alt="" width="32" height="32"><span class="tl">Вязание</span><span class="ts">Вязание</span></button>
+  <button class="tab" data-tab="knit"><img class="t3d" src="icons/yarn.png?v=12" alt="" width="32" height="32"><span class="tl">Рукоделие</span><span class="ts">Рукоделие</span></button>
   <button class="tab" data-tab="ship"><img class="t3d" src="icons/box.png?v=12" alt="" width="32" height="32"><span class="tl">Доставка</span><span class="ts">Доставка</span></button>
   <button class="tab" data-tab="orders"><img class="t3d" src="icons/clip.png?v=12" alt="" width="32" height="32"><span class="tl">Учёт</span><span class="ts">Учёт</span><span class="tbadge" id="oBadge" hidden></span></button>
   <button class="tab" data-tab="guide"><img class="t3d" src="icons/book.png?v=12" alt="" width="32" height="32"><span class="tl">Полезное</span><span class="ts">Полезное</span></button>
@@ -1937,13 +1945,13 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
     <div class="tips" id="tip3"><div><ul>
       <li><b>Брак:</b> если из 10 печатей одна уходит в мусор, ставь 10%. Стоимость неудачных печатей раскладывается на удачные.</li>
       <li><b>Подготовка и постобработка</b> — только твоё активное время: слайсинг, снятие с платформы, поддержки, шлифовка, упаковка. Время, пока принтер печатает сам, сюда не входит.</li>
-      <li><b>Ставка часа</b> — сколько хочешь получать за час ручной работы. Она одна на печать, вязание и упаковку: поле есть и на вкладках «Вязание» и «Доставка», значения связаны. Для хобби можно поставить 0 или выключить галочку ниже.</li>
+      <li><b>Ставка часа</b> — сколько хочешь получать за час ручной работы. Она одна на печать, рукоделие и упаковку: поле есть и на вкладках «Рукоделие» и «Доставка», значения связаны. Для хобби можно поставить 0 или выключить галочку ниже.</li>
       <li><b>Наценка</b> добавляется сверху себестоимости. Если галочка «моё время» выключена, время всё равно учитывается в цене продажи, но без наценки.</li>
     </ul></div></div>
     <div class="fields">
       <div><label>Подготовка: часы</label><div class="inp"><input id="laborH" type="number" min="0" max="1000" step="1"><span>ч</span></div><div class="hint">Слайсинг, снятие поддержек, шлифовка</div></div>
       <div><label>Подготовка: минуты</label><div class="inp"><input id="labor" type="number" min="0" max="59999" step="5"><span>мин</span></div></div>
-      <div><label>Ставка твоего часа</label><div class="inp"><input id="rate" data-rate type="number" min="0" max="1000000" step="50"><span>₽/ч</span></div><div class="hint">Общая для печати, вязания и упаковки</div></div>
+      <div><label>Ставка твоего часа</label><div class="inp"><input id="rate" data-rate type="number" min="0" max="1000000" step="50"><span>₽/ч</span></div><div class="hint">Общая для печати, рукоделия и упаковки</div></div>
     </div>
     <label class="toggle"><input type="checkbox" id="incLabor" checked>Включать моё время в себестоимость</label>
     <div class="fields">
@@ -1979,7 +1987,9 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
 </div>
 
 <div id="pane-knit" hidden>
-  <section class="panel">
+  <div class="txwrap"><div class="txbar" id="txBar" role="tablist" aria-label="Что показать"><button type="button" class="txb" data-tx="knit" role="tab"><span>Вязание</span><span class="txv" id="txKnitV"></span></button><button type="button" class="txb" data-tx="sew" role="tab"><span>Шитьё</span><span class="txv" id="txSewV"></span></button></div>
+  <p class="gnote txnote">В цене считаются обе части, переключатель только меняет поля на экране. Если шитья или вязания в изделии нет, оставь у этой части нули.</p></div>
+  <section class="panel" data-txp="knit">
     <h2><span class="n"><img src="icons/yarn.png?v=12" alt="" width="44" height="44"></span>Пряжа<button class="q" aria-expanded="false" aria-controls="tipK1" title="Подсказка">?</button></h2>
     <div class="tips" id="tipK1"><div><ul>
       <li><b>Цена, вес и длина мотка</b> есть на этикетке. По длине на 100 г видна толщина: 300+ м тонкая, 150–200 м средняя, меньше 120 м толстая или плюшевая.</li>
@@ -2000,23 +2010,46 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
     <label class="toggle"><input type="checkbox" id="fullSkeins">Считать целыми мотками</label>
   </section>
 
+  <section class="panel" data-txp="sew" hidden>
+    <h2><span class="n"><img src="icons/obj3d/a-scissors.webp?v=3" alt="" width="44" height="44"></span>Ткань<button class="q" aria-expanded="false" aria-controls="tipK6" title="Подсказка">?</button></h2>
+    <div class="tips" id="tipK6"><div><ul>
+      <li><b>Цена за метр и ширина</b> указаны на сайте магазина или на рулоне. Цены у кнопок примерные: впиши цену своей ткани.</li>
+      <li><b>Расход:</b> разложи детали выкройки на столе и измерь прямоугольник, в который они поместились. Если ширину не указывать (0), считается вся ширина ткани.</li>
+      <li><b>Покупать отрезом:</b> если галочка включена, считается весь отрез, который придётся купить: длина с шагом 10 см на всю ширину. Если выключена, только площадь деталей, а остаток ткани уйдёт в следующие изделия.</li>
+      <li>Нитки, молнии, пуговицы и наполнитель впиши ниже в «Прочие материалы». Как выбрать ткань и сколько купить, смотри в «Полезное» → «Ткани».</li>
+    </ul></div></div>
+    <div class="chips" id="fabChips"></div>
+    <div class="fields">
+      <div><label>Цена за метр</label><div class="inp"><input id="fabPrice" type="number" min="0" max="10000000" step="10"><span>₽/м</span></div></div>
+      <div><label>Ширина ткани</label><div class="inp"><input id="fabWidth" type="number" min="1" max="1000" step="5"><span>см</span></div><div class="hint">На рулоне или на сайте магазина</div></div>
+    </div>
+    <div class="fields">
+      <div><label>Расход: длина</label><div class="inp"><input id="fabL" type="number" min="0" max="100000" step="5"><span>см</span></div><div class="hint" id="fabHint"></div></div>
+      <div><label>Расход: ширина</label><div class="inp"><input id="fabW" type="number" min="0" max="1000" step="5"><span>см</span></div><div class="hint">0 — вся ширина ткани</div></div>
+    </div>
+    <label class="toggle"><input type="checkbox" id="fullCut">Покупать отрезом</label>
+  </section>
+
   <section class="panel">
     <h2><span class="n"><img src="icons/clock.png?v=12" alt="" width="44" height="44"></span>Работа и наценка<button class="q" aria-expanded="false" aria-controls="tipK2" title="Подсказка">?</button></h2>
     <div class="tips" id="tipK2"><div><ul>
       <li><b>Время вязания</b> засеки на первом изделии. Для повторов обычно уходит на 20–30% меньше.</li>
+      <li><b>Время шитья</b> — раскрой, шитьё на машинке, утюжка и ручные швы. Поля переключаются кнопкой «Шитьё» вверху вкладки.</li>
       <li><b>Сборка и оформление:</b> пришивание деталей, набивка, вклеивание печатных частей, упаковка.</li>
       <li><b>Ставка</b> своя, не та, что во вкладке «Печать»: вязание долгое и ручное, и часто его оценивают иначе. Для подарка можно поставить 0.</li>
       <li><b>Наценка</b> — твоя прибыль сверху на пряжу, работу и материалы этой вкладки. У печати своя наценка во вкладке «Печать».</li>
     </ul></div></div>
     <div class="fields">
-      <div><label>Время вязания: часы</label><div class="inp"><input id="knitHours" type="number" min="0" max="1000" step="1"><span>ч</span></div></div>
-      <div><label>Время вязания: минуты</label><div class="inp"><input id="knitMins" type="number" min="0" max="59999" step="5"><span>мин</span></div></div>
+      <div data-txp="knit"><label>Время вязания: часы</label><div class="inp"><input id="knitHours" type="number" min="0" max="1000" step="1"><span>ч</span></div></div>
+      <div data-txp="knit"><label>Время вязания: минуты</label><div class="inp"><input id="knitMins" type="number" min="0" max="59999" step="5"><span>мин</span></div></div>
+      <div data-txp="sew" hidden><label for="sewHours">Время шитья: часы</label><div class="inp"><input id="sewHours" type="number" min="0" max="1000" step="1"><span>ч</span></div></div>
+      <div data-txp="sew" hidden><label for="sewMins">Время шитья: минуты</label><div class="inp"><input id="sewMins" type="number" min="0" max="59999" step="5"><span>мин</span></div><div class="hint">Раскрой, шитьё, утюжка</div></div>
       <div><label for="assemblyH">Сборка и оформление: часы</label><div class="inp"><input id="assemblyH" type="number" min="0" max="1000" step="1"><span>ч</span></div></div>
       <div><label for="assembly">Сборка и оформление: минуты</label><div class="inp"><input id="assembly" type="number" min="0" max="59999" step="5"><span>мин</span></div></div>
       <div class="tp"><div class="hint">Пришить, набить, собрать с печатью</div></div>
     </div>
     <div class="fields">
-      <div><label>Ставка твоего часа</label><div class="inp"><input data-rate type="number" min="0" max="1000000" step="50"><span>₽/ч</span></div><div class="hint">Общая для печати, вязания и упаковки</div></div>
+      <div><label>Ставка твоего часа</label><div class="inp"><input data-rate type="number" min="0" max="1000000" step="50"><span>₽/ч</span></div><div class="hint">Общая для печати, рукоделия и упаковки</div></div>
       <div><label>Наценка для продажи</label><div class="inp"><input id="itemMarkup" type="number" min="0" max="10000" step="5"><span>%</span></div></div>
     </div>
   </section>
@@ -2024,7 +2057,7 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
   <section class="panel">
     <h2><span class="n"><img src="icons/stack.png?v=12" alt="" width="44" height="44"></span>Прочие материалы<button class="q" aria-expanded="false" aria-controls="tipK3" title="Подсказка">?</button></h2>
     <div class="tips" id="tipK3"><div><ul>
-      <li>Всё, что не пластик и не пряжа: электрика (светодиоды, батарейки, провода, выключатели), наполнитель, глазки, фурнитура, магниты, клей, ярлычки. Упаковка и наклейки на неё считаются на вкладке «Доставка».</li>
+      <li>Всё, что не пластик, не пряжа и не ткань: нитки, молнии, пуговицы, электрика (светодиоды, батарейки, провода, выключатели), наполнитель, глазки, фурнитура, магниты, клей, ярлычки. Упаковка и наклейки на неё считаются на вкладке «Доставка».</li>
       <li><b>Цена за штуку:</b> если покупаешь упаковкой, дели цену упаковки на количество. Для наполнителя удобно считать долю пачки: 0,2 шт пачки за 300 ₽.</li>
       <li>Строку можно удалить крестиком, а новую добавить кнопкой внизу.</li>
     </ul></div></div>
@@ -2052,7 +2085,7 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
     </div>
     <div class="fields">
       <div><label>Время на упаковку и отправку</label><div class="inp"><input id="packMins" type="number" min="0" max="59999" step="5"><span>мин</span></div></div>
-      <div><label>Ставка твоего часа</label><div class="inp"><input data-rate type="number" min="0" max="1000000" step="50"><span>₽/ч</span></div><div class="hint">Общая для печати, вязания и упаковки</div></div>
+      <div><label>Ставка твоего часа</label><div class="inp"><input data-rate type="number" min="0" max="1000000" step="50"><span>₽/ч</span></div><div class="hint">Общая для печати, рукоделия и упаковки</div></div>
     </div>
   </section>
 
@@ -2106,7 +2139,7 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
   <section class="panel">
     <h2><span class="n"><img src="icons/clip.png?v=12" alt="" width="44" height="44"></span>История заказов<button class="q" aria-expanded="false" aria-controls="tipO1" title="Подсказка">?</button></h2>
     <div class="tips" id="tipO1"><div><ul>
-      <li><b>Как добавить заказ:</b> посчитай изделие на вкладках «Печать», «Вязание» и «Доставка», заполни блок «Заказ» и нажми «Добавить в заказы» под итогом. Если заказ открыт из истории, кнопка обновит его.</li>
+      <li><b>Как добавить заказ:</b> посчитай изделие на вкладках «Печать», «Рукоделие» и «Доставка», заполни блок «Заказ» и нажми «Добавить в заказы» под итогом. Если заказ открыт из истории, кнопка обновит его.</li>
       <li>В заказ сохраняются итоговые цифры и все значения полей. Кнопка «Открыть» вернёт их в калькулятор, чтобы пересчитать или повторить заказ.</li>
       <li><b>Статус</b> меняется прямо в списке. Отменённые заказы не входят в выручку и прибыль.</li>
       <li>Заказы хранятся в Google Таблице, а в этом браузере лежит копия для скорости. Если связь с таблицей подключена, заказы сами появляются на всех устройствах; без сети заказ сохраняется здесь и уходит в таблицу, когда сеть вернётся. «Сбросить всё» заказы не удаляет. «Скачать JSON» — резервная копия, «Загрузить JSON» — вернуть её. CSV открывается в Excel и Google Таблицах.</li>
@@ -2223,7 +2256,7 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
     <div class="gsgrp"><span class="gsglbl">Принтер</span><div class="gsbtns"><button type="button" class="chip" data-seg="prn" role="tab">Принтеры</button><button type="button" class="chip" data-seg="serv" role="tab">Обслуживание</button><button type="button" class="chip" data-seg="safe" role="tab">Безопасность</button><button type="button" class="chip" data-seg="gear" role="tab">Оборудование</button></div></div>
     <div class="gsgrp"><span class="gsglbl">Модели</span><div class="gsbtns"><button type="button" class="chip" data-seg="mod" role="tab">Модели и лицензии</button><button type="button" class="chip" data-seg="cad" role="tab">Моделирование и ИИ</button></div></div>
     <div class="gsgrp"><span class="gsglbl">Электрика</span><div class="gsbtns"><button type="button" class="chip" data-seg="epw" role="tab">Питание</button><button type="button" class="chip" data-seg="eled" role="tab">Свет</button><button type="button" class="chip" data-seg="ectl" role="tab">Платы и моторы</button><button type="button" class="chip" data-seg="ebox" role="tab">Корпус и сборка</button></div></div>
-    <div class="gsgrp"><span class="gsglbl">Вязание</span><div class="gsbtns"><button type="button" class="chip" data-seg="kny" role="tab">Пряжа</button><button type="button" class="chip" data-seg="knt" role="tab">Крючки и приёмы</button><button type="button" class="chip" data-seg="knc" role="tab">Расход и время</button><button type="button" class="chip" data-seg="knq" role="tab">Брак и уход</button><button type="button" class="chip" data-seg="knp" role="tab">Схемы</button></div></div>
+    <div class="gsgrp"><span class="gsglbl">Вязание и шитьё</span><div class="gsbtns"><button type="button" class="chip" data-seg="kny" role="tab">Пряжа</button><button type="button" class="chip" data-seg="knt" role="tab">Крючки и приёмы</button><button type="button" class="chip" data-seg="knc" role="tab">Расход и время</button><button type="button" class="chip" data-seg="knq" role="tab">Брак и уход</button><button type="button" class="chip" data-seg="knp" role="tab">Схемы</button><button type="button" class="chip" data-seg="fab" role="tab">Ткани</button><button type="button" class="chip" data-seg="sew" role="tab">Шитьё</button></div></div>
     <div class="gsgrp"><span class="gsglbl">Идеи</span><div class="gsbtns"><button type="button" class="chip" data-seg="rnd" role="tab">Что напечатать</button><button type="button" class="chip" data-seg="terms" role="tab">Термины</button></div></div>
   </div>
   <section class="panel gseg" data-seg="rnd">
@@ -2744,6 +2777,8 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
     <div class="glist" data-gg="desk"><label class="gitem"><input type="checkbox" data-g="mat"><span class="gtxt"><b>Режущий коврик A3</b><span class="gwhy">зелёный или синий коврик, на котором режут мастера: разрезы на нём затягиваются, стол цел, по сетке удобно резать ровно</span><span class="gwhere">Где взять: магазин для рукоделия или канцелярии, маркетплейсы: «самовосстанавливающийся коврик для резки»</span></span></label><label class="gitem"><input type="checkbox" data-g="ruler"><span class="gtxt"><b>Металлическая линейка 30 см</b><span class="gwhy">резать ножом по линейке и проверять ровность детали</span><span class="gwhere">Где взять: канцелярский или строительный магазин</span></span></label><label class="gitem"><input type="checkbox" data-g="files"><span class="gtxt"><b>Набор надфилей</b><span class="gwhy">подогнать отверстия и пазы, убрать заусенцы там, куда не пролезает шкурка</span><span class="gwhere">Где взять: строительный магазин или магазин для моделистов</span></span></label><label class="gitem"><input type="checkbox" data-g="deburr"><span class="gtxt"><b>Шабер-гратосниматель</b><span class="gwhy">снять наплыв первого слоя («слоновью ногу») и острые края за одно движение</span><span class="gwhere">Где взять: строительный магазин, маркетплейсы: «шабер для снятия фаски»</span></span></label><label class="gitem"><input type="checkbox" data-g="clamps"><span class="gtxt"><b>Струбцины и зажимы</b><span class="gwhy">держать деталь при склейке, пока клей не схватится</span><span class="gwhere">Где взять: строительный магазин</span></span></label><label class="gitem"><input type="checkbox" data-g="lamp"><span class="gtxt"><b>Лампа с лупой</b><span class="gwhy">мелкие детали, покраска глаз, проверка поверхности</span><span class="gwhere">Где взять: маркетплейсы, магазин для рукоделия</span></span></label></div>
     <h3 class="gh">Покраска <span class="gcount" data-gc="paint"></span></h3>
     <div class="glist" data-gg="paint"><label class="gitem"><input type="checkbox" data-g="primer"><span class="gtxt"><b>Грунт-наполнитель в баллончике</b><span class="gwhy">скрывает слои, краска ложится ровно</span><span class="gwhere">Где взять: автомагазин или магазин для моделистов</span></span></label><label class="gitem"><input type="checkbox" data-g="paint"><span class="gtxt"><b>Акриловые краски и прозрачный лак</b><span class="gwhy">раскрасить изделие и защитить краску</span><span class="gwhere">Где взять: магазин для рукоделия или моделистов</span></span></label><label class="gitem"><input type="checkbox" data-g="brushes"><span class="gtxt"><b>Набор синтетических кистей</b><span class="gwhy">плоские для больших площадей и лака, тонкие круглые для глаз и надписей</span><span class="gwhere">Где взять: магазин для художников или рукоделия</span></span></label><label class="gitem"><input type="checkbox" data-g="markers"><span class="gtxt"><b>Акриловые маркеры</b><span class="gwhy">надписи и мелкие детали без кисти</span><span class="gwhere">Где взять: магазин для художников, канцелярии</span></span></label><label class="gitem"><input type="checkbox" data-g="palette"><span class="gtxt"><b>Палитра и баночки для воды</b><span class="gwhy">смешивать цвета и разбавлять краску</span><span class="gwhere">Где взять: магазин для художников; подойдёт и керамическая тарелка</span></span></label><label class="gitem"><input type="checkbox" data-g="mask"><span class="gtxt"><b>Малярный скотч</b><span class="gwhy">ровная граница между двумя цветами</span><span class="gwhere">Где взять: строительный магазин, магазин для моделистов (узкий скотч Tamiya)</span></span></label><label class="gitem"><input type="checkbox" data-g="holder"><span class="gtxt"><b>Держатели для покраски</b><span class="gwhy">палочки с зажимами-крокодилами: красить со всех сторон, не трогая деталь</span><span class="gwhere">Где взять: магазин для моделистов или самодельные: зубочистка и пластилин</span></span></label><label class="gitem"><input type="checkbox" data-g="resp"><span class="gtxt"><b>Респиратор с фильтром от паров (марка A)</b><span class="gwhy">для баллончиков и лака: маска от пыли от паров не защищает</span><span class="gwhere">Где взять: строительный магазин</span></span></label><label class="gitem"><input type="checkbox" data-g="airbrush"><span class="gtxt"><b>Аэрограф с компрессором</b><span class="gwhy">ровные переходы цвета и серии изделий; покупать, когда покраски станет много</span><span class="gwhere">Где взять: магазин для моделистов, маркетплейсы</span></span></label></div>
+<h3 class="gh">Шитьё <span class="gcount" data-gc="sew"></span></h3>
+    <div class="glist" data-gg="sew"><label class="gitem"><input type="checkbox" data-g="shears"><span class="gtxt"><b>Портновские ножницы</b><span class="gwhy">режут ткань ровно и без заломов; только для ткани, от бумаги быстро тупятся</span><span class="gwhere">Где взять: магазин тканей или для шитья</span></span></label><label class="gitem"><input type="checkbox" data-g="rotcut"><span class="gtxt"><b>Роликовый нож</b><span class="gwhy">быстро и ровно режет ткань по линейке; работает вместе с режущим ковриком</span><span class="gwhere">Где взять: магазин для шитья, маркетплейсы</span></span></label><label class="gitem"><input type="checkbox" data-g="pins"><span class="gtxt"><b>Булавки и клипсы для ткани</b><span class="gwhy">скрепить детали перед шитьём; клипсы не оставляют дырок в плюше и коже</span><span class="gwhere">Где взять: магазин для шитья</span></span></label><label class="gitem"><input type="checkbox" data-g="chalk"><span class="gtxt"><b>Исчезающий маркер или портновский мел</b><span class="gwhy">перевести выкройку на ткань</span><span class="gwhere">Где взять: магазин для шитья</span></span></label><label class="gitem"><input type="checkbox" data-g="tape"><span class="gtxt"><b>Сантиметровая лента</b><span class="gwhy">мерить изделие, ткань и игрушку по объёму</span><span class="gwhere">Где взять: магазин для шитья</span></span></label><label class="gitem"><input type="checkbox" data-g="sneedles"><span class="gtxt"><b>Иглы для машинки разных типов</b><span class="gwhy">универсальные, для трикотажа, стрейч и джинсовые: под каждую ткань своя</span><span class="gwhere">Где взять: магазин для шитья, маркетплейсы</span></span></label><label class="gitem"><input type="checkbox" data-g="ripper"><span class="gtxt"><b>Вспарыватель</b><span class="gwhy">аккуратно распороть шов, не повредив ткань</span><span class="gwhere">Где взять: магазин для шитья</span></span></label><label class="gitem"><input type="checkbox" data-g="threads"><span class="gtxt"><b>Нитки базовых цветов</b><span class="gwhy">белые, чёрные, серые и бежевые полиэстеровые нитки на каждый день</span><span class="gwhere">Где взять: магазин для шитья</span></span></label><label class="gitem"><input type="checkbox" data-g="iron"><span class="gtxt"><b>Утюг с паром и гладильная доска</b><span class="gwhy">проглаженные швы делают вещь заметно аккуратнее</span><span class="gwhere">Где взять: дома или магазин бытовой техники</span></span></label></div>
     <h3 class="gh">Расходники для принтера <span class="gcount" data-gc="parts"></span></h3>
     <div class="glist" data-gg="parts"><label class="gitem"><input type="checkbox" data-g="hotend"><span class="gtxt"><b>Второй запасной хотэнд 0,4 мм</b><span class="gwhy">один запасной уже в коробке; второй — чтобы не ждать доставку при засоре</span><span class="gwhere">Где взять: магазин Bambu Lab или его продавцы в твоей стране</span></span></label><label class="gitem"><input type="checkbox" data-g="sock"><span class="gtxt"><b>Силиконовые чехлы хотэнда</b><span class="gwhy">меняются, когда порвались или не держатся</span><span class="gwhere">Где взять: магазин Bambu Lab, продаются по несколько штук</span></span></label><label class="gitem"><input type="checkbox" data-g="wiper"><span class="gtxt"><b>Подушки очистки сопла</b><span class="gwhy">о них сопло вытирается перед печатью; одна запасная есть в коробке</span><span class="gwhere">Где взять: магазин Bambu Lab</span></span></label><label class="gitem"><input type="checkbox" data-g="ptfe"><span class="gtxt"><b>Трубка PTFE</b><span class="gwhy">износ проверяй примерно каждые 10 катушек, с абразивным пластиком — каждые 5; одна запасная есть в коробке</span><span class="gwhere">Где взять: магазин Bambu Lab</span></span></label><label class="gitem"><input type="checkbox" data-g="grease"><span class="gtxt"><b>Смазка для ходовых винтов</b><span class="gwhy">по графику в разделе «Обслуживание»; тюбик есть в коробке</span><span class="gwhere">Где взять: магазин Bambu Lab</span></span></label><label class="gitem"><input type="checkbox" data-g="plate"><span class="gtxt"><b>Вторая пластина (гладкая PEI)</b><span class="gwhy">гладкий глянцевый низ детали и запас, пока первая моется</span><span class="gwhere">Где взять: магазин Bambu Lab</span></span></label><label class="gitem"><input type="checkbox" data-g="hard"><span class="gtxt"><b>Закалённый хотэнд и закалённая шестерня экструдера</b><span class="gwhy">нужны только для пластиков с волокном (CF, GF)</span><span class="gwhere">Где взять: магазин Bambu Lab</span></span></label></div>
     <h3 class="gh">Когда дело пойдёт <span class="gcount" data-gc="grow"></span></h3>
@@ -2846,7 +2881,7 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
   </section>
   <section class="panel gseg" data-seg="kny">
     <h2><span class="n"><img src="icons/yarn.png?v=12" alt="" width="44" height="44"></span>Пряжа: что выбрать</h2>
-    <p class="gnote" style="margin-top:0">Пряжу выбирай под изделие: игрушкам нужна форма, вещам на тело мягкость и тепло. Названия ниже совпадают с пресетами в калькуляторе на вкладке «Вязание».</p>
+    <p class="gnote" style="margin-top:0">Пряжу выбирай под изделие: игрушкам нужна форма, вещам на тело мягкость и тепло. Названия ниже совпадают с пресетами в калькуляторе на вкладке «Рукоделие».</p>
     <div class="tscroll"><table class="gt"><thead><tr><th>Пряжа</th><th>Для чего</th><th>Плюсы</th><th>Минусы</th><th>Данные</th></tr></thead><tbody>
       <tr><td>Хлопок</td><td>игрушки, корзинки, салфетки, летние вещи</td><td>держит форму, петли ровные, хорошо стирается</td><td>не тянется, рука устаёт; тяжелеет от воды; нить может расслаиваться</td><td><span class="tg a">среднее</span></td></tr>
       <tr><td>Акрил</td><td>игрушки, пледы, недорогие вещи</td><td>недорогой, много цветов, лёгкий, стирается без хлопот</td><td>электризуется, образует катышки; плавится от горячего утюга</td><td><span class="tg a">среднее</span></td></tr>
@@ -2854,7 +2889,7 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
       <tr><td>Плюшевая</td><td>мягкие игрушки, пледы</td><td>очень мягкая, крупные петли вяжутся быстро</td><td>петли плохо видны; сложно распускать; нужен опыт</td><td><span class="tg a">среднее</span></td></tr>
       <tr><td>Мохер</td><td>воздушные шарфы и свитера</td><td>лёгкий, с пушистым ореолом</td><td>трудно распускать; линяет; дорогой; может вызывать аллергию</td><td><span class="tg a">среднее</span></td></tr>
     </tbody></table></div>
-    <ul class="gtips"><li>Бери пряжу одной партии: у разных партий оттенок чуть отличается, и на готовой вещи это видно.</li><li>Покупай с запасом на один моток: докупить ту же партию потом бывает невозможно.</li><li>На этикетке смотри метраж и вес мотка: их вводят в калькулятор на вкладке «Вязание».</li><li>Сначала свяжи образец и постирай его так, как будет стирать покупатель: так видно усадку и линьку до начала работы.</li></ul>
+    <ul class="gtips"><li>Бери пряжу одной партии: у разных партий оттенок чуть отличается, и на готовой вещи это видно.</li><li>Покупай с запасом на один моток: докупить ту же партию потом бывает невозможно.</li><li>На этикетке смотри метраж и вес мотка: их вводят в калькулятор на вкладке «Рукоделие».</li><li>Сначала свяжи образец и постирай его так, как будет стирать покупатель: так видно усадку и линьку до начала работы.</li></ul>
     <p class="gnote">Описания типичные для таких волокон, у конкретной пряжи свойства зависят от состава и производителя: смотри этикетку.</p>
   </section>
   <section class="panel gseg" data-seg="knt">
@@ -2955,6 +2990,43 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
     </ul>
     <p class="gnote">Условия использования схем меняются от автора к автору, поэтому общая таблица даёт ориентир: перед продажей изделий открой условия именно этой схемы.</p>
   </section>
+
+  <section class="panel gseg" data-seg="fab">
+    <h2><span class="n"><img src="icons/obj3d/a-scissors.webp?v=3" alt="" width="44" height="44"></span>Ткани: что выбрать и сколько купить</h2>
+    <p class="gnote" style="margin-top:0">Шпаргалка по тканям для игрушек, сумок и мелочей. Оценки от 1 до 5 сравнивают ткани между собой: «Сыпется» — насколько расползается срез, «Мнётся» — как легко появляются заломы. Это ориентир, свойства зависят от плотности и марки.</p>
+    <div class="fcards"><article class="fcard"><img src="icons/obj3d/a-button-pillow.webp?v=3" alt="" width="72" height="72" loading="lazy"><h4>Хлопок</h4><p class="fc-use">игрушки, мешочки, подклад, одежда для игрушек</p><dl class="fc-r"><div><dt>Простота</dt><dd class="fdots" role="img" aria-label="Простота: 5 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></dd></div><div><dt>Тянется</dt><dd class="fdots" role="img" aria-label="Тянется: 1 из 5"><i class="on"></i><i></i><i></i><i></i><i></i></dd></div><div><dt>Сыпется</dt><dd class="fdots" role="img" aria-label="Сыпется: 3 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></dd></div><div><dt>Мнётся</dt><dd class="fdots" role="img" aria-label="Мнётся: 4 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></dd></div></dl><p class="fc-t">игла универсальная 80, стирка 30–⁠40 °C</p><p class="fc-n">садится: постирай до кроя</p></article><article class="fcard"><img src="icons/obj3d/a-basket-bag.webp?v=3" alt="" width="72" height="72" loading="lazy"><h4>Лён</h4><p class="fc-use">сумки, мешочки, салфетки, декор</p><dl class="fc-r"><div><dt>Простота</dt><dd class="fdots" role="img" aria-label="Простота: 4 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></dd></div><div><dt>Тянется</dt><dd class="fdots" role="img" aria-label="Тянется: 1 из 5"><i class="on"></i><i></i><i></i><i></i><i></i></dd></div><div><dt>Сыпется</dt><dd class="fdots" role="img" aria-label="Сыпется: 4 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></dd></div><div><dt>Мнётся</dt><dd class="fdots" role="img" aria-label="Мнётся: 5 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></dd></div></dl><p class="fc-t">игла универсальная 90, стирка 30–⁠40 °C</p><p class="fc-n">садится сильнее хлопка, сыпется</p></article><article class="fcard"><img src="icons/obj3d/a-cap-fabric.webp?v=3" alt="" width="72" height="72" loading="lazy"><h4>Флис</h4><p class="fc-use">мягкие игрушки, шапки, пледы</p><dl class="fc-r"><div><dt>Простота</dt><dd class="fdots" role="img" aria-label="Простота: 4 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i></i></dd></div><div><dt>Тянется</dt><dd class="fdots" role="img" aria-label="Тянется: 3 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></dd></div><div><dt>Сыпется</dt><dd class="fdots" role="img" aria-label="Сыпется: 1 из 5"><i class="on"></i><i></i><i></i><i></i><i></i></dd></div><div><dt>Мнётся</dt><dd class="fdots" role="img" aria-label="Мнётся: 1 из 5"><i class="on"></i><i></i><i></i><i></i><i></i></dd></div></dl><p class="fc-t">игла для трикотажа 80–⁠90, стирка 30 °C</p><p class="fc-n">срез не сыпется, утюгом не гладить</p></article><article class="fcard"><img src="icons/obj3d/a-pompom-bunny.webp?v=3" alt="" width="72" height="72" loading="lazy"><h4>Плюш, минки</h4><p class="fc-use">мягкие игрушки, подушки</p><dl class="fc-r"><div><dt>Простота</dt><dd class="fdots" role="img" aria-label="Простота: 2 из 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></dd></div><div><dt>Тянется</dt><dd class="fdots" role="img" aria-label="Тянется: 3 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></dd></div><div><dt>Сыпется</dt><dd class="fdots" role="img" aria-label="Сыпется: 2 из 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></dd></div><div><dt>Мнётся</dt><dd class="fdots" role="img" aria-label="Мнётся: 1 из 5"><i class="on"></i><i></i><i></i><i></i><i></i></dd></div></dl><p class="fc-t">игла стрейч 90, стирка 30 °C</p><p class="fc-n">кроить по ворсу, при раскрое сыплется ворс</p></article><article class="fcard"><img src="icons/obj3d/a-pull-bag.webp?v=3" alt="" width="72" height="72" loading="lazy"><h4>Трикотаж</h4><p class="fc-use">одежда для игрушек, шапочки</p><dl class="fc-r"><div><dt>Простота</dt><dd class="fdots" role="img" aria-label="Простота: 2 из 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></dd></div><div><dt>Тянется</dt><dd class="fdots" role="img" aria-label="Тянется: 5 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></dd></div><div><dt>Сыпется</dt><dd class="fdots" role="img" aria-label="Сыпется: 1 из 5"><i class="on"></i><i></i><i></i><i></i><i></i></dd></div><div><dt>Мнётся</dt><dd class="fdots" role="img" aria-label="Мнётся: 2 из 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></dd></div></dl><p class="fc-t">игла для трикотажа 70–⁠80, стирка 30–⁠40 °C</p><p class="fc-n">нужна эластичная строчка или зигзаг</p></article><article class="fcard"><img src="icons/obj3d/a-pincushion.webp?v=3" alt="" width="72" height="72" loading="lazy"><h4>Фетр</h4><p class="fc-use">аппликации, мелкие игрушки, украшения</p><dl class="fc-r"><div><dt>Простота</dt><dd class="fdots" role="img" aria-label="Простота: 5 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i><i class="on"></i></dd></div><div><dt>Тянется</dt><dd class="fdots" role="img" aria-label="Тянется: 1 из 5"><i class="on"></i><i></i><i></i><i></i><i></i></dd></div><div><dt>Сыпется</dt><dd class="fdots" role="img" aria-label="Сыпется: 1 из 5"><i class="on"></i><i></i><i></i><i></i><i></i></dd></div><div><dt>Мнётся</dt><dd class="fdots" role="img" aria-label="Мнётся: 1 из 5"><i class="on"></i><i></i><i></i><i></i><i></i></dd></div></dl><p class="fc-t">игла 80–⁠90 или вручную, стирать нежно</p><p class="fc-n">продаётся листами, края не сыплются</p></article><article class="fcard"><img src="icons/obj3d/a-box-tote.webp?v=3" alt="" width="72" height="72" loading="lazy"><h4>Оксфорд, канвас</h4><p class="fc-use">сумки, корзины, органайзеры</p><dl class="fc-r"><div><dt>Простота</dt><dd class="fdots" role="img" aria-label="Простота: 3 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></dd></div><div><dt>Тянется</dt><dd class="fdots" role="img" aria-label="Тянется: 1 из 5"><i class="on"></i><i></i><i></i><i></i><i></i></dd></div><div><dt>Сыпется</dt><dd class="fdots" role="img" aria-label="Сыпется: 3 из 5"><i class="on"></i><i class="on"></i><i class="on"></i><i></i><i></i></dd></div><div><dt>Мнётся</dt><dd class="fdots" role="img" aria-label="Мнётся: 2 из 5"><i class="on"></i><i class="on"></i><i></i><i></i><i></i></dd></div></dl><p class="fc-t">игла джинсовая 100, стирка 30–⁠40 °C</p><p class="fc-n">плотная: шить на малой скорости</p></article></div>
+    <h3 class="gh">Сколько ткани купить</h3>
+    <ol class="gl">
+      <li><b>Разложи детали выкройки</b> на столе или на бумаге шириной как ткань. Ткань в магазине обычно сложена вдвое: детали, которые кроят парами, раскладывают на сгибе.</li>
+      <li><b>Следи за направлением.</b> Стрелка на выкройке идёт вдоль кромки (долевой нити). У плюша и минки ворс у всех деталей должен смотреть в одну сторону, обычно вниз.</li>
+      <li><b>Измерь длину раскладки</b> и добавь 10 см: на усадку после стирки и на ровный край.</li>
+      <li><b>Впиши длину и ширину</b> в калькулятор: «Рукоделие» → «Шитьё» → «Ткань». Если отрез покупаешь под это изделие, включи «Покупать отрезом». Если шьёшь из остатков, выключи: посчитается только площадь деталей.</li>
+      <li><b>Минимальный отрез</b> у магазинов разный, часто от 10 см до 0,5 м: уточняй при заказе.</li>
+    </ol>
+    <h3 class="gh">Перед кроем</h3>
+    <ul class="gtips"><li>Хлопок и лён садятся после первой стирки. Постирай или отпарь ткань до кроя так, как потом будешь стирать изделие, иначе вещь станет меньше и перекосится.</li><li>Флис, плюш и трикотаж почти не садятся, но и их лучше не гладить горячим утюгом: ворс сминается, синтетика плавится.</li><li>Трикотаж и минки на столе тянутся: крои на ровной поверхности, не свешивая ткань со стола, и прижимай грузиками вместо булавок.</li><li>Минки и плюш режь с изнанки кончиками ножниц, подрезая только основу: так ворс не обрезается и меньше летит. Пылесос держи рядом.</li></ul>
+    <h3 class="gh">Где брать ткань</h3>
+    <ul class="gtips"><li>Магазины тканей и маркетплейсы продают ткань от отреза, на сайте указаны ширина, плотность (г/м²) и состав. Для игрушек и сумок плотность обычно 120–⁠200 г/м² у хлопка и 250–⁠400 г/м² у канваса.</li><li>Цвет на экране и в жизни отличается: перед большим заказом закажи образец или небольшой отрез.</li><li>Фетр и лоскуты для мелочей продаются наборами: так дешевле, чем покупать каждый цвет отрезом.</li></ul>
+    <h3 class="gh">Детские вещи</h3>
+    <ul class="gtips"><li>Для игрушек маленьким детям: глазки и носики на безопасном креплении или вышитые, швы двойные, наполнитель не должен вылезать через шов. Требования к игрушкам — в разделе <a href="#" data-goseg="mod">«Модели и лицензии»</a> (ТР ТС 008/2011).</li><li>Пришей ярлык с составом и способом ухода: покупателю так проще, а для продажи игрушек это обязательно.</li></ul>
+  </section>
+  <section class="panel gseg" data-seg="sew">
+    <h2><span class="n"><img src="icons/obj3d/a-spool.webp?v=3" alt="" width="44" height="44"></span>Шитьё на машинке</h2>
+    <p class="gnote" style="margin-top:0">Иглы, нитки, строчки и частые проблемы. Модели машинок разные: если совет расходится с инструкцией твоей машинки, верь инструкции.</p>
+    <h3 class="gh">Шпаргалка: иглы</h3>
+    <div class="tscroll"><table class="gt w1"><thead><tr><th>Игла</th><th>Номер</th><th>Для чего</th></tr></thead><tbody><tr><td>Универсальная</td><td>70–⁠90</td><td>хлопок, лён, обычные ткани</td></tr><tr><td>Для трикотажа (Jersey)</td><td>70–⁠90</td><td>трикотаж, флис: скруглённый кончик раздвигает петли, а не рвёт их</td></tr><tr><td>Стрейч (Stretch)</td><td>75–⁠90</td><td>сильно тянущийся трикотаж, минки; если на трикотажной игле пропускаются стежки</td></tr><tr><td>Джинсовая (Jeans)</td><td>90–⁠110</td><td>канвас, оксфорд, джинса, несколько слоёв</td></tr><tr><td>Микротекс (Microtex)</td><td>60–⁠80</td><td>тонкие гладкие ткани, подкладка</td></tr></tbody></table></div>
+    <ul class="gtips"><li>Чем толще ткань, тем больше номер иглы.</li><li>Меняй иглу примерно через 6–⁠8 часов шитья или сразу, если она погнулась, стучит или рвёт ткань <span class="tg c">сообщество</span>.</li></ul>
+    <h3 class="gh">Нитки</h3>
+    <ul class="gtips"><li>Универсальный выбор — полиэстеровые нитки 40/2 или 50/2 (на катушке «40» или «50»): прочные, почти не садятся.</li><li>Для игрушек и сумок бери полиэстер: хлопковые нитки рвутся раньше ткани.</li><li>Цвет бери в тон или чуть темнее ткани: на шве нитка кажется светлее.</li></ul>
+    <h3 class="gh">Строчки</h3>
+    <div class="tscroll"><table class="gt w1"><thead><tr><th>Строчка</th><th>Для чего</th></tr></thead><tbody><tr><td>Прямая, длина стежка 2,5 мм</td><td>основные швы на хлопке, льне, флисе</td></tr><tr><td>Прямая 3–⁠4 мм</td><td>плотные ткани, отделочная строчка, сметать</td></tr><tr><td>Зигзаг</td><td>обработать срез, чтобы не сыпался; швы на трикотаже</td></tr><tr><td>Эластичная (трикотажная)</td><td>трикотаж: шов тянется вместе с тканью и не лопается</td></tr><tr><td>Потайной шов вручную</td><td>зашить отверстие игрушки после набивки</td></tr></tbody></table></div>
+    <h3 class="gh">Частые проблемы</h3>
+    <div class="tscroll"><table class="gt w1 wide"><thead><tr><th>Что видно</th><th>Почему</th><th>Как исправить</th></tr></thead><tbody><tr><td>Пропускаются стежки</td><td>тупая игла или не тот тип для ткани</td><td>новая игла; для трикотажа и минки — трикотажная или стрейч</td></tr><tr><td>Снизу петли из нитки</td><td>верхняя нитка заправлена неправильно</td><td>перезаправь верхнюю нитку при поднятой лапке</td></tr><tr><td>Рвётся нитка</td><td>игла мала, нитка старая или натяжение сильное</td><td>игла крупнее, новая нитка, натяжение меньше</td></tr><tr><td>Ткань стягивается по шву</td><td>тонкая ткань, сильное натяжение, короткий стежок</td><td>ослабь натяжение, удлини стежок, подложи бумагу и оторви её после</td></tr><tr><td>Слои сползают, плюш съезжает</td><td>нижний транспортёр тянет нижний слой быстрее</td><td>больше булавок или клипс, шагающая лапка, шить медленнее</td></tr><tr><td>Машинка стучит, строчка неровная</td><td>пыль и ворс в челноке, нет смазки</td><td>почисти челнок и смажь по инструкции</td></tr></tbody></table></div>
+    <h3 class="gh">Уход за машинкой</h3>
+    <ul class="gtips"><li>После каждого большого изделия, а после плюша и флиса обязательно, вынь шпульный колпачок и кисточкой убери ворс из челнока и зубчиков транспортёра.</li><li>Смазывай только там и тем маслом, что указано в инструкции: у многих современных машинок смазка не нужна.</li><li>Не тяни ткань руками: машинка ведёт её сама, иначе гнётся игла.</li></ul>
+    <h3 class="gh">Как учесть шитьё в цене</h3>
+    <ul class="gtips"><li>Время шитья — от раскроя до последней утюжки, вместе с ручными швами. Засеки его на первом изделии и впиши в «Рукоделие» → «Шитьё».</li><li>Нитки, молнии, пуговицы, наполнитель — в «Прочие материалы». Нитки удобно считать долей катушки: 0,1 шт по 150 ₽.</li><li>Износ машинки и иглы мал, их можно заложить в ставку часа.</li></ul>
+  </section>
 </div>
 <div id="pane-ideas" hidden>
   <section class="panel">
@@ -2984,11 +3056,11 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
 <div class="side">
 <div class="rcw"><div class="rcard">
 <aside class="receipt" id="rcItem" hidden>
-  <div class="lblrow"><div class="lbl">Вязание и материалы</div><button class="q" aria-expanded="false" aria-controls="tipK5" title="Подсказка">?</button></div>
+  <div class="lblrow"><div class="lbl">Рукоделие и материалы</div><button class="q" aria-expanded="false" aria-controls="tipK5" title="Подсказка">?</button></div>
   <div class="tips" id="tipK5"><div><ul style="margin-top:var(--s-3)">
-    <li><b>Себестоимость</b> этой вкладки: пряжа, твоё время на вязание и сборку, прочие материалы. Печать сюда не входит, у неё свой итог во вкладке «Печать».</li>
-    <li><b>Цена для продажи</b> = себестоимость × (1 + наценка на вязание и материалы), округлённая вверх до 10 ₽.</li>
-    <li>Ниже, в таблице «Изделие целиком», вязание складывается с печатью. Каждая вкладка входит в итог по своим полям: если чего‑то в изделии нет, например печати, обнули эти поля в её вкладке, и строка пропадёт.</li>
+    <li><b>Себестоимость</b> этой вкладки: пряжа, ткань, твоё время на вязание, шитьё и сборку, прочие материалы. Печать сюда не входит, у неё свой итог во вкладке «Печать».</li>
+    <li><b>Цена для продажи</b> = себестоимость × (1 + наценка на рукоделие и материалы), округлённая вверх до 10 ₽.</li>
+    <li>Ниже, в таблице «Изделие целиком», рукоделие складывается с печатью. Каждая вкладка входит в итог по своим полям: если чего‑то в изделии нет, например печати, обнули эти поля в её вкладке, и строка пропадёт.</li>
   </ul></div></div>
   <div class="duo">
     <div class="costbox"><div class="lbl">Себестоимость</div><div class="cost" id="itTotal"></div></div>
@@ -3061,7 +3133,7 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
     <div class="cloud fc" id="cbCloud"></div>
     <div class="crow chead cl-row"><span></span><span>себестоимость</span><span>продажа</span></div>
     <div class="crow cl-row"><span id="cbPl">Печать</span><span id="cbPc"></span><span id="cbPs"></span></div>
-    <div class="crow cl-row" id="cbKrow"><span>Вязание и материалы</span><span id="cbKc"></span><span id="cbKs"></span></div>
+    <div class="crow cl-row" id="cbKrow"><span>Рукоделие и материалы</span><span id="cbKc"></span><span id="cbKs"></span></div>
     <div class="crow cl-row" id="cbSrow"><span>Упаковка и доставка</span><span id="cbSc"></span><span id="cbSs"></span></div>
     </div></div>
     <div class="crow" id="cbTaxRow" hidden><span id="cbTaxL"></span><span></span><span id="cbTaxV"></span></div>
@@ -3150,16 +3222,17 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
 <script>
 const MATS={PLA:{p:1500,w:1000},PETG:{p:1600,w:1000},ABS:{p:1500,w:1000},TPU:{p:2600,w:1000},"PLA Silk":{p:1900,w:1000},"Нейлон (PA)":{p:3500,w:1000},"PA‑CF":{p:5500,w:1000}};
 const PRNS={"Bambu P1S":{pw:110,pr:70000,l:6000}};
+const FABRICS={"Хлопок":{p:450,w:150},"Лён":{p:900,w:150},"Флис":{p:500,w:150},"Плюш, минки":{p:1000,w:160},"Трикотаж":{p:700,w:180}};
 const YARNS={"Акрил":{p:150,w:100,l:300},"Хлопок":{p:350,w:100,l:170},"Меринос":{p:550,w:50,l:125},"Плюшевая":{p:300,w:100,l:120},"Мохер":{p:450,w:25,l:200}};
 const DEF={spoolPrice:1500,spoolWeight:1000,weight:45,qty:1,hours:3,mins:30,power:110,tariff:8,printerPrice:70000,lifeHours:6000,maint:4,fail:8,labor:15,laborH:0,rate:500,markup:100,licOn:false,licCost:0,licMode:"once",licN:10,taxOn:false,taxIn:false,taxForm:"npd",taxRate:4,taxLimit:2400000,taxCur:"RUB",taxFx:1,dayHours:18,goal:150000,saved:0,goalName:"Bambu X1 Carbon + AMS",buyDate:"2026-12-02",incLabor:true,mat:"PLA",prn:"Bambu P1S",
-  yarnPrice:350,yarnWeight:100,yarnLen:170,yarnUse:120,hook:3.5,fullSkeins:true,yarn:"Хлопок",knitHours:6,knitMins:0,assembly:30,assemblyH:0,incPrint:true,itemMarkup:80,tab:"print",ver:5,
+  yarnPrice:350,yarnWeight:100,yarnLen:170,yarnUse:120,hook:3.5,fullSkeins:true,yarn:"Хлопок",knitHours:6,knitMins:0,assembly:30,assemblyH:0,fabPrice:450,fabWidth:150,fabL:0,fabW:0,fullCut:true,fab:"Хлопок",sewHours:0,sewMins:0,tx:"knit",incPrint:true,itemMarkup:80,tab:"print",ver:5,
   extras:[{name:"Наполнитель, доля пачки",q:0.2,p:300},{name:"Глазки на безопасном креплении",q:2,p:15},{name:"Светодиод + батарейка CR2032",q:1,p:45}],
   packList:[{name:"Коробка",q:1,p:60},{name:"Пупырчатая плёнка",q:1,p:25},{name:"Скотч",q:1,p:10},{name:"Открытка или визитка",q:1,p:15}],
   pExtras:[],stickerOn:false,stickerQty:1,stickerPrice:25,packMins:10,packWeight:150,parcelL:25,parcelW:20,parcelH:10,volOn:true,
   carrier:"СДЭК",zone:"По региону",shipBase:450,shipKg:120,insPct:0.75,codPct:0,buyerPays:false,myPrinters:[],zoneOn:false,zoneK:{"По городу":1,"По региону":1,"Соседние регионы":1,"Через всю страну":1},
   goals:null,goalIdx:0,parts:{print:true,knit:true,ship:true},ordName:"Зайка с подставкой",ordCustomer:"Аня",ordStatus:"Новый",ordNote:"Пример заказа: розовая пряжа, к пятнице",ordStart:"",ordPaid:"",curOrderId:null,resPct:10,resSaved:0,spools:[],spoolId:"",guidePrinters:[],dayMode:""};
-const PARTS=[["print","Печать"],["knit","Вязание и материалы"],["ship","Упаковка и доставка"]];
-const ORDER_FIELDS={licOn:false,licCost:0,weight:0,qty:1,hours:0,mins:0,labor:0,laborH:0,yarnUse:0,knitHours:0,knitMins:0,assembly:0,assemblyH:0,extras:[],pExtras:[],ordName:"",ordCustomer:"",ordStatus:"Новый",ordNote:"",ordStart:"",ordPaid:"",curOrderId:null};
+const PARTS=[["print","Печать"],["knit","Рукоделие и материалы"],["ship","Упаковка и доставка"]];
+const ORDER_FIELDS={licOn:false,licCost:0,weight:0,qty:1,hours:0,mins:0,labor:0,laborH:0,yarnUse:0,knitHours:0,knitMins:0,assembly:0,assemblyH:0,fabL:0,fabW:0,sewHours:0,sewMins:0,extras:[],pExtras:[],ordName:"",ordCustomer:"",ordStatus:"Новый",ordNote:"",ordStart:"",ordPaid:"",curOrderId:null};
 const zk=()=>(state.zoneK&&state.zoneK[state.zone])||1;
 const CARRIERS={"Почта России":{b:350,k:60,ins:4,v:false},"СДЭК":{b:450,k:120,ins:0.75,v:true},"Яндекс Доставка":{b:300,k:80,ins:0,v:true},"Boxberry":{b:330,k:90,ins:0.5,v:true}};
 const ZONES={"По городу":1,"По региону":1,"Соседние регионы":1,"Через всю страну":1};
@@ -3169,7 +3242,7 @@ function noonISO(v){const [y,m,d]=String(v).split("-").map(Number);return new Da
 function ordCur(){try{return curOrder();}catch(e){return null;}}
 function ordStartDef(){const o=ordCur();return ymd(o?(o.startedAt||o.date):Date.now());}
 function ordPaidDef(){const o=ordCur();return ymd(o&&o.paidAt?o.paidAt:Date.now());}
-const NONNUM=["ordStart","ordPaid","mat","prn","incLabor","goalName","buyDate","yarn","fullSkeins","tab","extras","ver","incPrint","packList","pExtras","stickerOn","volOn","carrier","zone","buyerPays","myPrinters","goals","goalIdx","zoneOn","zoneK","parts","ordName","ordCustomer","ordStatus","ordNote","curOrderId","spools","spoolId","guidePrinters","dayMode","licOn","licMode","taxOn","taxIn","taxForm","taxCur"];
+const NONNUM=["ordStart","ordPaid","mat","prn","incLabor","goalName","buyDate","yarn","fullSkeins","fab","fullCut","tx","tab","extras","ver","incPrint","packList","pExtras","stickerOn","volOn","carrier","zone","buyerPays","myPrinters","goals","goalIdx","zoneOn","zoneK","parts","ordName","ordCustomer","ordStatus","ordNote","curOrderId","spools","spoolId","guidePrinters","dayMode","licOn","licMode","taxOn","taxIn","taxForm","taxCur"];
 const LISTS={extras:"xsum",packList:"packSum",pExtras:"pxsum"};
 const ids=Object.keys(DEF).filter(k=>!NONNUM.includes(k));
 const $=id=>document.getElementById(id);
@@ -3224,8 +3297,12 @@ function chips(el,obj,key,apply){
     el.appendChild(b);
   });
 }
+function txApply(){const m=state.tx==="sew"?"sew":"knit";
+  document.querySelectorAll("#pane-knit [data-txp]").forEach(e=>e.hidden=e.dataset.txp!==m);
+  document.querySelectorAll("#txBar .txb").forEach(b=>{const on=b.dataset.tx===m;b.classList.toggle("on",on);b.setAttribute("aria-selected",on);});}
+document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#txBar .txb");if(!b)return;state.tx=b.dataset.tx;txApply();try{localStorage.setItem("p3dcalc",JSON.stringify(state));}catch(x){}});
 function load(){
-  if(!MATS[state.mat])state.mat="PLA"; if(!YARNS[state.yarn])state.yarn="Хлопок";
+  if(!MATS[state.mat])state.mat="PLA"; if(!YARNS[state.yarn])state.yarn="Хлопок"; if(!FABRICS[state.fab])state.fab="Хлопок"; if(state.tx!=="sew")state.tx="knit";
   ids.forEach(k=>$(k).value=state[k]); document.querySelectorAll("[data-rate]").forEach(x=>x.value=state.rate);
   $("incLabor").checked=state.incLabor;
   $("licOn").checked=state.licOn; $("licMode").value=state.licMode;
@@ -3236,12 +3313,13 @@ function load(){
   $("goalName").value=state.goalName;
   goalChips();
   $("buyDate").value=state.buyDate;
-  $("fullSkeins").checked=state.fullSkeins;
+  $("fullSkeins").checked=state.fullSkeins; $("fullCut").checked=state.fullCut; txApply();
   $("volOn").checked=state.volOn; $("stickerOn").checked=state.stickerOn;
   $("buyerPays").checked=state.buyerPays;
   chips($("matChips"),MATS,"mat",m=>{state.spoolPrice=m.p;state.spoolWeight=m.w;});
   printerChips();
   chips($("yarnChips"),YARNS,"yarn",y=>{state.yarnPrice=y.p;state.yarnWeight=y.w;state.yarnLen=y.l;});
+  chips($("fabChips"),FABRICS,"fab",f=>{state.fabPrice=f.p;state.fabWidth=f.w;});
   chips($("carrierChips"),CARRIERS,"carrier",c=>{state.shipBase=c.b;state.shipKg=c.k;state.insPct=c.ins;state.volOn=c.v;});
   chips($("zoneChips"),ZONES,"zone",()=>{});
   $("zoneOn").checked=state.zoneOn;
@@ -3278,7 +3356,7 @@ const RI={
 const RIMAP={spool:"cylinder",bolt:"lightning",cog:"gear-six",wrench:"wrench",x:"x-circle",doc:"seal-check",clock:"clock",yarn:"scribble-loop",needle:"needle",stack:"stack",sticker:"sticker",box:"package",truck:"truck",shield:"shield-check",wallet:"hand-coins",tax:"percent",print:"printer"};
 const riSvg=k=>phSvg(RIMAP[k]||"cube");
 const ROWMAP=[[/^печать/i,"print"],[/^дополнительн/i,"stack"],[/наклейк/i,"sticker"],[/пластик/i,"spool"],[/электричеств/i,"bolt"],[/износ/i,"cog"],[/обслужив/i,"wrench"],[/брак/i,"x"],[/лиценз/i,"doc"],[/оборудован/i,"box"],[/время|твоё/i,"clock"],
-  [/пряжа/i,"yarn"],[/вязание|сборк/i,"needle"],[/прочие|материал/i,"stack"],[/упаковк/i,"box"],[/доставк/i,"truck"],[/страхов/i,"shield"],[/наложен/i,"wallet"],[/налог/i,"tax"]];
+  [/пряжа/i,"yarn"],[/ткань/i,"stack"],[/вязание|сборк/i,"needle"],[/прочие|материал/i,"stack"],[/упаковк/i,"box"],[/доставк/i,"truck"],[/страхов/i,"shield"],[/наложен/i,"wallet"],[/налог/i,"tax"]];
 function rowIc(name){const m=ROWMAP.find(([re])=>re.test(name));return m?riSvg(m[1]):"";}
 const PIC={print:riSvg("print"),knit:riSvg("yarn"),ship:riSvg("box")};
 function renderParts(){
@@ -3751,7 +3829,7 @@ const fmt=v=>v.toLocaleString("ru-RU",{maximumFractionDigits:v<100?2:0,minimumFr
 function calc(){
   ids.forEach(k=>{const el=$(k),mx=parseFloat(el.getAttribute("max")),raw=Math.max(0,parseFloat(el.value)||0);state[k]=mx>0?Math.min(mx,raw):raw;if(raw>state[k]){el.value=state[k];fitNums(el.parentElement);}});
   ["lifeHours","spoolWeight","yarnWeight","yarnLen"].forEach(k=>{const el=$(k);if(!el)return;const bad=!(state[k]>0);el.closest(".inp")&&el.closest(".inp").classList.toggle("warn",bad);if(bad)state[k]=DEF[k];});
-  [["hours","mins"],["laborH","labor"],["knitHours","knitMins"],["assemblyH","assembly"]].forEach(([h,m])=>{
+  [["hours","mins"],["laborH","labor"],["knitHours","knitMins"],["sewHours","sewMins"],["assemblyH","assembly"]].forEach(([h,m])=>{
     if(state[m]>=60){state[h]=(state[h]||0)+Math.floor(state[m]/60);state[m]=state[m]%60;$(h).value=state[h];$(m).value=state[m];fitNums(document);}
   });
   state.incLabor=$("incLabor").checked;
@@ -3760,7 +3838,7 @@ function calc(){
   state.goalName=$("goalName").value;
   if(Array.isArray(state.goals)&&state.goals[state.goalIdx]){const g=state.goals[state.goalIdx];g.name=state.goalName;g.goal=state.goal;g.saved=state.saved;}
   state.buyDate=$("buyDate").value;
-  state.fullSkeins=$("fullSkeins").checked;
+  state.fullSkeins=$("fullSkeins").checked; state.fullCut=$("fullCut").checked;
   state.volOn=$("volOn").checked; state.stickerOn=$("stickerOn").checked;
   state.buyerPays=$("buyerPays").checked;
   state.zoneOn=$("zoneOn").checked;
@@ -3821,10 +3899,16 @@ function item(s,printCost,printSale,qty){
   const meters=skeinUsed*s.yarnLen, per100=s.yarnLen/Math.max(1,s.yarnWeight)*100;
   $("yarnHint").textContent=s.yarnUse?`≈ ${Math.round(meters)} м · ${skeins} ${plural(skeins,["моток","мотка","мотков"])}`:"Сколько грамм уйдёт";
   $("yarnThick").textContent=!s.yarnLen?"Есть на этикетке":`${Math.round(per100)} м / 100 г · ${per100>=280?"тонкая":per100>=140?"средняя":"толстая"}`;
-  const knitH=s.knitHours+s.knitMins/60+(s.assemblyH*60+s.assembly)/60, knit=knitH*s.rate;
+  const fw=Math.max(1,s.fabWidth||0), useW=s.fabW>0?s.fabW:fw, strips=Math.max(1,Math.ceil(useW/fw-1e-9));
+  const cutCm=s.fabL>0?Math.ceil(s.fabL*strips/10-1e-9)*10:0, area=s.fabL*useW/10000;
+  const fabric=s.fullCut?cutCm/100*s.fabPrice:area/(fw/100)*s.fabPrice;
+  $("fabHint").textContent=s.fabL?`${fmt(area)} м² · отрез ${cutCm} см`:"Длина раскладки выкройки";
+  const kH=s.knitHours+s.knitMins/60, sH=s.sewHours+s.sewMins/60;
+  const knitH=kH+sH+(s.assemblyH*60+s.assembly)/60, knit=knitH*s.rate;
+  const rub=v=>Math.round(v).toLocaleString("ru-RU")+" ₽"; $("txKnitV").textContent=rub(yarn+kH*s.rate); $("txSewV").textContent=rub(fabric+sH*s.rate);
   const extras=listSum("extras");
   $("xsum").textContent=`итого ${fmt(extras)} ₽`;
-  const parts=[["Пряжа",yarn,"var(--b2)"],["Вязание и сборка",knit,"var(--b5)"],["Прочие материалы",extras,"var(--b3)"]];
+  const parts=[["Пряжа",yarn,"var(--b2)"],["Ткань",fabric,"var(--b6)"],["Вязание, шитьё и сборка",knit,"var(--b5)"],["Прочие материалы",extras,"var(--b3)"]].filter(p=>!(p[0]==="Ткань"&&!fabric)&&!(p[0]==="Пряжа"&&!yarn&&fabric));
   const cost=parts.reduce((a,p)=>a+p[1],0);
   const sale=Math.ceil(cost*(1+s.itemMarkup/100)/10)*10;
   $("itTotal").innerHTML=fmt(cost)+" <small>₽</small>";
@@ -3835,8 +3919,9 @@ function item(s,printCost,printSale,qty){
   $("itRows").innerHTML=parts.map(p=>`<div class="row"><span class="dot" style="background:${p[2]};color:${p[2]==="var(--b2)"?"var(--ink)":"#fff"}">${rowIc(p[0])}</span><span class="name">${p[0]}</span><span class="pct">${cost?Math.round(p[1]/cost*100):0}%</span><span class="val">${fmt(p[1])} ₽</span></div>`).join("");
   setCloud("itRows","itBar",parts);
   const hh=Math.floor(knitH), mm=Math.round((knitH-hh)*60);
-  $("itPiece").textContent=`${fmt(s.fullSkeins?skeins*s.yarnWeight:s.yarnUse)} г пряжи · ${hh} ч ${mm} мин`;
-  $("itNote").textContent=`Ручной работы ${hh} ч ${mm} мин. Пряжа ${s.fullSkeins?`целыми мотками: ${skeins} шт`:`по факту: ${fmt(s.yarnUse)} г`}. Цена округлена вверх до 10 ₽.`;
+  const pcs=[]; if(s.yarnUse||!s.fabL)pcs.push(`${fmt(s.fullSkeins?skeins*s.yarnWeight:s.yarnUse)} г пряжи`); if(s.fabL)pcs.push(s.fullCut?`${cutCm} см ткани`:`${fmt(area)} м² ткани`);
+  $("itPiece").textContent=`${pcs.join(" · ")} · ${hh} ч ${mm} мин`;
+  $("itNote").textContent=`Ручной работы ${hh} ч ${mm} мин.`+(s.yarnUse?` Пряжа ${s.fullSkeins?`целыми мотками: ${skeins} шт`:`по факту: ${fmt(s.yarnUse)} г`}.`:"")+(s.fabL?` Ткань ${s.fullCut?`отрезом ${cutCm} см на ширину ${fw} см`:`по площади деталей: ${fmt(area)} м²`}.`:"")+` Цена округлена вверх до 10 ₽.`;
   const P=s.parts;
   const pc=P.print?printCost:0, ps=P.print?printSale:0;
   const kc=P.knit?cost:0, ks=P.knit?sale:0;
@@ -3853,7 +3938,7 @@ function item(s,printCost,printSale,qty){
   $("cbTaxL").textContent=`Налог ${pctf(s.taxRate)}`+(s.taxIn?" в цене":"");
   $("cbTaxV").textContent=(s.taxIn?"+":"")+fmt(s.taxIn?grossed-baseSale:taxDue)+" ₽";
   [["cbPc",pc],["cbPs",ps],["cbKc",kc],["cbKs",ks],["cbSc",sh.cost],["cbSs",sh.sale]].forEach(([id,v])=>$(id).textContent=fmt(v)+" ₽");
-  fillCloud($("cbCloud"),[["Печать"+(qty>1?` · ${qty} шт`:""),pc,"var(--b1)"],["Вязание и материалы",kc,"var(--b2)"],["Упаковка и доставка",sh.cost,"var(--b4)"]]);
+  fillCloud($("cbCloud"),[["Печать"+(qty>1?` · ${qty} шт`:""),pc,"var(--b1)"],["Рукоделие и материалы",kc,"var(--b2)"],["Упаковка и доставка",sh.cost,"var(--b4)"]]);
   $("cbBigC").innerHTML=fmt(pc+kc+sh.cost)+" <small>₽</small>";
   $("cbBigS").innerHTML=fmt(grossed)+" <small>₽</small>";
   $("cbBuyer").hidden=!(P.ship&&s.buyerPays);
@@ -3985,7 +4070,7 @@ document.addEventListener("input",e=>{
   if(["shipBase","shipKg","insPct"].includes(i.id))state.carrier=null;
   if(i.id==="zoneMult")state.zoneK[state.zone]=parseFloat(i.value)||1;
   calc();
-  [["matChips","mat"],["prnChips","prn"],["yarnChips","yarn"],["carrierChips","carrier"]].forEach(([el,k])=>document.querySelectorAll(`#${el} .chip`).forEach(c=>c.classList.toggle("on",c.dataset.n===state[k])));
+  [["matChips","mat"],["prnChips","prn"],["yarnChips","yarn"],["fabChips","fab"],["carrierChips","carrier"]].forEach(([el,k])=>document.querySelectorAll(`#${el} .chip`).forEach(c=>c.classList.toggle("on",c.dataset.n===state[k])));
 });
 Object.keys(LISTS).forEach(key=>$(key).addEventListener("click",e=>{const b=e.target.closest(".xdel");if(!b)return;state[key].splice(+b.dataset.del,1);renderList(key);calc();}));
 const addRow=key=>{state[key].push({name:"",q:1,p:0});renderList(key);calc();$(key).querySelector(".xrow:last-child input").focus();};
@@ -4059,7 +4144,7 @@ function nowISO(){return new Date(Date.now()+clkSkew()).toISOString();}
 function clkSet(srvNow,t0,t1){const v=Date.parse(srvNow);if(isNaN(v))return;let d=v-(t0+t1)/2;if(Math.abs(d)<2000)d=0;window.__p3sk=Math.round(d);try{localStorage.setItem("p3dskew",JSON.stringify(window.__p3sk));}catch(e){}}
 /* Настройки (принтеры, тарифы, ставки, налог, цели) синхронизируются одним документом, но сливаются по ключам:
    у каждого ключа своя метка правки (setAt, в документе — _at), побеждает более поздняя правка ключа. */
-const SET_KEYS=["myPrinters","spools","guidePrinters","resPct","resSaved","prn","power","printerPrice","lifeHours","maint","buyDate","tariff","spoolPrice","spoolWeight","fail","markup","rate","yarnPrice","yarnWeight","yarnLen","itemMarkup","packList","stickerPrice","packMins","packWeight","parcelL","parcelW","parcelH","volOn","carrier","zone","shipBase","shipKg","insPct","codPct","buyerPays","zoneOn","zoneK","goals","goalIdx","taxOn","taxIn","taxForm","taxRate","taxLimit","taxCur","taxFx","onb","gear"];   // onb — шаг обучения: продолжить с того же места на другом устройстве
+const SET_KEYS=["myPrinters","spools","guidePrinters","resPct","resSaved","prn","power","printerPrice","lifeHours","maint","buyDate","tariff","spoolPrice","spoolWeight","fail","markup","rate","yarnPrice","yarnWeight","yarnLen","fabPrice","fabWidth","itemMarkup","packList","stickerPrice","packMins","packWeight","parcelL","parcelW","parcelH","volOn","carrier","zone","shipBase","shipKg","insPct","codPct","buyerPays","zoneOn","zoneK","goals","goalIdx","taxOn","taxIn","taxForm","taxRate","taxLimit","taxCur","taxFx","onb","gear"];   // onb — шаг обучения: продолжить с того же места на другом устройстве
 let setStamp=ls.get("p3dsetst",""), setQ=ls.get("p3dsetq",false), setSig=null, setCapable=null, setErr=false;
 let setAt=ls.get("p3dsetat",{}), setSeen=ls.get("p3dsetseen",""), setHold=ls.get("p3dsethold",{});
 if(!Object.keys(setAt).length&&setStamp)SET_KEYS.forEach(k=>setAt[k]=setStamp);   // переход со старой версии: все ключи с меткой документа
@@ -4472,7 +4557,7 @@ $("partChips").addEventListener("click",e=>{
   state.parts[k]=!state.parts[k]; renderParts(); setTab(state.tab,true); calc();
 });
 $("newOrder").onclick=()=>{
-  if(!confirm("Начать новый заказ?\n\nОчистятся вес и время печати, пряжа, время вязания, материалы и данные заказа. Настройки принтера, тарифы, ставки, наценки, упаковка и доставка останутся."))return;
+  if(!confirm("Начать новый заказ?\n\nОчистятся вес и время печати, пряжа, ткань, время вязания и шитья, материалы и данные заказа. Настройки принтера, тарифы, ставки, наценки, упаковка и доставка останутся."))return;
   Object.assign(state,JSON.parse(JSON.stringify(ORDER_FIELDS)),{parts:{print:true,knit:true,ship:true},tab:"print"}); setHoldRelease();
   $("ordMsg").hidden=true; load(); calc();
   $("ordPanel").scrollIntoView({behavior:"smooth",block:"center"}); setTimeout(()=>$("ordName").focus({preventScroll:true}),350);
@@ -4511,7 +4596,7 @@ $("oDemo").onclick=()=>{if(addDemoOrder()){renderOrders();calc();}else{alert("П
 $("oExpJson").onclick=()=>download(`заказы-${stamp()}.json`,JSON.stringify(orders,null,2),"application/json");
 $("oExpCsv").onclick=()=>{
   const q=v=>`"${String(v??"").replace(/"/g,'""')}"`;
-  const rows=[["Дата","Изделие","Покупатель","Статус","Себестоимость","Продажа","Прибыль","Печать","Вязание и материалы","Упаковка и доставка","Заметка"]]
+  const rows=[["Дата","Изделие","Покупатель","Статус","Себестоимость","Продажа","Прибыль","Печать","Рукоделие и материалы","Упаковка и доставка","Заметка"]]
     .concat(orders.map(o=>[new Date(o.date).toLocaleDateString("ru-RU"),o.name,o.customer,o.status,o.cost,o.sale,Math.round((o.sale-o.cost)*100)/100,o.parts?.print?.[1]??"",o.parts?.knit?.[1]??"",o.parts?.ship?.[1]??"",o.note]));
   download(`заказы-${stamp()}.csv`,"\uFEFF"+rows.map(r=>r.map(q).join(";")).join("\n"),"text/csv");
 };
@@ -4700,7 +4785,7 @@ function seedDemo(){ if(ls.get("p3demo2",false))return; addDemoOrder(); ls.set("
 let modalOpener=null;
 function openModal(id,opener){const m=$(id);m.hidden=false;modalOpener=opener||document.activeElement;document.documentElement.style.overflow="hidden";const c=m.querySelector(".mclose");if(c)c.focus();}
 function closeModal(m){m.hidden=true;if(![...document.querySelectorAll(".modal")].some(x=>!x.hidden))document.documentElement.style.overflow="";if(modalOpener&&modalOpener.focus&&document.contains(modalOpener))modalOpener.focus();}
-const PNAME={print:"Печать",knit:"Вязание и материалы",ship:"Упаковка и доставка"};
+const PNAME={print:"Печать",knit:"Рукоделие и материалы",ship:"Упаковка и доставка"};
 let omId=null;
 const orderById=id=>orders.find(o=>String(o.id)===String(id));
 const omPhotoHtml=id=>{const has=!!photoLoad(id);return `<div class="omphoto" id="omPhoto"><button type="button" class="omph-prev${has?" has":""}" id="omPhPrev" aria-label="${has?"Показать фото":"Фото заказа"}">${has?`<img src="${photoLoad(id)}" alt="Фото заказа">`:phSvg("camera")}</button><div class="omph-btns"><label class="chip ic cdfile">${phSvg("image")}${has?"Заменить фото":"Добавить фото"}<input id="omPhotoFile" type="file" accept="image/*" hidden></label>${has?`<button class="chip ic" id="omPhotoDel" type="button">${ic("del")}Удалить фото</button>`:""}</div><p class="gnote">Фото хранится на этом устройстве и подставляется в открытку вместо значка.</p></div>`;};
@@ -4712,7 +4797,8 @@ function openOrderModal(o,opener){
   const rows=PARTS.filter(([k])=>o.parts&&o.parts[k]&&(o.parts[k][0]||o.parts[k][1])).map(([k,l])=>`<tr><td>${l}</td><td>${fmt(o.parts[k][0])} ₽</td><td>${fmt(o.parts[k][1])} ₽</td></tr>`).join("");
   const det=[];
   if(o.parts&&o.parts.print&&(o.parts.print[0]||o.parts.print[1]))det.push(["Печать",`${fmt(sn.weight||0)} г пластика, ${sn.hours|0} ч ${sn.mins|0} мин`]);
-  if(o.parts&&o.parts.knit&&(o.parts.knit[0]||o.parts.knit[1]))det.push(["Вязание",`${esc(sn.yarn||"пряжа")}, ${fmt(sn.yarnUse||0)} г, работа ${sn.knitHours|0} ч ${sn.knitMins|0} мин`]);
+  if(o.parts&&o.parts.knit&&(o.parts.knit[0]||o.parts.knit[1])){if(sn.yarnUse>0||!(sn.fabL>0))det.push(["Вязание",`${esc(sn.yarn||"пряжа")}, ${fmt(sn.yarnUse||0)} г, работа ${sn.knitHours|0} ч ${sn.knitMins|0} мин`]);
+    if(sn.fabL>0)det.push(["Шитьё",`${esc(sn.fab||"ткань")}, ${fmt(sn.fabL)} см, работа ${sn.sewHours|0} ч ${sn.sewMins|0} мин`]);}
   if(o.parts&&o.parts.ship&&(o.parts.ship[0]||o.parts.ship[1]))det.push(["Доставка",`${esc(sn.carrier||"служба")}, ${esc(sn.zone||"")}`]);
   $("omBody").innerHTML=`${omPhotoHtml(o.id)}<div class="omfacts">
       <div><div class="lbl">Покупатель</div><div class="v">${esc(o.customer||"не указан")}</div></div>
@@ -5023,7 +5109,7 @@ async function drawCard(cv,o,d,opts){
         x.fillStyle=R.name;x.font=`500 ${sz}px ${SF}`;LS(2.4*f*u);x.textAlign="right";x.fillText((nar?`№ ${num}`:`№ ${num}${d.showDate?"  ·  "+dfmt(o.date):""}`).toUpperCase(),X+w,Y+sz);
         x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.moveTo(X,Y+ruleY);x.lineTo(X+w,Y+ruleY);x.stroke();zones.push({id:"brand",x:X,y:Y,w:w/2,h:sz*1.3});}
       return ruleY+gap(46,f);},
-    tagrow:(X,Y,w,al,f,dr,rg)=>{const NM={print:"Печать",knit:"Вязание",ship:"Упаковка"},items=PARTS.filter(p=>p[0]!=="ship").map(p=>[NM[p[0]]||p[1],!!(o.parts&&o.parts[p[0]]&&(o.parts[p[0]][0]||o.parts[p[0]][1]))]);
+    tagrow:(X,Y,w,al,f,dr,rg)=>{const sq=o.snap||{},NM={print:"Печать",knit:sq.fabL>0?(sq.yarnUse>0?"Вязание и шитьё":"Шитьё"):"Вязание",ship:"Упаковка"},items=PARTS.filter(p=>p[0]!=="ship").map(p=>[NM[p[0]]||p[1],!!(o.parts&&o.parts[p[0]]&&(o.parts[p[0]][0]||o.parts[p[0]][1]))]);
       const r=15*f*u,lab=22*f*u,top=gap(40,f),colw=w/items.length;
       if(dr){x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.moveTo(X,Y);x.lineTo(X+w,Y);x.stroke();
         items.forEach(([t,on],i)=>{const cx=X+r+(items.length===2?(i?w*(nar?.34:.3):0):colw*i),cy=Y+top+r;x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.stroke();
@@ -5581,14 +5667,14 @@ const ONB_TOUR=[
   {g:"Цены",tab:"print",sel:"#prnChips",t:"Твой принтер",d:"<b>Bambu P1S</b> уже выбран. Ниже в этом блоке его мощность, цена и срок службы: если принтер стоил иначе, поправь «Стоимость принтера»."},
   {g:"Цены",tab:"print",sel:"#spoolPrice",t:"Цена катушки",d:"Сколько ты заплатила за катушку. Рядом её вес, обычно 1000 г. Число можно вписать прямо сейчас."},
   {g:"Цены",tab:"print",sel:"#tariff",t:"Тариф на электричество",d:"Из квитанции, в рублях за кВт·ч."},
-  {g:"Цены",tab:"print",sel:"#rate",t:"Ставка твоего часа",d:"Сколько стоит час твоей работы. Ставка одна на печать, вязание и упаковку."},
-  {g:"Первое изделие",sel:"#partChips",up:".incl",t:"Что входит в заказ",d:"Отметь части заказа: только печать, вязание или всё вместе. Неотмеченные вкладки скрываются и не входят в итог."},
+  {g:"Цены",tab:"print",sel:"#rate",t:"Ставка твоего часа",d:"Сколько стоит час твоей работы. Ставка одна на печать, рукоделие и упаковку."},
+  {g:"Первое изделие",sel:"#partChips",up:".incl",t:"Что входит в заказ",d:"Отметь части заказа: только печать, рукоделие или всё вместе. Неотмеченные вкладки скрываются и не входят в итог."},
   {g:"Первое изделие",tab:"print",sel:"#weight",t:"Вес модели",d:"Из Bambu Studio, вместе с поддержками."},
   {g:"Первое изделие",tab:"print",sel:"#hours",t:"Время печати",d:"Часы и минуты из Bambu Studio. Цена пересчитается сразу."},
   {g:"Первое изделие",sel:"#ordName",up:".of-name",t:"Название",d:"Что за изделие. Покупателя, статус и заметку впишешь рядом или потом."},
   {g:"Первое изделие",sel:"#ordSave",alt:"#dkSave",t:"Добавить в заказы",d:"Заказ уйдёт в историю и в таблицу, его будет видно на всех устройствах."},
   {g:"Дальше",sel:'.tab[data-tab="orders"]',t:"Учёт",d:"Все заказы, статусы и выручка, катушки с остатками, налоги и резерв."},
-  {g:"Дальше",sel:'.tab[data-tab="guide"]',t:"Полезное",d:"Справочник по пластику, печати и вязанию и больше 1000 идей, что напечатать."}];
+  {g:"Дальше",sel:'.tab[data-tab="guide"]',t:"Полезное",d:"Справочник по пластику, печати, вязанию и шитью и больше 1000 идей, что напечатать."}];
 /* Шаг и отметки: p3donb на устройстве + копия в настройках (state.onb), которые синхронизируются через Таблицу.
    at — время последнего действия; на другом устройстве побеждает более новое. Показ шага (render) время не меняет,
    иначе новое устройство на первом шаге перебило бы прогресс с ноутбука. */

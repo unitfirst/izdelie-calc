@@ -77,13 +77,13 @@ for(const w of WS.split(",").map(Number)) for(const th of TH.split(",")){
   await p.goto("http://localhost:8174/index.html"); await p.waitForTimeout(800);
   await p.evaluate(()=>{setTab("guide");setGuideSeg("gear",false);}); await p.waitForTimeout(300);
   const g0=await p.evaluate(()=>({n:document.querySelectorAll('.gseg[data-seg="gear"] input[data-g]').length,tot:document.getElementById("gearTotal").textContent,small:[...document.querySelectorAll(".gitem")].filter(e=>e.getBoundingClientRect().height<44).length,sx:document.documentElement.scrollWidth>innerWidth}));
-  ok("оборудование: 42 пункта, «Есть 0 из 42», строки ≥44 px, без скролла вбок",g0.n===42&&g0.tot==="Есть 0 из 42."&&g0.small===0&&!g0.sx,JSON.stringify(g0));
+  ok("оборудование: 51 пункт, «Есть 0 из 51», строки ≥44 px, без скролла вбок",g0.n===51&&g0.tot==="Есть 0 из 51."&&g0.small===0&&!g0.sx,JSON.stringify(g0));
   await p.click('.gitem:has(input[data-g="dryer"])'); await p.click('.gitem:has(input[data-g="scales"])'); await p.waitForTimeout(200);
   const g1=await p.evaluate(()=>({tot:document.getElementById("gearTotal").textContent,grp:document.querySelector('.gcount[data-gc="start"]').textContent,st:!!(state.gear&&state.gear.ck.dryer&&state.gear.ck.scales&&state.gear.at),pick:"gear" in setPick()}));
-  ok("оборудование: отметки считаются и попадают в настройки для синхронизации",g1.tot==="Есть 2 из 42."&&g1.grp==="· 2 из 6"&&g1.st&&g1.pick,JSON.stringify(g1));
+  ok("оборудование: отметки считаются и попадают в настройки для синхронизации",g1.tot==="Есть 2 из 51."&&g1.grp==="· 2 из 6"&&g1.st&&g1.pick,JSON.stringify(g1));
   await p.screenshot({path:`${OUT}/gear-390.png`});
   await p.reload(); await p.waitForTimeout(800); await p.evaluate(()=>{setTab("guide");setGuideSeg("gear",false);});
-  ok("оборудование: отметки на месте после перезагрузки",await p.evaluate(()=>document.querySelector('input[data-g="dryer"]').checked&&document.getElementById("gearTotal").textContent==="Есть 2 из 42."));
+  ok("оборудование: отметки на месте после перезагрузки",await p.evaluate(()=>document.querySelector('input[data-g="dryer"]').checked&&document.getElementById("gearTotal").textContent==="Есть 2 из 51."));
   // окупаемость: цена → строка «Оборудование» в печати → оплаченные заказы гасят покупку → «Окупилось»
   ok("окупаемость: без цены подсказка, срок по умолчанию 30",await p.evaluate(()=>{const g=document.querySelector('.gcell[data-id="dryer"] .gpay');return !g.hidden&&/Впиши цену/.test(g.textContent)&&document.getElementById("gearN").value==="30"&&document.querySelector('.gcell[data-id="caliper"] .gpay').hidden;}));
   await p.fill('input[data-gp="dryer"]',"3000"); await p.waitForTimeout(200);
