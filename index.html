@@ -1752,7 +1752,7 @@ html[data-mode="calm"] .mbox .mhead h3{font-weight:500}
 html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[class*="fit-"],html .rcard .combo .fbig .fv[class*="fit-"],html .pb .v[class*="fit-"],html .dk-v[class*="fit-"],html .dk-cost b[class*="fit-"]{font-size:min(var(--fit-max),calc(var(--fit-k) * var(--fit-w)))}
 /* w3-guide */
 #pane-guide .moretgl{margin-bottom:var(--s-4)}
-.rndact+.rndwrap{margin-top:var(--s-4)}
+.rndwrap+.rndact{margin-top:var(--s-4)}
 .gsub{margin:var(--s-2) 0;padding-left:var(--s-5);list-style:disc}
 .gsub li{margin:0 0 var(--s-1)}
 .pl{display:block}
@@ -1780,6 +1780,10 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
   /* строка синка: overflow:hidden, поэтому зона — паддинг с компенсацией полями */
   .syncline{height:auto;min-height:44px;padding-block:var(--s-3);margin-block:calc(-1 * var(--s-3))}
 }
+/* Телефон: заголовки на ступень мельче (просьба 04.12); панель кнопок окна открытки — во всю ширину окна, кнопки с полями */
+@media(max-width:600px){header h1{font-size:34px}.panel h2{font-size:22px}#orderBar h2{font-size:18px}.mhead h3{font-size:var(--t-xl)}.rnd-title{font-size:21px}}
+@media(max-width:860px){.cdbox .cdfoot{margin-inline:calc(-1 * var(--s-6));padding-inline:var(--s-6)}}
+@media(max-width:600px){.cdbox .cdfoot{margin-inline:calc(-1 * var(--s-5));padding-inline:var(--s-5)}}
 </style>
 </head>
 <body>
@@ -2197,8 +2201,8 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
     </div></div>
     <div class="rndflt" id="rndKind" role="group" aria-label="Тип идеи"></div>
     <div class="rndflt" id="rndLvl" role="group" aria-label="Сложность"></div>
-    <div class="rndact"><button type="button" class="savebtn ic" id="rndBtn">Придумать идею</button><button type="button" class="chip" id="rndSave" disabled>Добавить в мои идеи</button></div>
     <div class="rndwrap"><span class="rndn" id="rndNum"></span><span class="rndcnt" id="rndCnt"></span><div class="rndcard" id="rndCard" aria-live="polite"><div class="rnd-empty">Нажми «Придумать идею», чтобы получить первую.</div></div></div>
+    <div class="rndact"><button type="button" class="savebtn ic" id="rndBtn">Придумать идею</button><button type="button" class="chip" id="rndSave" disabled>Добавить в мои идеи</button></div>
     <p class="gnote rndtermnote">Непонятное слово? Рядом с ним значок «?» с пояснением, а все термины с поиском собраны <button type="button" class="linkbtn" id="rndTermsOpen">на вкладке «Термины»</button>.</p>
     <div class="rndmy" id="rndMy" hidden><h3 class="gh">Мои идеи <span id="rndMyN"></span></h3><div class="rndmy-list" id="rndMyList"></div><p class="gnote">Список хранится только в этом браузере на этом устройстве.</p></div>
   </section>
