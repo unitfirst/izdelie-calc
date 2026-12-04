@@ -3297,7 +3297,7 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
   <div class="lblrow"><div class="lbl">Одна печать</div><button class="q" aria-expanded="false" aria-controls="tip4" title="Подсказка">?</button></div>
   <div class="tips" id="tip4"><div><ul style="margin-top:var(--s-3)">
     <li><b>Себестоимость</b> — во сколько тебе обходится одна печать целиком, со всеми деталями на столе.</li>
-    <li><b>Цена для продажи</b> = себестоимость × (1 + наценка), делённая на количество деталей и округлённая вверх до 10 ₽.</li>
+    <li><b>Цена для продажи</b> = себестоимость × (1 + наценка), делённая на количество деталей и округлённая вверх: до 100 ₽ за штуку — до рубля, дороже — до 10 ₽.</li>
     <li>Полоса и строки ниже показывают, из чего складывается себестоимость. Обычно больше всего съедает пластик или твоё время; электричество редко больше 5–10%.</li>
     <li>Все значения сохраняются в браузере автоматически. «Сбросить всё» вернёт исходные цифры.</li>
   </ul></div></div>
@@ -3363,7 +3363,7 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
       <li>Слайсер и дефекты печати: русский перевод и исходники Bambu Studio 02.09 (профили процесса, файл принтера P1S), вики Bambu Lab (шов, калибровки, качество печати, карта microSD). Проверено 03.12.2026</li>
       <li>Комок на сопле: вики Bambu Lab (hotend blob для A1 mini и H2, замена хотэнда и силиконового чехла P1S, распознавание «спагетти»), форум Bambu Lab</li>
       <li>Электрика: паспорта CR2032 (Energizer, Duracell), Adafruit NeoPixel Überguide, справочники Mouser и DigiKey по резисторам для светодиодов, руководства Adafruit и SparkFun по Li-Po, документация Espressif, форум Arduino, CNC Kitchen (термовставки), правила CPSC (Reese's Law), стандарт Австралии и PAS 7055 о батарейках-таблетках. Проверено 02.12.2026</li>
-    </ul><p class="tfnote">Проверено 30.11.2026. Страницы вики Bambu Lab не открываются для автоматического чтения, поэтому часть значений помечена «среднее» или «сообщество»: перед важной печатью сверься с профилем пластика в Bambu Studio.</p></details><p class="appver">v1.16.6</p></footer>
+    </ul><p class="tfnote">Проверено 30.11.2026. Страницы вики Bambu Lab не открываются для автоматического чтения, поэтому часть значений помечена «среднее» или «сообщество»: перед важной печатью сверься с профилем пластика в Bambu Studio.</p></details><p class="appver">v1.16.7</p></footer>
 </div>
 
 
@@ -4092,27 +4092,27 @@ function calc(){
   $("rows").innerHTML=parts.map(p=>`<div class="row"><span class="dot" style="background:${p[2]};color:${p[2]==="var(--b2)"?"var(--ink)":"#fff"}">${rowIc(p[0])}</span><span class="name">${p[0]}</span><span class="pct">${total?Math.round(p[1]/total*100):0}%</span><span class="val">${fmt(p[1])} ₽</span></div>`).join("");
   setCloud("rows","bar",parts);
   const sale=(total-gearShare)*(1+s.markup/100)+gearShare+(s.incLabor?0:lab);
-  const salePer=sale/qty;
+  const salePer=sale/qty, salePerR=salePer<100?Math.ceil(salePer-1e-9):Math.ceil(salePer/10-1e-9)*10, saleR=salePerR*qty;
   if(s.licOn){
-    const inPrice=licShare*(1+s.markup/100), pr=Math.ceil(salePer/10)*10*qty;
+    const inPrice=licShare*(1+s.markup/100), pr=saleR;
     $("licHint").textContent=!s.licCost?"Впиши стоимость лицензии.":once
       ?`Разовая: ${fmt(s.licCost)} ₽ делятся на ${licN} ${plural(licN,["печать","печати","печатей"])}. В цене каждой печати лицензия ${fmt(inPrice)} ₽ (${pr?Math.round(inPrice/pr*100):0}% цены), окупится после ${licN} ${plural(licN,["печати","печатей","печатей"])}.`
       :`За каждую печать: ${fmt(s.licCost)} ₽ входят в себестоимость и в цену с наценкой, всего ${fmt(inPrice)} ₽ (${pr?Math.round(inPrice/pr*100):0}% цены).`;
   }else $("licHint").textContent="";
-  $("sale").innerHTML=fmt(Math.ceil(salePer/10)*10)+" <small>₽"+(qty>1?" / шт":"")+"</small>";
-  $("saleMeta").textContent=`наценка ${s.markup}% · прибыль ${fmt(sale-total-(s.incLabor?0:lab))} ₽ за печать`;
+  $("sale").innerHTML=salePerR.toLocaleString("ru-RU")+" <small>₽"+(qty>1?" / шт":"")+"</small>";
+  $("saleMeta").textContent=`наценка ${s.markup}% · прибыль ${fmt(saleR-total-(s.incLabor?0:lab))} ₽ за печать`;
   const perGram=s.weight?total/s.weight:0;
-  $("note").textContent=`${fmt(kwh)} кВт·ч за печать. Один грамм готовой детали обходится в ${fmt(perGram)} ₽. Цена округлена вверх до 10 ₽.`;
-  {const pbSale=Math.ceil(salePer/10)*10*qty, pbCash=(mat+elec+mnt)*failK+lab+licShare+gearShare; pigLast=pbSale-pbCash; payback(s,{t,qty,salePrint:pbSale,cash:pbCash});}
+  $("note").textContent=`${fmt(kwh)} кВт·ч за печать. Один грамм готовой детали обходится в ${fmt(perGram)} ₽. Цена за штуку округлена вверх: до 100 ₽ — до рубля, дороже — до 10 ₽.`;
+  {const pbSale=saleR, pbCash=(mat+elec+mnt)*failK+lab+licShare+gearShare; pigLast=pbSale-pbCash; payback(s,{t,qty,salePrint:pbSale,cash:pbCash});}
   const bd=buyDays(s);
   $("buyAge").textContent=bd===null?"Когда купили принтер":bd<0?"Дата ещё не наступила":bd<1?"Куплен сегодня":`Работает ${age(bd)}`;
-  item(s,total,Math.ceil(salePer/10)*10*qty,qty);
+  item(s,total,saleR,qty,sale);
   gearPaint();
 }
 // «Красивая цена»: вверх до сотни и минус 1 ₽ (2237 → 2299, 950 → 999); до 100 ₽ — до десятка минус 1 (47 → 49)
 let lastFabG=0;
 function charmPrice(v){const st=v<100?10:100;return Math.max(st-1,Math.ceil(Math.round(v*100)/100/st)*st-1);}
-function item(s,printCost,printSale,qty){
+function item(s,printCost,printSale,qty,printSaleX){
   const skeinUsed=s.yarnUse/Math.max(1,s.yarnWeight), skeins=Math.ceil(skeinUsed-1e-9);
   const kOn=!(s.txOn&&s.txOn.knit===false), sOn=!(s.txOn&&s.txOn.sew===false);
   const yarn0=(s.fullSkeins?skeins:skeinUsed)*s.yarnPrice, yarn=kOn?yarn0:0;
@@ -4146,11 +4146,11 @@ function item(s,printCost,printSale,qty){
   $("itPiece").textContent=`${pcs.join(" · ")} · ${hh} ч ${mm} мин`;
   $("itNote").textContent=`Ручной работы ${hh} ч ${mm} мин.`+(yU?` Пряжа ${s.fullSkeins?`целыми мотками: ${skeins} шт`:`по факту: ${fmt(s.yarnUse)} г`}.`:"")+(fL?` Ткань ${s.fullCut?`отрезом ${cutCm} см на ширину ${fw} см`:`по площади деталей: ${fmt(area)} м²`}.`:"")+` Цена округлена вверх до 10 ₽.`;
   const P=s.parts;
-  const pc=P.print?printCost:0, ps=P.print?printSale:0;
-  const kc=P.knit?cost:0, ks=P.knit?sale:0;
+  const pc=P.print?printCost:0, ps=P.print?printSale:0, psX=P.print?(printSaleX??printSale):0;
+  const kc=P.knit?cost:0, ks=P.knit?sale:0, ksX=P.knit?cost*(1+s.itemMarkup/100):0;
   $("cbPl").textContent="Печать"+(qty>1?` · ${qty} шт`:"");
   $("cbPl").parentNode.hidden=!P.print;
-  const sh0=ship(s,(P.print?s.weight:0)+(P.knit?(s.txOn&&s.txOn.knit===false?0:s.yarnUse)+lastFabG:0),ps+ks);
+  const sh0=ship(s,(P.print?s.weight:0)+(P.knit?(s.txOn&&s.txOn.knit===false?0:s.yarnUse)+lastFabG:0),psX+ksX);
   const sh=P.ship?sh0:{cost:0,sale:0,delivery:0};
   $("combo").hidden=false;
   $("cbKrow").hidden=!P.knit; $("cbSrow").hidden=!P.ship;
