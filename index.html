@@ -162,6 +162,8 @@ footer{font-size:var(--t-sm);color:var(--muted);margin-top:var(--s-3);max-width:
 .prog{height:10px;border:1.5px solid var(--ink);margin:var(--s-3) 0 var(--s-3);background:var(--card);overflow:hidden}
 .prog div{height:100%;background:var(--c3);transition:width .35s}
 .pb.bad .v{color:var(--accent);font-size:var(--t-2xl)}
+.payback .pb-idle{grid-column:1/-1}
+.payback .pb-idle .m{min-height:0}
 .reset{font-family:var(--ui);font-size:var(--t-xs);background:none;border:0;color:var(--accent);cursor:pointer;text-decoration:underline;padding:0}
 [hidden]{display:none!important}
 .tabsbar{position:sticky;top:0;z-index:20;margin:0 calc(-1 * var(--s-3)) var(--s-7);padding:var(--s-3) var(--s-3) var(--s-4);background:var(--paper)}
@@ -3521,7 +3523,7 @@ function gearLoad(){if(gearLoaded)return;gearLoaded=true;
   const loc=Object.assign({ck:{},at:""},ls.get("p3dgear",{})); if((loc.at||"")>=(gearS.at||""))gearS=loc;
   if(state.gear&&state.gear.at&&state.gear.at>(gearS.at||""))gearS=Object.assign({ck:{},at:""},JSON.parse(JSON.stringify(state.gear)));
   gearNorm();}
-function gearSave(){gearS.at=new Date().toISOString();state.gear=JSON.parse(JSON.stringify(gearS));
+function gearSave(){gearS.at=nowISO();state.gear=JSON.parse(JSON.stringify(gearS));
   try{localStorage.setItem("p3dcalc",JSON.stringify(state));}catch(e){} ls.set("p3dgear",gearS); settingsWatch();}
 // Окупаемость: деньги на оборудование из оплаченных заказов гасят покупки по очереди (по дате цены).
 function gearPay(){gearLoad();gearNorm();
@@ -3572,7 +3574,7 @@ document.addEventListener("input",e=>{const i=e.target;if(!i||!i.dataset)return;
   else if(i.dataset.gn!==undefined){gearLoad();const v=Math.round(parseFloat(i.value));if(v>=1){gearS.n=v;gearSave();}}
   else if(i.id==="gearOn"){gearLoad();gearS.on=i.checked;gearSave();}});
 document.addEventListener("click",e=>{const a=e.target.closest&&e.target.closest("[data-gogear]");if(!a)return;e.preventDefault();setTab("guide");setGuideSeg("gear",true);});
-function gearRemote(){const r=state.gear;gearLoad();if(!r||!r.at||r.at<=(gearS.at||""))return;gearS=Object.assign({ck:{},at:""},JSON.parse(JSON.stringify(r)));gearNorm();ls.set("p3dgear",gearS);calc();}
+function gearRemote(){const r=state.gear;gearLoad();if(!r||!r.at||r.at<=(gearS.at||"")){if(gearS.at&&!setSame(r,gearS)){state.gear=JSON.parse(JSON.stringify(gearS));settingsWatch();}return;}gearS=Object.assign({ck:{},at:""},JSON.parse(JSON.stringify(r)));gearNorm();ls.set("p3dgear",gearS);calc();}
 function gearInit(){
   const sec=document.querySelector('.gseg[data-seg="gear"]'); if(!sec)return; gearLoad(); gearWrap(sec);
   sec.addEventListener("click",e=>{const b=e.target.closest("[data-go]");if(!b)return;const id=b.dataset.go;
@@ -3817,8 +3819,14 @@ function payback(s,{t,qty,salePrint,cash}){
       :`За ${dl.days} ${plural(dl.days,["день","дня","дней"])} заказов с печатью нет: принтер простаивает. Чтобы прикинуть другой сценарий, выбери «Своё значение».`)
     :"Сколько часов в день принтер печатает в среднем, вместе с днями простоя.";
   const el=$("payback");
-  if(!(dh>0)){el.innerHTML=`<div class="pb bad"><div class="lbl">Не окупится</div><div class="v">Принтер простаивает</div><div class="m">${mode==="orders"?"За последние дни нет заказов с печатью.":"Загрузка 0 ч в день."} Срок появится, когда принтер начнёт печатать.</div></div>`;return;}
   const margin=salePrint-cash;
+  if(!(dh>0)){   // простой: предупреждение на всю ширину над целями, цели остаются видны (без срока)
+    const gIdle=g=>{const left=Math.max(0,g.goal-g.saved), pct=g.goal?Math.min(100,g.saved/g.goal*100):0, n=margin>0?Math.ceil(left/margin):0, name=(g.name||"").trim()||"цель";
+      return `<div class="pb goal"><div class="lbl">${esc(name)}</div><div class="v">${left?`${Math.round(pct)}<small>%</small>`:"Готово!"}</div><div class="prog"><div style="width:${pct}%"></div></div>
+      <div class="m">${left?`осталось <b>${fmt(left)} ₽</b> из ${fmt(g.goal)} ₽${n?` · ≈ ${n} ${plural(n,["печать","печати","печатей"])}`:""}`:`накоплено ${fmt(g.saved)} ₽ из ${fmt(g.goal)} ₽, можно покупать`}</div></div>`;};
+    el.innerHTML=`<div class="pb bad pb-idle"><div class="lbl">Не окупится</div><div class="v">Принтер простаивает</div><div class="m">${mode==="orders"?"За последние дни нет заказов с печатью.":"Загрузка 0 ч в день."} Срок появится, когда принтер начнёт печатать.</div></div>`
+      +(s.goals||[{name:s.goalName,goal:s.goal,saved:s.saved}]).map(gIdle).join("");
+    return;}
   const perDay=t>0?dh/t:0;
   const dayInc=margin*perDay;
   if(!t||margin<=0){
@@ -3875,7 +3883,7 @@ document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
   setTab(b.dataset.tab);calc();
   if(window.scrollY>top)window.scrollTo({top,behavior:"smooth"});
 });
-$("reset").onclick=()=>{if(!confirm("Сбросить все поля расчёта к начальным значениям?\n\nЗаказы, отметки оборудования и обучение останутся."))return;const t=state.tab,sp=state.spools,gp=state.guidePrinters,rp=state.resPct,rs=state.resSaved;state=fresh();state.tab=t;state.spools=sp;state.guidePrinters=gp;state.resPct=rp;state.resSaved=rs;localStorage.removeItem("p3dcalc");load();calc();};
+$("reset").onclick=()=>{if(!confirm("Сбросить все поля расчёта к начальным значениям?\n\nЗаказы, отметки оборудования и обучение останутся."))return;const t=state.tab,sp=state.spools,gp=state.guidePrinters,rp=state.resPct,rs=state.resSaved,gr=state.gear,ob=state.onb;state=fresh();state.tab=t;state.spools=sp;state.guidePrinters=gp;state.resPct=rp;state.resSaved=rs;if(gr)state.gear=gr;if(ob)state.onb=ob;setHold={};setKeep();localStorage.removeItem("p3dcalc");load();calc();};
 /* Подсказки «?»: всплывающее окошко рядом с кнопкой, поверх страницы, вёрстку не раздвигает */
 (function(){
   let cur=null;
@@ -3900,7 +3908,17 @@ let orders=[]; try{orders=JSON.parse(localStorage.getItem("p3dorders")||"[]");}c
 let oFilter="Все", oQuery="", lastAdded=null;
 const IC={open:"arrow-right",del:"trash",save:"floppy-disk",ok:"check"};
 const ic=k=>phSvg(IC[k]);
-const saveOrders=()=>{localStorage.setItem("p3dorders",JSON.stringify(orders));saveQueue();badge();};
+/* Две вкладки одного устройства: перед записью сливаем то, что успела записать другая вкладка (по id, побеждает новее) */
+let lsSeen=null;   // что лежало в хранилище после нашей последней записи: сливаем, только если другая вкладка его поменяла
+function lsMerge(){let so,sq,st;try{const raw=(localStorage.getItem("p3dorders")||"")+"|"+(localStorage.getItem("p3dtomb")||"");if(raw===lsSeen)return false;so=JSON.parse(localStorage.getItem("p3dorders")||"[]");sq=JSON.parse(localStorage.getItem("p3dqueue")||"[]");st=JSON.parse(localStorage.getItem("p3dtomb")||"{}");}catch(e){return false;}
+  let ch=false; const qs=new Set((sq||[]).map(String));
+  Object.entries(st||{}).forEach(([id,t])=>{if(tomb[id]&&stampOf(tomb[id])>=stampOf(t))return;const i=orders.findIndex(o=>String(o.id)===id);if(i>=0&&stampOf(orders[i])>stampOf(t))return;tomb[id]=t;if(i>=0){orders.splice(i,1);ch=true;}if(qs.has(id))queue.add(id);});
+  (so||[]).forEach(r=>{if(!r||r.id==null||r.demo)return;const id=String(r.id);if(tomb[id]&&stampOf(tomb[id])>=stampOf(r))return;const i=orders.findIndex(o=>String(o.id)===id);
+    if(i<0)orders.push(r);else if(stampOf(r)>stampOf(orders[i]))orders[i]=r;else return;ch=true;if(qs.has(id))queue.add(id);});
+  qs.forEach(id=>{if(queue.has(id)||qDone.has(id))return;const mine=tomb[id]||orders.find(o=>String(o.id)===id),theirs=(st||{})[id]||(so||[]).find(o=>o&&String(o.id)===id);if(mine&&theirs&&stampOf(mine)===stampOf(theirs))queue.add(id);});   // та же версия ждёт отправки в другой вкладке
+  return ch;}
+const saveOrders=()=>{lsMerge();localStorage.setItem("p3dorders",JSON.stringify(orders));saveQueue();badge();};
+addEventListener("storage",e=>{if(!["p3dorders","p3dtomb","p3dqueue"].includes(e.key))return;if(lsMerge()){badge();calc();if(state.tab==="orders")renderOrders();}});
 /* ---------- Синхронизация с Google Таблицей ----------
    Источник данных — таблица; localStorage — кэш. Слияние по id, побеждает больший updated.
    Очередь queue — id заказов, которые ещё не ушли в таблицу (живёт в localStorage, переживает офлайн).
@@ -3908,22 +3926,44 @@ const saveOrders=()=>{localStorage.setItem("p3dorders",JSON.stringify(orders));s
 const ls={get:(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v);}catch(e){return d;}},set:(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));}catch(e){}}};
 let queue=new Set(ls.get("p3dqueue",[]));
 let tomb=ls.get("p3dtomb",{});
-const saveQueue=()=>{ls.set("p3dqueue",[...queue]);ls.set("p3dtomb",tomb);};
-/* Настройки (принтеры, тарифы, ставки, налог, цели) синхронизируются одним документом, побеждает более новый */
+try{lsSeen=(localStorage.getItem("p3dorders")||"")+"|"+(localStorage.getItem("p3dtomb")||"");}catch(e){lsSeen="";}
+const qDone=new Set();   // отправлено из этой вкладки после последней записи: из чужой копии очереди не возвращаем
+const saveQueue=()=>{ls.set("p3dqueue",[...queue]);ls.set("p3dtomb",tomb);qDone.clear();try{lsSeen=(localStorage.getItem("p3dorders")||"")+"|"+(localStorage.getItem("p3dtomb")||"");}catch(e){}};
+/* Часы: метки updated ставятся по времени сервера (поправка по ответу ?all=1). Иначе устройство со сбитыми часами
+   выигрывает или проигрывает чужим правкам не по настоящему порядку. Разница меньше 2 с не учитывается. */
+function clkSkew(){if(window.__p3sk===undefined){let v=0;try{v=+JSON.parse(localStorage.getItem("p3dskew")||"0")||0;}catch(e){}window.__p3sk=v;}return window.__p3sk;}
+function nowISO(){return new Date(Date.now()+clkSkew()).toISOString();}
+function clkSet(srvNow,t0,t1){const v=Date.parse(srvNow);if(isNaN(v))return;let d=v-(t0+t1)/2;if(Math.abs(d)<2000)d=0;window.__p3sk=Math.round(d);try{localStorage.setItem("p3dskew",JSON.stringify(window.__p3sk));}catch(e){}}
+/* Настройки (принтеры, тарифы, ставки, налог, цели) синхронизируются одним документом, но сливаются по ключам:
+   у каждого ключа своя метка правки (setAt, в документе — _at), побеждает более поздняя правка ключа. */
 const SET_KEYS=["myPrinters","spools","guidePrinters","resPct","resSaved","prn","power","printerPrice","lifeHours","maint","buyDate","tariff","spoolPrice","spoolWeight","fail","markup","rate","yarnPrice","yarnWeight","yarnLen","itemMarkup","packList","stickerPrice","packMins","packWeight","parcelL","parcelW","parcelH","volOn","carrier","zone","shipBase","shipKg","insPct","codPct","buyerPays","zoneOn","zoneK","goals","goalIdx","taxOn","taxIn","taxForm","taxRate","taxLimit","taxCur","taxFx","onb","gear"];   // onb — шаг обучения: продолжить с того же места на другом устройстве
 let setStamp=ls.get("p3dsetst",""), setQ=ls.get("p3dsetq",false), setSig=null, setCapable=null, setErr=false;
+let setAt=ls.get("p3dsetat",{}), setSeen=ls.get("p3dsetseen",""), setHold=ls.get("p3dsethold",{});
+if(!Object.keys(setAt).length&&setStamp)SET_KEYS.forEach(k=>setAt[k]=setStamp);   // переход со старой версии: все ключи с меткой документа
+/* setHold: ключи, которые «Открыть расчёт» подставил из снимка заказа. Это не общие настройки:
+   на сервер уходит прежнее общее значение, а вернётся оно в поля по «Новый заказ». */
+const setKeep=()=>{ls.set("p3dsetat",setAt);ls.set("p3dsethold",setHold);ls.set("p3dsetseen",setSeen);};
+const setSame=(a,b)=>JSON.stringify(a)===JSON.stringify(b);
+const setDoc=()=>{const o=setPick();Object.keys(setHold).forEach(k=>{if(setHold[k].v===undefined)delete o[k];else o[k]=setHold[k].v;});o._at=Object.assign({},setAt);return o;};
+function setHoldOpen(){const o=setPick();Object.keys(setHold).forEach(k=>{o[k]=setHold[k].v;});return JSON.parse(JSON.stringify(o));}
+function setHoldAfter(shared){setHold={};const now=setPick();SET_KEYS.forEach(k=>{if(!setSame(now[k],shared[k]))setHold[k]={v:shared[k]};});setSig=JSON.stringify(now);setKeep();}
+function setHoldRelease(){const ks=Object.keys(setHold);if(!ks.length)return;ks.forEach(k=>{if(setHold[k].v===undefined)delete state[k];else state[k]=JSON.parse(JSON.stringify(setHold[k].v));});setHold={};setSig=JSON.stringify(setPick());setKeep();}
 const setPick=()=>{const o={};SET_KEYS.forEach(k=>{if(k in state&&state[k]!==undefined)o[k]=state[k];});return o;};
 const setMeta=()=>{ls.set("p3dsetst",setStamp);ls.set("p3dsetq",setQ);};
 const setOk=()=>typeof syncUrl!=="undefined"&&!!syncUrl&&ls.get("p3dsetok","")===syncUrl;   // настройки из этой таблицы уже получены
 /* вызывается после каждого расчёта: изменились настройки, значит помечаем и отправляем */
-function settingsWatch(){const sig=JSON.stringify(setPick());if(setSig===null){setSig=sig;return;}if(sig===setSig)return;setSig=sig;if(!setOk())return;setStamp=new Date().toISOString();setQ=true;setMeta();if(typeof syncUrl!=="undefined"&&syncUrl&&typeof syncSoon==="function")syncSoon();}
+function settingsWatch(){const pick=setPick(),sig=JSON.stringify(pick);if(setSig===null){setSig=sig;return;}if(sig===setSig)return;
+  let prev={};try{prev=JSON.parse(setSig);}catch(e){} setSig=sig; const now=nowISO();
+  SET_KEYS.forEach(k=>{if(!setSame(pick[k],prev[k])){setAt[k]=now;delete setHold[k];}}); setKeep();
+  if(!setOk())return;setStamp=now;setQ=true;setMeta();if(typeof syncUrl!=="undefined"&&syncUrl&&typeof syncSoon==="function")syncSoon();}
 /* Фото заказов в Drive: очередь отправки, отметки времени, признак, что скрипт в Таблице умеет фото */
 let phQ=new Set(ls.get("p3dphq",[])), phStamps=ls.get("p3dphst",{}), phCapable=null;
 const phSaveMeta=()=>{ls.set("p3dphq",[...phQ]);ls.set("p3dphst",phStamps);};
 let phErr=false;
+const phBad=new Map(); let phFull=false, phBusy=null;   // битые файлы на Диске: не просим повторно ту же версию
 const stampOf=o=>(o&&(o.updated||o.date))||"";
-const touch=o=>{o.updated=new Date().toISOString();if(o.status==="Оплачен")o.paidAt=o.paidAt||o.updated;else delete o.paidAt;if(!o.demo)queue.add(String(o.id));};
-const tombstone=o=>{const t={id:o.id,date:o.date,name:o.name,deleted:true,updated:new Date().toISOString()};tomb[o.id]=t;queue.add(String(o.id));};
+const touch=o=>{o.updated=nowISO();if(o.status==="Оплачен")o.paidAt=o.paidAt||o.updated;else delete o.paidAt;if(!o.demo)queue.add(String(o.id));};
+const tombstone=o=>{const t={id:o.id,date:o.date,name:o.name,deleted:true,updated:nowISO()};tomb[o.id]=t;queue.add(String(o.id));};
 const SYNC_RE=/^https:\/\/script\.google\.com\/macros\/s\/[^\s?#]+\/exec$/;
 const DEFAULT_SCRIPT="https://script.google.com/macros/s/AKfycbxLK4UB63KhOZ3Ny7iaLzrUSGKZModJGmS9S2PB3Iz5gfW34J8kFB6KK0owqyieA0haig/exec"; // без ключа скрипт ничего не отдаёт (лист users)
 const ID_RE=/^[A-Za-z0-9_-]{20,}$/;
@@ -3943,6 +3983,9 @@ function syncUI(){
   else{cls="ok";txt=lastSync?`Синхронизировано в ${new Date(lastSync).toLocaleTimeString("ru-RU",{hour:"2-digit",minute:"2-digit"})}`:"Подключено";}
   if($("syncNowBtn")){$("syncSaveBtn").disabled=syncing;$("syncSaveBtn").setAttribute("aria-busy",syncing);$("syncNowBtn").setAttribute("aria-busy",syncing);$("syncNowBtn").disabled=syncing;$("syncNowBtn").lastChild.textContent=syncing?"Синхронизация…":"Синхронизировать сейчас";}
   if(cls==="ok"&&((phQ.size&&(phCapable===false||phErr))||(setQ&&setCapable===false)))txt+=" · фото и настройки ждут обновления скрипта в Таблице";
+  if(cls==="ok"&&setErr==="big")txt+=" · настройки не отправлены: слишком большие для Таблицы";
+  if(cls==="ok"&&phBad.size)txt+=` · не загрузилось фото: ${phBad.size}`;
+  if(cls==="ok"&&phFull)txt+=" · не хватило места для фото";
   el.className="syncline "+cls; $("syncTxt").textContent=(userName&&syncUrl?userName+" · ":"")+txt;
   if($("syncInfo"))$("syncInfo").textContent=syncUrl?"Связь настроена.":"Связь не настроена.";
 }
@@ -3953,29 +3996,41 @@ async function api(body,extra){
     const j=await res.json(); if(!j||!j.ok)throw new Error((j&&j.error)||"bad response"); return j;
   }finally{clearTimeout(to);}
 }
+/* Открытый в форме заказ изменили на другом устройстве: поля, которые здесь не трогали, берут новое значение,
+   иначе «Обновить заказ» вернёт старые статус и заметку */
+function formFollow(old,r){[["ordName","name"],["ordCustomer","customer"],["ordStatus","status"],["ordNote","note"]].forEach(([k,f])=>{
+    const dv=k==="ordStatus"?"Новый":"", was=old[f]||dv;
+    if((state[k]||dv).trim()===String(was).trim()){state[k]=r[f]||dv;const el=$(k);if(el)el.value=state[k];}});
+  if(!state.ordStart&&$("ordStart"))$("ordStart").value=ymd(r.startedAt||r.date);
+  if(!state.ordPaid&&$("ordPaid"))$("ordPaid").value=ymd(r.paidAt||Date.now());}
+const phRevived=new Set();
+function phDrop(id){if(phQ.has(id)||phStamps[id]){phQ.delete(id);delete phStamps[id];phSaveMeta();}photoWrite(id,null);}
 function mergeRemote(list,full){
   let changed=false; const remoteIds=new Set();
   list.forEach(r=>{
     if(!r||r.id==null)return; const id=String(r.id); remoteIds.add(id); const ru=stampOf(r);
     const t=tomb[id]; if(t){ if(stampOf(t)>=ru)return; delete tomb[id]; }
     const i=orders.findIndex(o=>String(o.id)===id), lu=i>=0?stampOf(orders[i]):"";
-    if(r.deleted){ if(i>=0&&lu<=ru){orders.splice(i,1);queue.delete(id);if(state.curOrderId===id)state.curOrderId=null;changed=true;} else if(i>=0)queue.add(id); return; }
+    if(r.deleted){ if(i>=0&&lu<=ru){orders.splice(i,1);queue.delete(id);tomb[id]={id:r.id,date:r.date,name:r.name,deleted:true,updated:ru};phDrop(id);if(state.curOrderId===id)state.curOrderId=null;changed=true;} else if(i>=0){queue.add(id);phRevived.add(id);} return; }   // правка новее удаления: заказ возвращается вместе с фото
     if(i<0){orders.push(r);queue.delete(id);changed=true;}
-    else if(ru>lu){orders[i]=r;queue.delete(id);changed=true;}
+    else if(ru>lu){if(state.curOrderId===id)formFollow(orders[i],r);orders[i]=r;queue.delete(id);changed=true;}
     else if(lu>ru)queue.add(id);
   });
   if(full)orders.forEach(o=>{if(!o.demo&&!remoteIds.has(String(o.id)))queue.add(String(o.id));}); // созданные до подключения таблицы (видно только по полному списку)
   return changed;
 }
+const ORDER_MAX=49000; let bigNames=[];   // ячейка Таблицы — до 50 000 символов
 async function pushQueue(){
-  const ids=[...queue]; if(!ids.length)return;
-  const sent=ids.map(id=>tomb[id]||orders.find(o=>String(o.id)===id)).filter(o=>o&&!o.demo);
+  const ids=[...queue]; bigNames=[]; if(!ids.length)return;
+  const all=ids.map(id=>tomb[id]||orders.find(o=>String(o.id)===id)).filter(o=>o&&!o.demo);
+  const sent=all.filter(o=>{if(JSON.stringify(o).length<=ORDER_MAX)return true;bigNames.push(o.name||"Без названия");return false;});
   if(sent.length)await api({orders:sent});
   const sentStamp=Object.fromEntries(sent.map(o=>[String(o.id),stampOf(o)]));
-  ids.forEach(id=>{const cur=tomb[id]||orders.find(o=>String(o.id)===id); if(!cur||stampOf(cur)===sentStamp[id])queue.delete(id);}); // не трогаем то, что изменили во время отправки
+  ids.forEach(id=>{const cur=tomb[id]||orders.find(o=>String(o.id)===id); if(!cur||stampOf(cur)===sentStamp[id]){queue.delete(id);qDone.add(id);}}); // не трогаем то, что изменили во время отправки
 }
 async function pullPhotos(pre){
   await phReady;
+  phRevived.forEach(id=>{if(photoLoad(id)){phStamps[id]=nowISO();phQ.add(id);}}); phRevived.clear();
   const j=pre||await api(null,"&ph=1");
   if(!j.photos){phCapable=false;return false;}
   phCapable=true; const remote=new Map((j.list||[]).map(r=>[String(r.id),r])); let changed=false;
@@ -3984,10 +4039,13 @@ async function pullPhotos(pre){
     if(phQ.has(id)&&loc>r.updated)continue;            // локальное новее: уйдёт на сервер
     if(r.updated<=loc&&(r.deleted||photoLoad(id)))continue;
     if(r.deleted){photoWrite(id,null);phStamps[id]=r.updated;changed=true;continue;}
-    const f=await api(null,"&photo="+encodeURIComponent(id));
-    photoWrite(id,"data:image/jpeg;base64,"+f.data,f.thumb?"data:image/jpeg;base64,"+f.thumb:null);phStamps[id]=f.updated||r.updated;changed=true;
+    if(phBad.get(id)===r.updated)continue;
+    let f; try{f=await api(null,"&photo="+encodeURIComponent(id));}catch(e){phBad.set(id,r.updated);continue;}
+    phBad.delete(id);
+    if(!photoWrite(id,"data:image/jpeg;base64,"+f.data,f.thumb?"data:image/jpeg;base64,"+f.thumb:null)){if(!phFull)toast("Не хватило места для фото на этом устройстве");phFull=true;continue;}
+    phFull=false;phStamps[id]=f.updated||r.updated;changed=true;
   }
-  [...phMem.keys()].forEach(id=>{if(id!=="draft"&&!id.startsWith("demo-")&&!remote.has(id)&&!phQ.has(id)){phStamps[id]=new Date().toISOString();phQ.add(id);}}); // фото, сделанные до подключения Drive
+  [...phMem.keys()].forEach(id=>{if(id!=="draft"&&!id.startsWith("demo-")&&!remote.has(id)&&!phQ.has(id)&&!tomb[id]){phStamps[id]=nowISO();phQ.add(id);}}); // фото, сделанные до подключения Drive
   phSaveMeta(); return changed;
 }
 const phBig=new Set(); // фото, которые старый скрипт не принял по размеру: до перезапуска не шлём повторно
@@ -3996,7 +4054,8 @@ async function pushPhotos(){
   await phReady;
   for(const id of [...phQ]){
     if(id==="draft"||id.startsWith("demo-")){phQ.delete(id);continue;}
-    const data=photoBlob(id), upd=phStamps[id]||new Date().toISOString(), b64=u=>(u||"").split(",")[1]||"";
+    if(tomb[id]&&!orders.some(o=>String(o.id)===id)){phQ.delete(id);photoWrite(id,null);continue;}   // заказ удалён: его фото на сервер не шлём (сервер убирает фото вместе с заказом)
+    const data=photoBlob(id), upd=phStamps[id]||nowISO(), b64=u=>(u||"").split(",")[1]||"";
     if(phBig.has(id+"|"+upd)){phErr=true;continue;}
     const body={photo:data?{id,updated:upd,data:await blobB64(data),thumb:b64(photoThumb(id))}:{id,updated:upd,deleted:true}};
     let r;
@@ -4009,36 +4068,33 @@ async function pushPhotos(){
 async function syncSettings(pre){
   const j=pre||await api(null,"&set=1");
   if(!j.settings){setCapable=false;return;}
-  setCapable=true; const r=j.doc; let applied=false;
-  if(!setOk()){
-    if(r&&r.json){
-      try{setApply(r.json);setStamp=r.updated;setQ=false;applied=true;ls.set("p3dsetok",syncUrl);}catch(e){}
-    }else{
-      setStamp=new Date().toISOString();setSig=JSON.stringify(setPick());
-      const k=await api({settings:{updated:setStamp,json:JSON.stringify(setPick()),first:true}});
+  setCapable=true; const r=j.doc; let applied=false; const first=!setOk();
+  if(!r||!r.json){
+    if(first){   // пустой сервер: наши настройки становятся первыми
+      setStamp=nowISO();setSig=JSON.stringify(setPick());
+      const k=await api({settings:{updated:setStamp,json:JSON.stringify(setDoc()),first:true}});
       if(!k.settings)setCapable=false;
-      else if(!k.kept){setQ=false;ls.set("p3dsetok",syncUrl);}   // kept: другое устройство успело раньше, его настройки придут в следующий раз
+      else if(!k.kept){setQ=false;setSeen=setStamp;ls.set("p3dsetok",syncUrl);}   // kept: другое устройство успело раньше, его настройки придут в следующий раз
+      setMeta();setKeep();return false;
     }
-    setMeta();
-    if(applied){localStorage.setItem("p3dcalc",JSON.stringify(state));load();calc();if(typeof onbRemote==="function")onbRemote();if(typeof gearRemote==="function")gearRemote();}
-    return applied;
+    setQ=true;
+  }else if(first||r.updated!==setSeen){
+    try{const m=setMerge(r.json,r.updated,first);setSeen=r.updated;applied=m.took;if(m.kept)setQ=true;else if(first)setQ=false;if(first)ls.set("p3dsetok",syncUrl);}catch(e){}
   }
-  if(r&&r.json&&(!setQ||r.updated>setStamp)&&r.updated>setStamp){
-    try{setApply(r.json);setStamp=r.updated;setQ=false;applied=true;}catch(e){}
+  if(setQ&&setOk()){
+    const before=setStamp, upd=nowISO()>String(r&&r.updated||"")?nowISO():new Date(Date.parse(r.updated)+1).toISOString();
+    const k=await api({settings:{updated:upd,json:JSON.stringify(setDoc())}});
+    if(!k.settings){setCapable=false;} else if(!k.kept){setSeen=upd;if(setStamp===before)setQ=false;}   // правка во время отправки остаётся в очереди
   }
-  if(!r&&!setQ){setStamp=setStamp||new Date().toISOString();setQ=true;}   // первое подключение: отправляем свои настройки
-  if(r&&!setQ&&!applied&&r.updated<setStamp)setQ=true;
-  if(setQ){
-    const k=await api({settings:{updated:setStamp,json:JSON.stringify(setPick())}});
-    if(!k.settings){setCapable=false;} else if(!k.kept)setQ=false;
-  }
-  setMeta();
+  setMeta(); setKeep();
   if(applied){localStorage.setItem("p3dcalc",JSON.stringify(state));load();calc();if(typeof onbRemote==="function")onbRemote();if(typeof gearRemote==="function")gearRemote();}
   return applied;
 }
 async function syncPhotos(pre){
+  while(phBusy)await phBusy; let done; phBusy=new Promise(r=>done=r);
   try{const ch=await pullPhotos(pre);await pushPhotos();if(ch&&state.tab==="orders")renderOrders();if(ch&&window.paintOrdPhoto)window.paintOrdPhoto();}
   catch(e){phErr=true;}
+  finally{phBusy=null;done();syncUI();}
 }
 // Один запрос ?all=1: заказы (раз в сутки все, иначе только изменённые после since), настройки и список фото.
 // Старый скрипт в Таблице не знает all=1 и отвечает списком заказов: тогда идём прежним путём, отдельными запросами.
@@ -4051,14 +4107,16 @@ async function sync(loud){
   let ok=false, changed=false; const wasSynced=!!lastSync;
   try{
     const since=ls.get("p3dsince",""), full=!since||!(Date.now()-Date.parse(ls.get("p3dfull",""))<FULL_EVERY);
-    const j=await api(null,"&all=1"+(full?"":"&since="+encodeURIComponent(since)));
+    const t0=Date.now(), j=await api(null,"&all=1"+(full?"":"&since="+encodeURIComponent(since))); if(j.all&&j.now)clkSet(j.now,t0,Date.now());
     userName=j.user||""; ls.set("p3duser",userName); ideaTexts(); changed=mergeRemote(j.orders||[],!j.all||j.full);
     await pushQueue(); sendIdeas(); phErr=false;
-    try{if(await syncSettings(j.all?{settings:true,doc:j.settings}:null))changed=true;}catch(e){setErr=true;}
-    await syncPhotos(j.all?{photos:true,list:j.photos||[]}:null);
+    setErr=false; try{if(await syncSettings(j.all?{settings:true,doc:j.settings}:null))changed=true;}catch(e){setErr=e&&e.message==="bad_settings"?"big":true;}
+    const phP=syncPhotos(j.all?{photos:true,list:j.photos||[]}:null); if(!bootOn)await phP;   // первый вход не ждёт скачивания фото
+
     if(j.all){ls.set("p3dsince",j.now);if(j.full)ls.set("p3dfull",new Date().toISOString());}
-    lastSync=new Date().toISOString(); ls.set("p3dlast",lastSync); syncErr="";
-    localStorage.setItem("p3dorders",JSON.stringify(orders)); saveQueue(); badge();
+    lastSync=new Date().toISOString(); ls.set("p3dlast",lastSync);
+    syncErr=bigNames.length?`Заказ «${bigNames[0]}»${bigNames.length>1?` и ещё ${bigNames.length-1}`:""} слишком большой для Таблицы: сократи заметку`:"";
+    lsMerge(); localStorage.setItem("p3dorders",JSON.stringify(orders)); saveQueue(); badge();
     if(changed){calc(); if(state.tab==="orders")renderOrders(); if(!bootOn&&wasSynced)toast("Подтянул изменения из Таблицы");}
     ok=true;
   }catch(e){ syncErr=e&&e.message==="forbidden"?"Нет доступа: открой ссылку, которую тебе прислали":navigator.onLine?"Таблица не отвечает":"Нет сети"; saveQueue(); }
@@ -4091,9 +4149,9 @@ function initSync(){
   $("bootRetry").onclick=()=>{bootShow();sync();};
   $("bootSkip").onclick=bootHide;
   $("syncOutBtn").onclick=()=>{
-    const n=queue.size;
-    if(!confirm(n?`Есть заказы, которые ещё не ушли в таблицу: ${n}. Выход удалит их с этого устройства. Выйти?`:"Выйти на этом устройстве? Ключ, имя и копия заказов будут стёрты, в таблице всё останется."))return;
-    ["p3dkey","p3dsync","p3duser","p3dorders","p3dqueue","p3dtomb","p3dlast","p3dcalc","p3dsetok","p3dsetst","p3dsetq","p3dsince","p3dfull"].forEach(k=>{try{localStorage.removeItem(k);}catch(e){}});
+    const pend=[queue.size?`заказы (${queue.size})`:"",phQ.size?`фото (${phQ.size})`:"",setQ?"изменения настроек":""].filter(Boolean).join(", ");
+    if(!confirm(pend?`Ещё не ушли в таблицу: ${pend}. Выход удалит их с этого устройства. Выйти?`:"Выйти на этом устройстве? Ключ, имя и копия заказов будут стёрты, в таблице всё останется."))return;
+    ["p3dkey","p3dsync","p3duser","p3dorders","p3dqueue","p3dtomb","p3dlast","p3dcalc","p3dsetok","p3dsetst","p3dsetq","p3dsince","p3dfull","p3dphq","p3dphst","p3dthumbs","p3dskew","p3dsetat","p3dsethold","p3dsetseen"].forEach(k=>{try{localStorage.removeItem(k);}catch(e){}});
     location.hash=""; location.reload();
   };
   $("syncCopyBtn").onclick=async()=>{
@@ -4146,9 +4204,22 @@ const curOrder=()=>state.curOrderId&&orders.find(o=>o.id===state.curOrderId);
 const spAll=()=>Array.isArray(state.spools)?state.spools:(state.spools=[]);
 const spLive=()=>spAll().filter(s=>!s.del);
 const spById=id=>id?spLive().find(s=>s.id===id):null;
-const spNow=()=>new Date().toISOString();
+const spNow=()=>nowISO();
 function spMerge(loc,rem){const m=new Map();[...rem,...loc].forEach(s=>{if(!s||!s.id)return;const c=m.get(s.id);if(!c||String(s.upd||"")>String(c.upd||""))m.set(s.id,s);});return [...m.values()];}
 const MERGE_LISTS=["spools","guidePrinters"];
+/* Слить документ настроек с сервера по ключам. Возвращает took (что-то взяли) и kept (у нас есть более новое, надо отправить). */
+/* first: первое подключение устройства к Таблице — берём настройки сервера целиком, свои правки до подключения
+   не отправляем (решение 02.12: первым подключают устройство с верными настройками); списки сливаются по элементам. */
+function setMerge(js,upd,first){const r=JSON.parse(js),rAt=(r&&r._at)||{};delete r._at;let took=false,kept=false;
+  SET_KEYS.forEach(k=>{
+    const ra=String(rAt[k]||upd||""), la=first?"":String(setAt[k]||""), has=(k in r)&&r[k]!==undefined;
+    if(MERGE_LISTS.includes(k)){const loc=Array.isArray(state[k])?state[k]:[], rem=Array.isArray(r[k])?r[k]:[], m=spMerge(loc,rem);
+      if(!setSame(m,loc)){state[k]=m;took=true;} if(!first&&!setSame(m,rem))kept=true; if(ra>la)setAt[k]=ra; return;}
+    if(!has){if(!first&&state[k]!==undefined&&state[k]!==null)kept=true;return;}   // старый клиент не знал этот ключ: вернуть его на сервер
+    if(ra>=la){const cur=setHold[k]?setHold[k].v:state[k];if(!setSame(cur,r[k])){if(setHold[k])setHold[k]={v:r[k]};else{state[k]=r[k];took=true;}}setAt[k]=ra;}
+    else kept=true;
+  });
+  setSig=JSON.stringify(setPick()); setKeep(); return {took,kept};}
 function setApply(js){const r=JSON.parse(js),loc={};MERGE_LISTS.forEach(k=>{loc[k]=Array.isArray(state[k])?state[k].slice():[];if(!Array.isArray(r[k]))r[k]=[];});Object.assign(state,r);setSig=JSON.stringify(setPick());MERGE_LISTS.forEach(k=>state[k]=spMerge(loc[k],r[k]));}
 const spOrdW=o=>(!o||o.demo||o.status==="Отменён"||!o.snap||(o.snap.parts&&o.snap.parts.print===false))?0:Math.max(0,+o.snap.weight||0);
 function spUse(id){let g=0,n=0;orders.forEach(o=>{if(!o.snap||o.snap.spoolId!==id)return;const w=spOrdW(o);if(w){g+=w;n++;}});return{g,n};}
@@ -4279,7 +4350,7 @@ $("partChips").addEventListener("click",e=>{
 });
 $("newOrder").onclick=()=>{
   if(!confirm("Начать новый заказ?\n\nОчистятся вес и время печати, пряжа, время вязания, материалы и данные заказа. Настройки принтера, тарифы, ставки, наценки, упаковка и доставка останутся."))return;
-  Object.assign(state,JSON.parse(JSON.stringify(ORDER_FIELDS)),{parts:{print:true,knit:true,ship:true},tab:"print"});
+  Object.assign(state,JSON.parse(JSON.stringify(ORDER_FIELDS)),{parts:{print:true,knit:true,ship:true},tab:"print"}); setHoldRelease();
   $("ordMsg").hidden=true; load(); calc();
   $("ordPanel").scrollIntoView({behavior:"smooth",block:"center"}); setTimeout(()=>$("ordName").focus({preventScroll:true}),350);
 };
@@ -4308,7 +4379,7 @@ $("orderList").addEventListener("click",e=>{
   const op=e.target.closest("[data-open]"), dl=e.target.closest("[data-del]");
   if(e.target.closest("[data-go]")){setTab("print");calc();window.scrollTo({top:0,behavior:"smooth"});return;}
   if(op){const o=orders.find(x=>x.id===op.dataset.open);if(!o||!confirm(`Открыть расчёт «${o.name}»? Текущие значения полей заменятся.`))return;
-    const keep=state.myPrinters,keepG=state.goals,keepGi=state.goalIdx; const keepTax=Object.fromEntries(TAXK.map(k=>[k,state[k]])); state=Object.assign(fresh(),o.snap,{...keepTax,myPrinters:keep,spools:state.spools,guidePrinters:state.guidePrinters,goals:keepG,goalIdx:keepGi,onb:state.onb,gear:state.gear,tab:"print",curOrderId:o.id,ordName:o.name,ordCustomer:o.customer||"",ordStatus:o.status,ordNote:o.note||"",ordStart:"",ordPaid:""}); $("ordMsg").hidden=true; load(); calc(); window.scrollTo({top:0,behavior:"smooth"});}
+    const keep=state.myPrinters,keepG=state.goals,keepGi=state.goalIdx; const keepTax=Object.fromEntries(TAXK.map(k=>[k,state[k]])); const shared=setHoldOpen(); state=Object.assign(fresh(),o.snap,{...keepTax,myPrinters:keep,spools:state.spools,guidePrinters:state.guidePrinters,goals:keepG,goalIdx:keepGi,onb:state.onb,gear:state.gear,tab:"print",curOrderId:o.id,ordName:o.name,ordCustomer:o.customer||"",ordStatus:o.status,ordNote:o.note||"",ordStart:"",ordPaid:""}); setHoldAfter(shared); $("ordMsg").hidden=true; load(); calc(); window.scrollTo({top:0,behavior:"smooth"});}
   if(dl){const o=orders.find(x=>x.id===dl.dataset.del);if(!o||!confirm(`Удалить заказ «${o.name}»?`))return;orders=orders.filter(x=>x!==o);if(!o.demo)tombstone(o);if(state.curOrderId===o.id)state.curOrderId=null;photoSave(o.id,null);saveOrders();calc();renderOrders();syncSoon();}
 });
 function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
@@ -4553,8 +4624,8 @@ function initModals(){
     const o=orderById(omId); if(!o)return;
     if(e.target.closest("#omOpen")){
       if(!confirm(`Открыть расчёт «${o.name}»? Текущие значения полей заменятся.`))return;
-      const keepTax=Object.fromEntries(TAXK.map(k=>[k,state[k]])), keep=state.myPrinters,keepG=state.goals,keepGi=state.goalIdx;
-      state=Object.assign(fresh(),o.snap,{...keepTax,myPrinters:keep,spools:state.spools,guidePrinters:state.guidePrinters,goals:keepG,goalIdx:keepGi,onb:state.onb,gear:state.gear,tab:"print",curOrderId:o.id,ordName:o.name,ordCustomer:o.customer||"",ordStatus:o.status,ordNote:o.note||"",ordStart:"",ordPaid:""});
+      const keepTax=Object.fromEntries(TAXK.map(k=>[k,state[k]])), keep=state.myPrinters,keepG=state.goals,keepGi=state.goalIdx, shared=setHoldOpen();
+      state=Object.assign(fresh(),o.snap,{...keepTax,myPrinters:keep,spools:state.spools,guidePrinters:state.guidePrinters,goals:keepG,goalIdx:keepGi,onb:state.onb,gear:state.gear,tab:"print",curOrderId:o.id,ordName:o.name,ordCustomer:o.customer||"",ordStatus:o.status,ordNote:o.note||"",ordStart:"",ordPaid:""}); setHoldAfter(shared);
       $("ordMsg").hidden=true; closeModal($("ordModal")); load(); calc(); window.scrollTo({top:0,behavior:"smooth"});
     }
     if(e.target.closest("#omCard")){const op=modalOpener;closeModal($("ordModal"));openCardModal(o,op);}
@@ -4627,7 +4698,8 @@ function photoWrite(id,data,thumb){
   return true;
 }
 /* Локальное изменение: помечаем отметкой времени и ставим в очередь отправки в Drive */
-function photoSave(id,data,thumb){const ok=photoWrite(id,data,thumb);if(ok&&String(id)!=="draft"&&!String(id).startsWith("demo-")){phStamps[id]=new Date().toISOString();phQ.add(String(id));phSaveMeta();if(typeof syncSoon==="function"&&typeof syncUrl!=="undefined"&&syncUrl)syncSoon();}return ok;}
+function photoSave(id,data,thumb){if(!data&&!photoLoad(id)&&!phStamps[String(id)]&&!phQ.has(String(id)))return true;   // фото не было: удалять нечего
+  const ok=photoWrite(id,data,thumb);if(ok&&String(id)!=="draft"&&!String(id).startsWith("demo-")){phStamps[id]=nowISO();phQ.add(String(id));phSaveMeta();if(typeof syncSoon==="function"&&typeof syncUrl!=="undefined"&&syncUrl)syncSoon();}return ok;}
 const photoThumb=id=>{try{return (JSON.parse(localStorage.getItem(THUMB_KEY)||"{}"))[id]||null;}catch(e){return null;}};
 /* Миниатюра: всё фото пропорционально, короткая сторона 120 px (4:3 → 160×120), без обрезки */
 async function photoMakeThumb(src){const i=await photoImg(src);if(!i)return null;const w=i.naturalWidth,h=i.naturalHeight,k=Math.min(1,120/Math.min(w,h)),c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);const g=c.getContext("2d");g.imageSmoothingQuality="high";g.drawImage(i,0,0,c.width,c.height);return c.toDataURL("image/jpeg",.75);}
@@ -5401,12 +5473,12 @@ let onbS=Object.assign({i:0,max:0,ck:{},done:false,at:""},ls.get("p3donb",{})), 
 // в сохранённых настройках (пришли с другого устройства раньше) обучение новее — берём его
 if(state.onb&&state.onb.at&&state.onb.at>(onbS.at||""))onbS=Object.assign({i:0,max:0,ck:{},done:false,at:""},JSON.parse(JSON.stringify(state.onb)));
 const onbSave=touch=>{
-  if(touch){onbS.at=new Date().toISOString();state.onb=JSON.parse(JSON.stringify(onbS));try{localStorage.setItem("p3dcalc",JSON.stringify(state));}catch(e){}}
+  if(touch){onbS.at=nowISO();state.onb=JSON.parse(JSON.stringify(onbS));try{localStorage.setItem("p3dcalc",JSON.stringify(state));}catch(e){}}
   ls.set("p3donb",onbS); if(touch)settingsWatch();
 };
 // с сервера пришли настройки: если там обучение новее — продолжаем с того же места или закрываем, если она его прошла/пропустила
 function onbRemote(){
-  const r=state.onb; if(!r||!r.at||r.at<=(onbS.at||""))return;
+  const r=state.onb; if(!r||!r.at||r.at<=(onbS.at||"")){if(onbS.at&&JSON.stringify(r)!==JSON.stringify(onbS)){state.onb=JSON.parse(JSON.stringify(onbS));settingsWatch();}return;}
   onbS=Object.assign({i:0,max:0,ck:{},done:false,at:""},JSON.parse(JSON.stringify(r))); ls.set("p3donb",onbS);
   const open=onbEl&&!onbEl.hidden, touring=tourEl&&!tourEl.hidden;
   if(onbS.done){if(open)onbHide();return;}

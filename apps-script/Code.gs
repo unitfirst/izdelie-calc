@@ -86,11 +86,21 @@ function photoRows_(sh) {
 }
 
 // Заказ удалён: его фото уходит в Корзину Диска, строка в листе photos помечается удалённой.
+// id файла остаётся в строке: если заказ вернут правкой с другого устройства, фото достаём из Корзины.
 function photoDropForOrder_(id, upd) {
   var sh = photoSheet_(), ex = photoRows_(sh)[String(id)];
   if (!ex || ex.del) return;
   trashFile_(ex.fileId);
-  sh.getRange(ex.row, 1, 1, 5).setValues([[String(id), upd > ex.upd ? upd : ex.upd, 'yes', '', '']]);
+  var thumb = String(sh.getRange(ex.row, 5).getValue() || '');
+  sh.getRange(ex.row, 1, 1, 5).setValues([[String(id), upd > ex.upd ? upd : ex.upd, 'yes', ex.fileId, thumb]]);
+}
+
+// Удалённый заказ вернули (правка новее удаления): фото из Корзины обратно, если файл ещё там.
+function photoRestoreForOrder_(id, upd) {
+  var sh = photoSheet_(), ex = photoRows_(sh)[String(id)];
+  if (!ex || !ex.del || !ex.fileId) return;
+  try { DriveApp.getFileById(ex.fileId).setTrashed(false); } catch (e) { return; }
+  sh.getRange(ex.row, 1, 1, 3).setValues([[String(id), upd > ex.upd ? upd : ex.upd, '']]);
 }
 
 function trashFile_(fileId) {
@@ -240,9 +250,9 @@ function doPost(e) {
     var incoming = body.orders || [];
     var sh = sheet_();
     var n = sh.getLastRow();
-    var ids = n > 1 ? sh.getRange(2, 1, n - 1, 2).getValues() : [];
+    var ids = n > 1 ? sh.getRange(2, 1, n - 1, 3).getValues() : [];
     var rowOf = {};
-    for (var i = 0; i < ids.length; i++) rowOf[String(ids[i][0])] = { row: i + 2, upd: String(ids[i][1]) };
+    for (var i = 0; i < ids.length; i++) rowOf[String(ids[i][0])] = { row: i + 2, upd: String(ids[i][1]), del: ids[i][2] === 'yes' };
     var saved = 0;
     incoming.forEach(function (o) {
       if (!o || !o.id) return;
@@ -263,6 +273,8 @@ function doPost(e) {
         saved++; applied = true;
       }
       if (applied && o.deleted) { try { photoDropForOrder_(id, upd); } catch (e) {} }
+      else if (applied && ex && ex.del) { try { photoRestoreForOrder_(id, upd); } catch (e) {} }
+      if (applied) rowOf[id] = { row: rowOf[id].row, upd: upd, del: !!o.deleted };
     });
     return out_({ ok: true, saved: saved });
   } catch (err) {

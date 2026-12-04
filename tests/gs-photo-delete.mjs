@@ -55,7 +55,7 @@ ok("файл o1 на Диске", f1 && !files[f1].trashed, f1);
 post({ orders: [{ id: "o1", updated: "2026-12-02T11:00:00Z", deleted: true, date: "2026-12-02", name: "Зайка" }] });
 ok("файл o1 в Корзине Диска", files[f1].trashed);
 const r1 = sheets.photos.rows.find(r => r[0] === "o1");
-ok("строка фото o1 помечена удалённой", r1[2] === "yes" && r1[3] === "" && r1[4] === "", JSON.stringify(r1));
+ok("строка фото o1 помечена удалённой (id файла остаётся, чтобы вернуть фото, если заказ вернут)", r1[2] === "yes", JSON.stringify(r1));
 const f2 = sheets.photos.rows.find(r => r[0] === "o2")[3];
 ok("фото o2 не тронуто", !files[f2].trashed);
 
