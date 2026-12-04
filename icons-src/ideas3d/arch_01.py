@@ -3,7 +3,8 @@
 
 
 def GL(o):
-    glow(o, *(("#9a958c", 0.6) if os.environ.get("ICON_BODY") else ()))
+    # нейтральное тело: свечение — светлый тёплый белый (цвет даёт карта градиента по светлоте), сильнее прежнего 0.6/#9a958c
+    glow(o, *(("#f6f2ea", 1.0) if os.environ.get("ICON_BODY") else ()))
 
 
 def heart_pts(s=1.0, n=40):

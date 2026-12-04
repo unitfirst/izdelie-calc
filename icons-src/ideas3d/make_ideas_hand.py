@@ -5,6 +5,7 @@
 import math, os
 _dir = os.path.dirname(os.path.abspath(__file__))
 _src = open(os.path.join(_dir, "..", "make_icons.py"), encoding="utf-8").read().split("for n in (ONLY or MODELS):")[0]
+_src = _src.replace("sc.render.threads = 2", "sc.render.threads = int(os.environ.get('ICON_THREADS', '2'))")   # тихий рендер: ICON_THREADS=1
 exec(compile(_src, "make_icons.py", "exec"))
 R = math.radians
 MODELS = {}
@@ -172,7 +173,7 @@ def m720():
     sph(0.16, (-0.45, -0.27, 1.38), O)                                       # солнце
     for x in (-0.9, -0.45, 0.0, 0.45, 0.9):
         g = sph(0.13, (x, -0.24, 2.0), O)
-        glow(g, *(("#9a958c", 0.6) if os.environ.get("ICON_BODY") else ()))  # светодиоды
+        GL(g)  # светодиоды (GL из arch_01.py, нейтральное свечение)
     return dict(tilt=(0, 0, R(-14)))
 
 
