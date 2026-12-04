@@ -5,6 +5,7 @@
 import math, os
 _dir = os.path.dirname(os.path.abspath(__file__))
 _src = open(os.path.join(_dir, "..", "make_icons.py"), encoding="utf-8").read().split("for n in (ONLY or MODELS):")[0]
+_src = _src.replace("sc.render.threads = 2", "sc.render.threads = int(os.environ.get('ICON_THREADS', '2'))")   # тихий рендер: ICON_THREADS=1
 exec(compile(_src, "make_icons.py", "exec"))
 R = math.radians
 MODELS = {}
