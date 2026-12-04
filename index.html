@@ -3376,7 +3376,7 @@ function rndOpenIdea(i,opener){
   const idx=(window.IDEAS||[]).indexOf(i)+1, r=rndRisk(i);
   $("idMeta").textContent=`Идея №${idx} · ${RND_K[i[0]]} · ${RND_L[i[1]]}`;
   $("idTitle").textContent=i[2];
-  $("idBody").innerHTML=(i[4]?`<img class="rnd-ico md" src="icons/idea3d/${i[4]}.webp?v=4" alt="" width="120" height="120">`:"")+rndGuideHtml(i);
+  $("idBody").innerHTML=(i[4]?`<img class="rnd-ico md" src="icons/idea3d/${i[4]}.webp?v=5" alt="" width="120" height="120">`:"")+rndGuideHtml(i);
   $("idFoot").innerHTML=`<button class="savebtn" type="button" id="idShow">Показать в карточке</button><button class="chip" type="button" id="idRm">Убрать из моих идей</button>`;
   RND.openIdea=i; openModal("ideaModal",opener);
 }
@@ -3388,12 +3388,12 @@ function rndFilters(){
   mk($("rndLvl"),[[0,"Любая сложность"],[1,RND_L[1]],[2,RND_L[2]],[3,RND_L[3]]],RND.lvl,v=>RND.lvl=+v);
 }
 function rndCount(){const n=rndPool().length;$("rndCnt").textContent=n?`в подборке ${n} ${plural(n,["идея","идеи","идей"])}`:"по этим условиям идей нет";$("rndBtn").disabled=!n;}
-const rndHtml=i=>`<div class="rnd-vis">${i[4]?`<img class="rnd-ico" src="icons/idea3d/${i[4]}.webp?v=4" alt="" width="160" height="160">`:""}</div><div class="rnd-body"><div class="rnd-tags"><span class="rnd-tag k-${i[0]}">${RND_K[i[0]]}</span><span class="rnd-tag l-${i[1]}">${RND_L[i[1]]}</span></div>${rndRisk(i).resp?`<div class="rnd-resp">Ответственная деталь</div>`:""}<div class="rnd-title">${esc(i[2])}</div><div class="rnd-lbl">Что потребуется</div><div class="rnd-needs">${termify(i[3])}</div></div>`;
+const rndHtml=i=>`<div class="rnd-vis">${i[4]?`<img class="rnd-ico" src="icons/idea3d/${i[4]}.webp?v=5" alt="" width="160" height="160">`:""}</div><div class="rnd-body"><div class="rnd-tags"><span class="rnd-tag k-${i[0]}">${RND_K[i[0]]}</span><span class="rnd-tag l-${i[1]}">${RND_L[i[1]]}</span></div>${rndRisk(i).resp?`<div class="rnd-resp">Ответственная деталь</div>`:""}<div class="rnd-title">${esc(i[2])}</div><div class="rnd-lbl">Что потребуется</div><div class="rnd-needs">${termify(i[3])}</div></div>`;
 // Значок идеи грузим до показа карточки (не дольше 0,6 с), а значки следующих идей заранее: иначе на медленной сети он «впрыгивает».
 const icoP=new Map();
 function icoLoad(slug){
   if(!slug)return Promise.resolve(true);
-  const u=`icons/idea3d/${slug}.webp?v=4`; let p=icoP.get(u);
+  const u=`icons/idea3d/${slug}.webp?v=5`; let p=icoP.get(u);
   if(!p){p=new Promise(r=>{const im=new Image();im.onload=()=>r(true);im.onerror=()=>{icoP.delete(u);r(false);};im.src=u;});icoP.set(u,p);}
   return p;
 }
@@ -3435,7 +3435,7 @@ function rndMyRender(){
   const box=$("rndMy"); if(!box)return;
   const items=RND.my.map(t=>(window.IDEAS||[]).find(i=>i[2]===t)).filter(Boolean);
   box.hidden=!items.length; $("rndMyN").textContent=items.length?"· "+items.length:"";
-  $("rndMyList").innerHTML=items.map(i=>`<div class="rndmy-row"><button type="button" class="rndmy-open" data-t="${esc(i[2])}"><img class="rnd-ico sm" src="icons/idea3d/${i[4]}.webp?v=4" alt="" width="36" height="36" loading="lazy"><span class="rndmy-t">${esc(i[2])}</span><span class="rndmy-k">${rndRisk(i).resp?"Ответственная деталь":RND_K[i[0]]}</span></button><button type="button" class="rndmy-x" data-x="${esc(i[2])}" aria-label="Убрать из моих идей" title="Убрать">×</button></div>`).join("");
+  $("rndMyList").innerHTML=items.map(i=>`<div class="rndmy-row"><button type="button" class="rndmy-open" data-t="${esc(i[2])}"><img class="rnd-ico sm" src="icons/idea3d/${i[4]}.webp?v=5" alt="" width="36" height="36" loading="lazy"><span class="rndmy-t">${esc(i[2])}</span><span class="rndmy-k">${rndRisk(i).resp?"Ответственная деталь":RND_K[i[0]]}</span></button><button type="button" class="rndmy-x" data-x="${esc(i[2])}" aria-label="Убрать из моих идей" title="Убрать">×</button></div>`).join("");
 }
 function rndNext(){
   const pool=rndPool(); if(!pool.length)return;
@@ -4676,7 +4676,7 @@ $("omBody").addEventListener("change",async e=>{const f=e.target.closest("#omPho
 const LOGO_RU={"yarn": "Клубок", "hook": "Крючок и клубок", "chart": "Схема узора", "calc": "Калькулятор", "infill": "Заполнение", "shapes": "Фигуры", "license": "Документ с печатью", "print": "Принтер", "box": "Коробка", "book": "Книга", "piggy": "Копилка", "shield": "Щит", "clock": "Часы", "truck": "Грузовик", "toys/ball": "Мяч", "toys/balloon_air": "Воздушный шар с корзиной", "toys/balloon": "Шарик", "toys/blocks": "Кубики", "toys/boat": "Кораблик", "toys/bunny": "Зайка", "toys/cactus": "Кактус", "toys/car": "Машинка", "toys/castle": "Замок", "toys/cat": "Котик", "toys/cloud": "Облачко", "toys/crab": "Краб", "toys/crown": "Корона", "toys/cupcake": "Кекс", "toys/dino": "Динозавр", "toys/dog": "Собачка", "toys/duck": "Уточка", "toys/flower": "Цветок", "toys/frog": "Лягушка", "toys/gear": "Шестерёнка", "toys/gift": "Подарок", "toys/heart": "Сердце", "toys/house": "Домик", "toys/key": "Ключ", "toys/kite": "Воздушный змей", "toys/lighthouse": "Маяк", "toys/owl": "Сова", "toys/pawn": "Пешка", "toys/penguin": "Пингвин", "toys/pine": "Ёлочка", "toys/plane": "Самолёт", "toys/robot": "Робот", "toys/rocket": "Ракета", "toys/snowman": "Снеговик", "toys/star": "Звезда", "toys/tank": "Танк", "toys/teddy": "Мишка", "toys/train": "Паровозик", "toys/truck2": "Грузовик", "toys/turtle": "Черепаха", "toys/ufo": "Тарелка", "toys/vase": "Ваза"};
 const LOGOS=["hook","chart","calc","infill","shapes","license","yarn","print","box","book","piggy","shield","clock","truck","toys/ball","toys/balloon","toys/balloon_air","toys/blocks","toys/boat","toys/bunny","toys/cactus","toys/car","toys/castle","toys/cat","toys/cloud","toys/crab","toys/crown","toys/cupcake","toys/dino","toys/dog","toys/duck","toys/flower","toys/frog","toys/gear","toys/gift","toys/heart","toys/house","toys/key","toys/kite","toys/lighthouse","toys/owl","toys/pawn","toys/penguin","toys/pine","toys/plane","toys/robot","toys/rocket","toys/snowman","toys/star","toys/tank","toys/teddy","toys/train","toys/truck2","toys/turtle","toys/ufo","toys/vase"];
 const iconCache={};
-const iconSrc=n=>n.startsWith("line/")?`icons/${n}.svg?v=6`:n.startsWith("obj3d/")?`icons/${n}.webp?v=2`:`icons/${n}.png?v=12`;
+const iconSrc=n=>n.startsWith("line/")?`icons/${n}.svg?v=6`:n.startsWith("obj3d/")?`icons/${n}.webp?v=3`:`icons/${n}.png?v=12`;
 const iconImg=n=>iconCache[n]||(iconCache[n]=new Promise(res=>{const i=new Image();i.onload=()=>res(i);i.onerror=()=>res(null);i.src=iconSrc(n);}));
 /* Линейные значки: монолиния в стиле заголовочного шрифта; цвет подставляется в SVG, поэтому на холсте всегда резкие */
 const LINE_ICONS=[["vase","Ваза"],["gear","Шестерня"],["key","Ключ"],["rocket","Ракета"],["pot","Кашпо"],["organizer","Органайзер"],["hook","Крючок"],["bunny","Зайка"],["yarn","Клубок"],["spool","Катушка"],["printer","Принтер"],["layers","Слои"],["heart","Сердце"],["star","Звезда"],["box","Коробка"],["gift","Подарок"],["tree","Ёлочка"],["cat","Кот"],["house","Домик"],["cup","Чашка"],["lamp","Лампа"],["car","Машинка"]];
