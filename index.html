@@ -1830,6 +1830,15 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
 .txv{font-size:var(--t-sm);opacity:.7;font-variant-numeric:tabular-nums}
 .txnote{margin:var(--s-3) 0 0;max-width:62ch}
 @media(max-width:600px){.txbar{max-width:none}.txb{font-size:var(--t-md);min-height:44px;padding:0 var(--s-2)}}
+/* наклейки */
+.stkrow{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-4)}
+.stkrow .hint{margin:0;max-width:44ch}
+.stkpv{display:grid;place-items:center;background:var(--tint);border-radius:var(--r-md);padding:var(--s-4)}
+.stkpv canvas{width:100%;max-width:420px;height:auto;aspect-ratio:1}
+.stklines{display:flex;flex-wrap:wrap;gap:var(--s-2);margin-top:var(--s-3)}
+.stknone{font:var(--t-xs) var(--ui);color:var(--muted);line-height:1.15}
+@media(max-width:860px){.stkpv canvas{max-width:300px}}
+@media(max-width:600px){.stkbox .cdfoot{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-2)}.stkbox .cdfoot>*{width:100%;margin:0}.stkbox .cdexp{display:none}}
 </style>
 </head>
 <body>
@@ -2079,6 +2088,7 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
     <div id="packList"></div>
     <div class="xfoot"><button class="chip xadd" id="packAdd">+ добавить упаковку</button><span id="packSum"></span></div>
     <label class="toggle"><input type="checkbox" id="stickerOn">Наклейка на упаковку</label>
+    <div class="stkrow"><button type="button" class="chip" id="stkOpen">Дизайн наклейки</button><span class="hint">Логотип и название на листе A4: скачай PDF и распечатай на самоклеящейся бумаге.</span></div>
     <div class="fields" id="stickerFields" hidden>
       <div><label>Наклеек на посылку</label><div class="inp"><input id="stickerQty" type="number" min="0" max="100000" step="1"><span>шт</span></div></div>
       <div><label>Цена одной наклейки</label><div class="inp"><input id="stickerPrice" type="number" min="0" max="10000000" step="5"><span>₽</span></div><div class="hint" id="stickerHint"></div></div>
@@ -3210,6 +3220,18 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
   </div>
 </div>
 
+<div class="modal" id="stkModal" hidden>
+  <div class="mback" data-close></div>
+  <div class="mbox wide cdbox stkbox" role="dialog" aria-modal="true" aria-labelledby="stkTitle">
+    <div class="mhead"><div><div class="lbl">Для упаковки</div><h3 id="stkTitle">Наклейка с логотипом</h3></div><button class="q mclose" type="button" data-close aria-label="Закрыть"></button></div>
+    <div class="cgrid">
+      <div class="cpanel"><div class="cform" id="stkForm"></div></div>
+      <div class="cprev"><div class="stkpv"><canvas id="stkCanvas" width="560" height="560" aria-label="Предпросмотр наклейки"></canvas></div><p class="gnote" id="stkInfo"></p></div>
+    </div>
+    <div class="mfoot cdfoot"><button class="savebtn ic" id="stkPdf" type="button">Скачать лист A4 (PDF)</button><button class="chip ic" id="stkPng" type="button">Одну картинкой</button><span class="hint cdexp" id="stkExp"></span></div>
+  </div>
+</div>
+
 <div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
 
 <div class="dock" id="dock" inert>
@@ -3242,7 +3264,7 @@ function noonISO(v){const [y,m,d]=String(v).split("-").map(Number);return new Da
 function ordCur(){try{return curOrder();}catch(e){return null;}}
 function ordStartDef(){const o=ordCur();return ymd(o?(o.startedAt||o.date):Date.now());}
 function ordPaidDef(){const o=ordCur();return ymd(o&&o.paidAt?o.paidAt:Date.now());}
-const NONNUM=["ordStart","ordPaid","mat","prn","incLabor","goalName","buyDate","yarn","fullSkeins","fab","fullCut","tx","tab","extras","ver","incPrint","packList","pExtras","stickerOn","volOn","carrier","zone","buyerPays","myPrinters","goals","goalIdx","zoneOn","zoneK","parts","ordName","ordCustomer","ordStatus","ordNote","curOrderId","spools","spoolId","guidePrinters","dayMode","licOn","licMode","taxOn","taxIn","taxForm","taxCur"];
+const NONNUM=["ordStart","ordPaid","mat","prn","incLabor","goalName","buyDate","yarn","fullSkeins","fab","fullCut","tx","tab","extras","ver","incPrint","packList","pExtras","stickerOn","volOn","carrier","zone","buyerPays","myPrinters","goals","goalIdx","zoneOn","zoneK","parts","ordName","ordCustomer","ordStatus","ordNote","curOrderId","spools","spoolId","guidePrinters","dayMode","stk","licOn","licMode","taxOn","taxIn","taxForm","taxCur"];
 const LISTS={extras:"xsum",packList:"packSum",pExtras:"pxsum"};
 const ids=Object.keys(DEF).filter(k=>!NONNUM.includes(k));
 const $=id=>document.getElementById(id);
@@ -4144,7 +4166,7 @@ function nowISO(){return new Date(Date.now()+clkSkew()).toISOString();}
 function clkSet(srvNow,t0,t1){const v=Date.parse(srvNow);if(isNaN(v))return;let d=v-(t0+t1)/2;if(Math.abs(d)<2000)d=0;window.__p3sk=Math.round(d);try{localStorage.setItem("p3dskew",JSON.stringify(window.__p3sk));}catch(e){}}
 /* Настройки (принтеры, тарифы, ставки, налог, цели) синхронизируются одним документом, но сливаются по ключам:
    у каждого ключа своя метка правки (setAt, в документе — _at), побеждает более поздняя правка ключа. */
-const SET_KEYS=["myPrinters","spools","guidePrinters","resPct","resSaved","prn","power","printerPrice","lifeHours","maint","buyDate","tariff","spoolPrice","spoolWeight","fail","markup","rate","yarnPrice","yarnWeight","yarnLen","fabPrice","fabWidth","itemMarkup","packList","stickerPrice","packMins","packWeight","parcelL","parcelW","parcelH","volOn","carrier","zone","shipBase","shipKg","insPct","codPct","buyerPays","zoneOn","zoneK","goals","goalIdx","taxOn","taxIn","taxForm","taxRate","taxLimit","taxCur","taxFx","onb","gear"];   // onb — шаг обучения: продолжить с того же места на другом устройстве
+const SET_KEYS=["myPrinters","spools","guidePrinters","resPct","resSaved","prn","power","printerPrice","lifeHours","maint","buyDate","tariff","spoolPrice","spoolWeight","fail","markup","rate","yarnPrice","yarnWeight","yarnLen","fabPrice","fabWidth","itemMarkup","packList","stickerPrice","packMins","packWeight","parcelL","parcelW","parcelH","volOn","carrier","zone","shipBase","shipKg","insPct","codPct","buyerPays","zoneOn","zoneK","goals","goalIdx","taxOn","taxIn","taxForm","taxRate","taxLimit","taxCur","taxFx","onb","gear","stk"];   // onb — шаг обучения: продолжить с того же места на другом устройстве
 let setStamp=ls.get("p3dsetst",""), setQ=ls.get("p3dsetq",false), setSig=null, setCapable=null, setErr=false;
 let setAt=ls.get("p3dsetat",{}), setSeen=ls.get("p3dsetseen",""), setHold=ls.get("p3dsethold",{});
 if(!Object.keys(setAt).length&&setStamp)SET_KEYS.forEach(k=>setAt[k]=setStamp);   // переход со старой версии: все ключи с меткой документа
@@ -5356,7 +5378,126 @@ async function exportCard(kind){
   if(kind==="png"){cv.toBlob(b=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=nm+(isTag?"-обе-стороны":"")+(cardData.bleed?"-с-вылетами":"")+".png";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);},"image/png");return;}
   cv.toBlob(async b=>{const jpg=new Uint8Array(await b.arrayBuffer());const blob=pdfFromJpeg(jpg,dm.w,dm.h,dm.mmW,dm.mmH);const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=nm+(isTag?"-обе-стороны":"")+(cardData.bleed?"-с-вылетами":"")+".pdf";document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},800);},"image/jpeg",.92);
 }
+
+/* Наклейки с логотипом: форма, значок из каталога открытки, лист A4 в PDF и одна наклейка в PNG */
+const STK_SF='"Inter","Avenir Next",Arial,sans-serif',STK_SG='"Midflite","Inter",sans-serif';
+const STK_SIZES={round:[30,40,50,60],square:[30,40,50,60],rect:[50,60,70,80]};
+const STK_LINES=["Сделано вручную","Спасибо за заказ","С любовью","Ручная работа"];
+let stk=null, stkCat="Линейные", stkQ="", stkT=null;
+function stkDef(){const t=ls.get("p3dcardtpl",null)||{};return {shape:"round",size:40,style:"light",color:PRINT_SWATCHES[0][1],brand:t.brand||BRAND,line2:"Сделано вручную",logo:t.logo||"line/yarn",cut:true};}
+function stkLoad(){stk=Object.assign(stkDef(),state.stk&&typeof state.stk==="object"?JSON.parse(JSON.stringify(state.stk)):{});
+  if(!STK_SIZES[stk.shape])stk.shape="round"; if(!STK_SIZES[stk.shape].includes(+stk.size))stk.size=STK_SIZES[stk.shape][1];}
+function stkSave(){state.stk=JSON.parse(JSON.stringify(stk));try{localStorage.setItem("p3dcalc",JSON.stringify(state));}catch(e){}settingsWatch();}
+const stkMM=d=>d.shape==="rect"?[+d.size,Math.round(d.size*.6)]:[+d.size,+d.size];
+const stkIcoCache={};
+function stkIcon(n,col){if(!n)return Promise.resolve(null);const k=n+col;
+  return stkIcoCache[k]||(stkIcoCache[k]=n.startsWith("line/")?lineImg(n,col):photoImg(iconSrc(n)).then(i=>i?paintIcon(i,[col]):null));}
+function stkRR(x,X,Y,W,H,r){x.moveTo(X+r,Y);x.lineTo(X+W-r,Y);x.arcTo(X+W,Y,X+W,Y+r,r);x.lineTo(X+W,Y+H-r);x.arcTo(X+W,Y+H,X+W-r,Y+H,r);x.lineTo(X+r,Y+H);x.arcTo(X,Y+H,X,Y+H-r,r);x.lineTo(X,Y+r);x.arcTo(X,Y,X+r,Y,r);x.closePath();}
+function stkPath(x,d,X,Y,W,H,ins){x.beginPath();if(d.shape==="round")x.arc(X+W/2,Y+H/2,W/2-ins,0,Math.PI*2);else stkRR(x,X+ins,Y+ins,W-2*ins,H-2*ins,Math.max(1,Math.min(W,H)*.14-ins));}
+function stkFit(x,t,fam,wt,s0,maxW){let sz=s0;for(let i=0;i<40;i++){x.font=`${wt} ${sz}px ${fam}`;if(x.measureText(t).width<=maxW)break;sz*=.94;}return sz;}
+function stkArc(x,t,cx,cy,r,top,sp){const ch=[...t],ws=ch.map(c=>x.measureText(c).width+sp),tot=ws.reduce((a,b)=>a+b,0)/r;
+  let a=top?-Math.PI/2-tot/2:Math.PI/2+tot/2;
+  ch.forEach((c,i)=>{const h=ws[i]/2/r;a+=top?h:-h;x.save();x.translate(cx+r*Math.cos(a),cy+r*Math.sin(a));x.rotate(top?a+Math.PI/2:a-Math.PI/2);x.fillText(c,0,0);x.restore();a+=top?h:-h;});
+  return tot;}
+function stkArcFit(x,t,fam,wt,s0,r,maxA,spk){let sz=s0;for(let i=0;i<40;i++){x.font=`${wt} ${sz}px ${fam}`;const w=[...t].reduce((a,c)=>a+x.measureText(c).width+sz*spk,0);if(w/r<=maxA)break;sz*=.94;}return sz;}
+function stkDraw(x,d,X,Y,W,H,icon,cut){
+  const light=d.style!=="color", col=d.color, fg=light?col:"#ffffff", bg=light?"#ffffff":col, m=Math.min(W,H), ins=m*.05;
+  x.save();
+  stkPath(x,d,X,Y,W,H,0); x.fillStyle=bg; x.fill();
+  stkPath(x,d,X,Y,W,H,ins); x.lineWidth=m*.014; x.strokeStyle=fg; x.globalAlpha=light?1:.9; x.stroke(); x.globalAlpha=1;
+  const brand=(d.brand||"").trim(), l2=(d.line2||"").trim();
+  x.fillStyle=fg; x.textAlign="center"; x.textBaseline="middle";
+  const disc=(cx,cy,sz)=>{if(!light){x.beginPath();x.arc(cx,cy,sz*.62,0,Math.PI*2);x.fillStyle="#ffffff";x.fill();x.fillStyle=fg;}
+    if(icon){const k=light?1:.8,w=sz*k;x.drawImage(icon,cx-w/2,cy-w/2,w,w);}};
+  if(d.shape==="round"){
+    const cx=X+W/2, cy=Y+H/2, R=W/2-ins-m*.1, any=brand||l2;
+    disc(cx,cy,m*(any?.4:.56));
+    if(brand){const sz=stkArcFit(x,brand,STK_SG,400,m*.115,R,2.3,.04);x.font=`400 ${sz}px ${STK_SG}`;stkArc(x,brand,cx,cy,R,true,sz*.04);}
+    if(l2){const sz=stkArcFit(x,l2.toUpperCase(),STK_SF,600,m*.068,R,2.1,.18);x.font=`600 ${sz}px ${STK_SF}`;stkArc(x,l2.toUpperCase(),cx,cy,R+sz*.1,false,sz*.18);}
+    if(brand&&l2){x.fillStyle=fg;[0,Math.PI].forEach(a=>{x.beginPath();x.arc(cx+R*Math.cos(a),cy+R*Math.sin(a),m*.013,0,Math.PI*2);x.fill();});}
+  }else if(d.shape==="square"){
+    const cx=X+W/2, top=brand||l2?Y+H*.4:Y+H/2;
+    disc(cx,top,m*(brand||l2?.42:.6));
+    if(brand){const sz=stkFit(x,brand,STK_SG,400,m*.15,W*.78);x.font=`400 ${sz}px ${STK_SG}`;x.fillText(brand,cx,Y+H*.72);}
+    if(l2){const t=l2.toUpperCase(),sz=stkFit(x,t,STK_SF,600,m*.065,W*.74);x.font=`600 ${sz}px ${STK_SF}`;x.fillText(t,cx,Y+H*(brand?.85:.76));}
+  }else{
+    const isz=H*.6, icx=X+H*.16+isz/2, cy=Y+H/2;
+    disc(icx,cy,isz);
+    const tx=X+H*.16+isz+H*.12, tw=X+W-H*.16-tx; x.textAlign="left";
+    if(brand){const sz=stkFit(x,brand,STK_SG,400,H*.25,tw);x.font=`400 ${sz}px ${STK_SG}`;x.fillText(brand,tx,l2?cy-H*.1:cy);}
+    if(l2){const t=l2.toUpperCase(),sz=stkFit(x,t,STK_SF,600,H*.1,tw);x.font=`600 ${sz}px ${STK_SF}`;x.fillText(t,tx,brand?cy+H*.17:cy);}
+  }
+  if(cut){stkPath(x,d,X,Y,W,H,0);x.lineWidth=Math.max(1,m*.005);x.strokeStyle="#a8a298";x.stroke();}
+  x.restore();
+}
+function stkSheet(d){const [w,h]=stkMM(d),g=4,M=10,cols=Math.max(1,Math.floor((210-2*M+g)/(w+g))),rows=Math.max(1,Math.floor((297-2*M+g)/(h+g)));
+  return {w,h,g,cols,rows,n:cols*rows,ox:(210-cols*w-(cols-1)*g)/2,oy:(297-rows*h-(rows-1)*g)/2};}
+async function stkFonts(){try{await Promise.all([document.fonts.load(`400 40px ${STK_SG}`,"Аа"),document.fonts.load(`600 40px ${STK_SF}`,"Аа")]);}catch(e){}}
+async function stkPreview(){const c=$("stkCanvas");if(!c||!stk)return;await stkFonts();const icon=await stkIcon(stk.logo,stk.color);
+  const r=Math.min(2,window.devicePixelRatio||1),S=560;c.width=S*r;c.height=S*r;const x=c.getContext("2d");x.setTransform(r,0,0,r,0,0);x.clearRect(0,0,S,S);
+  const [w,h]=stkMM(stk),k=S*.8/Math.max(w,h),W=w*k,H=h*k;
+  x.save();x.shadowColor="rgba(31,28,23,.18)";x.shadowBlur=24;x.shadowOffsetY=8;stkPath(x,stk,(S-W)/2,(S-H)/2,W,H,0);x.fillStyle="#fff";x.fill();x.restore();
+  stkDraw(x,stk,(S-W)/2,(S-H)/2,W,H,icon,false);
+  const sh=stkSheet(stk);$("stkInfo").textContent=`${w}×${h} мм. На листе A4 поместится ${sh.n} шт. Печатай в масштабе 100 %, без «Вписать в страницу».`;
+  $("stkExp").textContent=`${sh.n} шт на листе`;}
+function stkSchedule(){clearTimeout(stkT);stkT=setTimeout(stkPreview,60);}
+function stkLogosHtml(){
+  const cats=LOGO_CATS.map(([n,l])=>`<button type="button" class="lcat${stkCat===n&&!stkQ?" on":""}" data-slcat="${n}">${n} <span>${l.length}</span></button>`).join("");
+  const list=stkQ?LOGOS.filter(n=>((LOGO_RU[n]||"")+" "+(IDEA_ALIAS[n.replace("line/","")]||"")).toLowerCase().includes(stkQ.toLowerCase())):(LOGO_CATS.find(c=>c[0]===stkCat)||LOGO_CATS[0])[1];
+  const btn=list.map(n=>`<button type="button" data-slogo="${n}" class="${stk.logo===n?"on":""}" aria-label="${esc(LOGO_RU[n]||n)}" title="${esc(LOGO_RU[n]||n)}"><img src="${iconSrc(n)}" alt="" loading="lazy" decoding="async" width="64" height="64"></button>`).join("");
+  return `<div class="lsearch"><input type="search" id="stkQ" placeholder="Найти значок: клубок, зайка, цветок…" value="${esc(stkQ)}" aria-label="Поиск значка"></div><div class="lcats" role="tablist">${cats}</div><div class="logos" id="stkLogos"><button type="button" data-slogo="" class="stknone${stk.logo?"":" on"}" aria-label="Без значка" title="Без значка">Без значка</button>${btn||'<div class="hint">Ничего не нашлось. Попробуй другое слово.</div>'}</div>`;
+}
+function stkForm(){
+  const seg=(attr,items,cur)=>items.map(([v,lab,sub])=>`<button type="button" class="sgb${String(cur)===String(v)?" on":""}" ${attr}="${v}" aria-pressed="${String(cur)===String(v)}">${lab}${sub?`<small>${sub}</small>`:""}</button>`).join("");
+  const sizes=STK_SIZES[stk.shape].map(v=>[v,stk.shape==="rect"?`${v}×${Math.round(v*.6)}`:`${v}`,"мм"]);
+  const cur=(stk.color||"").toLowerCase();
+  $("stkForm").innerHTML=`
+  <section class="cgs cblock"><h3 class="cbh">Форма и размер</h3>
+    <div class="cgl">Форма</div><div class="sgrp">${seg("data-sshape",[["round","Круг"],["square","Квадрат"],["rect","Прямоугольник"]],stk.shape)}</div>
+    <div class="cgl">Размер</div><div class="sgrp" id="stkSizes">${seg("data-ssize",sizes,stk.size)}</div></section>
+  <section class="cgs cblock"><h3 class="cbh">Текст</h3>
+    <div class="cfld"><label for="stkB">Название</label><div class="inp"><input id="stkB" data-sk="brand" type="text" maxlength="40" value="${esc(stk.brand)}"></div></div>
+    <div class="cfld"><label for="stkL">Вторая строка</label><div class="inp"><input id="stkL" data-sk="line2" type="text" maxlength="40" value="${esc(stk.line2)}"></div>
+      <div class="stklines">${STK_LINES.map(t=>`<button type="button" class="chip" data-sline="${esc(t)}">${esc(t)}</button>`).join("")}</div><div class="hint">Пустая строка не печатается.</div></div></section>
+  <section class="cgs cblock"><h3 class="cbh">Значок</h3><div id="stkLogoBody">${stkLogosHtml()}</div></section>
+  <section class="cgs cblock"><h3 class="cbh">Цвет</h3>
+    <div class="sgrp">${seg("data-sstyle",[["light","Белая"],["color","Цветная"]],stk.style)}</div>
+    <div class="cswrow">${PRINT_SWATCHES.map(([n,h])=>`<button type="button" class="csw${cur===h?" on":""}" data-scolor="${h}" style="--c:${h}" title="${n}" aria-label="${n}" aria-pressed="${cur===h}"></button>`).join("")}</div>
+    <label class="toggle"><input type="checkbox" id="stkCut"${stk.cut?" checked":""}>Тонкий контур для вырезания</label>
+    <div class="hint">Контур помогает вырезать белую наклейку ножницами. Если режешь на плоттере или отдаёшь в типографию, выключи его.</div></section>`;
+}
+function stkOpen(){stkLoad();stkForm();openModal("stkModal",$("stkOpen"));stkPreview();}
+async function stkExport(kind){
+  await stkFonts();const icon=await stkIcon(stk.logo,stk.color),nm="наклейки-"+slug(stk.brand||"логотип")+"-"+stkMM(stk).join("x")+"мм";
+  const save=(b,ext)=>{const a=document.createElement("a");a.href=URL.createObjectURL(b);a.download=nm+ext;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);};
+  if(kind==="png"){const k=24,[w,h]=stkMM(stk),c=document.createElement("canvas");c.width=Math.round(w*k);c.height=Math.round(h*k);
+    stkDraw(c.getContext("2d"),stk,0,0,c.width,c.height,icon,false);c.toBlob(b=>{if(b)save(b,".png");},"image/png");return;}
+  const k=300/25.4,sh=stkSheet(stk),c=document.createElement("canvas");c.width=Math.round(210*k);c.height=Math.round(297*k);
+  const x=c.getContext("2d");x.fillStyle="#fff";x.fillRect(0,0,c.width,c.height);
+  for(let r=0;r<sh.rows;r++)for(let q=0;q<sh.cols;q++)stkDraw(x,stk,(sh.ox+q*(sh.w+sh.g))*k,(sh.oy+r*(sh.h+sh.g))*k,sh.w*k,sh.h*k,icon,stk.cut);
+  c.toBlob(async b=>{if(!b)return;const jpg=new Uint8Array(await b.arrayBuffer());save(pdfFromJpeg(jpg,c.width,c.height,210,297),".pdf");},"image/jpeg",.92);
+}
+function stkInit(){
+  $("stkOpen").onclick=stkOpen;
+  $("stkPdf").onclick=()=>stkExport("pdf"); $("stkPng").onclick=()=>stkExport("png");
+  const f=$("stkForm");
+  f.addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;const ds=b.dataset;
+    if(ds.sshape){stk.shape=ds.sshape;if(!STK_SIZES[stk.shape].includes(+stk.size))stk.size=STK_SIZES[stk.shape][1];stkForm();}
+    else if(ds.ssize){stk.size=+ds.ssize;f.querySelectorAll("[data-ssize]").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b);});}
+    else if(ds.sstyle){stk.style=ds.sstyle;f.querySelectorAll("[data-sstyle]").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b);});}
+    else if(ds.scolor){stk.color=ds.scolor;f.querySelectorAll("[data-scolor]").forEach(x=>{x.classList.toggle("on",x===b);x.setAttribute("aria-pressed",x===b);});}
+    else if(ds.sline!==undefined){stk.line2=ds.sline;$("stkL").value=ds.sline;}
+    else if(ds.slcat){stkCat=ds.slcat;stkQ="";$("stkLogoBody").innerHTML=stkLogosHtml();return;}
+    else if(ds.slogo!==undefined){stk.logo=ds.slogo;f.querySelectorAll("[data-slogo]").forEach(x=>x.classList.toggle("on",x===b));}
+    else return;
+    stkSave();stkSchedule();});
+  f.addEventListener("input",e=>{const t=e.target;
+    if(t.id==="stkQ"){stkQ=t.value.trim();$("stkLogoBody").innerHTML=stkLogosHtml();const q=$("stkQ");q.focus();q.setSelectionRange(q.value.length,q.value.length);return;}
+    if(t.dataset.sk){stk[t.dataset.sk]=t.value;stkSave();stkSchedule();}
+    if(t.id==="stkCut"){stk.cut=t.checked;stkSave();}});
+}
 function initCard(){
+  stkInit();
   const f=$("cdForm");
   f.addEventListener("input",e=>{
     const t=e.target;
