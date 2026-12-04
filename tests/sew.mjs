@@ -50,13 +50,22 @@ try {
   ok("вес ткани: 55×150 см при 200 г/м² ≈ 165 г, в подсказке", Math.abs(wt.g - 165) < 0.5 && /165 г/.test(wt.hint), JSON.stringify(wt));
   const a0 = await p.evaluate(() => lastTot.ship[0]); await set("fabGsm", 2000); const b0 = await p.evaluate(() => lastTot.ship[0]); await set("fabGsm", 200); const sw0 = [a0, b0];
   ok("вес ткани идёт в доставку (тяжелее ткань — дороже посылка)", sw0[1] > sw0[0], JSON.stringify(sw0));
+  // вязание выключено из заказа: поля остаются, в цене не считается
+  await p.click('#txBar [data-tx="knit"]'); await set("yarnUse", 120); await set("knitHours", 3);
+  const withK = await p.evaluate(() => lastTot.knit[0]);
+  await p.evaluate(() => document.getElementById("txInc").click()); await p.waitForTimeout(150);
+  const offK = await p.evaluate(() => ({ c: lastTot.knit[0], v: document.getElementById("txKnitV").textContent, keep: state.yarnUse, l: document.getElementById("txIncL").textContent, on: state.txOn }));
+  ok("«Вязание входит в заказ» выкл: вязание не считается, поля на месте", offK.c < withK && offK.v === "не в заказе" && offK.keep === 120 && offK.on.knit === false && /Вязание входит/.test(offK.l), JSON.stringify({ withK, ...offK }));
+  await p.click('#txBar [data-tx="sew"]'); await p.waitForTimeout(150);
+  const sewL = await p.evaluate(() => ({ l: document.getElementById("txIncL").textContent, c: document.getElementById("txInc").checked }));
+  ok("на «Шитьё» переключатель про шитьё и включён", /Шитьё входит/.test(sewL.l) && sewL.c, JSON.stringify(sewL));
   // заказ
   await p.fill("#ordName", "Тест шитьё"); await p.evaluate(() => document.getElementById("ordSave").click()); await p.waitForTimeout(400);
-  const o = await p.evaluate(() => { const o = orders.find(x => x.name === "Тест шитьё"); return o && { fabL: o.snap.fabL, tx: o.snap.tx, sew: o.snap.sewHours, id: o.id }; });
-  ok("заказ хранит ткань, время шитья и режим", o && o.fabL === 55 && o.sew === 2 && o.tx === "sew", JSON.stringify(o));
+  const o = await p.evaluate(() => { const o = orders.find(x => x.name === "Тест шитьё"); return o && { fabL: o.snap.fabL, tx: o.snap.tx, sew: o.snap.sewHours, id: o.id, knitOff: o.snap.txOn && o.snap.txOn.knit === false }; });
+  ok("заказ хранит ткань, время шитья, режим и что вязание выключено", o && o.fabL === 55 && o.sew === 2 && o.tx === "sew" && o.knitOff, JSON.stringify(o));
   await p.evaluate(() => document.getElementById("newOrder").click()); await p.waitForTimeout(400);
-  const nw = await p.evaluate(() => ({ fabL: state.fabL, sew: state.sewHours, price: state.fabPrice }));
-  ok("«Новый заказ» обнуляет расход ткани и время, цену ткани оставляет", nw.fabL === 0 && nw.sew === 0 && nw.price === 450, JSON.stringify(nw));
+  const nw = await p.evaluate(() => ({ fabL: state.fabL, sew: state.sewHours, price: state.fabPrice, on: state.txOn.knit && state.txOn.sew }));
+  ok("«Новый заказ» обнуляет расход ткани и время, включает обе части, цену ткани оставляет", nw.fabL === 0 && nw.sew === 0 && nw.price === 450 && nw.on, JSON.stringify(nw));
   await p.evaluate(() => setTab("orders")); await p.waitForTimeout(300);
   const det = await p.evaluate(id => { openOrderModal(orderById(id)); return document.getElementById("omBody").textContent; }, o.id);
   ok("в окне заказа есть строка «Шитьё»", det.includes("Шитьё") && det.includes("55"), det.slice(0, 120));

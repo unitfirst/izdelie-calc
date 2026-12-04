@@ -122,8 +122,8 @@ label{display:block;font-size:var(--t-xs);font-weight:500;letter-spacing:var(--l
 .receipt .lbl,.receipt .per,.receipt .row .pct,.receipt>.meta,.receipt .note{color:#bfb5a3}
 .receipt .row{border-bottom-color:#4a443b}
 .receipt .bar{border:0;height:12px}
-.receipt .q{border-color:var(--on-surf);color:var(--on-surf)}
-.receipt .q:hover{background:#3a352d}
+.receipt .q,.combo .q{border-color:var(--on-surf);color:var(--on-surf)}
+.receipt .q:hover,.combo .q:hover{background:#3a352d}
 .duo{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s-4);margin-top:var(--s-6)}
 .duo>div{display:flex;flex-direction:column;min-width:0;padding:var(--s-5) var(--s-5) var(--s-5);border-radius:var(--r-sm)}
 .costbox{border:1.5px solid #6b6358}
@@ -1824,12 +1824,10 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
 @media(max-width:600px){.rndown-f{flex-direction:column;align-items:stretch}.rndown-f input{font-size:16px}}
 /* рукоделие: переключатель вязание/шитьё */
 .txwrap{margin:0 0 var(--s-5)}
-.txbar{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-1);padding:var(--s-1);border:1.5px solid var(--ink);border-radius:var(--r-pill);max-width:560px}
-.txb{display:flex;align-items:baseline;justify-content:center;gap:var(--s-2);min-height:48px;padding:0 var(--s-4);border:0;border-radius:var(--r-pill);background:transparent;color:var(--ink);font-family:var(--ui);font-size:var(--t-lg);cursor:pointer}
-.txb.on{background:var(--ink);color:var(--card)}
-.txv{font-size:var(--t-sm);opacity:.7;font-variant-numeric:tabular-nums}
-.txnote{margin:var(--s-3) 0 0;max-width:62ch}
-@media(max-width:600px){.txbar{max-width:none}.txb{font-size:var(--t-md);min-height:44px;padding:0 var(--s-2)}}
+.txbar .chip{min-height:44px;padding:var(--s-2) var(--s-4);font-size:var(--t-md)}
+.txv{margin-left:var(--s-2);opacity:.65;font-variant-numeric:tabular-nums}
+.txb.off:not(.on){color:var(--muted);border-color:var(--bd2)}
+.txinc{margin-top:var(--s-3)}
 /* наклейки */
 .stkrow{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s-2) var(--s-4)}
 .stkrow .hint{margin:0;max-width:44ch}
@@ -1844,7 +1842,8 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
 .stknone{font:var(--t-xs) var(--ui);color:var(--muted);line-height:1.15}
 @media(max-width:860px){.stkpv canvas{max-width:300px}}
 @media(max-width:600px){.stkbox .cdfoot{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-2)}.stkbox .cdfoot>*{width:100%;margin:0}.stkbox .cdexp{display:none}}
-.combo .ctog{margin-top:var(--s-4);color:inherit}
+.combo .ctogrow{display:flex;align-items:center;justify-content:space-between;gap:var(--s-3);margin-top:var(--s-4)}
+.combo .ctog{margin:0;color:inherit}
 </style>
 </head>
 <body>
@@ -2002,8 +2001,8 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
 </div>
 
 <div id="pane-knit" hidden>
-  <div class="txwrap"><div class="txbar" id="txBar" role="tablist" aria-label="Что показать"><button type="button" class="txb" data-tx="knit" role="tab"><span>Вязание</span><span class="txv" id="txKnitV"></span></button><button type="button" class="txb" data-tx="sew" role="tab"><span>Шитьё</span><span class="txv" id="txSewV"></span></button></div>
-  <p class="gnote txnote">В цене считаются обе части, переключатель только меняет поля на экране. Если шитья или вязания в изделии нет, оставь у этой части нули.</p></div>
+  <div class="txwrap"><div class="gsbtns txbar" id="txBar" role="tablist" aria-label="Что показать"><button type="button" class="chip txb" data-tx="knit" role="tab">Вязание<span class="txv" id="txKnitV"></span></button><button type="button" class="chip txb" data-tx="sew" role="tab">Шитьё<span class="txv" id="txSewV"></span></button></div>
+  <label class="toggle txinc"><input type="checkbox" id="txInc"><span id="txIncL">Вязание входит в заказ</span></label></div>
   <section class="panel" data-txp="knit">
     <h2><span class="n"><img src="icons/yarn.png?v=12" alt="" width="44" height="44"></span>Пряжа<button class="q" aria-expanded="false" aria-controls="tipK1" title="Подсказка">?</button></h2>
     <div class="tips" id="tipK1"><div><ul>
@@ -3157,8 +3156,12 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
     <div class="crow" id="cbTaxRow" hidden><span id="cbTaxL"></span><span></span><span id="cbTaxV"></span></div>
     <div class="crow" id="cbRndRow" hidden><span>Округление</span><span></span><span id="cbRndV"></span></div>
     <div class="chint" id="cbBuyer" hidden></div>
-    <label class="toggle ctog"><input type="checkbox" id="charmOn">Красивая цена</label>
-    <div class="chint" id="charmHint"></div>
+    <div class="ctogrow"><label class="toggle ctog"><input type="checkbox" id="charmOn">Красивая цена</label><button class="q" type="button" aria-expanded="false" aria-controls="tipCharm" title="Подсказка">?</button></div>
+    <div class="tips" id="tipCharm"><div><ul>
+      <li><b>Красивая цена</b> округляет итог вверх до сотни и вычитает 1 ₽: 2237 → 2299, 950 → 999, 2450 → 2499. Цена выглядит ниже, а разница — копейки.</li>
+      <li>Если итог уже ровный, цена станет на 1 ₽ меньше: 8600 → 8599.</li>
+      <li>На сколько изменилась цена, видно в строке «Округление». Налог и прибыль считаются с новой цены, по ней же сохраняется заказ.</li>
+    </ul></div></div>
     </div>
     <div class="fsave" id="saveBox">
     <div class="oname-line" id="ordLine"></div>
@@ -3258,14 +3261,14 @@ const PRNS={"Bambu P1S":{pw:110,pr:70000,l:6000}};
 const FABRICS={"Хлопок":{p:450,w:150,g:140},"Лён":{p:900,w:150,g:180},"Флис":{p:500,w:150,g:250},"Плюш, минки":{p:1000,w:160,g:300},"Трикотаж":{p:700,w:180,g:180}};
 const YARNS={"Акрил":{p:150,w:100,l:300},"Хлопок":{p:350,w:100,l:170},"Меринос":{p:550,w:50,l:125},"Плюшевая":{p:300,w:100,l:120},"Мохер":{p:450,w:25,l:200}};
 const DEF={spoolPrice:1500,spoolWeight:1000,weight:45,qty:1,hours:3,mins:30,power:110,tariff:8,printerPrice:70000,lifeHours:6000,maint:4,fail:8,labor:15,laborH:0,rate:500,markup:100,licOn:false,licCost:0,licMode:"once",licN:10,taxOn:false,taxIn:false,taxForm:"npd",taxRate:4,taxLimit:2400000,taxCur:"RUB",taxFx:1,dayHours:18,goal:150000,saved:0,goalName:"Bambu X1 Carbon + AMS",buyDate:"2026-12-02",incLabor:true,mat:"PLA",prn:"Bambu P1S",
-  yarnPrice:350,yarnWeight:100,yarnLen:170,yarnUse:120,hook:3.5,fullSkeins:true,yarn:"Хлопок",knitHours:6,knitMins:0,assembly:30,assemblyH:0,fabPrice:450,fabWidth:150,fabGsm:140,fabL:0,fabW:0,fullCut:true,fab:"Хлопок",sewHours:0,sewMins:0,tx:"knit",incPrint:true,itemMarkup:80,tab:"print",ver:5,
+  yarnPrice:350,yarnWeight:100,yarnLen:170,yarnUse:120,hook:3.5,fullSkeins:true,yarn:"Хлопок",knitHours:6,knitMins:0,assembly:30,assemblyH:0,fabPrice:450,fabWidth:150,fabGsm:140,fabL:0,fabW:0,fullCut:true,fab:"Хлопок",sewHours:0,sewMins:0,tx:"knit",txOn:{knit:true,sew:true},incPrint:true,itemMarkup:80,tab:"print",ver:5,
   extras:[{name:"Наполнитель, доля пачки",q:0.2,p:300},{name:"Глазки на безопасном креплении",q:2,p:15},{name:"Светодиод + батарейка CR2032",q:1,p:45}],
   packList:[{name:"Коробка",q:1,p:60},{name:"Пупырчатая плёнка",q:1,p:25},{name:"Скотч",q:1,p:10},{name:"Открытка или визитка",q:1,p:15}],
   pExtras:[],stickerOn:false,stickerQty:1,stickerPrice:25,packMins:10,packWeight:150,parcelL:25,parcelW:20,parcelH:10,volOn:true,
   carrier:"СДЭК",zone:"По региону",shipBase:450,shipKg:120,insPct:0.75,codPct:0,buyerPays:false,charm:false,myPrinters:[],zoneOn:false,zoneK:{"По городу":1,"По региону":1,"Соседние регионы":1,"Через всю страну":1},
   goals:null,goalIdx:0,parts:{print:true,knit:true,ship:true},ordName:"Зайка с подставкой",ordCustomer:"Аня",ordStatus:"Новый",ordNote:"Пример заказа: розовая пряжа, к пятнице",ordStart:"",ordPaid:"",curOrderId:null,resPct:10,resSaved:0,spools:[],spoolId:"",guidePrinters:[],dayMode:""};
 const PARTS=[["print","Печать"],["knit","Рукоделие и материалы"],["ship","Упаковка и доставка"]];
-const ORDER_FIELDS={licOn:false,licCost:0,weight:0,qty:1,hours:0,mins:0,labor:0,laborH:0,yarnUse:0,knitHours:0,knitMins:0,assembly:0,assemblyH:0,fabL:0,fabW:0,sewHours:0,sewMins:0,extras:[],pExtras:[],ordName:"",ordCustomer:"",ordStatus:"Новый",ordNote:"",ordStart:"",ordPaid:"",curOrderId:null};
+const ORDER_FIELDS={licOn:false,licCost:0,weight:0,qty:1,hours:0,mins:0,labor:0,laborH:0,yarnUse:0,knitHours:0,knitMins:0,assembly:0,assemblyH:0,fabL:0,fabW:0,sewHours:0,sewMins:0,txOn:{knit:true,sew:true},extras:[],pExtras:[],ordName:"",ordCustomer:"",ordStatus:"Новый",ordNote:"",ordStart:"",ordPaid:"",curOrderId:null};
 const zk=()=>(state.zoneK&&state.zoneK[state.zone])||1;
 const CARRIERS={"Почта России":{b:350,k:60,ins:4,v:false},"СДЭК":{b:450,k:120,ins:0.75,v:true},"Яндекс Доставка":{b:300,k:80,ins:0,v:true},"Boxberry":{b:330,k:90,ins:0.5,v:true}};
 const ZONES={"По городу":1,"По региону":1,"Соседние регионы":1,"Через всю страну":1};
@@ -3275,7 +3278,7 @@ function noonISO(v){const [y,m,d]=String(v).split("-").map(Number);return new Da
 function ordCur(){try{return curOrder();}catch(e){return null;}}
 function ordStartDef(){const o=ordCur();return ymd(o?(o.startedAt||o.date):Date.now());}
 function ordPaidDef(){const o=ordCur();return ymd(o&&o.paidAt?o.paidAt:Date.now());}
-const NONNUM=["charm","ordStart","ordPaid","mat","prn","incLabor","goalName","buyDate","yarn","fullSkeins","fab","fullCut","tx","tab","extras","ver","incPrint","packList","pExtras","stickerOn","volOn","carrier","zone","buyerPays","myPrinters","goals","goalIdx","zoneOn","zoneK","parts","ordName","ordCustomer","ordStatus","ordNote","curOrderId","spools","spoolId","guidePrinters","dayMode","stk","licOn","licMode","taxOn","taxIn","taxForm","taxCur"];
+const NONNUM=["charm","ordStart","ordPaid","mat","prn","incLabor","goalName","buyDate","yarn","fullSkeins","fab","fullCut","tx","txOn","tab","extras","ver","incPrint","packList","pExtras","stickerOn","volOn","carrier","zone","buyerPays","myPrinters","goals","goalIdx","zoneOn","zoneK","parts","ordName","ordCustomer","ordStatus","ordNote","curOrderId","spools","spoolId","guidePrinters","dayMode","stk","licOn","licMode","taxOn","taxIn","taxForm","taxCur"];
 const LISTS={extras:"xsum",packList:"packSum",pExtras:"pxsum"};
 const ids=Object.keys(DEF).filter(k=>!NONNUM.includes(k));
 const $=id=>document.getElementById(id);
@@ -3330,7 +3333,8 @@ function chips(el,obj,key,apply){
     el.appendChild(b);
   });
 }
-function txApply(){const m=state.tx==="sew"?"sew":"knit";
+function txApply(){const m=state.tx==="sew"?"sew":"knit";if(!state.txOn||typeof state.txOn!=="object")state.txOn={knit:true,sew:true};
+  const inc=$("txInc");if(inc){inc.checked=state.txOn[m]!==false;$("txIncL").textContent=(m==="sew"?"Шитьё":"Вязание")+" входит в заказ";}
   document.querySelectorAll("#pane-knit [data-txp]").forEach(e=>e.hidden=e.dataset.txp!==m);
   document.querySelectorAll("#txBar .txb").forEach(b=>{const on=b.dataset.tx===m;b.classList.toggle("on",on);b.setAttribute("aria-selected",on);});}
 document.addEventListener("click",e=>{const b=e.target.closest&&e.target.closest("#txBar .txb");if(!b)return;state.tx=b.dataset.tx;txApply();try{localStorage.setItem("p3dcalc",JSON.stringify(state));}catch(x){}});
@@ -3871,7 +3875,7 @@ function calc(){
   state.goalName=$("goalName").value;
   if(Array.isArray(state.goals)&&state.goals[state.goalIdx]){const g=state.goals[state.goalIdx];g.name=state.goalName;g.goal=state.goal;g.saved=state.saved;}
   state.buyDate=$("buyDate").value;
-  state.fullSkeins=$("fullSkeins").checked; state.fullCut=$("fullCut").checked;
+  state.fullSkeins=$("fullSkeins").checked; state.fullCut=$("fullCut").checked; if(state.txOn&&$("txInc"))state.txOn[state.tx==="sew"?"sew":"knit"]=$("txInc").checked;
   state.volOn=$("volOn").checked; state.stickerOn=$("stickerOn").checked;
   state.buyerPays=$("buyerPays").checked; state.charm=$("charmOn").checked;
   state.zoneOn=$("zoneOn").checked;
@@ -3931,21 +3935,23 @@ let lastFabG=0;
 function charmPrice(v){const st=v<100?10:100;return Math.max(st-1,Math.ceil(Math.round(v*100)/100/st)*st-1);}
 function item(s,printCost,printSale,qty){
   const skeinUsed=s.yarnUse/Math.max(1,s.yarnWeight), skeins=Math.ceil(skeinUsed-1e-9);
-  const yarn=(s.fullSkeins?skeins:skeinUsed)*s.yarnPrice;
+  const kOn=!(s.txOn&&s.txOn.knit===false), sOn=!(s.txOn&&s.txOn.sew===false);
+  const yarn0=(s.fullSkeins?skeins:skeinUsed)*s.yarnPrice, yarn=kOn?yarn0:0;
   const meters=skeinUsed*s.yarnLen, per100=s.yarnLen/Math.max(1,s.yarnWeight)*100;
   $("yarnHint").textContent=s.yarnUse?`≈ ${Math.round(meters)} м · ${skeins} ${plural(skeins,["моток","мотка","мотков"])}`:"Сколько грамм уйдёт";
   $("yarnThick").textContent=!s.yarnLen?"Есть на этикетке":`${Math.round(per100)} м / 100 г · ${per100>=280?"тонкая":per100>=140?"средняя":"толстая"}`;
   const fw=Math.max(1,s.fabWidth||0), useW=s.fabW>0?s.fabW:fw, strips=Math.max(1,Math.ceil(useW/fw-1e-9));
   const cutCm=s.fabL>0?Math.ceil(s.fabL*strips/10-1e-9)*10:0, area=s.fabL*useW/10000;
-  const fabric=s.fullCut?cutCm/100*s.fabPrice:area/(fw/100)*s.fabPrice;
-  const fabG=area*(s.fabGsm||0); lastFabG=fabG;
+  const fabric0=s.fullCut?cutCm/100*s.fabPrice:area/(fw/100)*s.fabPrice, fabric=sOn?fabric0:0;
+  const fabG=area*(s.fabGsm||0); lastFabG=sOn?fabG:0;
   $("fabHint").textContent=s.fabL?`${fmt(area)} м² · отрез ${cutCm} см`+(fabG>=1?` · ≈ ${Math.round(fabG)} г`:""):"Длина раскладки выкройки";
-  const kH=s.knitHours+s.knitMins/60, sH=s.sewHours+s.sewMins/60;
+  const kH0=s.knitHours+s.knitMins/60, sH0=s.sewHours+s.sewMins/60, kH=kOn?kH0:0, sH=sOn?sH0:0;
   const knitH=kH+sH+(s.assemblyH*60+s.assembly)/60, knit=knitH*s.rate;
-  const rub=v=>Math.round(v).toLocaleString("ru-RU")+" ₽"; $("txKnitV").textContent=rub(yarn+kH*s.rate); $("txSewV").textContent=rub(fabric+sH*s.rate);
+  const rub=v=>Math.round(v).toLocaleString("ru-RU")+" ₽"; $("txKnitV").textContent=kOn?rub(yarn+kH*s.rate):"не в заказе"; $("txSewV").textContent=sOn?rub(fabric+sH*s.rate):"не в заказе";
+  document.querySelectorAll("#txBar .txb").forEach(b=>b.classList.toggle("off",b.dataset.tx==="sew"?!sOn:!kOn));
   const extras=listSum("extras");
   $("xsum").textContent=`итого ${fmt(extras)} ₽`;
-  const parts=[["Пряжа",yarn,"var(--b2)"],["Ткань",fabric,"var(--b6)"],["Вязание, шитьё и сборка",knit,"var(--b5)"],["Прочие материалы",extras,"var(--b3)"]].filter(p=>!(p[0]==="Ткань"&&!fabric)&&!(p[0]==="Пряжа"&&!yarn&&fabric));
+  const parts=[["Пряжа",yarn,"var(--b2)"],["Ткань",fabric,"var(--b6)"],["Вязание, шитьё и сборка",knit,"var(--b5)"],["Прочие материалы",extras,"var(--b3)"]].filter(p=>!(p[0]==="Ткань"&&!fabric)&&!(p[0]==="Пряжа"&&!yarn&&(fabric||!kOn)));
   const cost=parts.reduce((a,p)=>a+p[1],0);
   const sale=Math.ceil(cost*(1+s.itemMarkup/100)/10)*10;
   $("itTotal").innerHTML=fmt(cost)+" <small>₽</small>";
@@ -3956,15 +3962,16 @@ function item(s,printCost,printSale,qty){
   $("itRows").innerHTML=parts.map(p=>`<div class="row"><span class="dot" style="background:${p[2]};color:${p[2]==="var(--b2)"?"var(--ink)":"#fff"}">${rowIc(p[0])}</span><span class="name">${p[0]}</span><span class="pct">${cost?Math.round(p[1]/cost*100):0}%</span><span class="val">${fmt(p[1])} ₽</span></div>`).join("");
   setCloud("itRows","itBar",parts);
   const hh=Math.floor(knitH), mm=Math.round((knitH-hh)*60);
-  const pcs=[]; if(s.yarnUse||!s.fabL)pcs.push(`${fmt(s.fullSkeins?skeins*s.yarnWeight:s.yarnUse)} г пряжи`); if(s.fabL)pcs.push(s.fullCut?`${cutCm} см ткани`:`${fmt(area)} м² ткани`);
+  const yU=kOn?s.yarnUse:0, fL=sOn?s.fabL:0;
+  const pcs=[]; if(yU||!fL)pcs.push(`${fmt(yU?(s.fullSkeins?skeins*s.yarnWeight:s.yarnUse):0)} г пряжи`); if(fL)pcs.push(s.fullCut?`${cutCm} см ткани`:`${fmt(area)} м² ткани`);
   $("itPiece").textContent=`${pcs.join(" · ")} · ${hh} ч ${mm} мин`;
-  $("itNote").textContent=`Ручной работы ${hh} ч ${mm} мин.`+(s.yarnUse?` Пряжа ${s.fullSkeins?`целыми мотками: ${skeins} шт`:`по факту: ${fmt(s.yarnUse)} г`}.`:"")+(s.fabL?` Ткань ${s.fullCut?`отрезом ${cutCm} см на ширину ${fw} см`:`по площади деталей: ${fmt(area)} м²`}.`:"")+` Цена округлена вверх до 10 ₽.`;
+  $("itNote").textContent=`Ручной работы ${hh} ч ${mm} мин.`+(yU?` Пряжа ${s.fullSkeins?`целыми мотками: ${skeins} шт`:`по факту: ${fmt(s.yarnUse)} г`}.`:"")+(fL?` Ткань ${s.fullCut?`отрезом ${cutCm} см на ширину ${fw} см`:`по площади деталей: ${fmt(area)} м²`}.`:"")+` Цена округлена вверх до 10 ₽.`;
   const P=s.parts;
   const pc=P.print?printCost:0, ps=P.print?printSale:0;
   const kc=P.knit?cost:0, ks=P.knit?sale:0;
   $("cbPl").textContent="Печать"+(qty>1?` · ${qty} шт`:"");
   $("cbPl").parentNode.hidden=!P.print;
-  const sh0=ship(s,(P.print?s.weight:0)+(P.knit?s.yarnUse+lastFabG:0),ps+ks);
+  const sh0=ship(s,(P.print?s.weight:0)+(P.knit?(s.txOn&&s.txOn.knit===false?0:s.yarnUse)+lastFabG:0),ps+ks);
   const sh=P.ship?sh0:{cost:0,sale:0,delivery:0};
   $("combo").hidden=false;
   $("cbKrow").hidden=!P.knit; $("cbSrow").hidden=!P.ship;
@@ -3972,7 +3979,6 @@ function item(s,printCost,printSale,qty){
   const grossed0=s.taxIn&&pRate>0?Math.ceil(baseSale/(1-pRate)/10)*10:baseSale;
   const grossed=s.charm&&grossed0>0?charmPrice(grossed0):grossed0;
   $("cbRndRow").hidden=!(s.charm&&grossed!==grossed0); $("cbRndV").textContent=(grossed>=grossed0?"+":"−")+Math.round(Math.abs(grossed-grossed0)).toLocaleString("ru-RU")+" ₽";
-  $("charmHint").textContent=s.charm?(grossed0>0?`${fmt(grossed0)} ₽ → ${fmt(grossed)} ₽: вверх до сотни и минус 1 ₽, как 999, 1999, 2499.`:""):"Округлить вверх до сотни и вычесть 1 ₽: 2237 → 2299 ₽. Цена выглядит ниже, а разница — копейки.";
   const taxDue=Math.round(grossed*pRate*100)/100;
   $("cbTaxRow").hidden=!(s.taxOn&&pRate>0);
   $("cbTaxL").textContent=`Налог ${pctf(s.taxRate)}`+(s.taxIn?" в цене":"");
@@ -4837,8 +4843,8 @@ function openOrderModal(o,opener){
   const rows=PARTS.filter(([k])=>o.parts&&o.parts[k]&&(o.parts[k][0]||o.parts[k][1])).map(([k,l])=>`<tr><td>${l}</td><td>${fmt(o.parts[k][0])} ₽</td><td>${fmt(o.parts[k][1])} ₽</td></tr>`).join("");
   const det=[];
   if(o.parts&&o.parts.print&&(o.parts.print[0]||o.parts.print[1]))det.push(["Печать",`${fmt(sn.weight||0)} г пластика, ${sn.hours|0} ч ${sn.mins|0} мин`]);
-  if(o.parts&&o.parts.knit&&(o.parts.knit[0]||o.parts.knit[1])){if(sn.yarnUse>0||!(sn.fabL>0))det.push(["Вязание",`${esc(sn.yarn||"пряжа")}, ${fmt(sn.yarnUse||0)} г, работа ${sn.knitHours|0} ч ${sn.knitMins|0} мин`]);
-    if(sn.fabL>0)det.push(["Шитьё",`${esc(sn.fab||"ткань")}, ${fmt(sn.fabL)} см, работа ${sn.sewHours|0} ч ${sn.sewMins|0} мин`]);}
+  if(o.parts&&o.parts.knit&&(o.parts.knit[0]||o.parts.knit[1])){const kO=!(sn.txOn&&sn.txOn.knit===false),sO=!(sn.txOn&&sn.txOn.sew===false);if(kO&&(sn.yarnUse>0||!(sn.fabL>0&&sO)))det.push(["Вязание",`${esc(sn.yarn||"пряжа")}, ${fmt(sn.yarnUse||0)} г, работа ${sn.knitHours|0} ч ${sn.knitMins|0} мин`]);
+    if(sO&&sn.fabL>0)det.push(["Шитьё",`${esc(sn.fab||"ткань")}, ${fmt(sn.fabL)} см, работа ${sn.sewHours|0} ч ${sn.sewMins|0} мин`]);}
   if(o.parts&&o.parts.ship&&(o.parts.ship[0]||o.parts.ship[1]))det.push(["Доставка",`${esc(sn.carrier||"служба")}, ${esc(sn.zone||"")}`]);
   $("omBody").innerHTML=`${omPhotoHtml(o.id)}<div class="omfacts">
       <div><div class="lbl">Покупатель</div><div class="v">${esc(o.customer||"не указан")}</div></div>
@@ -5149,7 +5155,7 @@ async function drawCard(cv,o,d,opts){
         x.fillStyle=R.name;x.font=`500 ${sz}px ${SF}`;LS(2.4*f*u);x.textAlign="right";x.fillText((nar?`№ ${num}`:`№ ${num}${d.showDate?"  ·  "+dfmt(o.date):""}`).toUpperCase(),X+w,Y+sz);
         x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.moveTo(X,Y+ruleY);x.lineTo(X+w,Y+ruleY);x.stroke();zones.push({id:"brand",x:X,y:Y,w:w/2,h:sz*1.3});}
       return ruleY+gap(46,f);},
-    tagrow:(X,Y,w,al,f,dr,rg)=>{const sq=o.snap||{},NM={print:"Печать",knit:sq.fabL>0?(sq.yarnUse>0?"Вязание и шитьё":"Шитьё"):"Вязание",ship:"Упаковка"},items=PARTS.filter(p=>p[0]!=="ship").map(p=>[NM[p[0]]||p[1],!!(o.parts&&o.parts[p[0]]&&(o.parts[p[0]][0]||o.parts[p[0]][1]))]);
+    tagrow:(X,Y,w,al,f,dr,rg)=>{const sq=o.snap||{},sqS=sq.fabL>0&&!(sq.txOn&&sq.txOn.sew===false),sqK=sq.yarnUse>0&&!(sq.txOn&&sq.txOn.knit===false),NM={print:"Печать",knit:sqS?(sqK?"Вязание и шитьё":"Шитьё"):"Вязание",ship:"Упаковка"},items=PARTS.filter(p=>p[0]!=="ship").map(p=>[NM[p[0]]||p[1],!!(o.parts&&o.parts[p[0]]&&(o.parts[p[0]][0]||o.parts[p[0]][1]))]);
       const r=15*f*u,lab=22*f*u,top=gap(40,f),colw=w/items.length;
       if(dr){x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.moveTo(X,Y);x.lineTo(X+w,Y);x.stroke();
         items.forEach(([t,on],i)=>{const cx=X+r+(items.length===2?(i?w*(nar?.34:.3):0):colw*i),cy=Y+top+r;x.strokeStyle=R.name;x.lineWidth=2*u;x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.stroke();

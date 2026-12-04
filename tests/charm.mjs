@@ -29,7 +29,7 @@ try {
   const off = await p.evaluate(() => ({ sale: lastTot.sale, on: state.charm, row: document.getElementById("cbRndRow").hidden }));
   ok("по умолчанию выключено, цена не трогается", off.on === false && off.row, JSON.stringify(off));
   await toggle(); await p.waitForTimeout(200);
-  const on = await p.evaluate(() => ({ sale: lastTot.sale, big: document.getElementById("cbBigS").textContent.replace(/\s/g, ""), dock: document.getElementById("dkSale").textContent.replace(/\s/g, ""), row: !document.getElementById("cbRndRow").hidden, hint: document.getElementById("charmHint").textContent }));
+  const on = await p.evaluate(() => ({ sale: lastTot.sale, big: document.getElementById("cbBigS").textContent.replace(/\s/g, ""), dock: document.getElementById("dkSale").textContent.replace(/\s/g, ""), row: !document.getElementById("cbRndRow").hidden }));
   ok("включено: итог = charmPrice(прежнего), оканчивается на 99", on.sale === await p.evaluate(v => charmPrice(v), off.sale) && on.sale % 100 === 99, `${off.sale} → ${on.sale}`);
   ok("итог виден в блоке, в нижней плашке и строке «Красивая цена»", on.big.startsWith(String(on.sale)) && on.dock.startsWith(String(on.sale)) && on.row, JSON.stringify(on));
   // налог: считается с итоговой цены
@@ -48,6 +48,10 @@ try {
   await p.reload(); await p.waitForTimeout(800);
   ok("переключатель переживает перезагрузку", await p.evaluate(() => state.charm === true && document.getElementById("charmOn").checked && lastTot.sale % 100 === 99));
   if (OUT) { fs.mkdirSync(OUT, { recursive: true }); await p.evaluate(() => { const b = document.querySelector('[data-more="cb"]'); if (b && b.getAttribute("aria-expanded") !== "true") b.click(); }); await p.waitForTimeout(500); await (await p.$("#combo")).screenshot({ path: OUT + "/charm-1440.png" }); }
+  await p.click('button.q[aria-controls="tipCharm"]'); await p.waitForTimeout(300);
+  const tip = await p.evaluate(() => { const t = document.getElementById("tipCharm"), r = t.getBoundingClientRect(); return { vis: r.width > 0 && r.height > 0 && getComputedStyle(t).visibility !== "hidden", txt: /2237/.test(t.textContent) }; });
+  ok("подсказка «?» у переключателя открывается и объясняет правило", tip.vis && tip.txt, JSON.stringify(tip));
+  await p.keyboard.press("Escape");
   await toggle(); await p.waitForTimeout(200);
   ok("выключение возвращает обычную цену", await p.evaluate(() => !state.charm && document.getElementById("cbRndRow").hidden));
   ok("ошибок JS нет", errs.length === 0, errs.join(" | "));
