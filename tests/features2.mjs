@@ -8,7 +8,7 @@ await p.addInitScript(()=>{try{localStorage.setItem("p3dintro","true")}catch(e){
 await p.goto("http://localhost:8195/index.html");await p.waitForTimeout(1000);
 const T=()=>p.textContent("#total2");
 const t0=await T();
-await p.click("#pxadd");await p.fill('#pExtras .xrow input[data-k="name"]',"Грузики");await p.fill('#pExtras .xrow input[data-k="p"]',"40");await p.fill('#pExtras .xrow input[data-k="q"]',"3");await p.waitForTimeout(300);
+await p.click("#pxadd");await p.fill('#pExtras .xrow [data-k="name"]',"Грузики");await p.fill('#pExtras .xrow input[data-k="p"]',"40");await p.fill('#pExtras .xrow input[data-k="q"]',"3");await p.waitForTimeout(300);
 console.log("печать до/после доп. материалов:",t0,T&&await T(),"| итог:",await p.textContent("#pxsum"));
 await p.locator("#pane-print .panel").nth(4).scrollIntoViewIfNeeded();await p.screenshot({path:OUT+"/pex.png"});
 await p.click('[data-tab="ship"]');await p.waitForTimeout(300);
