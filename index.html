@@ -1976,7 +1976,7 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
     <div class="fields">
       <div><label>Доля неудачных печатей</label><div class="inp"><input id="fail" type="number" min="0" max="90" step="1"><span>%</span></div><div class="hint">Перекладывается на удачные</div></div>
       <div><label>Наценка для продажи</label><div class="inp"><input id="markup" type="number" min="0" max="10000" step="5"><span>%</span></div></div>
-      <div><label>Скидка за объём, до</label><div class="inp"><input id="qtyDisc" type="number" min="0" max="50" step="5"><span>%</span></div><div class="hint">За 2 шт — половина, дальше ближе к этой цифре</div></div>
+      <div><label>Скидка за объём, до</label><div class="inp"><input id="qtyDisc" type="number" min="0" max="50" step="5"><span>%</span></div><div class="hint">Для сложных заказов ставь меньше, 0 — без скидки</div></div>
     </div>
   </section>
 
@@ -3299,7 +3299,7 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
   <div class="tips" id="tip4"><div><ul style="margin-top:var(--s-3)">
     <li><b>Себестоимость</b> — во сколько тебе обходится одна штука. Пластик, электричество, износ, обслуживание и брак = вес и время одной штуки × количество. Подготовка, лицензия, оборудование и дополнительные материалы считаются один раз на заказ и делятся на все штуки, поэтому каждая следующая штука дешевле.</li>
     <li><b>Цена для продажи</b> = себестоимость × (1 + наценка) − скидка за объём.</li>
-    <li><b>Скидка за объём</b> = <span id="tipDisc">20</span>% × (1 − 1 / штук). Пример при цене штуки 100 ₽ и скидке до 20%: 1 шт — 100 ₽; 2 шт — скидка 10%, по 90 ₽, всего 180 ₽; 3 шт — 13%, по 87 ₽, всего 261 ₽; 5 шт — 16%, по 84 ₽, всего 420 ₽; 10 шт — 18%, по 82 ₽, всего 820 ₽. Сумма заказа растёт, цена штуки падает. Ниже себестоимости штука не опускается. Поставь 0%, чтобы убрать скидку.</li>
+    <li><b>Скидка за объём</b> = <span id="tipDisc">20</span>% × (1 − 1 / штук). Пример при цене штуки 100 ₽ и скидке до 20%: 1 шт — 100 ₽; 2 шт — скидка 10%, по 90 ₽, всего 180 ₽; 3 шт — 13%, по 87 ₽, всего 261 ₽; 5 шт — 16%, по 84 ₽, всего 420 ₽; 10 шт — 18%, по 82 ₽, всего 820 ₽. Сумма заказа растёт, цена штуки падает. Ниже себестоимости штука не опускается. Предел меняется в «Работе и рисках» → «Скидка за объём». Поставь 0%, чтобы убрать скидку.</li>
     <li><b>Округление:</b> цена штуки вверх, до 100 ₽ — до рубля, дороже — до 10 ₽.</li>
     <li>Полоса и строки ниже показывают, из чего складывается себестоимость. Обычно больше всего съедает пластик или твоё время; электричество редко больше 5–10%.</li>
     <li>Все значения сохраняются в браузере автоматически. «Сбросить всё» вернёт исходные цифры.</li>
@@ -3366,7 +3366,7 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
       <li>Слайсер и дефекты печати: русский перевод и исходники Bambu Studio 02.09 (профили процесса, файл принтера P1S), вики Bambu Lab (шов, калибровки, качество печати, карта microSD). Проверено 03.12.2026</li>
       <li>Комок на сопле: вики Bambu Lab (hotend blob для A1 mini и H2, замена хотэнда и силиконового чехла P1S, распознавание «спагетти»), форум Bambu Lab</li>
       <li>Электрика: паспорта CR2032 (Energizer, Duracell), Adafruit NeoPixel Überguide, справочники Mouser и DigiKey по резисторам для светодиодов, руководства Adafruit и SparkFun по Li-Po, документация Espressif, форум Arduino, CNC Kitchen (термовставки), правила CPSC (Reese's Law), стандарт Австралии и PAS 7055 о батарейках-таблетках. Проверено 02.12.2026</li>
-    </ul><p class="tfnote">Проверено 30.11.2026. Страницы вики Bambu Lab не открываются для автоматического чтения, поэтому часть значений помечена «среднее» или «сообщество»: перед важной печатью сверься с профилем пластика в Bambu Studio.</p></details><p class="appver">v1.17.0</p></footer>
+    </ul><p class="tfnote">Проверено 30.11.2026. Страницы вики Bambu Lab не открываются для автоматического чтения, поэтому часть значений помечена «среднее» или «сообщество»: перед важной печатью сверься с профилем пластика в Bambu Studio.</p></details><p class="appver">v1.17.1</p></footer>
 </div>
 
 
@@ -3468,7 +3468,7 @@ const saved=JSON.parse(localStorage.getItem("p3dcalc")||"{}");
 if(!(saved.ver>=4))["yarnPrice","yarnWeight","yarnLen","yarnUse","hook","fullSkeins","yarn","knitHours","knitMins","assembly","knitRate","printParts","itemMarkup","extras","tab"].forEach(k=>delete saved[k]);
 if(!(saved.ver>=5))delete saved.buyDate;
 /* С v1.17 вес и время — одной штуки, qty умножает. Старые снимки (без pq) хранили всю печать: делим на qty. */
-function pqFix(st){if(!st||st.pq)return st;const n=Math.max(1,+st.qty||1);if(n>1){st.weight=Math.round((+st.weight||0)/n*100)/100;const m=Math.round(((+st.hours||0)*60+(+st.mins||0))/n);st.hours=Math.floor(m/60);st.mins=m%60;}st.pq=1;return st;}
+function pqFix(st){if(!st||st.pq)return st;const n=Math.max(1,+st.qty||1);if(n>1){st.weight=Math.round((+st.weight||0)/n*100)/100;const m=Math.round(((+st.hours||0)*60+(+st.mins||0))/n);st.hours=Math.floor(m/60);st.mins=m%60;st.qtyDisc=0;}st.pq=1;return st;}
 const pqN=s=>s&&s.pq?Math.max(1,+s.qty||1):1;   // множитель веса и времени снимка заказа
 let state=pqFix(Object.assign(fresh(),saved));
 const esc=x=>String(x).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));

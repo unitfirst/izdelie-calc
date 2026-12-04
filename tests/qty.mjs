@@ -43,7 +43,7 @@ try {
   await setVal("qtyDisc", "0"); await p.waitForTimeout(200);
   const r2n = await read(); console.log("0%:", JSON.stringify(r2n)); ok("скидка 0% (3 шт) — строки скидки нет", !/скидка/.test(r2n.meta), r2n.meta);
   ok("3 шт без скидки дороже, чем со скидкой", num(r2n.sale) > s3, `${num(r2n.sale)} vs ${s3}`);
-  await setVal("qtyDisc", "20"); await setVal("qty", "1");
+  await setVal("qtyDisc", "20"); await setVal("qty", "1"); await p.waitForTimeout(200);
   const tip = await p.evaluate(() => document.getElementById("tip4").textContent);
   ok("в подсказке формула и пример", /× \(1 − 1 \/ штук\)/.test(tip) && /180 ₽/.test(tip), tip.slice(0, 80));
   // перевод старого состояния: qty 2, вся печать 90 г 7 ч, pq нет → 45 г 3 ч 30 мин за штуку
@@ -51,6 +51,8 @@ try {
   await p.reload(); await p.waitForTimeout(800);
   const v = await p.evaluate(() => ["weight", "hours", "mins", "qty"].map(i => document.getElementById(i).value).join("/"));
   ok("старое состояние переведено на штуку", v === "45/3/30/2", v);
+  const dv = await p.evaluate(() => document.getElementById("qtyDisc").value);
+  ok("старый заказ без скидки (сумма не меняется)", dv === "0", dv);
   const rm = await read(); ok("сумма старого состояния та же (90 г, 7 ч)", /90(,00)? г · 7 ч 0 мин/.test(rm.per.replace(/ /g, " ")), rm.per);
   ok("нет ошибок на странице", !errs.length, errs.join(" | "));
 } catch (e) { fails++; console.log("FAIL исключение", String(e).slice(0, 300)); }
