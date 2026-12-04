@@ -1912,6 +1912,7 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
     <div class="tips" id="tip5"><div><ul>
       <li><b>Полная загрузка</b> значит, что принтер печатает эту деталь без остановок, а всё напечатанное продаётся по цене из блока «Одна печать». Это верхняя граница: в реальности часть времени уходит на простой, смену катушек и поиск покупателей.</li>
       <li><b>В копилку</b> идёт то, что остаётся от цены продажи после пластика, электричества, расходников, брака и оплаты твоего времени. Износ принтера сюда не вычитается: это и есть деньги на его окупаемость или замену.</li>
+      <li><b>Окупился по факту</b> — сколько уже пришло в копилку с заказов со статусом «Оплачен» после даты покупки принтера. Карточка появляется после первого такого заказа; срок рядом — прогноз.</li>
       <li><b>Загрузка «По заказам»</b> — часы печати из заказов за последние 30 дней (или с даты покупки принтера, если она позже), делённые на все дни, включая дни без печати. Отменённые заказы и заказы без печати не считаются. <b>«Своё значение»</b> — если заказы ведутся не здесь или хочется прикинуть другой сценарий: 24 ч — жёсткий максимум, реалистично 14–20 при полной загрузке, 0 — принтер простаивает.</li>
       <li><b>Цели:</b> название и сумму можно поменять на что угодно: второй принтер, AMS, сушилку, отпуск. Кружок «+» рядом с кнопками добавляет ещё одну цель, крестик на кнопке удаляет её. У каждой цели свои сумма и накопления, срок считается для каждой отдельно.</li>
     </ul></div></div>
@@ -3702,7 +3703,7 @@ function calc(){
   $("saleMeta").textContent=`наценка ${s.markup}% · прибыль ${fmt(sale-total-(s.incLabor?0:lab))} ₽ за печать`;
   const perGram=s.weight?total/s.weight:0;
   $("note").textContent=`${fmt(kwh)} кВт·ч за печать. Один грамм готовой детали обходится в ${fmt(perGram)} ₽. Цена округлена вверх до 10 ₽.`;
-  payback(s,{t,qty,salePrint:Math.ceil(salePer/10)*10*qty,cash:(mat+elec+mnt)*failK+lab+licShare+gearShare});
+  {const pbSale=Math.ceil(salePer/10)*10*qty, pbCash=(mat+elec+mnt)*failK+lab+licShare+gearShare; pigLast=pbSale-pbCash; payback(s,{t,qty,salePrint:pbSale,cash:pbCash});}
   const bd=buyDays(s);
   $("buyAge").textContent=bd===null?"Когда купили принтер":bd<0?"Дата ещё не наступила":bd<1?"Куплен сегодня":`Работает ${age(bd)}`;
   item(s,total,Math.ceil(salePer/10)*10*qty,qty);
@@ -3810,6 +3811,21 @@ function dayLoad(s){
   return {h:Math.min(24,h/days),n,days:Math.round(days),idle:Math.max(0,Math.round(days)-on.size),any};
 }
 function dayModeNow(s){return s.dayMode==="orders"||s.dayMode==="own"?s.dayMode:(dayLoad(s).any?"orders":"own");}
+/* Окупаемость по факту: «в копилку» (цена печати минус пластик, свет, обслуживание, брак, твоё время, лицензия, оборудование;
+   износ не вычитается) с заказов «Оплачен» после даты покупки принтера. o.pig пишется при сохранении заказа,
+   у старых заказов считается по снимку. */
+var pigLast=0;
+function ordPig(o){if(typeof o.pig==="number")return o.pig;const p=o.parts&&o.parts.print;if(!p||!(p[1]>0))return 0;
+  const s=o.snap||{},t=(+s.hours||0)+(+s.mins||0)/60,fk=1/(1-Math.min(+s.fail||0,90)/100),dep=(+s.printerPrice||0)/Math.max(1,+s.lifeHours||1)*t,
+    lab=((+s.laborH||0)*60+(+s.labor||0))/60*(+s.rate||0),pex=(Array.isArray(s.pExtras)?s.pExtras:[]).reduce((a,x)=>a+(+x.q||0)*(+x.p||0),0);
+  return p[1]-p[0]+dep*fk+pex-(s.incLabor?0:lab);}
+function pigFact(s){let list=[];try{list=orders;}catch(e){}const bd=Date.parse(s.buyDate);let got=0,n=0;
+  list.forEach(o=>{if(!o||o.demo||o.status!=="Оплачен"||!o.parts||!o.parts.print||!(o.parts.print[1]>0))return;const d=Date.parse(o.paidAt||o.date);if(!isNaN(bd)&&!isNaN(d)&&d<bd)return;got+=ordPig(o);n++;});
+  return {got:Math.max(0,got),n};}
+function pigCard(s){const price=+s.printerPrice||0;if(!(price>0))return "";const f=pigFact(s);if(!f.n)return "";
+  const pct=Math.min(100,f.got/price*100),left=Math.max(0,price-f.got);
+  return `<div class="pb goal pb-fact"><div class="lbl">Принтер окупился по факту</div><div class="v">${left?`${Math.floor(pct)}<small>%</small>`:"Окупился!"}</div><div class="prog"><div style="width:${pct}%"></div></div>
+    <div class="m"><b>${gInt(f.got)} ₽</b> из ${gInt(price)} ₽ · ${f.n} ${plural(f.n,["оплаченный заказ","оплаченных заказа","оплаченных заказов"])}${left?`<br>осталось ${gInt(left)} ₽`:""}</div></div>`;}
 function payback(s,{t,qty,salePrint,cash}){
   const dl=dayLoad(s), mode=dayModeNow(s), dh=mode==="orders"?dl.h:Math.min(24,Math.max(0,s.dayHours||0));
   document.querySelectorAll("#dayMode .chip").forEach(c=>{const on=c.dataset.dm===mode;c.classList.toggle("on",on);c.setAttribute("aria-checked",on);});
@@ -3825,7 +3841,7 @@ function payback(s,{t,qty,salePrint,cash}){
       return `<div class="pb goal"><div class="lbl">${esc(name)}</div><div class="v">${left?`${Math.round(pct)}<small>%</small>`:"Готово!"}</div><div class="prog"><div style="width:${pct}%"></div></div>
       <div class="m">${left?`осталось <b>${fmt(left)} ₽</b> из ${fmt(g.goal)} ₽${n?` · ≈ ${n} ${plural(n,["печать","печати","печатей"])}`:""}`:`накоплено ${fmt(g.saved)} ₽ из ${fmt(g.goal)} ₽, можно покупать`}</div></div>`;};
     el.innerHTML=`<div class="pb bad pb-idle"><div class="lbl">Не окупится</div><div class="v">Принтер простаивает</div><div class="m">${mode==="orders"?"За последние дни нет заказов с печатью.":"Загрузка 0 ч в день."} Срок появится, когда принтер начнёт печатать.</div></div>`
-      +(s.goals||[{name:s.goalName,goal:s.goal,saved:s.saved}]).map(gIdle).join("");
+      +(s.goals||[{name:s.goalName,goal:s.goal,saved:s.saved}]).map(gIdle).join("")+pigCard(s);
     return;}
   const perDay=t>0?dh/t:0;
   const dayInc=margin*perDay;
@@ -3847,7 +3863,7 @@ function payback(s,{t,qty,salePrint,cash}){
     <div class="prog"><div style="width:${pct}%"></div></div>
     <div class="m">${left?`осталось <b>${fmt(left)} ₽</b> из ${fmt(g.goal)} ₽ · ${Math.round(pct)}%<br>≈ ${gPrints} ${plural(gPrints,["печать","печати","печатей"])} · к ${dateIn(gDays)}`:`накоплено ${fmt(g.saved)} ₽ из ${fmt(g.goal)} ₽, можно покупать`}</div>
   </div>`;};
-  el.innerHTML=(s.goals||[{name:s.goalName,goal:s.goal,saved:s.saved}]).map(goalCard).join("")+`
+  el.innerHTML=(s.goals||[{name:s.goalName,goal:s.goal,saved:s.saved}]).map(goalCard).join("")+pigCard(s)+`
   <div class="pb">
     <div class="lbl">Текущий принтер окупится за</div>
     <div class="v">${dur(pbDays)}</div>
@@ -4360,7 +4376,7 @@ $("ordSave").onclick=()=>{
   if(!name){$("ordPanel").scrollIntoView({behavior:"smooth",block:"center"});fieldErr($("ordName"),"Впиши, что за изделие");setTimeout(()=>$("ordName").focus({preventScroll:true}),350);return;}
   const snap=JSON.parse(JSON.stringify(state)); delete snap.tab; delete snap.myPrinters; delete snap.spools; delete snap.guidePrinters; delete snap.goals; delete snap.goalIdx; delete snap.ordStart; delete snap.ordPaid; TAXK.forEach(k=>delete snap[k]);
   const data={name,customer:state.ordCustomer.trim(),status:state.ordStatus,note:state.ordNote.trim(),
-    cost:Math.round(lastTot.cost*100)/100,sale:lastTot.sale,tax:lastTot.tax,parts:{print:lastTot.print,knit:lastTot.knit,ship:lastTot.ship},buyerDelivery:lastTot.buyerDelivery,gear:lastTot.print[0]>0?Math.round(gearLast*100)/100:0,snap};
+    cost:Math.round(lastTot.cost*100)/100,sale:lastTot.sale,tax:lastTot.tax,parts:{print:lastTot.print,knit:lastTot.knit,ship:lastTot.ship},buyerDelivery:lastTot.buyerDelivery,gear:lastTot.print[0]>0?Math.round(gearLast*100)/100:0,pig:lastTot.print[1]>0?Math.round(pigLast*100)/100:0,snap};
   const o=curOrder();
   if(o&&typeof o.gear==="number")data.gear=o.gear;   // вклад в окупаемость оборудования записан при первом сохранении и не пересчитывается
   const dates=x=>{if(state.ordStart)x.startedAt=noonISO(state.ordStart);if(state.ordStatus==="Оплачен"&&state.ordPaid)x.paidAt=noonISO(state.ordPaid);};
