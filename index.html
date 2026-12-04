@@ -1839,6 +1839,7 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
 .stknone{font:var(--t-xs) var(--ui);color:var(--muted);line-height:1.15}
 @media(max-width:860px){.stkpv canvas{max-width:300px}}
 @media(max-width:600px){.stkbox .cdfoot{display:grid;grid-template-columns:1fr 1fr;gap:var(--s-2)}.stkbox .cdfoot>*{width:100%;margin:0}.stkbox .cdexp{display:none}}
+.combo .ctog{margin-top:var(--s-4);color:inherit}
 </style>
 </head>
 <body>
@@ -3147,7 +3148,10 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
     <div class="crow cl-row" id="cbSrow"><span>Упаковка и доставка</span><span id="cbSc"></span><span id="cbSs"></span></div>
     </div></div>
     <div class="crow" id="cbTaxRow" hidden><span id="cbTaxL"></span><span></span><span id="cbTaxV"></span></div>
+    <div class="crow" id="cbRndRow" hidden><span>Округление</span><span></span><span id="cbRndV"></span></div>
     <div class="chint" id="cbBuyer" hidden></div>
+    <label class="toggle ctog"><input type="checkbox" id="charmOn">Красивая цена</label>
+    <div class="chint" id="charmHint"></div>
     </div>
     <div class="fsave" id="saveBox">
     <div class="oname-line" id="ordLine"></div>
@@ -3251,7 +3255,7 @@ const DEF={spoolPrice:1500,spoolWeight:1000,weight:45,qty:1,hours:3,mins:30,powe
   extras:[{name:"Наполнитель, доля пачки",q:0.2,p:300},{name:"Глазки на безопасном креплении",q:2,p:15},{name:"Светодиод + батарейка CR2032",q:1,p:45}],
   packList:[{name:"Коробка",q:1,p:60},{name:"Пупырчатая плёнка",q:1,p:25},{name:"Скотч",q:1,p:10},{name:"Открытка или визитка",q:1,p:15}],
   pExtras:[],stickerOn:false,stickerQty:1,stickerPrice:25,packMins:10,packWeight:150,parcelL:25,parcelW:20,parcelH:10,volOn:true,
-  carrier:"СДЭК",zone:"По региону",shipBase:450,shipKg:120,insPct:0.75,codPct:0,buyerPays:false,myPrinters:[],zoneOn:false,zoneK:{"По городу":1,"По региону":1,"Соседние регионы":1,"Через всю страну":1},
+  carrier:"СДЭК",zone:"По региону",shipBase:450,shipKg:120,insPct:0.75,codPct:0,buyerPays:false,charm:false,myPrinters:[],zoneOn:false,zoneK:{"По городу":1,"По региону":1,"Соседние регионы":1,"Через всю страну":1},
   goals:null,goalIdx:0,parts:{print:true,knit:true,ship:true},ordName:"Зайка с подставкой",ordCustomer:"Аня",ordStatus:"Новый",ordNote:"Пример заказа: розовая пряжа, к пятнице",ordStart:"",ordPaid:"",curOrderId:null,resPct:10,resSaved:0,spools:[],spoolId:"",guidePrinters:[],dayMode:""};
 const PARTS=[["print","Печать"],["knit","Рукоделие и материалы"],["ship","Упаковка и доставка"]];
 const ORDER_FIELDS={licOn:false,licCost:0,weight:0,qty:1,hours:0,mins:0,labor:0,laborH:0,yarnUse:0,knitHours:0,knitMins:0,assembly:0,assemblyH:0,fabL:0,fabW:0,sewHours:0,sewMins:0,extras:[],pExtras:[],ordName:"",ordCustomer:"",ordStatus:"Новый",ordNote:"",ordStart:"",ordPaid:"",curOrderId:null};
@@ -3264,7 +3268,7 @@ function noonISO(v){const [y,m,d]=String(v).split("-").map(Number);return new Da
 function ordCur(){try{return curOrder();}catch(e){return null;}}
 function ordStartDef(){const o=ordCur();return ymd(o?(o.startedAt||o.date):Date.now());}
 function ordPaidDef(){const o=ordCur();return ymd(o&&o.paidAt?o.paidAt:Date.now());}
-const NONNUM=["ordStart","ordPaid","mat","prn","incLabor","goalName","buyDate","yarn","fullSkeins","fab","fullCut","tx","tab","extras","ver","incPrint","packList","pExtras","stickerOn","volOn","carrier","zone","buyerPays","myPrinters","goals","goalIdx","zoneOn","zoneK","parts","ordName","ordCustomer","ordStatus","ordNote","curOrderId","spools","spoolId","guidePrinters","dayMode","stk","licOn","licMode","taxOn","taxIn","taxForm","taxCur"];
+const NONNUM=["charm","ordStart","ordPaid","mat","prn","incLabor","goalName","buyDate","yarn","fullSkeins","fab","fullCut","tx","tab","extras","ver","incPrint","packList","pExtras","stickerOn","volOn","carrier","zone","buyerPays","myPrinters","goals","goalIdx","zoneOn","zoneK","parts","ordName","ordCustomer","ordStatus","ordNote","curOrderId","spools","spoolId","guidePrinters","dayMode","stk","licOn","licMode","taxOn","taxIn","taxForm","taxCur"];
 const LISTS={extras:"xsum",packList:"packSum",pExtras:"pxsum"};
 const ids=Object.keys(DEF).filter(k=>!NONNUM.includes(k));
 const $=id=>document.getElementById(id);
@@ -3337,7 +3341,7 @@ function load(){
   $("buyDate").value=state.buyDate;
   $("fullSkeins").checked=state.fullSkeins; $("fullCut").checked=state.fullCut; txApply();
   $("volOn").checked=state.volOn; $("stickerOn").checked=state.stickerOn;
-  $("buyerPays").checked=state.buyerPays;
+  $("buyerPays").checked=state.buyerPays; $("charmOn").checked=!!state.charm;
   chips($("matChips"),MATS,"mat",m=>{state.spoolPrice=m.p;state.spoolWeight=m.w;});
   printerChips();
   chips($("yarnChips"),YARNS,"yarn",y=>{state.yarnPrice=y.p;state.yarnWeight=y.w;state.yarnLen=y.l;});
@@ -3862,7 +3866,7 @@ function calc(){
   state.buyDate=$("buyDate").value;
   state.fullSkeins=$("fullSkeins").checked; state.fullCut=$("fullCut").checked;
   state.volOn=$("volOn").checked; state.stickerOn=$("stickerOn").checked;
-  state.buyerPays=$("buyerPays").checked;
+  state.buyerPays=$("buyerPays").checked; state.charm=$("charmOn").checked;
   state.zoneOn=$("zoneOn").checked;
   ["ordName","ordCustomer","ordNote"].forEach(k=>state[k]=$(k).value);
   state.ordStatus=$("ordStatus").value;
@@ -3915,6 +3919,8 @@ function calc(){
   item(s,total,Math.ceil(salePer/10)*10*qty,qty);
   gearPaint();
 }
+// «Красивая цена»: вверх до сотни и минус 1 ₽ (2237 → 2299, 950 → 999); до 100 ₽ — до десятка минус 1 (47 → 49)
+function charmPrice(v){const st=v<100?10:100;return Math.max(st-1,Math.ceil(Math.round(v*100)/100/st)*st-1);}
 function item(s,printCost,printSale,qty){
   const skeinUsed=s.yarnUse/Math.max(1,s.yarnWeight), skeins=Math.ceil(skeinUsed-1e-9);
   const yarn=(s.fullSkeins?skeins:skeinUsed)*s.yarnPrice;
@@ -3954,11 +3960,14 @@ function item(s,printCost,printSale,qty){
   $("combo").hidden=false;
   $("cbKrow").hidden=!P.knit; $("cbSrow").hidden=!P.ship;
   const baseSale=ps+ks+sh.sale, pRate=s.taxOn?Math.max(0,Math.min(60,s.taxRate))/100:0;
-  const grossed=s.taxIn&&pRate>0?Math.ceil(baseSale/(1-pRate)/10)*10:baseSale;
+  const grossed0=s.taxIn&&pRate>0?Math.ceil(baseSale/(1-pRate)/10)*10:baseSale;
+  const grossed=s.charm&&grossed0>0?charmPrice(grossed0):grossed0;
+  $("cbRndRow").hidden=!(s.charm&&grossed!==grossed0); $("cbRndV").textContent=(grossed>=grossed0?"+":"−")+Math.round(Math.abs(grossed-grossed0)).toLocaleString("ru-RU")+" ₽";
+  $("charmHint").textContent=s.charm?(grossed0>0?`${fmt(grossed0)} ₽ → ${fmt(grossed)} ₽: вверх до сотни и минус 1 ₽, как 999, 1999, 2499.`:""):"Округлить вверх до сотни и вычесть 1 ₽: 2237 → 2299 ₽. Цена выглядит ниже, а разница — копейки.";
   const taxDue=Math.round(grossed*pRate*100)/100;
   $("cbTaxRow").hidden=!(s.taxOn&&pRate>0);
   $("cbTaxL").textContent=`Налог ${pctf(s.taxRate)}`+(s.taxIn?" в цене":"");
-  $("cbTaxV").textContent=(s.taxIn?"+":"")+fmt(s.taxIn?grossed-baseSale:taxDue)+" ₽";
+  $("cbTaxV").textContent=(s.taxIn?"+":"")+fmt(s.taxIn?grossed0-baseSale:taxDue)+" ₽";
   [["cbPc",pc],["cbPs",ps],["cbKc",kc],["cbKs",ks],["cbSc",sh.cost],["cbSs",sh.sale]].forEach(([id,v])=>$(id).textContent=fmt(v)+" ₽");
   fillCloud($("cbCloud"),[["Печать"+(qty>1?` · ${qty} шт`:""),pc,"var(--b1)"],["Рукоделие и материалы",kc,"var(--b2)"],["Упаковка и доставка",sh.cost,"var(--b4)"]]);
   $("cbBigC").innerHTML=fmt(pc+kc+sh.cost)+" <small>₽</small>";
@@ -4166,7 +4175,7 @@ function nowISO(){return new Date(Date.now()+clkSkew()).toISOString();}
 function clkSet(srvNow,t0,t1){const v=Date.parse(srvNow);if(isNaN(v))return;let d=v-(t0+t1)/2;if(Math.abs(d)<2000)d=0;window.__p3sk=Math.round(d);try{localStorage.setItem("p3dskew",JSON.stringify(window.__p3sk));}catch(e){}}
 /* Настройки (принтеры, тарифы, ставки, налог, цели) синхронизируются одним документом, но сливаются по ключам:
    у каждого ключа своя метка правки (setAt, в документе — _at), побеждает более поздняя правка ключа. */
-const SET_KEYS=["myPrinters","spools","guidePrinters","resPct","resSaved","prn","power","printerPrice","lifeHours","maint","buyDate","tariff","spoolPrice","spoolWeight","fail","markup","rate","yarnPrice","yarnWeight","yarnLen","fabPrice","fabWidth","itemMarkup","packList","stickerPrice","packMins","packWeight","parcelL","parcelW","parcelH","volOn","carrier","zone","shipBase","shipKg","insPct","codPct","buyerPays","zoneOn","zoneK","goals","goalIdx","taxOn","taxIn","taxForm","taxRate","taxLimit","taxCur","taxFx","onb","gear","stk"];   // onb — шаг обучения: продолжить с того же места на другом устройстве
+const SET_KEYS=["myPrinters","spools","guidePrinters","resPct","resSaved","prn","power","printerPrice","lifeHours","maint","buyDate","tariff","spoolPrice","spoolWeight","fail","markup","rate","yarnPrice","yarnWeight","yarnLen","fabPrice","fabWidth","itemMarkup","packList","stickerPrice","packMins","packWeight","parcelL","parcelW","parcelH","volOn","carrier","zone","shipBase","shipKg","insPct","codPct","buyerPays","charm","zoneOn","zoneK","goals","goalIdx","taxOn","taxIn","taxForm","taxRate","taxLimit","taxCur","taxFx","onb","gear","stk"];   // onb — шаг обучения: продолжить с того же места на другом устройстве
 let setStamp=ls.get("p3dsetst",""), setQ=ls.get("p3dsetq",false), setSig=null, setCapable=null, setErr=false;
 let setAt=ls.get("p3dsetat",{}), setSeen=ls.get("p3dsetseen",""), setHold=ls.get("p3dsethold",{});
 if(!Object.keys(setAt).length&&setStamp)SET_KEYS.forEach(k=>setAt[k]=setStamp);   // переход со старой версии: все ключи с меткой документа
