@@ -82,6 +82,10 @@ h1 em{background:var(--grad);-webkit-background-clip:text;background-clip:text;c
 .newprn{display:flex;flex-wrap:wrap;gap:var(--s-3);align-items:center;margin:-10px 0 var(--s-7);padding:var(--s-5);background:var(--tint);border-left:3px solid var(--accent)}
 .newprn .inp{flex:1 1 220px}
 .newprn .hint{flex-basis:100%;margin:0}
+.newprn.lifefix{margin-top:0}
+.lifefix .lfin{flex:1 1 220px}
+#lifeLeft.low{color:var(--accent)}
+#lifeLeft .linkbtn{margin-left:var(--s-1)}
 .fields{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:var(--s-8) var(--s-8);--fcol:var(--s-8)}
 label{display:block;font-size:var(--t-xs);font-weight:500;letter-spacing:var(--ls-small);color:var(--muted);margin-bottom:var(--s-1);line-height:1.3}
 .tp{grid-column:1/-1}.tpr{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--s-5) var(--fcol,var(--s-5))}
@@ -1434,6 +1438,15 @@ html[data-ui="v1"]:not([data-mode="calm"]) .dock{border-radius:var(--r-md);font-
 .stylelist{border:var(--pop-bd);border-radius:var(--pop-r);box-shadow:var(--pop-sh);background:var(--pop-bg)}
 .stylebtn{border-radius:var(--pop-r)}
 .stylelist button{border-radius:calc(var(--pop-r) - 4px)}
+/* Мобайл: футер одной колонкой по левому краю (раньше space-between раскидывал кнопки зигзагом), «Наверх» на длинных страницах */
+.chip.totop{display:none}
+.totop .ph{width:16px;height:16px;transform:rotate(-90deg)}
+@media(max-width:600px){
+  footer .footrow{flex-direction:column;align-items:flex-start;gap:var(--s-4)}
+  .stylemenu{margin-left:0}
+  .stylelist{right:auto;left:0}
+  html.longpg .chip.totop{display:inline-flex;margin-top:var(--s-6)}
+}
 html[data-ui="v1"]:not([data-mode="calm"]){--pop-bd:1.5px solid var(--ink);--pop-r:4px;--pop-sh:4px 4px 0 var(--ink)}
 html[data-ui="v1"]:not([data-mode="calm"]) .stylebtn,html[data-ui="v1"]:not([data-mode="calm"]) .stylelist button{font-family:var(--mono);font-size:12px;letter-spacing:.06em;text-transform:uppercase}
 html[data-ui="v1"]:not([data-mode="calm"]) .stylebtn{border:1.5px solid var(--ink)}
@@ -1937,9 +1950,10 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
       <div><label>Дата покупки</label><div class="inp"><input id="buyDate" type="date"></div><div class="hint" id="buyAge"></div></div>
     </div>
     <div class="fields">
-      <div><label>Срок службы</label><div class="inp"><input id="lifeHours" type="number" min="1" max="100000" step="500"><span>ч печати</span></div></div>
+      <div><label>Срок службы</label><div class="inp"><input id="lifeHours" type="number" min="1" max="100000" step="500"><span>ч печати</span></div><div class="hint" id="lifeLeft"></div></div>
       <div><label>Расходники и обслуживание</label><div class="inp"><input id="maint" type="number" min="0" max="100000" step="1"><span>₽/ч</span></div><div class="hint">Сопла, ремни, смазка, клей для стола</div></div>
     </div>
+    <div class="newprn lifefix" id="lifeFixRow" hidden><div class="lfin"><div class="inp"><input id="lifeFixIn" type="number" min="0" max="100000" step="1" aria-label="Сколько часов осталось"><span>ч осталось</span></div></div><button class="chip on" id="lifeFixSave" type="button">Сохранить</button><button class="chip" id="lifeFixCancel" type="button">Отмена</button><div class="hint">Например, после тестовых печатей. Дальше остаток снова будет уменьшаться сам: на время печати каждого нового заказа. Срок службы и цена часа не меняются.</div></div>
       <label class="toggle"><input type="checkbox" id="gearOn">Окупать оборудование в цене печати</label>
     <div class="fields lic" id="gearFields" hidden>
       <div><label>Оборудование в каждой печати</label><div class="inp gro"><b id="gearShareV">0</b><span>₽</span></div><div class="hint" id="gearPHint"></div></div>
@@ -3356,7 +3370,7 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
 <footer class="presetnote"><span data-dismiss="est-presets">Цены в пресетах пластика, принтеров, пряжи и служб доставки примерные, поправь под себя. Средняя мощность у бытовых принтеров обычно 70–150 Вт; точнее всего замерить ваттметром из розетки.</span> <button class="reset" id="reset">Сбросить всё</button></footer>
 </div>
 </div>
-<footer class="pagefoot"><div class="footrow"><div class="schemes" id="schemes" role="group" aria-label="Цветовая схема сайта"></div><div class="syncline" id="syncLine" role="button" tabindex="0" title="Нажми, чтобы синхронизировать сейчас"><i></i><span id="syncTxt"></span></div><button class="stylebtn" id="onbOpenBtn" type="button"><b>Пройти обучение заново</b></button><div class="stylemenu" id="styleMenu"><button class="stylebtn" id="styleBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="styleList"><span>Оформление</span><b id="styleCur">Как сейчас</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><div class="stylelist" id="styleList" role="menu" aria-label="Оформление сайта" hidden><button type="button" role="menuitemradio" data-style="now"><i></i>Как сейчас</button><button type="button" role="menuitemradio" data-style="v1"><i></i>Первая версия</button><button type="button" role="menuitemradio" data-style="calm"><i></i>Простое, без дофамина</button></div></div></div><details class="srcfoot" id="srcFoot"><summary>Источники и проверка данных</summary><ul class="gl src">
+<footer class="pagefoot"><button class="chip ic totop" id="toTop" type="button">Наверх</button><div class="footrow"><div class="schemes" id="schemes" role="group" aria-label="Цветовая схема сайта"></div><div class="syncline" id="syncLine" role="button" tabindex="0" title="Нажми, чтобы синхронизировать сейчас"><i></i><span id="syncTxt"></span></div><button class="stylebtn" id="onbOpenBtn" type="button"><b>Пройти обучение заново</b></button><div class="stylemenu" id="styleMenu"><button class="stylebtn" id="styleBtn" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="styleList"><span>Оформление</span><b id="styleCur">Как сейчас</b><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4"/></svg></button><div class="stylelist" id="styleList" role="menu" aria-label="Оформление сайта" hidden><button type="button" role="menuitemradio" data-style="now"><i></i>Как сейчас</button><button type="button" role="menuitemradio" data-style="v1"><i></i>Первая версия</button><button type="button" role="menuitemradio" data-style="calm"><i></i>Простое, без дофамина</button></div></div></div><details class="srcfoot" id="srcFoot"><summary>Источники и проверка данных</summary><ul class="gl src">
       <li>Страница P1S на bambulab.com и вики Bambu Lab (параметры принтера, таблица материалов, тепловая ползучесть, сушка, обслуживание P1, смазка ходовых винтов)</li>
       <li>Открытые справочники сообщества Bambu: Siraya Tech, 3DPrintForge, вики Polymaker</li>
       <li>Общие справочники по материалам: 3D Скилл, 3DTool, inner.su</li>
@@ -4068,7 +4082,7 @@ function calc(){
   state.ordStatus=$("ordStatus").value;
   {const a=$("ordStart").value,b=$("ordPaid").value; state.ordStart=a&&a!==ordStartDef()?a:""; state.ordPaid=b&&b!==ordPaidDef()?b:"";
    $("ordPaidF").hidden=state.ordStatus!=="Оплачен"; $("ordStartF").hidden=!(state.parts&&state.parts.print);}
-  localStorage.setItem("p3dcalc",JSON.stringify(state)); settingsWatch(); if(window.spReady){spRender();gpRender();resRender();}
+  localStorage.setItem("p3dcalc",JSON.stringify(state)); settingsWatch(); if(window.spReady){spRender();gpRender();resRender();lifeRender();}
   const s=state, qty=Math.max(1,s.qty), t=(s.hours+s.mins/60)*qty, w=s.weight*qty, tH=Math.floor(t+1e-9), tM=Math.round((t-tH)*60);
   const failK=1/(1-Math.min(s.fail,90)/100);
   const mat=s.spoolPrice/Math.max(1,s.spoolWeight)*w;
@@ -4325,7 +4339,7 @@ document.querySelectorAll(".tab").forEach(b=>b.onclick=()=>{
   setTab(b.dataset.tab);calc();
   if(window.scrollY>top)window.scrollTo({top,behavior:"smooth"});
 });
-$("reset").onclick=()=>{if(!confirm("Сбросить все поля расчёта к начальным значениям?\n\nЗаказы, отметки оборудования и обучение останутся."))return;const t=state.tab,sp=state.spools,gp=state.guidePrinters,rp=state.resPct,rs=state.resSaved,gr=state.gear,ob=state.onb;state=fresh();state.tab=t;state.spools=sp;state.guidePrinters=gp;state.resPct=rp;state.resSaved=rs;if(gr)state.gear=gr;if(ob)state.onb=ob;setHold={};setKeep();localStorage.removeItem("p3dcalc");load();calc();};
+$("reset").onclick=()=>{if(!confirm("Сбросить все поля расчёта к начальным значениям?\n\nЗаказы, отметки оборудования и обучение останутся."))return;const t=state.tab,sp=state.spools,sg=state.sugg,lf=state.lifeFix,gp=state.guidePrinters,rp=state.resPct,rs=state.resSaved,gr=state.gear,ob=state.onb;state=fresh();state.tab=t;state.spools=sp;if(sg)state.sugg=sg;if(lf)state.lifeFix=lf;state.guidePrinters=gp;state.resPct=rp;state.resSaved=rs;if(gr)state.gear=gr;if(ob)state.onb=ob;setHold={};setKeep();localStorage.removeItem("p3dcalc");load();calc();};
 /* Подсказки «?»: всплывающее окошко рядом с кнопкой, поверх страницы, вёрстку не раздвигает */
 (function(){
   let cur=null;
@@ -4378,7 +4392,7 @@ function nowISO(){return new Date(Date.now()+clkSkew()).toISOString();}
 function clkSet(srvNow,t0,t1){const v=Date.parse(srvNow);if(isNaN(v))return;let d=v-(t0+t1)/2;if(Math.abs(d)<2000)d=0;window.__p3sk=Math.round(d);try{localStorage.setItem("p3dskew",JSON.stringify(window.__p3sk));}catch(e){}}
 /* Настройки (принтеры, тарифы, ставки, налог, цели) синхронизируются одним документом, но сливаются по ключам:
    у каждого ключа своя метка правки (setAt, в документе — _at), побеждает более поздняя правка ключа. */
-const SET_KEYS=["myPrinters","spools","guidePrinters","resPct","resSaved","prn","power","printerPrice","lifeHours","maint","buyDate","tariff","spoolPrice","spoolWeight","fail","markup","qtyDisc","rate","yarnPrice","yarnWeight","yarnLen","fabPrice","fabWidth","fabGsm","itemMarkup","packList","stickerPrice","packMins","packWeight","parcelL","parcelW","parcelH","volOn","carrier","zone","shipBase","shipKg","insPct","codPct","buyerPays","charm","zoneOn","zoneK","goals","goalIdx","taxOn","taxIn","taxForm","taxRate","taxLimit","taxCur","taxFx","onb","gear","stk"];   // onb — шаг обучения: продолжить с того же места на другом устройстве
+const SET_KEYS=["myPrinters","spools","guidePrinters","sugg","resPct","resSaved","prn","power","printerPrice","lifeHours","lifeFix","maint","buyDate","tariff","spoolPrice","spoolWeight","fail","markup","qtyDisc","rate","yarnPrice","yarnWeight","yarnLen","fabPrice","fabWidth","fabGsm","itemMarkup","packList","stickerPrice","packMins","packWeight","parcelL","parcelW","parcelH","volOn","carrier","zone","shipBase","shipKg","insPct","codPct","buyerPays","charm","zoneOn","zoneK","goals","goalIdx","taxOn","taxIn","taxForm","taxRate","taxLimit","taxCur","taxFx","onb","gear","stk"];   // onb — шаг обучения: продолжить с того же места на другом устройстве
 let setStamp=ls.get("p3dsetst",""), setQ=ls.get("p3dsetq",false), setSig=null, setCapable=null, setErr=false;
 let setAt=ls.get("p3dsetat",{}), setSeen=ls.get("p3dsetseen",""), setHold=ls.get("p3dsethold",{});
 if(!Object.keys(setAt).length&&setStamp)SET_KEYS.forEach(k=>setAt[k]=setStamp);   // переход со старой версии: все ключи с меткой документа
@@ -4529,7 +4543,7 @@ async function syncSettings(pre){
     if(!k.settings){setCapable=false;} else if(!k.kept){setSeen=upd;if(setStamp===before)setQ=false;}   // правка во время отправки остаётся в очереди
   }
   setMeta(); setKeep();
-  if(applied){localStorage.setItem("p3dcalc",JSON.stringify(state));load();calc();if(typeof onbRemote==="function")onbRemote();if(typeof gearRemote==="function")gearRemote();}
+  if(applied){localStorage.setItem("p3dcalc",JSON.stringify(state));load();calc();if(typeof onbRemote==="function")onbRemote();if(typeof gearRemote==="function")gearRemote();if(typeof renderIdeas==="function")renderIdeas();}
   return applied;
 }
 async function syncPhotos(pre){
@@ -4648,21 +4662,24 @@ const spLive=()=>spAll().filter(s=>!s.del);
 const spById=id=>id?spLive().find(s=>s.id===id):null;
 const spNow=()=>nowISO();
 function spMerge(loc,rem){const m=new Map();[...rem,...loc].forEach(s=>{if(!s||!s.id)return;const c=m.get(s.id);if(!c||String(s.upd||"")>String(c.upd||""))m.set(s.id,s);});return [...m.values()];}
-const MERGE_LISTS=["spools","guidePrinters"];
+const MERGE_LISTS=["spools","guidePrinters","sugg"];
+/* Списки с потолком: «Что улучшить» (sugg) держим коротким, документ настроек на сервере ограничен 45 000 символов. */
+const MERGE_TRIM={sugg:l=>suggTrim(l)};
+const mergeList=(k,loc,rem)=>{const m=spMerge(loc,rem);return MERGE_TRIM[k]?MERGE_TRIM[k](m):m;};
 /* Слить документ настроек с сервера по ключам. Возвращает took (что-то взяли) и kept (у нас есть более новое, надо отправить). */
 /* first: первое подключение устройства к Таблице — берём настройки сервера целиком, свои правки до подключения
    не отправляем (решение 02.12: первым подключают устройство с верными настройками); списки сливаются по элементам. */
 function setMerge(js,upd,first){const r=JSON.parse(js),rAt=(r&&r._at)||{};delete r._at;let took=false,kept=false;
   SET_KEYS.forEach(k=>{
     const ra=String(rAt[k]||upd||""), la=first?"":String(setAt[k]||""), has=(k in r)&&r[k]!==undefined;
-    if(MERGE_LISTS.includes(k)){const loc=Array.isArray(state[k])?state[k]:[], rem=Array.isArray(r[k])?r[k]:[], m=spMerge(loc,rem);
+    if(MERGE_LISTS.includes(k)){const loc=Array.isArray(state[k])?state[k]:[], rem=Array.isArray(r[k])?r[k]:[], m=mergeList(k,loc,rem);
       if(!setSame(m,loc)){state[k]=m;took=true;} if(!first&&!setSame(m,rem))kept=true; if(ra>la)setAt[k]=ra; return;}
     if(!has){if(!first&&state[k]!==undefined&&state[k]!==null)kept=true;return;}   // старый клиент не знал этот ключ: вернуть его на сервер
     if(ra>=la){const cur=setHold[k]?setHold[k].v:state[k];if(!setSame(cur,r[k])){if(setHold[k])setHold[k]={v:r[k]};else{state[k]=r[k];took=true;}}setAt[k]=ra;}
     else kept=true;
   });
   setSig=JSON.stringify(setPick()); setKeep(); return {took,kept};}
-function setApply(js){const r=JSON.parse(js),loc={};MERGE_LISTS.forEach(k=>{loc[k]=Array.isArray(state[k])?state[k].slice():[];if(!Array.isArray(r[k]))r[k]=[];});Object.assign(state,r);setSig=JSON.stringify(setPick());MERGE_LISTS.forEach(k=>state[k]=spMerge(loc[k],r[k]));}
+function setApply(js){const r=JSON.parse(js),loc={};MERGE_LISTS.forEach(k=>{loc[k]=Array.isArray(state[k])?state[k].slice():[];if(!Array.isArray(r[k]))r[k]=[];});Object.assign(state,r);setSig=JSON.stringify(setPick());MERGE_LISTS.forEach(k=>state[k]=mergeList(k,loc[k],r[k]));}
 const spOrdW=o=>(!o||o.demo||o.status==="Отменён"||!o.snap||(o.snap.parts&&o.snap.parts.print===false))?0:Math.max(0,(+o.snap.weight||0)*pqN(o.snap));
 function spUse(id){let g=0,n=0;orders.forEach(o=>{if(!o.snap||o.snap.spoolId!==id)return;const w=spOrdW(o);if(w){g+=w;n++;}});return{g,n};}
 function spCalc(s){const u=spUse(s.id),fact=s.gross!=null?Math.max(0,s.gross-(s.tare||0)):null;
@@ -4743,6 +4760,30 @@ $("spList").addEventListener("click",e=>{
     const all=spAll(),k=all.indexOf(s); all[k]={id:s.id,del:true,upd:spNow()}; if(state.spoolId===s.id)state.spoolId=""; if(spEdit===s.id){spEdit=null;spFormFill(null);} calc();}
 });
 spFormFill(null); window.spReady=true; spRender();
+/* ---------- Остаток ресурса принтера ---------- */
+/* Срок службы (lifeHours) — полный ресурс, по нему цена часа; не меняется. Остаток = ресурс − часы печати заказов
+   (без отменённых, примеров и заказов без печати; с даты покупки, если она есть). «Поправить» (тестовые печати
+   и т. п.) запоминает {left, used, at}: дальше остаток = left − часы заказов после правки. Решение 07.12. */
+function lifeUsed(){const bd=state.buyDate?Date.parse(state.buyDate):NaN;let h=0;
+  orders.forEach(o=>{const sn=o.snap;if(!sn||o.demo||o.status==="Отменён"||(sn.parts&&sn.parts.print===false))return;
+    if(bd&&Date.parse(o.startedAt||o.date)<bd)return; h+=((+sn.hours||0)+(+sn.mins||0)/60)*pqN(sn);});
+  return h;}
+function lifeLeftNow(){const u=lifeUsed(),f=state.lifeFix,L=+state.lifeHours||0;
+  return {u,L,f:f&&f.left>=0?f:null,left:f&&f.left>=0?f.left-Math.max(0,u-(+f.used||0)):L-u};}
+const hrs=v=>Math.round(v).toLocaleString("ru-RU")+" ч";
+function lifeRender(){const el=$("lifeLeft");if(!el)return;const r=lifeLeftNow(),left=Math.max(0,r.left),low=r.L>0&&left<=r.L*0.1;
+  el.classList.toggle("low",low);
+  el.innerHTML=`${left<=0?"Ресурс выработан: пора заложить ремонт или замену":`Осталось ${hrs(left)} из ${hrs(r.L)}`}${r.f?` · поправлено ${dfmt(r.f.at)}`:r.u>0?` · по заказам ушло ${hrs(r.u)}`:""}${low&&left>0?". Осталось мало: заложи ремонт или замену":""} <button type="button" class="linkbtn" id="lifeFixBtn">Поправить</button>${r.f?` <button type="button" class="linkbtn" id="lifeAutoBtn">Считать по заказам</button>`:""}`;}
+$("lifeLeft").addEventListener("click",e=>{
+  if(e.target.closest("#lifeFixBtn")){const row=$("lifeFixRow");row.hidden=false;$("lifeFixIn").value=Math.max(0,Math.round(lifeLeftNow().left));$("lifeFixIn").focus();}
+  if(e.target.closest("#lifeAutoBtn")){state.lifeFix=null;calc();toast("Остаток снова считается по заказам");}
+});
+$("lifeFixIn").addEventListener("input",e=>clearErr(e.target));
+$("lifeFixSave").onclick=()=>{const el=$("lifeFixIn"),v=+el.value;
+  if(el.value===""||!(v>=0)||v>100000){fieldErr(el,"Впиши, сколько часов осталось: от 0");return;}
+  state.lifeFix={left:Math.round(v),used:Math.round(lifeUsed()*100)/100,at:nowISO()}; $("lifeFixRow").hidden=true; calc(); toast("Остаток поправлен");};
+$("lifeFixCancel").onclick=()=>{clearErr($("lifeFixIn"));$("lifeFixRow").hidden=true;};
+lifeRender();
 /* Резерв: процент с прибыли (после налога) оплаченных заказов, по дате оплаты */
 function resRender(){
   if(!$("resStats"))return;
@@ -4800,7 +4841,7 @@ $("ordSave").onclick=()=>{
   calc();
   const name=state.ordName.trim();
   if(!name){$("ordPanel").scrollIntoView({behavior:"smooth",block:"center"});fieldErr($("ordName"),"Впиши, что за изделие");setTimeout(()=>$("ordName").focus({preventScroll:true}),350);return;}
-  const snap=JSON.parse(JSON.stringify(state)); delete snap.tab; delete snap.myPrinters; delete snap.spools; delete snap.guidePrinters; delete snap.goals; delete snap.goalIdx; delete snap.ordStart; delete snap.ordPaid; TAXK.forEach(k=>delete snap[k]);
+  const snap=JSON.parse(JSON.stringify(state)); delete snap.tab; delete snap.myPrinters; delete snap.spools; delete snap.sugg; delete snap.lifeFix; delete snap.guidePrinters; delete snap.goals; delete snap.goalIdx; delete snap.ordStart; delete snap.ordPaid; TAXK.forEach(k=>delete snap[k]);
   const data={name,customer:state.ordCustomer.trim(),status:state.ordStatus,note:state.ordNote.trim(),
     cost:Math.round(lastTot.cost*100)/100,sale:lastTot.sale,tax:lastTot.tax,parts:{print:lastTot.print,knit:lastTot.knit,ship:lastTot.ship},buyerDelivery:lastTot.buyerDelivery,gear:lastTot.print[0]>0?Math.round(gearLast*100)/100:0,pig:lastTot.print[1]>0?Math.round(pigLast*100)/100:0,snap};
   const o=curOrder();
@@ -4821,7 +4862,7 @@ $("orderList").addEventListener("click",e=>{
   const op=e.target.closest("[data-open]"), dl=e.target.closest("[data-del]");
   if(e.target.closest("[data-go]")){setTab("print");calc();window.scrollTo({top:0,behavior:"smooth"});return;}
   if(op){const o=orders.find(x=>x.id===op.dataset.open);if(!o||!confirm(`Открыть расчёт «${o.name}»? Текущие значения полей заменятся.`))return;
-    const keep=state.myPrinters,keepG=state.goals,keepGi=state.goalIdx; const keepTax=Object.fromEntries(TAXK.map(k=>[k,state[k]])); const shared=setHoldOpen(); state=Object.assign(fresh(),o.snap,{...keepTax,myPrinters:keep,spools:state.spools,guidePrinters:state.guidePrinters,goals:keepG,goalIdx:keepGi,onb:state.onb,gear:state.gear,tab:"print",curOrderId:o.id,ordName:o.name,ordCustomer:o.customer||"",ordStatus:o.status,ordNote:o.note||"",ordStart:"",ordPaid:""}); pqFix(state); setHoldAfter(shared); $("ordMsg").hidden=true; load(); calc(); window.scrollTo({top:0,behavior:"smooth"});}
+    const keep=state.myPrinters,keepG=state.goals,keepGi=state.goalIdx; const keepTax=Object.fromEntries(TAXK.map(k=>[k,state[k]])); const shared=setHoldOpen(); state=Object.assign(fresh(),o.snap,{...keepTax,myPrinters:keep,spools:state.spools,sugg:state.sugg,lifeFix:state.lifeFix,guidePrinters:state.guidePrinters,goals:keepG,goalIdx:keepGi,onb:state.onb,gear:state.gear,tab:"print",curOrderId:o.id,ordName:o.name,ordCustomer:o.customer||"",ordStatus:o.status,ordNote:o.note||"",ordStart:"",ordPaid:""}); pqFix(state); setHoldAfter(shared); $("ordMsg").hidden=true; load(); calc(); window.scrollTo({top:0,behavior:"smooth"});}
   if(dl){const o=orders.find(x=>x.id===dl.dataset.del);if(!o||!confirm(`Удалить заказ «${o.name}»?`))return;orders=orders.filter(x=>x!==o);if(!o.demo)tombstone(o);if(state.curOrderId===o.id)state.curOrderId=null;photoSave(o.id,null);saveOrders();calc();renderOrders();syncSoon();}
 });
 function download(name,text,type){const a=document.createElement("a");a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove();},500);}
@@ -4971,36 +5012,49 @@ function pickTitle(){
 let toastT=null;
 function toast(msg){const t=$("toast");if(!t)return;t.textContent=msg;t.hidden=false;t.classList.remove("show");void t.offsetWidth;t.classList.add("show");clearTimeout(toastT);toastT=setTimeout(()=>{t.classList.remove("show");setTimeout(()=>{t.hidden=true;},250);},3200);}
 /* ---------- Что улучшить: идеи уходят в лист suggest ---------- */
-let ideas=ls.get("p3dideas",[]);
-const saveIdeas=()=>ls.set("p3dideas",ideas);
+/* Список своих идей живёт в документе настроек (state.sugg) и виден на всех устройствах (до 07.12 — только
+   localStorage p3dideas одного устройства). Удалённая идея — надгробие {del:true}, чтобы не вернулась с другого
+   устройства. Полный текст неотправленной идеи — в p3dideasq этого устройства, в список уходит до SUGG_TXT символов. */
+const SUGG_MAX=20, SUGG_TXT=1000;
+function suggTrim(l){return (Array.isArray(l)?l:[]).filter(i=>i&&i.id).sort((a,b)=>String(b.ts||"").localeCompare(String(a.ts||""))).slice(0,SUGG_MAX)
+  .map(i=>i.del?{id:i.id,ts:i.ts,upd:i.upd,del:true}:(String(i.text||"").length>SUGG_TXT?Object.assign({},i,{text:String(i.text).slice(0,SUGG_TXT)+"…"}):i));}
+let ideaQ=ls.get("p3dideasq",{});
+(()=>{const old=ls.get("p3dideas",null);if(!Array.isArray(old)||!old.length)return;   // перенос со старой версии
+  old.forEach(i=>{if(i&&i.id&&!i.sent&&i.text)ideaQ[i.id]=i.text;}); ls.set("p3dideasq",ideaQ);
+  state.sugg=suggTrim(spMerge(Array.isArray(state.sugg)?state.sugg:[],old.filter(i=>i&&i.id).map(i=>({id:i.id,ts:i.ts,text:i.text,sent:!!i.sent,upd:i.ts}))));
+  try{localStorage.setItem("p3dcalc",JSON.stringify(state));}catch(e){} localStorage.removeItem("p3dideas");})();
+const ideasLive=()=>(Array.isArray(state.sugg)?state.sugg:[]).filter(i=>!i.del);
+const saveIdeas=()=>{state.sugg=suggTrim(state.sugg);ls.set("p3dideasq",ideaQ);try{localStorage.setItem("p3dcalc",JSON.stringify(state));}catch(e){} settingsWatch();};
 function firstName(){return (userName||"").trim().split(/\s+/)[0].replace(/[^\p{L}\p{N}-]/gu,"");}
 function ideaTexts(){const n=firstName(),t=$("ideaTitle");if(t)t.textContent=n?`${n}, что здесь улучшить?`:"Что здесь улучшить?";}
 function renderIdeas(){
   ideaTexts();
-  const el=$("ideaList"); if(!el)return;
-  el.innerHTML=ideas.length?ideas.slice(0,6).map(i=>`<div class="idea"><div class="m"><span>${dfmt(i.ts)} · ${i.sent?"отправлено":"ждёт отправки"}</span><button type="button" class="idel" data-iid="${esc(i.id)}" aria-label="Убрать идею из списка на этом устройстве" title="${i.sent?"Убрать из этого списка. В таблице идея останется.":"Не отправлять и убрать"}">Убрать</button></div><div class="t">${esc(i.text)}</div></div>`).join(""):`<div class="oempty">Пока пусто. Первая же твоя мысль может изменить калькулятор, не держи её в себе.</div>`;
+  const el=$("ideaList"); if(!el)return; const ideas=ideasLive();
+  el.innerHTML=ideas.length?ideas.slice(0,6).map(i=>`<div class="idea"><div class="m"><span>${dfmt(i.ts)} · ${i.sent?"отправлено":"ждёт отправки"}</span><button type="button" class="idel" data-iid="${esc(i.id)}" aria-label="Убрать идею из списка" title="${i.sent?"Убрать из списка на всех устройствах. В таблице идея останется.":"Не отправлять и убрать"}">Убрать</button></div><div class="t">${esc(i.text)}</div></div>`).join(""):`<div class="oempty">Пока пусто. Первая же твоя мысль может изменить калькулятор, не держи её в себе.</div>`;
 }
+let ideasSending=false;
 async function sendIdeas(){
-  if(!syncUrl)return;
-  const pend=ideas.filter(i=>!i.sent); if(!pend.length)return;
-  let done=0;
-  let oldScript=false;
-  for(const i of pend){try{const j=await api({suggest:{id:i.id,ts:i.ts,text:i.text}});if(!j.suggest){oldScript=true;break;}i.sent=true;done++;}catch(e){break;}}
+  if(!syncUrl||ideasSending)return;
+  const pend=ideasLive().filter(i=>!i.sent); if(!pend.length)return;
+  ideasSending=true; let done=0, oldScript=false;
+  try{for(const i of pend){try{const j=await api({suggest:{id:i.id,ts:i.ts,text:ideaQ[i.id]||i.text}});if(!j.suggest){oldScript=true;break;}
+    const cur=(state.sugg||[]).find(x=>x.id===i.id); if(cur&&!cur.del){cur.sent=true;cur.upd=nowISO();} delete ideaQ[i.id]; done++;}catch(e){break;}}}
+  finally{ideasSending=false;}
   saveIdeas(); renderIdeas();
   const m=$("ideaMsg");
   if(done){if(m){m.hidden=false;m.textContent="Спасибо, это очень помогает. Твоя идея уже у автора.";}toast(done>1?`Отправлено идей: ${done}. Спасибо, это очень помогает!`:"Твоя идея у автора. Спасибо!");}
-  else if(oldScript&&m){m.hidden=false;m.textContent="Таблица пока не принимает идеи: её скрипт нужно обновить. Твоя идея сохранена на этом устройстве и отправится сама, повторять ничего не нужно.";}
+  else if(oldScript&&m){m.hidden=false;m.textContent="Таблица пока не принимает идеи: её скрипт нужно обновить. Твоя идея сохранена и отправится сама, повторять ничего не нужно.";}
 }
 function initIdeas(){
-  $("ideaList").addEventListener("click",e=>{const b=e.target.closest(".idel");if(!b)return;ideas=ideas.filter(i=>i.id!==b.dataset.iid);saveIdeas();renderIdeas();toast("Идея убрана из списка на этом устройстве");});
+  $("ideaList").addEventListener("click",e=>{const b=e.target.closest(".idel");if(!b)return;const id=b.dataset.iid;state.sugg=(state.sugg||[]).map(i=>i.id===id?{id:i.id,ts:i.ts,upd:nowISO(),del:true}:i);delete ideaQ[id];saveIdeas();renderIdeas();toast("Идея убрана из списка");});
   $("ideaText").addEventListener("input",e=>{clearErr(e.target);});
   $("ideaSend").onclick=()=>{
     const el=$("ideaText"), t=el.value.trim();
     if(t.length<3){fieldErr(el,"Напиши хотя бы пару слов, даже самых простых");return;}
-    ideas.unshift({id:"i"+Date.now().toString(36)+Math.random().toString(36).slice(2,6),ts:new Date().toISOString(),text:t.slice(0,40000),sent:false});
-    ideas=ideas.slice(0,50); saveIdeas(); el.value="";
+    const nid="i"+Date.now().toString(36)+Math.random().toString(36).slice(2,6), nts=nowISO();
+    ideaQ[nid]=t.slice(0,5000); state.sugg=[{id:nid,ts:nts,upd:nts,text:t.slice(0,SUGG_TXT),sent:false},...(state.sugg||[])]; saveIdeas(); el.value="";
     const m=$("ideaMsg"); m.hidden=false;
-    m.textContent=syncUrl?(navigator.onLine?"Спасибо! Отправляю твою идею автору.":"Спасибо! Сети сейчас нет: идея сохранена и отправится сама, как только она появится."):"Спасибо. Таблица не подключена: идея сохранена на этом устройстве и уйдёт после подключения.";if(!syncUrl)toast("Идея сохранена на этом устройстве");
+    m.textContent=syncUrl?(navigator.onLine?"Спасибо! Отправляю твою идею автору.":"Спасибо! Сети сейчас нет: идея сохранена и отправится сама, как только она появится."):"Спасибо. Таблица не подключена: идея сохранена на этом устройстве и уйдёт после подключения. После подключения список будет виден и на других устройствах.";if(!syncUrl)toast("Идея сохранена на этом устройстве");
     renderIdeas(); sendIdeas();
   };
   renderIdeas();
@@ -5009,7 +5063,7 @@ function initIdeas(){
 /* ---------- Пример заказа ---------- */
 function addDemoOrder(){
   if(orders.some(o=>o.demo))return false;
-  const snap=JSON.parse(JSON.stringify(state)); delete snap.tab; delete snap.myPrinters; delete snap.spools; delete snap.guidePrinters; delete snap.goals; delete snap.goalIdx; delete snap.ordStart; delete snap.ordPaid; TAXK.forEach(k=>delete snap[k]);
+  const snap=JSON.parse(JSON.stringify(state)); delete snap.tab; delete snap.myPrinters; delete snap.spools; delete snap.sugg; delete snap.lifeFix; delete snap.guidePrinters; delete snap.goals; delete snap.goalIdx; delete snap.ordStart; delete snap.ordPaid; TAXK.forEach(k=>delete snap[k]);
   orders.push({id:"demo-"+Date.now(),demo:true,date:new Date().toISOString(),name:"Пример: зайка с подставкой",customer:"Аня",status:"В работе",note:"Это пример заказа. Нажми на строку, чтобы открыть карточку. Его можно удалить.",cost:Math.round(lastTot.cost*100)/100,sale:lastTot.sale,tax:lastTot.tax,parts:{print:lastTot.print,knit:lastTot.knit,ship:lastTot.ship},buyerDelivery:lastTot.buyerDelivery,snap});
   saveOrders(); return true;
 }
@@ -5068,7 +5122,7 @@ function initModals(){
     if(e.target.closest("#omOpen")){
       if(!confirm(`Открыть расчёт «${o.name}»? Текущие значения полей заменятся.`))return;
       const keepTax=Object.fromEntries(TAXK.map(k=>[k,state[k]])), keep=state.myPrinters,keepG=state.goals,keepGi=state.goalIdx, shared=setHoldOpen();
-      state=Object.assign(fresh(),o.snap,{...keepTax,myPrinters:keep,spools:state.spools,guidePrinters:state.guidePrinters,goals:keepG,goalIdx:keepGi,onb:state.onb,gear:state.gear,tab:"print",curOrderId:o.id,ordName:o.name,ordCustomer:o.customer||"",ordStatus:o.status,ordNote:o.note||"",ordStart:"",ordPaid:""}); pqFix(state); setHoldAfter(shared);
+      state=Object.assign(fresh(),o.snap,{...keepTax,myPrinters:keep,spools:state.spools,sugg:state.sugg,lifeFix:state.lifeFix,guidePrinters:state.guidePrinters,goals:keepG,goalIdx:keepGi,onb:state.onb,gear:state.gear,tab:"print",curOrderId:o.id,ordName:o.name,ordCustomer:o.customer||"",ordStatus:o.status,ordNote:o.note||"",ordStart:"",ordPaid:""}); pqFix(state); setHoldAfter(shared);
       $("ordMsg").hidden=true; closeModal($("ordModal")); load(); calc(); window.scrollTo({top:0,behavior:"smooth"});
     }
     if(e.target.closest("#omCard")){const op=modalOpener;closeModal($("ordModal"));openCardModal(o,op);}
@@ -5842,6 +5896,11 @@ if(document.fonts&&document.fonts.ready)document.fonts.ready.then(fitTitle);let 
 document.addEventListener("input",e=>{const i=e.target;if(!i||!i.matches||!i.matches(".inp input[type=number]"))return;const w=i.closest(".inp");w.classList.remove("bump");void w.offsetWidth;w.classList.add("bump");clearTimeout(w._b);w._b=setTimeout(()=>w.classList.remove("bump"),420);});
 
 $("ideasBtn").onclick=()=>{setTab("ideas");window.scrollTo({top:0,behavior:"smooth"});};
+/* «Наверх»: видна только на мобайле (CSS), когда страница длиннее трёх экранов — справочники, «Учёт» */
+(()=>{const b=$("toTop");if(!b)return;b.insertAdjacentHTML("afterbegin",phSvg("arrow-right"));
+  b.onclick=()=>window.scrollTo({top:0,behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"});
+  let raf=0; const chk=()=>{if(raf)return;raf=requestAnimationFrame(()=>{raf=0;const h=document.documentElement,on=h.scrollHeight>innerHeight*3;if(h.classList.contains("longpg")!==on)h.classList.toggle("longpg",on);});};
+  chk(); addEventListener("resize",chk); if(window.ResizeObserver)new ResizeObserver(chk).observe(document.body);})();
 
 
 /* Парящее облако тегов: размер по доле, названия целиком; переключатель «Облако / Список» */
