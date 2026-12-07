@@ -57,8 +57,8 @@ const doSync = async d => { await d.page.evaluate(() => sync()); await d.page.wa
 const shown = d => d.page.evaluate(() => { renderIdeas(); return [...document.querySelectorAll("#ideaList .idea .t")].map(e => e.textContent); });
 const settle = d => d.page.waitForFunction(() => !setQ && !syncing && !ideasSending, null, { timeout: 15000 });
 const rows = () => (emu.state.sheets.suggest || { rows: [] }).rows;
-const sheet = () => rows().slice(1).map(r => r[3]);
-const authorDeletes = t => { const r = rows(), i = r.findIndex((x, k) => k > 0 && x[3] === t); if (i > 0) r.splice(i, 1); };
+const sheet = () => rows().filter(r => r[0] !== "id").map(r => r[3]);
+const authorDeletes = t => { const r = rows(), i = r.findIndex(x => x[0] !== "id" && x[3] === t); if (i >= 0) r.splice(i, 1); };
 const sync2 = async d => { await settle(d); await doSync(d); await settle(d); };
 const send = async (d, t) => { await d.page.evaluate(() => setTab("ideas", true)); await d.page.fill("#ideaText", t); await d.page.click("#ideaSend"); await sync2(d); };
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
@@ -76,6 +76,10 @@ try {
   ok("1. кнопки «Убрать» нет, подпись «пропадёт сама» есть", await ph.page.evaluate(() => !document.querySelector("#ideaList button") && !document.getElementById("ideaDoneNote").hidden));
   ok("1. отправленные не копятся в документе настроек", await pc.page.evaluate(() => (state.sugg || []).filter(i => i.sent).length === 0), JSON.stringify(await pc.page.evaluate(() => state.sugg)));
   await shot(ph, "sugg2-1-phone");
+  // 1б. В живой Таблице заголовок листа удалён (07.12): первая строка — уже идея
+  rows().shift();
+  for (const d of [pc, ph]) await sync2(d);
+  ok("1б. лист без заголовка: все три на месте, первая не пропала", same(await shown(ph), ["Идеи с ПК на телефоне", "Как менять пластик", "Ozon доставка"]), JSON.stringify(await shown(ph)));
 
   // 2. Автор сделал «Ozon» и удалил строку → пропадает на обоих
   authorDeletes("Ozon доставка");

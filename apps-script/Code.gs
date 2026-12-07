@@ -219,10 +219,11 @@ function all_(user, since) {
 // и при следующей синхронизации идея пропадает из калькулятора на всех устройствах.
 function suggestFor_(name) {
   var g = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('suggest'), out = [];
-  if (!g || g.getLastRow() < 2) return out;
-  var v = g.getRange(2, 1, g.getLastRow() - 1, 4).getValues();
+  if (!g || g.getLastRow() < 1) return out;
+  // с первой строки: заголовок id | date | name | text могли удалить (так было в Таблице 07.12)
+  var v = g.getRange(1, 1, g.getLastRow(), 4).getValues();
   for (var i = v.length - 1; i >= 0 && out.length < 50; i--) {
-    if (!v[i][0] || String(v[i][2]) !== String(name)) continue;
+    if (!v[i][0] || String(v[i][0]) === 'id' || String(v[i][2]) !== String(name)) continue;
     var d = v[i][1];   // Таблица могла сама превратить ISO-строку в дату
     out.push({ id: String(v[i][0]), ts: d instanceof Date ? d.toISOString() : String(d || ''), text: String(v[i][3] || '').slice(0, 1000) });
   }
@@ -253,7 +254,7 @@ function doPost(e) {
       if (!g) { g = ss.insertSheet('suggest'); g.appendRow(['id', 'date', 'name', 'text']); g.setFrozenRows(1); }
       var sid = String(body.suggest.id || '');
       var last = g.getLastRow();
-      var have = last > 1 ? g.getRange(2, 1, last - 1, 1).getValues() : [];
+      var have = last > 0 ? g.getRange(1, 1, last, 1).getValues() : [];   // с первой строки: заголовка может не быть
       for (var j = 0; j < have.length; j++) if (String(have[j][0]) === sid) return out_({ ok: true, suggest: true, saved: 0 });
       // простой лимит частоты: не больше 5 идей за 10 минут с одного пользователя
       var cache = CacheService.getScriptCache(), rk = 'sg_' + user.name, used = parseInt(cache.get(rk) || '0', 10);
