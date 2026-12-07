@@ -2155,6 +2155,7 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
     </ul></div></div>
     <p class="hint est" data-dismiss="est-ship"><span><b>Это прикидка.</b> Тарифы служб примерные: точную цену покажет калькулятор самой службы доставки.</span></p>
     <div class="chips" id="carrierChips"></div>
+    <p class="hint" id="carrierNote" hidden>Ozon: посылку сдают в пункт выдачи Ozon, покупатель забирает в своём. Цена зависит от размера коробки, а не от веса: от 49 ₽, коробка до L обычно около 99 ₽, до 35 кг и 57×45×21 см. Поэтому «Каждый следующий кг» стоит 0. Точную цену покажет приложение Ozon при оформлении.</p>
     <label class="toggle"><input type="checkbox" id="zoneOn">Учитывать направление доставки</label>
     <div id="zoneBox" hidden>
       <div class="chips" id="zoneChips"></div>
@@ -2459,6 +2460,18 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
       <tr><td>Спиральная ваза</td><td>Другие</td><td>печатает одну стенку непрерывной спиралью: без шва, без верха и заполнения</td><td>выключено</td><td>вазы, кашпо, абажуры; деталь получается тонкой и хрупкой</td></tr>
       <tr><td>Нечёткая оболочка</td><td>Другие</td><td>шершавая фактура внешней стенки</td><td>выключено</td><td>когда нужно спрятать слои или сделать «каменную» поверхность</td></tr>
     </tbody></table></div>
+  </section>
+  <section class="panel gseg" data-seg="sli">
+    <h2><span class="n"><img src="icons/obj3d/a-spool.webp?v=3" alt="" width="44" height="44"></span>Сменить пластик или цвет</h2>
+    <ul class="gtips">
+      <li><b>Между печатями, без AMS.</b> На экране принтера открой меню пластика и нажми «Выгрузить» (Unload): принтер нагреет сопло и вытянет пруток назад. Сними катушку, у новой срежь кончик прутка наискосок, вставь его в трубку до упора и нажми «Загрузить» (Load). Кнопка загрузки на экране работает только для внешней катушки. Принтер выдавит остатки старого цвета, жди, пока из сопла пойдёт чистый новый.</li>
+      <li>В слайсере поменяй пластик у «Внешней катушки» на новый тип и цвет. Тогда температуры будут верные, а вес и время в калькулятор попадут правильные.</li>
+      <li><b>Посреди печати, без AMS</b> (надпись или полоса другим цветом). В Bambu Studio после нарезки на ползунке слоёв справа выбери слой, с которого начинается новый цвет, нажми на него правой кнопкой и выбери «Добавить паузу». Перед этим слоем принтер остановится. Выгрузи старый пластик, загрузи новый, дождись чистого цвета, сними выдавленный пластик с сопла пинцетом и нажми «Продолжить».</li>
+      <li>Если во время паузы экран принтера даёт только «Продолжить», выгрузи и загрузи пластик из Bambu Studio (вкладка «Устройство») или из Bambu Handy.</li>
+      <li>Проще всего менять цвет у плоских вещей: брелоки, таблички, магниты, бирки. Основа одним цветом, надпись или рисунок, выступающие сверху, другим.</li>
+      <li><b>С AMS</b> принтер меняет цвета сам: каждому пластику назначь слот, раскрась модель кистью «Цветная покраска» (N). При каждой смене цвета часть пластика уходит в отход, поэтому вес многоцветной вещи бери из слайсера вместе с отходом.</li>
+    </ul>
+    <p class="gnote">Источники: вики Bambu Lab, <a href="https://wiki.bambulab.com/en/p1/manual/loading-filament" target="_blank" rel="noopener">загрузка пластика в P1</a> (кнопка загрузки только для внешней катушки, прочистка до чистого пластика); форум Bambu Lab, <a href="https://forum.bambulab.com/t/filament-change-colour-without-ams/5460" target="_blank" rel="noopener">смена цвета без AMS</a> (пауза на слое и выгрузка из «Устройства»), сообщество. Проверено 07.12.2026. Вики не открывается для автоматического чтения, названия кнопок на экране могут отличаться в зависимости от прошивки.</p>
   </section>
   <section class="panel gseg" data-seg="sli">
     <h2><span class="n"><img src="icons/obj3d/a-book.webp?v=3" alt="" width="44" height="44"></span>Тонкости</h2>
@@ -3465,7 +3478,7 @@ const DEF={spoolPrice:1500,spoolWeight:1000,weight:45,qty:1,hours:3,mins:30,powe
 const PARTS=[["print","Печать"],["knit","Рукоделие и материалы"],["ship","Упаковка и доставка"]];
 const ORDER_FIELDS={licOn:false,licCost:0,weight:0,qty:1,hours:0,mins:0,labor:0,laborH:0,yarnUse:0,knitHours:0,knitMins:0,assembly:0,assemblyH:0,fabL:0,fabW:0,sewHours:0,sewMins:0,txOn:{knit:true,sew:true},extras:[],pExtras:[],ordName:"",ordCustomer:"",ordStatus:"Новый",ordNote:"",ordStart:"",ordPaid:"",curOrderId:null};
 const zk=()=>(state.zoneK&&state.zoneK[state.zone])||1;
-const CARRIERS={"Почта России":{b:350,k:60,ins:4,v:false},"СДЭК":{b:450,k:120,ins:0.75,v:true},"Яндекс Доставка":{b:300,k:80,ins:0,v:true},"Boxberry":{b:330,k:90,ins:0.5,v:true}};
+const CARRIERS={"Почта России":{b:350,k:60,ins:4,v:false},"СДЭК":{b:450,k:120,ins:0.75,v:true},"Яндекс Доставка":{b:300,k:80,ins:0,v:true},"Boxberry":{b:330,k:90,ins:0.5,v:true},"Ozon":{b:99,k:0,ins:0,v:false}};   // Ozon: личные посылки между ПВЗ, цена по размеру коробки, не по весу (до 35 кг, до 57×45×21 см), от 49 ₽; 99 ₽ — пример коробки до L (Совкомбанк), 07.12.2026
 const ZONES={"По городу":1,"По региону":1,"Соседние регионы":1,"Через всю страну":1};
 /* Даты заказа: в поле — день (ГГГГ-ММ-ДД), в заказе — ISO на полдень местного дня. Пустое поле в state = «как в заказе» (по умолчанию). */
 function ymd(d){const x=new Date(d);return isNaN(x)?"":`${x.getFullYear()}-${String(x.getMonth()+1).padStart(2,"0")}-${String(x.getDate()).padStart(2,"0")}`;}
@@ -4082,7 +4095,7 @@ function calc(){
   state.ordStatus=$("ordStatus").value;
   {const a=$("ordStart").value,b=$("ordPaid").value; state.ordStart=a&&a!==ordStartDef()?a:""; state.ordPaid=b&&b!==ordPaidDef()?b:"";
    $("ordPaidF").hidden=state.ordStatus!=="Оплачен"; $("ordStartF").hidden=!(state.parts&&state.parts.print);}
-  localStorage.setItem("p3dcalc",JSON.stringify(state)); settingsWatch(); if(window.spReady){spRender();gpRender();resRender();lifeRender();}
+  localStorage.setItem("p3dcalc",JSON.stringify(state)); settingsWatch(); if(window.spReady){spRender();gpRender();resRender();lifeRender();} if($("carrierNote"))$("carrierNote").hidden=state.carrier!=="Ozon";
   const s=state, qty=Math.max(1,s.qty), t=(s.hours+s.mins/60)*qty, w=s.weight*qty, tH=Math.floor(t+1e-9), tM=Math.round((t-tH)*60);
   const failK=1/(1-Math.min(s.fail,90)/100);
   const mat=s.spoolPrice/Math.max(1,s.spoolWeight)*w;
