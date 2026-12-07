@@ -30,11 +30,8 @@ for (const [bn, bt] of [["chrome", chromium], ["webkit", webkit]]) {
   const phL = await ph.evaluate(() => [...document.querySelectorAll("#ideaList .idea .t")].map(e => e.textContent));
   ok(`${bn}: телефон видит идеи компьютера`, phL.length === 3 && phL[0] === "Третья идея с компьютера", JSON.stringify(phL));
   await ph.screenshot({ path: path.join(OUT, `ideas-phone-${bn}.png`) });
-  // удаление на телефоне -> надгробие -> исчезает на компьютере
-  await ph.click(`#ideaList .idel[data-iid="iold1"]`); await ph.waitForTimeout(100);
-  const doc2 = await ph.evaluate(() => JSON.stringify(setDoc()));
-  const pcL2 = await pc.evaluate(d => { setMerge(d, new Date(Date.now() + 1000).toISOString(), false); renderIdeas(); return ideasLive().map(i => i.id); }, doc2);
-  ok(`${bn}: «Убрать» на телефоне убирает и на компьютере`, !pcL2.includes("iold1") && pcL2.length === 2, JSON.stringify(pcL2));
+  // с v1.19 кнопки «Убрать» нет: идеи удаляет автор в листе suggest (tests/sugg-sync.mjs)
+  ok(`${bn}: кнопки «Убрать» в списке нет`, await ph.evaluate(() => !document.querySelector("#ideaList .idel, #ideaList button")));
   // размер документа: 30 длинных идей не раздувают настройки
   const sz = await pc.evaluate(() => { for (let k = 0; k < 30; k++) state.sugg.unshift({ id: "z" + k, ts: new Date(Date.now() + k).toISOString(), upd: "x", text: "й".repeat(5000), sent: true }); saveIdeas(); return { n: state.sugg.length, len: JSON.stringify(setDoc()).length }; });
   ok(`${bn}: список не больше 20, документ < 45 000`, sz.n <= 20 && sz.len < 45000, JSON.stringify(sz));

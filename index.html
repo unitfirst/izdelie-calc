@@ -3281,6 +3281,7 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
     <div class="ofoot"><button class="chip on ic" id="ideaSend" type="button"><svg class="ph" viewBox="0 0 256 256" fill="currentColor" aria-hidden="true"><path d="M227.32,28.68a16,16,0,0,0-15.66-4.08l-.15,0L19.57,82.84a16,16,0,0,0-2.49,29.8L102,154l41.3,84.87A15.86,15.86,0,0,0,157.74,248q.69,0,1.38-.06a15.88,15.88,0,0,0,14-11.51l58.2-191.94c0-.05,0-.1,0-.15A16,16,0,0,0,227.32,28.68ZM157.83,231.85l-.05.14,0-.07-40.06-82.3,48-48a8,8,0,0,0-11.31-11.31l-48,48L24.08,98.25l-.07,0,.14,0L216,40Z"/></svg>Отправить идею</button></div>
     <p class="gnote" id="ideaMsg" hidden></p>
     <h3 class="gh">Что уже написано</h3>
+    <p class="gnote" id="ideaDoneNote" style="margin:0 0 var(--s-3)">Когда идею сделают, она пропадёт из этого списка сама.</p>
     <div id="ideaList"></div>
   </section>
 </div>
@@ -3415,7 +3416,7 @@ html .duo .cost[class*="fit-"],html .duo .price[class*="fit-"],html .fbig .fv[cl
       <li>Слайсер и дефекты печати: русский перевод и исходники Bambu Studio 02.09 (профили процесса, файл принтера P1S), вики Bambu Lab (шов, калибровки, качество печати, карта microSD). Проверено 03.12.2026</li>
       <li>Комок на сопле: вики Bambu Lab (hotend blob для A1 mini и H2, замена хотэнда и силиконового чехла P1S, распознавание «спагетти»), форум Bambu Lab</li>
       <li>Электрика: паспорта CR2032 (Energizer, Duracell), Adafruit NeoPixel Überguide, справочники Mouser и DigiKey по резисторам для светодиодов, руководства Adafruit и SparkFun по Li-Po, документация Espressif, форум Arduino, CNC Kitchen (термовставки), правила CPSC (Reese's Law), стандарт Австралии и PAS 7055 о батарейках-таблетках. Проверено 02.12.2026</li>
-    </ul><p class="tfnote">Проверено 30.11.2026. Страницы вики Bambu Lab не открываются для автоматического чтения, поэтому часть значений помечена «среднее» или «сообщество»: перед важной печатью сверься с профилем пластика в Bambu Studio.</p></details><p class="appver">v1.18.1</p></footer>
+    </ul><p class="tfnote">Проверено 30.11.2026. Страницы вики Bambu Lab не открываются для автоматического чтения, поэтому часть значений помечена «среднее» или «сообщество»: перед важной печатью сверься с профилем пластика в Bambu Studio.</p></details><p class="appver">v1.19.0</p></footer>
 </div>
 
 
@@ -4603,6 +4604,7 @@ async function sync(loud){
     const since=ls.get("p3dsince",""), full=!since||!(Date.now()-Date.parse(ls.get("p3dfull",""))<FULL_EVERY);
     const t0=Date.now(), j=await api(null,"&all=1"+(full?"":"&since="+encodeURIComponent(since))); if(j.all&&j.now)clkSet(j.now,t0,Date.now());
     userName=j.user||""; ls.set("p3duser",userName); ideaTexts(); changed=mergeRemote(j.orders||[],!j.all||j.full);
+    if(j.all&&Array.isArray(j.suggest))suggFromServer(j.suggest);
     await pushQueue(); sendIdeas(); phErr=false;
     setErr=false; try{if(await syncSettings(j.all?{settings:true,doc:j.settings}:null))changed=true;}catch(e){setErr=e&&e.message==="bad_settings"?"big":true;}
     const phP=syncPhotos(j.all?{photos:true,list:j.photos||[]}:null); if(!bootOn)await phP;   // первый вход не ждёт скачивания фото
@@ -5062,13 +5064,30 @@ let ideaQ=ls.get("p3dideasq",{});
   state.sugg=suggTrim(spMerge(Array.isArray(state.sugg)?state.sugg:[],old.filter(i=>i&&i.id).map(i=>({id:i.id,ts:i.ts,text:i.text,sent:!!i.sent,upd:i.ts}))));
   try{localStorage.setItem("p3dcalc",JSON.stringify(state));}catch(e){} localStorage.removeItem("p3dideas");})();
 const ideasLive=()=>(Array.isArray(state.sugg)?state.sugg:[]).filter(i=>!i.del);
+/* С 07.12 (v1.19) главный список — лист suggest Таблицы: автор удаляет строку, когда сделал, и идея пропадает
+   из калькулятора на всех устройствах. suggSrv — то, что Таблица вернула в ?all=1 (null — старый Code.gs без списка:
+   тогда показываем state.sugg, как в v1.18). В state.sugg остаются только неотправленные и только что отправленные. */
+let suggSrv=ls.get("p3dsuggsrv",null);
+const SUGG_FRESH=120000;   // только что отправленная идея ждёт появления в Таблице до 2 минут
+function suggFromServer(list){
+  suggSrv=list.filter(i=>i&&i.id).map(i=>({id:String(i.id),ts:String(i.ts||""),text:String(i.text||""),sent:true})); ls.set("p3dsuggsrv",suggSrv);
+  const have=new Set(suggSrv.map(i=>i.id)), now=Date.now(), was=JSON.stringify(state.sugg||[]);
+  state.sugg=(state.sugg||[]).filter(i=>!i.del&&(!i.sent||(!have.has(i.id)&&now-Date.parse(i.upd||i.ts||0)<SUGG_FRESH)));
+  if(JSON.stringify(state.sugg)!==was)saveIdeas();
+  renderIdeas();
+}
+function ideasShown(){
+  if(!suggSrv)return ideasLive();
+  const m=new Map(); suggSrv.forEach(i=>m.set(i.id,i)); ideasLive().forEach(i=>{if(!m.has(i.id))m.set(i.id,i);});
+  return [...m.values()].sort((a,b)=>String(b.ts).localeCompare(String(a.ts)));
+}
 const saveIdeas=()=>{state.sugg=suggTrim(state.sugg);ls.set("p3dideasq",ideaQ);try{localStorage.setItem("p3dcalc",JSON.stringify(state));}catch(e){} settingsWatch();};
 function firstName(){return (userName||"").trim().split(/\s+/)[0].replace(/[^\p{L}\p{N}-]/gu,"");}
 function ideaTexts(){const n=firstName(),t=$("ideaTitle");if(t)t.textContent=n?`${n}, что здесь улучшить?`:"Что здесь улучшить?";}
 function renderIdeas(){
   ideaTexts();
-  const el=$("ideaList"); if(!el)return; const ideas=ideasLive();
-  el.innerHTML=ideas.length?ideas.slice(0,6).map(i=>`<div class="idea"><div class="m"><span>${dfmt(i.ts)} · ${i.sent?"отправлено":"ждёт отправки"}</span><button type="button" class="idel" data-iid="${esc(i.id)}" aria-label="Убрать идею из списка" title="${i.sent?"Убрать из списка на всех устройствах. В таблице идея останется.":"Не отправлять и убрать"}">Убрать</button></div><div class="t">${esc(i.text)}</div></div>`).join(""):`<div class="oempty">Пока пусто. Первая же твоя мысль может изменить калькулятор, не держи её в себе.</div>`;
+  const el=$("ideaList"); if(!el)return; const ideas=ideasShown(); const dn=$("ideaDoneNote"); if(dn)dn.hidden=!ideas.length;
+  el.innerHTML=ideas.length?ideas.slice(0,20).map(i=>`<div class="idea" data-iid="${esc(i.id)}"><div class="m"><span>${dfmt(i.ts)} · ${i.sent?"отправлено":"ждёт отправки"}</span></div><div class="t">${esc(i.text)}</div></div>`).join(""):`<div class="oempty">Пока пусто. Первая же твоя мысль может изменить калькулятор, не держи её в себе.</div>`;
 }
 let ideasSending=false;
 async function sendIdeas(){
@@ -5084,7 +5103,6 @@ async function sendIdeas(){
   else if(oldScript&&m){m.hidden=false;m.textContent="Таблица пока не принимает идеи: её скрипт нужно обновить. Твоя идея сохранена и отправится сама, повторять ничего не нужно.";}
 }
 function initIdeas(){
-  $("ideaList").addEventListener("click",e=>{const b=e.target.closest(".idel");if(!b)return;const id=b.dataset.iid;state.sugg=(state.sugg||[]).map(i=>i.id===id?{id:i.id,ts:i.ts,upd:nowISO(),del:true}:i);delete ideaQ[id];saveIdeas();renderIdeas();toast("Идея убрана из списка");});
   $("ideaText").addEventListener("input",e=>{clearErr(e.target);});
   $("ideaSend").onclick=()=>{
     const el=$("ideaText"), t=el.value.trim();

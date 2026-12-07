@@ -7,7 +7,8 @@
  * Источник истины — колонка json (весь заказ). Остальные колонки только чтобы таблицу было читать глазами.
  * Колонка by — кто последним менял заказ (имя из листа users). Колонка srv — время записи по часам сервера:
  * по ней приложение забирает только изменения с прошлой синхронизации (запрос ?all=1&since=...).
- * Лист "suggest": id | date | name | text. Сюда приходят предложения из вкладки «Что улучшить».
+ * Лист "suggest": id | date | name | text. Сюда приходят предложения из вкладки «Что улучшить». Сделал — удали строку:
+ *   ?all=1 отдаёт калькулятору идеи пользователя, удалённая строка пропадает из его списка.
  *
  * Настройки (принтеры, тарифы, ставки, налог, цели): лист "settings" (key | updated | by | json), одна строка 'main'.
  * Побеждает запись с более поздним updated, поэтому на всех устройствах одни и те же настройки.
@@ -211,7 +212,21 @@ function all_(user, since) {
   }
   var rows = photoRows_(photoSheet_()), plist = [];
   Object.keys(rows).forEach(function (k) { plist.push({ id: k, updated: rows[k].upd, deleted: rows[k].del }); });
-  return { ok: true, all: true, full: !from, now: now, user: user.name, orders: list, settings: settingsRead_(), photos: plist };
+  return { ok: true, all: true, full: !from, now: now, user: user.name, orders: list, settings: settingsRead_(), photos: plist, suggest: suggestFor_(user.name) };
+}
+
+// Идеи «Что улучшить» этого пользователя (новые сверху, до 50). Автор удаляет строку в листе suggest, когда сделал,
+// и при следующей синхронизации идея пропадает из калькулятора на всех устройствах.
+function suggestFor_(name) {
+  var g = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('suggest'), out = [];
+  if (!g || g.getLastRow() < 2) return out;
+  var v = g.getRange(2, 1, g.getLastRow() - 1, 4).getValues();
+  for (var i = v.length - 1; i >= 0 && out.length < 50; i--) {
+    if (!v[i][0] || String(v[i][2]) !== String(name)) continue;
+    var d = v[i][1];   // Таблица могла сама превратить ISO-строку в дату
+    out.push({ id: String(v[i][0]), ts: d instanceof Date ? d.toISOString() : String(d || ''), text: String(v[i][3] || '').slice(0, 1000) });
+  }
+  return out;
 }
 
 // Тело: {orders:[{id, updated, deleted?, ...}]}. Побеждает запись с более поздним updated.

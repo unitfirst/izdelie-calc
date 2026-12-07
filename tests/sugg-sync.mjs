@@ -1,4 +1,4 @@
-// «Что улучшить» на двух устройствах через эмулятор Apps Script (настоящий Code.gs): отправка, «Убрать» в обе стороны, одновременные правки, лист suggest.
+// «Что улучшить» на двух устройствах через эмулятор Apps Script (настоящий Code.gs): главный список — лист suggest; автор удаляет строку — идея пропадает на всех устройствах.
 // NODE_PATH=<папка с playwright-core> node tests/sugg-sync.mjs <корень сайта> [папка кадров]
 import http from "http"; import fs from "fs"; import path from "path"; import { createRequire } from "module";
 import { startEmu } from "./lib/gs-emu.mjs";
@@ -53,50 +53,49 @@ const tariff = d => d.page.evaluate(() => document.getElementById("tariff").valu
 const shot = async (d, n) => { if (OUT) { fs.mkdirSync(OUT, { recursive: true }); await d.page.screenshot({ path: path.join(OUT, n + ".png") }); } };
 const doSync = async d => { await d.page.evaluate(() => sync()); await d.page.waitForFunction(() => !syncing, null, { timeout: 15000 }); };
 
-// ---------- «Что улучшить»: два устройства ----------
-const live = d => d.page.evaluate(() => ideasLive().map(i => i.text));
+// ---------- «Что улучшить»: главный список — лист suggest ----------
 const shown = d => d.page.evaluate(() => { renderIdeas(); return [...document.querySelectorAll("#ideaList .idea .t")].map(e => e.textContent); });
 const settle = d => d.page.waitForFunction(() => !setQ && !syncing && !ideasSending, null, { timeout: 15000 });
-const sheet = () => ((emu.state.sheets.suggest || {}).rows || []).slice(1).map(r => r[3]);
-const send = async (d, t) => { await d.page.evaluate(() => setTab("ideas", true)); await d.page.fill("#ideaText", t); await d.page.click("#ideaSend"); await settle(d); await doSync(d); await settle(d); };
-const del = async (d, t) => { await d.page.evaluate(() => setTab("ideas", true)); const id = await d.page.evaluate(t => ideasLive().find(i => i.text === t).id, t); await d.page.click(`#ideaList .idel[data-iid="${id}"]`); await settle(d); await doSync(d); await settle(d); };
+const rows = () => (emu.state.sheets.suggest || { rows: [] }).rows;
+const sheet = () => rows().slice(1).map(r => r[3]);
+const authorDeletes = t => { const r = rows(), i = r.findIndex((x, k) => k > 0 && x[3] === t); if (i > 0) r.splice(i, 1); };
+const sync2 = async d => { await settle(d); await doSync(d); await settle(d); };
+const send = async (d, t) => { await d.page.evaluate(() => setTab("ideas", true)); await d.page.fill("#ideaText", t); await d.page.click("#ideaSend"); await sync2(d); };
 const same = (a, b) => JSON.stringify(a) === JSON.stringify(b);
 const browser = await chromium.launch({ channel: "chrome", headless: true });
 try {
   const pc = await device(browser, "компьютер"), ph = await device(browser, "телефон");
   for (const d of [pc, ph]) { await d.page.goto(SITE + "#k=" + KEY); await d.page.waitForFunction(() => !document.getElementById("bootCover") || document.getElementById("bootCover").hidden, null, { timeout: 15000 }); await settle(d); }
 
-  // 1. Три идеи с компьютера
+  // 1. Три идеи с компьютера → в листе → телефон видит их из Таблицы
   for (const t of ["Ozon доставка", "Как менять пластик", "Идеи с ПК на телефоне"]) await send(pc, t);
-  ok("1. компьютер: три идеи, все отправлены", same(await live(pc), ["Идеи с ПК на телефоне", "Как менять пластик", "Ozon доставка"]) && await pc.page.evaluate(() => ideasLive().every(i => i.sent)), JSON.stringify(await live(pc)));
-  ok("1. Таблица: три строки в листе suggest", sheet().length === 3, JSON.stringify(sheet()));
-  await doSync(ph); await settle(ph);
-  ok("1. телефон видит те же три идеи", same(await shown(ph), await live(pc)), JSON.stringify(await shown(ph)));
-  await shot(ph, "sugg-1-phone");
+  ok("1. Таблица: три строки в листе suggest", same(sheet(), ["Ozon доставка", "Как менять пластик", "Идеи с ПК на телефоне"]), JSON.stringify(sheet()));
+  await sync2(pc); await sync2(ph);
+  ok("1. телефон видит три идеи", same(await shown(ph), ["Идеи с ПК на телефоне", "Как менять пластик", "Ozon доставка"]), JSON.stringify(await shown(ph)));
+  ok("1. на компьютере те же три", same(await shown(pc), await shown(ph)), JSON.stringify(await shown(pc)));
+  ok("1. кнопки «Убрать» нет, подпись «пропадёт сама» есть", await ph.page.evaluate(() => !document.querySelector("#ideaList button") && !document.getElementById("ideaDoneNote").hidden));
+  ok("1. отправленные не копятся в документе настроек", await pc.page.evaluate(() => (state.sugg || []).filter(i => i.sent).length === 0), JSON.stringify(await pc.page.evaluate(() => state.sugg)));
+  await shot(ph, "sugg2-1-phone");
 
-  // 2. Убрать на компьютере → пропадает на телефоне
-  await del(pc, "Ozon доставка");
-  await doSync(ph); await settle(ph);
-  ok("2. «Убрать» на компьютере → на телефоне две идеи", same(await shown(ph), ["Идеи с ПК на телефоне", "Как менять пластик"]), JSON.stringify(await shown(ph)));
-  ok("2. Таблица: строка в suggest осталась (лист — архив для автора)", sheet().length === 3);
+  // 2. Автор сделал «Ozon» и удалил строку → пропадает на обоих
+  authorDeletes("Ozon доставка");
+  for (const d of [pc, ph]) await sync2(d);
+  ok("2. строку удалили в Таблице → на телефоне две", same(await shown(ph), ["Идеи с ПК на телефоне", "Как менять пластик"]), JSON.stringify(await shown(ph)));
+  ok("2. и на компьютере две", same(await shown(pc), ["Идеи с ПК на телефоне", "Как менять пластик"]), JSON.stringify(await shown(pc)));
 
-  // 3. Убрать на телефоне → пропадает на компьютере
-  await del(ph, "Как менять пластик");
-  await doSync(pc); await settle(pc);
-  ok("3. «Убрать» на телефоне → на компьютере одна идея", same(await shown(pc), ["Идеи с ПК на телефоне"]), JSON.stringify(await shown(pc)));
-
-  // 4. Одновременно: телефон пишет новую, компьютер убирает последнюю старую, до синхронизации друг с другом
+  // 3. Новая с телефона: сразу в списке, не пропадает до появления в Таблице, потом видна на компьютере
   await ph.page.evaluate(() => setTab("ideas", true)); await ph.page.fill("#ideaText", "Новая с телефона"); await ph.page.click("#ideaSend");
-  await pc.page.evaluate(() => setTab("ideas", true)); const id = await pc.page.evaluate(() => ideasLive()[0].id); await pc.page.click(`#ideaList .idel[data-iid="${id}"]`);
-  for (let k = 0; k < 2; k++) for (const d of [ph, pc]) { await settle(d); await doSync(d); await settle(d); }
-  const a = await shown(pc), b = await shown(ph);
-  ok("4. одновременные правки сошлись: на обоих только «Новая с телефона»", same(a, ["Новая с телефона"]) && same(b, a), JSON.stringify({ pc: a, ph: b }));
-  ok("4. Таблица: новая идея дошла (4 строки)", sheet().length === 4 && sheet().includes("Новая с телефона"), JSON.stringify(sheet()));
+  ok("3. новая идея сразу в списке телефона", (await shown(ph))[0] === "Новая с телефона", JSON.stringify(await shown(ph)));
+  await sync2(ph);
+  ok("3. после отправки не пропала", (await shown(ph)).includes("Новая с телефона"));
+  await sync2(pc);
+  ok("3. компьютер видит новую идею", same(await shown(pc), ["Новая с телефона", "Идеи с ПК на телефоне", "Как менять пластик"]), JSON.stringify(await shown(pc)));
 
-  // 5. Перезагрузка: удалённые не возвращаются
-  for (const d of [pc, ph]) { await d.page.reload(); await d.page.waitForTimeout(800); await settle(d); await doSync(d); await settle(d); }
-  ok("5. после перезагрузки на обоих одна идея", same(await shown(pc), ["Новая с телефона"]) && same(await shown(ph), ["Новая с телефона"]), JSON.stringify([await shown(pc), await shown(ph)]));
-  await shot(pc, "sugg-5-pc");
+  // 4. Автор удалил всё → пусто на обоих, и после перезагрузки тоже
+  for (const t of sheet().slice()) authorDeletes(t);
+  for (const d of [pc, ph]) { await sync2(d); await d.page.reload(); await d.page.waitForTimeout(800); await sync2(d); }
+  ok("4. всё удалено в Таблице → пусто на обоих после перезагрузки", (await shown(pc)).length === 0 && (await shown(ph)).length === 0, JSON.stringify([await shown(pc), await shown(ph)]));
+  await shot(pc, "sugg2-4-empty");
   for (const d of [pc, ph]) ok(`ошибок JS на ${d.name} нет`, d.errs.length === 0, d.errs.join(" | "));
 } catch (e) { fails++; console.log("FAIL исключение:", e && e.message); }
 await browser.close(); await emu.stop(); site.close();
